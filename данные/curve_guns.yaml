@@ -1,0 +1,44 @@
+# Кривая урона обычного огнестрела.
+# СГЕНЕРИРОВАНО скриптом скрипты/derive_curve.py — руками не править.
+# Источник: Ultra-Tech, стр. 137, 138
+#
+# Предиктор не назначен заранее, а выбран по данным: строятся обе модели,
+# берётся та, у которой R^2 выше. У пистолетов выигрывает калибр,
+# у винтовок — вес. Поле predictor указывает, что взято.
+# Пистолетный и винтовочный класс разделены — один калибр даёт разный
+# урон при разном заряде (10mmCLP = 3d, 10mmCL = 7d, 10mmCLR = 9d).
+#
+# Допуск — две сигмы разброса самих книжных стволов: проверка не строже
+# к авторским стволам, чем Ultra-Tech к своим.
+
+curves:
+  pistol:
+    predictor: caliber
+    a: 1.2463
+    b: 0.9215
+    r2: 0.8962
+    tolerance: 1.173
+    sample: 5
+    rejected: {predictor: weight, a: 6.7561, b: 0.5258, r2: 0.7525}
+  rifle:
+    predictor: weight
+    a: 8.6523
+    b: 0.4659
+    r2: 0.7784
+    tolerance: 1.447
+    sample: 7
+    rejected: {predictor: caliber, a: 5.7613, b: 0.6608, r2: 0.6383}
+
+reference:
+  - {name: "Holdout Pistol", cls: pistol, caliber: 7.5, prop: CLP, dmg: 7.0, weight: 1.0}
+  - {name: "Medium Pistol", cls: pistol, caliber: 7.5, prop: CLP, dmg: 9.0, weight: 2.0}
+  - {name: "Heavy Pistol", cls: pistol, caliber: 10.0, prop: CLP, dmg: 10.5, weight: 2.5}
+  - {name: "Machine Pistol", cls: pistol, caliber: 10.0, prop: CLP, dmg: 10.5, weight: 3.0}
+  - {name: "Magnum Pistol", cls: pistol, caliber: 15.0, prop: CLP, dmg: 15.0, weight: 3.0}
+  - {name: "Personal Defense Weapon", cls: rifle, caliber: 5.7, prop: CL, dmg: 14.0, weight: 4.5}
+  - {name: "Assault Carbine", cls: rifle, caliber: 7.0, prop: CL, dmg: 21.0, weight: 7.0}
+  - {name: "Hunting Rifle", cls: rifle, caliber: 7.0, prop: CL, dmg: 22.0, weight: 7.0}
+  - {name: "Storm Carbine", cls: rifle, caliber: 10.0, prop: CL, dmg: 24.5, weight: 8.0}
+  - {name: "Storm Rifle", cls: rifle, caliber: 10.0, prop: CLR, dmg: 31.5, weight: 10.0}
+  - {name: "Anti-Materiel Rifle", cls: rifle, caliber: 15.0, prop: CL, dmg: 52.5, weight: 30.0}
+  - {name: "Payload Rifle", cls: rifle, caliber: 25.0, prop: CL, dmg: 35.0, weight: 38.0}

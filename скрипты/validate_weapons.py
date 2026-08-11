@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """Проверка статблоков оружия из данные/weapons.yaml.
 
-Это заготовка. Пороги здесь взяты «на глаз» и помечены TODO —
-их надо заменить на кривые, выведенные из таблиц Ultra-Tech
-(см. фазу реверс-инжиниринга формул в аудит/).
-Пока скрипт ловит только грубые расхождения и внутренние противоречия.
+Урон сверяется с кривыми, выведенными из таблиц Ultra-Tech скриптом
+скрипты/derive_curve.py — они лежат в данные/curve_guns.yaml.
+Прежний плоский порог «урон на фунт больше 6» отменён: он браковал
+собственный Holdout Pistol из Ultra-Tech (7.0 урона на фунт). См. решение 0004.
 """
 import re, sys, statistics
 from pathlib import Path
@@ -19,6 +19,19 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 DATA = yaml.safe_load((ROOT / "данные" / "weapons.yaml").read_text(encoding="utf-8"))
 W = DATA["weapons"]
+
+CURVE_FILE = ROOT / "данные" / "curve_guns.yaml"
+CURVES = {}
+if CURVE_FILE.exists():
+    CURVES = (yaml.safe_load(CURVE_FILE.read_text(encoding="utf-8")) or {}).get("curves", {})
+
+# множитель кампании: во сколько раз местные стволы горячее книжных.
+# 1.0 — держим книжный уровень. Меняется только через запись в решения/.
+CAMPAIGN_FACTOR = DATA.get("meta", {}).get("damage_factor", 1.0)
+
+# класс оружия из YAML -> какая кривая применяется
+CLASS_MAP = {"pistol": "pistol", "smg": "pistol",
+             "rifle": "rifle", "shotgun": None, "lmg": "rifle"}
 
 problems = []
 def bad(sev, wid, msg):
@@ -58,14 +71,21 @@ for w in W:
     if isinstance(r, list) and len(r) == 2 and r[0] >= r[1]:
         bad("S1", wid, f"1/2D {r[0]} не меньше Max {r[1]}")
 
-    # TODO: заменить на кривую ST(вес, отдача) из Ultra-Tech
-    wt = w.get("weight", [0])[0]
-    a = dmg_avg(w.get("dmg",""))
-    if a and wt:
-        ratio = a / wt
-        if ratio > 6:
-            bad("S1", wid, f"урон {a:.1f} при весе {wt} фунтов — {ratio:.1f} урона на фунт, "
-                           f"проверь по кривой Ultra-Tech")
+    # урон против кривой Ultra-Tech
+    a = dmg_avg(w.get("dmg", ""))
+    cls = CLASS_MAP.get(w.get("class", ""), None)
+    curve = CURVES.get(cls) if cls else None
+    if a and curve:
+        x = w.get("caliber_mm") if curve["predictor"] == "caliber" else w.get("weight", [0])[0]
+        if x:
+            pred = curve["a"] * x ** curve["b"] * CAMPAIGN_FACTOR
+            ratio = a / pred
+            tol = curve["tolerance"]
+            if ratio > tol or ratio < 1 / tol:
+                what = "калибре" if curve["predictor"] == "caliber" else "весе"
+                bad("S1", wid,
+                    f"урон {a:.1f} при {what} {x} — кривая Ultra-Tech даёт {pred:.1f} "
+                    f"({ratio:.2f}x при допуске {tol:.2f}x)")
 
 # разброс урона внутри одного калибра
 by_cal = {}
