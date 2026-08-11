@@ -88,7 +88,7 @@ weapons:
     class: pistol
     tl: 10
     caliber_mm: 10
-    dmg: 6d pi+
+    dmg: 5d+1 pi+
     acc: 2
     range: [330, 3750]
     weight: [4.6, 0.6]
