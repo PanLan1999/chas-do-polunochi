@@ -69,6 +69,43 @@ MAX_DRIFT = 40       # правдоподобный предел |печатна
 WINDOW = 25          # окно сглаживания сдвига, страниц в каждую сторону
 ROW_TOL = 3.0        # допуск по вертикали при сборке строк таблиц, пункты
 
+HYPH = re.compile(r"([A-Za-z]{2,})-\n([a-z]{2,})")
+WORD = re.compile(r"[A-Za-z]{2,}")
+COMPOUND = re.compile(r"\b([A-Za-z]{2,}-[a-z]{2,})\b")
+
+
+def build_vocab(all_texts):
+    """Словарь из самих книг: цельные слова и дефисные составные.
+
+    Нужен, чтобы решать судьбу переносов по данным, а не наугад."""
+    plain, compound = collections.Counter(), collections.Counter()
+    for t in all_texts:
+        # составные берём только внутри строки: там дефис авторский
+        for line in t.split("\n"):
+            for m in COMPOUND.finditer(line):
+                compound[m.group(1).lower()] += 1
+        # цельные слова — из текста с уже убранными переносами строк
+        for w in WORD.findall(t.replace("-\n", "")):
+            plain[w.lower()] += 1
+    return plain, compound
+
+
+def dehyphenate(text, plain, compound):
+    """Сшивает слова, разорванные переносом.
+
+    Осторожно: «legal-sized» на конце строки — авторский дефис, а не перенос.
+    Решает словарь корпуса: если склейка встречается в книгах цельным словом —
+    сшиваем, если форма с дефисом встречается внутри строки — оставляем дефис."""
+    def repl(m):
+        a, b = m.group(1), m.group(2)
+        joined, hyphened = (a + b).lower(), (a + "-" + b).lower()
+        if plain.get(joined, 0) >= 2:
+            return a + b
+        if compound.get(hyphened, 0) >= 2:
+            return a + "-" + b
+        return a + b          # перенос строки встречается чаще авторского дефиса
+    return HYPH.sub(repl, text)
+
 
 def table_rows(page):
     """Строки, собранные по вертикальной координате.
@@ -167,6 +204,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     report, total, blank_total = [], 0, 0
 
+    # ПРОХОД 1: извлечь всё. Словарь для переносов строится по всему корпусу,
+    # поэтому писать файлы можно только после того, как прочитаны все книги.
+    print("проход 1: извлечение…")
+    books = []
     for pdf in pdfs:
         try:
             doc = pymupdf.open(str(pdf))
@@ -191,6 +232,21 @@ def main():
             except Exception:
                 texts.append(""); cands.append([]); extras.append([])
         doc.close()
+        books.append((pdf, texts, cands, extras))
+
+    # словарь корпуса: решает судьбу каждого переноса
+    print("проход 2: словарь корпуса…")
+    plain, compound = build_vocab([t for _, ts, _, _ in books for t in ts])
+    print(f"  цельных слов: {len(plain)}, дефисных составных: {len(compound)}")
+
+    print("проход 3: сшивание переносов и запись…")
+    joined_total = kept_hyphen = 0
+    for pdf, texts, cands, extras in books:
+        before = sum(len(HYPH.findall(t)) for t in texts)
+        texts = [dehyphenate(t, plain, compound) for t in texts]
+        extras = [[dehyphenate(r, plain, compound) for r in e] for e in extras]
+        after = sum(len(HYPH.findall(t)) for t in texts)
+        joined_total += before - after
 
         folios, confirmed = assign_folios(cands)
         segs = segments(folios)
@@ -230,6 +286,7 @@ def main():
             mark = "  ←"; weak += 1
         print(f"{name.ljust(w)}  {conf:>7}  {nseg:>5}  {n:>10}  {blank:>10}{mark}")
     print(f"\nкниг: {len(report)}, страниц: {total}, без текстового слоя: {blank_total}")
+    print(f"сшито слов, разорванных переносом: {joined_total}")
     print(f"→ {OUT}")
     if weak:
         print(f"плохо распознаны колонтитулы: {weak} — сверять глазами")
