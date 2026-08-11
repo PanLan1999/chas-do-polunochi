@@ -59,6 +59,11 @@ try:
 except ImportError:
     sys.exit("нужен pymupdf:  python -m pip install pymupdf")
 
+try:
+    import pymupdf4llm
+except ImportError:
+    sys.exit("нужен pymupdf4llm:  python -m pip install pymupdf4llm pymupdf-layout")
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "books"
 OUT = ROOT / "аудит" / "books_index"
@@ -72,6 +77,60 @@ ROW_TOL = 3.0        # допуск по вертикали при сборке 
 HYPH = re.compile(r"([A-Za-z]{2,})-\n([a-z]{2,})")
 WORD = re.compile(r"[A-Za-z]{2,}")
 COMPOUND = re.compile(r"\b([A-Za-z]{2,}-[a-z]{2,})\b")
+TOKEN = re.compile(r"[A-Za-z]{6,}")
+
+MD_COMMENT = re.compile(r"<!--.*?-->", re.S)
+MD_TAG = re.compile(r"</?[a-zA-Z][^>]{0,60}>")
+MD_HEAD = re.compile(r"^#+\s*", re.M)
+MD_EMPH = re.compile(r"\*\*|\*|__|~~")
+# одиночное подчёркивание курсива: «_GURPS_» — но не внутри слова
+MD_UNDER = re.compile(r"(?<![A-Za-z0-9])_(?=\S)|(?<=\S)_(?![A-Za-z0-9])")
+
+
+def clean_markdown(t):
+    """Снимает разметку, которую наводит to_markdown.
+
+    Таблицы он размечает зачёркиванием, курсив — подчёркиваниями, вставляет
+    служебные комментарии и теги подчёркивания. Для поиска по правилам это
+    мусор: из-за «_Recognition Grip:_» запрос по началу строки не срабатывал.
+    Вертикальные черты как разделитель колонок наоборот полезны и остаются."""
+    t = MD_COMMENT.sub(" ", t)
+    t = t.replace("<br>", " ")
+    t = MD_TAG.sub("", t)          # <u>…</u> и прочие теги
+    t = MD_EMPH.sub("", t)
+    t = MD_UNDER.sub("", t)
+    t = MD_HEAD.sub("", t)
+    t = re.sub(r"[ \t]+", " ", t)
+    return t
+
+
+def restore_compounds(text, plain, compound, cache):
+    """Возвращает дефис словам, которые to_markdown склеил зря.
+
+    Он сшивает перенос безусловно и превращает авторское «high-energy»
+    в «highenergy». Обратная операция по словарю корпуса: если склейки нет
+    среди настоящих слов, а форма с дефисом в книгах встречается — чиним."""
+    def repl(m):
+        w = m.group(0)
+        low = w.lower()
+        if low in cache:
+            fix = cache[low]
+            return w[:len(fix.split("-")[0])] + "-" + w[len(fix.split("-")[0]):] if fix else w
+        if plain.get(low, 0) >= 2:
+            cache[low] = None
+            return w
+        best = None
+        for i in range(3, len(w) - 2):
+            cand = f"{low[:i]}-{low[i:]}"
+            if compound.get(cand, 0) >= 2:
+                best = cand
+                break
+        cache[low] = best
+        if best:
+            i = best.index("-")
+            return w[:i] + "-" + w[i:]
+        return w
+    return TOKEN.sub(repl, text)
 
 
 def build_vocab(all_texts):
@@ -90,6 +149,9 @@ def build_vocab(all_texts):
     return plain, compound
 
 
+HYPH_SPACE = re.compile(r"([A-Za-z]{2,})-[ \t]+([a-z]{2,})")
+
+
 def dehyphenate(text, plain, compound):
     """Сшивает слова, разорванные переносом.
 
@@ -105,6 +167,21 @@ def dehyphenate(text, plain, compound):
             return a + "-" + b
         return a + b          # перенос строки встречается чаще авторского дефиса
     return HYPH.sub(repl, text)
+
+
+def dehyphenate_space(text, plain, compound):
+    """Сшивает разрывы через пробел: «transpon- der».
+
+    Возникают там, где тег разметки разрезал слово и перенос строки пропал.
+    Правило строже, чем для переноса: склеиваем только если слитная форма
+    действительно есть в книгах. Иначе «pre- and post-» превратилось бы
+    в «preand»."""
+    def repl(m):
+        a, b = m.group(1), m.group(2)
+        if plain.get((a + b).lower(), 0) >= 2:
+            return a + b
+        return m.group(0)
+    return HYPH_SPACE.sub(repl, text)
 
 
 def table_rows(page):
@@ -215,38 +292,61 @@ def main():
             report.append([pdf.name, "ОШИБКА", str(e)[:40], "", ""])
             continue
 
-        texts, cands, extras = [], [], []
+        raws, cands, extras = [], [], []
         for page in doc:
             try:
-                # режим "text" идёт по блокам в порядке чтения и на
-                # двухколоночной вёрстке колонки не смешивает. sort=True
-                # здесь вреден: он сортирует по вертикали и склеивает
-                # строки соседних колонок.
-                t = page.get_text("text") or ""
-                texts.append(t)
+                # сырой текст нужен для словаря: в нём авторские дефисы
+                # внутри строки сохранены как есть
+                raws.append(page.get_text("text") or "")
                 cands.append(folio_candidates(page))
-                # строки таблиц, которые колоночный режим разорвал.
-                # прозу не дублируем: берём только то, чего в тексте нет
-                have = {l.strip() for l in t.split("\n") if l.strip()}
-                extras.append([r for r in table_rows(page) if r not in have])
+                extras.append(table_rows(page))
             except Exception:
-                texts.append(""); cands.append([]); extras.append([])
-        doc.close()
-        books.append((pdf, texts, cands, extras))
+                raws.append(""); cands.append([]); extras.append([])
 
-    # словарь корпуса: решает судьбу каждого переноса
+        # проза с правильным порядком чтения: to_markdown собирает текст
+        # через границы колонок, поэтому перенос на стыке колонок не рвёт
+        # слово пополам. Платим скоростью — примерно 0.35 с на страницу.
+        try:
+            chunks = pymupdf4llm.to_markdown(doc, page_chunks=True,
+                                             show_progress=False)
+            proses = [c["text"] for c in chunks]
+            if len(proses) != len(raws):
+                proses = raws
+        except Exception:
+            proses = raws
+        doc.close()
+        books.append((pdf, raws, proses, cands, extras))
+        print(f"  {pdf.name}")
+
+    # словарь корпуса строится по сырому тексту: там авторские дефисы целы
     print("проход 2: словарь корпуса…")
-    plain, compound = build_vocab([t for _, ts, _, _ in books for t in ts])
+    plain, compound = build_vocab([t for _, rs, _, _, _ in books for t in rs])
     print(f"  цельных слов: {len(plain)}, дефисных составных: {len(compound)}")
 
-    print("проход 3: сшивание переносов и запись…")
-    joined_total = kept_hyphen = 0
-    for pdf, texts, cands, extras in books:
-        before = sum(len(HYPH.findall(t)) for t in texts)
-        texts = [dehyphenate(t, plain, compound) for t in texts]
-        extras = [[dehyphenate(r, plain, compound) for r in e] for e in extras]
-        after = sum(len(HYPH.findall(t)) for t in texts)
-        joined_total += before - after
+    print("проход 3: чистка, восстановление дефисов, запись…")
+    cache = {}
+    breaks_before = breaks_after = restored = 0
+    for pdf, raws, proses, cands, extras in books:
+        breaks_before += sum(len(HYPH.findall(t)) for t in raws)
+
+        texts = []
+        for t in proses:
+            t = clean_markdown(t)
+            t = dehyphenate(t, plain, compound)   # страховка, если markdown не дался
+            t = dehyphenate_space(t, plain, compound)
+            before_len = len(t)
+            t = restore_compounds(t, plain, compound, cache)
+            restored += (len(t) - before_len)
+            texts.append(t)
+        breaks_after += sum(len(HYPH.findall(t)) + len(HYPH_SPACE.findall(t))
+                            for t in texts)
+
+        # таблицы: только строки, которых нет в прозе
+        cleaned_extras = []
+        for i, rows in enumerate(extras):
+            have = {l.strip() for l in texts[i].split("\n") if l.strip()}
+            cleaned_extras.append([r for r in rows if r.strip() and r not in have])
+        extras = cleaned_extras
 
         folios, confirmed = assign_folios(cands)
         segs = segments(folios)
@@ -286,7 +386,8 @@ def main():
             mark = "  ←"; weak += 1
         print(f"{name.ljust(w)}  {conf:>7}  {nseg:>5}  {n:>10}  {blank:>10}{mark}")
     print(f"\nкниг: {len(report)}, страниц: {total}, без текстового слоя: {blank_total}")
-    print(f"сшито слов, разорванных переносом: {joined_total}")
+    print(f"разрывов переноса: было {breaks_before}, осталось {breaks_after}")
+    print(f"дефисов возвращено словам, склеенным зря: {restored}")
     print(f"→ {OUT}")
     if weak:
         print(f"плохо распознаны колонтитулы: {weak} — сверять глазами")
