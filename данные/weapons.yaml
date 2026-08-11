@@ -20,7 +20,7 @@ weapons:
     class: pistol
     tl: 10
     caliber_mm: 10
-    dmg: 4d pi+
+    dmg: 3d pi+
     acc: 2
     range: [270, 3000]
     weight: [2.5, 0.7]
@@ -37,7 +37,7 @@ weapons:
     class: pistol
     tl: 10
     caliber_mm: 10
-    dmg: 4d+1 pi+
+    dmg: 3d pi+
     acc: 2
     range: [270, 3000]
     weight: [2.5, 0.8]
@@ -54,7 +54,7 @@ weapons:
     class: pistol
     tl: 10
     caliber_mm: 10
-    dmg: 3d+3(2) pi
+    dmg: 3d-1(2) pi
     acc: 2
     range: [170, 2700]
     weight: [1.7, 0.4]
@@ -71,7 +71,7 @@ weapons:
     class: pistol
     tl: 10
     caliber_mm: 10
-    dmg: 4d+3 pi+
+    dmg: 3d+1 pi+
     acc: 2
     range: [240, 3750]
     weight: [4.6, 0.7]
@@ -88,7 +88,7 @@ weapons:
     class: pistol
     tl: 10
     caliber_mm: 10
-    dmg: 5d+1 pi+
+    dmg: 3d+1 pi+
     acc: 2
     range: [330, 3750]
     weight: [4.6, 0.6]
@@ -102,10 +102,11 @@ weapons:
 
   - id: rsh22-vityaz-127
     name: R-SH 22 Витязь 12,7mm
-    class: pistol
+    # не пистолет: ручная пушка, проверяется по винтовочной кривой. См. решение 0005.
+    class: hand_cannon
     tl: 10
     caliber_mm: 12.7
-    dmg: 9d+2 pi+
+    dmg: 7d pi+
     acc: 2
     range: [330, 3750]
     weight: [4.6, 0.6]

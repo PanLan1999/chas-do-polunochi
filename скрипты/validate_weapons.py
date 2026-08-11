@@ -31,7 +31,10 @@ CAMPAIGN_FACTOR = DATA.get("meta", {}).get("damage_factor", 1.0)
 
 # класс оружия из YAML -> какая кривая применяется
 CLASS_MAP = {"pistol": "pistol", "smg": "pistol",
-             "rifle": "rifle", "shotgun": None, "lmg": "rifle"}
+             "rifle": "rifle", "shotgun": None, "lmg": "rifle",
+             # ручная пушка держится в руках, но по энергии это винтовка:
+             # калибр перестаёт предсказывать урон, работает вес. Решение 0005.
+             "hand_cannon": "rifle"}
 
 problems = []
 def bad(sev, wid, msg):
