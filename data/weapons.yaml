@@ -1,0 +1,135 @@
+# Статблоки оружия — единственный источник истины по цифрам.
+# Таблицы в rules/01-oruzhie.md генерируются отсюда: scripts/render_weapons.py
+# Поля по формату GURPS 4e. dmg/acc/range/weight/rof/shots/st/bulk/rcl/cost/lc
+#
+# ПЕРЕНЕСЕНО: пистолеты (демонстрационная выборка).
+# НЕ ПЕРЕНЕСЕНО: ПП, винтовки, дробовики, гаусс, гирганы, самонаведение,
+# боеприпасы, обвесы — пока живут прозой в rules/01-oruzhie.md.
+
+meta:
+  campaign_tl: 10
+  notes: >
+    Всё оружие ТУ9+ несёт бесплатную смартган-электронику (лазерный целеуказатель,
+    HUD, распознающая рукоять, диагностический компьютер, крошечный компьютер),
+    запитанную батареей B, включённую в базовый вес. Уличная версия без
+    электроники — минус 20% цены. См. decisions/0002.
+
+weapons:
+  - id: armaham-10mm
+    name: Armaham 10mm
+    class: pistol
+    tl: 10
+    caliber_mm: 10
+    dmg: 4d pi+
+    acc: 2
+    range: [270, 3000]
+    weight: [2.5, 0.7]
+    rof: 3
+    shots: "20+1"
+    st: 10
+    bulk: -3
+    rcl: 3
+    cost: 1080
+    lc: 3
+
+  - id: chiparm-solovev
+    name: CHIPARM SOLOVEV
+    class: pistol
+    tl: 10
+    caliber_mm: 10
+    dmg: 4d+1 pi+
+    acc: 2
+    range: [270, 3000]
+    weight: [2.5, 0.8]
+    rof: 3
+    shots: "18(3)"
+    st: 10
+    bulk: -4
+    rcl: 4
+    cost: 599
+    lc: 3
+
+  - id: fn-valag-10mm
+    name: FN-Valag 10mm
+    class: pistol
+    tl: 10
+    caliber_mm: 10
+    dmg: 3d+3(2) pi
+    acc: 2
+    range: [170, 2700]
+    weight: [1.7, 0.4]
+    rof: 3
+    shots: "20+1(3)"
+    st: 8
+    bulk: -2
+    rcl: 2
+    cost: 1800
+    lc: 3
+
+  - id: volia-freelancer-10mm
+    name: VOLIA Freelancer 10mm
+    class: pistol
+    tl: 10
+    caliber_mm: 10
+    dmg: 4d+3 pi+
+    acc: 2
+    range: [240, 3750]
+    weight: [4.6, 0.7]
+    rof: 3
+    shots: "10+1"
+    st: 12
+    bulk: -4
+    rcl: 4
+    cost: 2500
+    lc: 3
+
+  - id: phoenix-nomad-10mm
+    name: Phoenix Arm. Nomad 10mm
+    class: pistol
+    tl: 10
+    caliber_mm: 10
+    dmg: 6d pi+
+    acc: 2
+    range: [330, 3750]
+    weight: [4.6, 0.6]
+    rof: 3
+    shots: "7+1"
+    st: 12
+    bulk: -4
+    rcl: 4
+    cost: 2600
+    lc: 3
+
+  - id: rsh22-vityaz-127
+    name: R-SH 22 Витязь 12,7mm
+    class: pistol
+    tl: 10
+    caliber_mm: 12.7
+    dmg: 9d+2 pi+
+    acc: 2
+    range: [330, 3750]
+    weight: [4.6, 0.6]
+    rof: 3
+    shots: "5"
+    st: 13
+    bulk: -4
+    rcl: 4
+    cost: 3600
+    lc: 3
+
+  - id: lorcin-l125
+    name: Lorcin L-125 Girly
+    class: pistol
+    tl: 9
+    caliber_mm: 9
+    dmg: 3d pi
+    acc: 0
+    range: [135, 1425]
+    weight: [0.9, 0.2]
+    rof: 3
+    shots: "6+1"
+    st: 5
+    bulk: -1
+    rcl: 2
+    cost: 300
+    lc: 3

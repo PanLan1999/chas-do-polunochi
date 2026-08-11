@@ -1,0 +1,7 @@
+books/
+audit/books_index/
+audit/tables/
+*.pdf
+*.docx
+__pycache__/
+.DS_Store
