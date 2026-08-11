@@ -5,15 +5,15 @@
 Это ЧИТАЛЬНАЯ СБОРКА, а не рабочий файл. Править её бессмысленно —
 она перезаписывается при каждом запуске. Правки идут в исходные файлы.
 
-  python3 scripts/build_book.py                 → build/kniga.md
-  python3 scripts/build_book.py --only lore     → только лор
+  python3 скрипты/build_book.py                 → build/kniga.md
+  python3 скрипты/build_book.py --only лор      → только лор
   pandoc build/kniga.md -o build/kniga.pdf      → PDF, если нужен
 """
 import sys, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["lore", "rules", "katalog", "netran"]
+ORDER = ["лор", "правила", "каталог", "нетран"]
 only = None
 if "--only" in sys.argv:
     only = sys.argv[sys.argv.index("--only") + 1].split(",")

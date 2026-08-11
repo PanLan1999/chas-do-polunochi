@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Проверка статблоков оружия из data/weapons.yaml.
+"""Проверка статблоков оружия из данные/weapons.yaml.
 
 Это заготовка. Пороги здесь взяты «на глаз» и помечены TODO —
 их надо заменить на кривые, выведенные из таблиц Ultra-Tech
-(см. фазу реверс-инжиниринга формул в audit/).
+(см. фазу реверс-инжиниринга формул в аудит/).
 Пока скрипт ловит только грубые расхождения и внутренние противоречия.
 """
 import re, sys, statistics
@@ -17,7 +17,7 @@ except ImportError:
              "(на Ubuntu/Debian добавь --break-system-packages)")
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = yaml.safe_load((ROOT / "data" / "weapons.yaml").read_text(encoding="utf-8"))
+DATA = yaml.safe_load((ROOT / "данные" / "weapons.yaml").read_text(encoding="utf-8"))
 W = DATA["weapons"]
 
 problems = []

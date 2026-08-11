@@ -1,6 +1,8 @@
 books/
-audit/books_index/
-audit/tables/
+книги/
+build/
+аудит/books_index/
+аудит/tables/
 *.pdf
 *.docx
 __pycache__/

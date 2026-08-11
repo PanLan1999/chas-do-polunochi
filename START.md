@@ -10,7 +10,7 @@
 
 ```
 Разверни проект: инициализируй git, сделай первый коммит,
-установи pyyaml и запусти scripts/check_all.py. Я на Windows.
+установи pyyaml и запусти скрипты/check_all.py. Я на Windows.
 ```
 
 Он выполнит всё сам и покажет результат. Ради этого Claude Code и существует —
@@ -33,7 +33,7 @@ python scripts\check_all.py
 cd chas-do-polunochi
 git init && git add -A && git commit -m "исходный документ"
 pip install pyyaml --break-system-packages
-python3 scripts/check_all.py
+python3 скрипты/check_all.py
 ```
 
 Разница в трёх местах: на Windows `python` вместо `python3`, обратные слэши
@@ -74,7 +74,7 @@ PDF GURPS — в папку `books/`. Она в `.gitignore`, в репозит�
 Из корня папки. Он сам прочитает `CLAUDE.md` и получит весь контекст:
 лимиты кампании, авторские подсистемы, кто чем владеет, что запрещено.
 
-Первая задача — из `sessions/README.md`, блок «Исправление листа персонажа».
+Первая задача — из `сессии/README.md`, блок «Исправление листа персонажа».
 Но сначала открой лист в Chrome и посмотри своими глазами,
 сколько очков там стоят ST и DX. Это тридцать секунд, и они определят,
 что именно чинить.
@@ -93,18 +93,18 @@ PDF GURPS — в папку `books/`. Она в `.gitignore`, в репозит�
 | `CLAUDE.md` | инструкции проекта, читаются Code автоматически |
 | `WORKFLOW.md` | как работать вдвоём с соавтором |
 | `STYLE.md` | авторский голос для генерации текстов |
-| `sessions/README.md` | готовые формулировки задач для Code |
-| `data/README.md` | очередь переноса таблиц в данные |
-| `decisions/` | журнал решений по правилам |
+| `сессии/README.md` | готовые формулировки задач для Code |
+| `данные/README.md` | очередь переноса таблиц в данные |
+| `решения/` | журнал решений по правилам |
 
 ## Что можно запустить
 
 | Команда (Windows; на Linux/Mac `python3`) | Что делает |
 |---|---|
-| `python scripts/check_all.py` | все валидаторы разом, перед каждым коммитом |
-| `python scripts/validate_characters.py` | листы персонажей: 250 очков, −50, 5 причуд, киберпсихоз |
-| `python scripts/validate_weapons.py` | статблоки оружия, разброс урона по калибрам |
-| `python scripts/render_weapons.py` | пересобрать таблицу оружия из `data/weapons.yaml` |
-| `python scripts/build_book.py` | весь сеттинг в один файл для соавтора |
-| `python scripts/build_book.py --only lore` | то же, но только лор |
-| `python scripts/collect_todo.py` | собрать заявки `<!-- МЕХАНИКА: -->` из текста |
+| `python скрипты/check_all.py` | все валидаторы разом, перед каждым коммитом |
+| `python скрипты/validate_characters.py` | листы персонажей: 250 очков, −50, 5 причуд, киберпсихоз |
+| `python скрипты/validate_weapons.py` | статблоки оружия, разброс урона по калибрам |
+| `python скрипты/render_weapons.py` | пересобрать таблицу оружия из `данные/weapons.yaml` |
+| `python скрипты/build_book.py` | весь сеттинг в один файл для соавтора |
+| `python скрипты/build_book.py --only лор` | то же, но только лор |
+| `python скрипты/collect_todo.py` | собрать заявки `<!-- МЕХАНИКА: -->` из текста |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Проверка листов персонажей: characters/*.yaml
+"""Проверка листов персонажей: персонажи/*.yaml
 
 Лимиты кампании: 250 очков, недостатки до −50, причуды до 5 штук (−5).
 Стоимости атрибутов и навыков — по Basic Set, GURPS 4e.
@@ -99,9 +99,9 @@ def check(path):
                 out.append(("S1", f"{label}: на листе {got}, по формуле {exp}"))
     return name, total, out
 
-files = sorted((ROOT / "characters").glob("*.yaml"))
+files = sorted((ROOT / "персонажи").glob("*.yaml"))
 if not files:
-    print("нет листов в characters/*.yaml — пока нечего проверять")
+    print("нет листов в персонажи/*.yaml — пока нечего проверять")
     sys.exit(0)
 
 fail = 0

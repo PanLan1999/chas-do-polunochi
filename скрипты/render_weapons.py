@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Генерирует markdown-таблицу оружия из data/weapons.yaml.
+"""Генерирует markdown-таблицу оружия из данные/weapons.yaml.
 Вставляет её между маркерами <!-- WEAPONS:START --> и <!-- WEAPONS:END -->
 в указанном файле. Руками таблицу не править — она перезапишется."""
 import sys, yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-data = yaml.safe_load((ROOT / "data" / "weapons.yaml").read_text(encoding="utf-8"))
-target = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "rules/01-oruzhie.md")
+data = yaml.safe_load((ROOT / "данные" / "weapons.yaml").read_text(encoding="utf-8"))
+target = ROOT / (sys.argv[1] if len(sys.argv) > 1 else "правила/01-oruzhie.md")
 
 HEAD = "| ТУ | Оружие | Урон | Acc | Дальность | Вес | RoF | Выстр. | ST | Bulk | Rcl | Цена | LC |"
 SEP  = "|---|---|---|---|---|---|---|---|---|---|---|---|---|"

@@ -1,167 +1,167 @@
 [
   {
-    "file": "lore/00-mir.md",
+    "file": "лор/00-mir.md",
     "title": "Час до Полуночи — мир на грани",
     "lines": 28,
     "chars": 6723,
     "src_lines": "21-48"
   },
   {
-    "file": "lore/01-kaliforniya.md",
+    "file": "лор/01-kaliforniya.md",
     "title": "Californication 2121",
     "lines": 50,
     "chars": 7206,
     "src_lines": "49-98"
   },
   {
-    "file": "lore/02-los-angeles.md",
+    "file": "лор/02-los-angeles.md",
     "title": "Лос-Анджелес в 2121 году",
     "lines": 61,
     "chars": 19582,
     "src_lines": "99-159"
   },
   {
-    "file": "lore/03-bandy.md",
+    "file": "лор/03-bandy.md",
     "title": "Банды",
     "lines": 152,
     "chars": 30394,
     "src_lines": "160-311"
   },
   {
-    "file": "lore/04-kochevniki.md",
+    "file": "лор/04-kochevniki.md",
     "title": "Племена Кочевников",
     "lines": 29,
     "chars": 7806,
     "src_lines": "312-340"
   },
   {
-    "file": "lore/05-bandy-pustoshey.md",
+    "file": "лор/05-bandy-pustoshey.md",
     "title": "Банды Пустошей",
     "lines": 100,
     "chars": 16948,
     "src_lines": "341-440"
   },
   {
-    "file": "lore/06-korporacii.md",
+    "file": "лор/06-korporacii.md",
     "title": "Корпорации",
     "lines": 215,
     "chars": 42700,
     "src_lines": "441-655"
   },
   {
-    "file": "lore/07-chvk.md",
+    "file": "лор/07-chvk.md",
     "title": "Частные Военные Компании",
     "lines": 36,
     "chars": 3824,
     "src_lines": "656-691"
   },
   {
-    "file": "lore/08-obschestvo-i-straty.md",
+    "file": "лор/08-obschestvo-i-straty.md",
     "title": "Кто ты, чумба? Социальные страты",
     "lines": 150,
     "chars": 18961,
     "src_lines": "692-841"
   },
   {
-    "file": "rules/00-snaryazhenie-obschee.md",
+    "file": "правила/00-snaryazhenie-obschee.md",
     "title": "Гаджеты, пушки и хром — общее",
     "lines": 17,
     "chars": 2932,
     "src_lines": "842-858"
   },
   {
-    "file": "rules/01-oruzhie.md",
+    "file": "правила/01-oruzhie.md",
     "title": "Оружие",
     "lines": 251,
     "chars": 21052,
     "src_lines": "859-1109"
   },
   {
-    "file": "rules/02-hrom.md",
+    "file": "правила/02-hrom.md",
     "title": "Хром: классы, установка, внешность, каталог",
     "lines": 501,
     "chars": 93061,
     "src_lines": "1110-1610"
   },
   {
-    "file": "rules/03-kiberpsihoz.md",
+    "file": "правила/03-kiberpsihoz.md",
     "title": "Киберпсихоз: УСТ / ПТЦ / ШИЗА",
     "lines": 196,
     "chars": 22984,
     "src_lines": "1611-1806"
   },
   {
-    "file": "rules/04-farma.md",
+    "file": "правила/04-farma.md",
     "title": "Фарма и медицина",
     "lines": 84,
     "chars": 20784,
     "src_lines": "1807-1890"
   },
   {
-    "file": "lore/09-tehnologii-byta.md",
+    "file": "лор/09-tehnologii-byta.md",
     "title": "Технологии, которые тебя заменят",
     "lines": 56,
     "chars": 4662,
     "src_lines": "1891-1946"
   },
   {
-    "file": "netran/00-kompyutery.md",
+    "file": "нетран/00-kompyutery.md",
     "title": "Компьютеры и ты",
     "lines": 365,
     "chars": 29872,
     "src_lines": "1947-2311"
   },
   {
-    "file": "netran/01-netranning.md",
+    "file": "нетран/01-netranning.md",
     "title": "Нетраннинг и компьютеры",
     "lines": 154,
     "chars": 25280,
     "src_lines": "2312-2465"
   },
   {
-    "file": "netran/02-evolyuciya-seti.md",
+    "file": "нетран/02-evolyuciya-seti.md",
     "title": "Эволюция сети",
     "lines": 224,
     "chars": 36788,
     "src_lines": "2466-2689"
   },
   {
-    "file": "netran/03-issledovanie-kiberprostranstva.md",
+    "file": "нетран/03-issledovanie-kiberprostranstva.md",
     "title": "Исследование киберпространства",
     "lines": 44,
     "chars": 12322,
     "src_lines": "2690-2733"
   },
   {
-    "file": "netran/04-protivostoyanie.md",
+    "file": "нетран/04-protivostoyanie.md",
     "title": "Противостояние в киберпространстве",
     "lines": 44,
     "chars": 9283,
     "src_lines": "2734-2777"
   },
   {
-    "file": "netran/05-karta-seti.md",
+    "file": "нетран/05-karta-seti.md",
     "title": "Составление карты сети",
     "lines": 24,
     "chars": 3862,
     "src_lines": "2778-2801"
   },
   {
-    "file": "netran/06-tipy-sistem.md",
+    "file": "нетран/06-tipy-sistem.md",
     "title": "Типы систем",
     "lines": 84,
     "chars": 10383,
     "src_lines": "2802-2885"
   },
   {
-    "file": "netran/07-programmy.md",
+    "file": "нетран/07-programmy.md",
     "title": "Программы атаки и защиты",
     "lines": 351,
     "chars": 38173,
     "src_lines": "2886-3236"
   },
   {
-    "file": "netran/08-opisanie-sistem.md",
+    "file": "нетран/08-opisanie-sistem.md",
     "title": "Описание систем",
     "lines": 102,
     "chars": 21825,
