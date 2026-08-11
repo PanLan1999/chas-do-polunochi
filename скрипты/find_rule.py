@@ -34,7 +34,8 @@ try:
 except re.error as e:
     sys.exit(f"кривое регулярное выражение: {e}")
 
-PAGE = re.compile(r"^=== стр\. (-?\d+) ===$")
+# маркер может нести пометку «(номер восстановлен)» — якорь на конец строки нельзя
+PAGE = re.compile(r"^=== стр\. (-?\d+) ===")
 found = 0
 
 for f in sorted(IDX.glob("*.txt")):

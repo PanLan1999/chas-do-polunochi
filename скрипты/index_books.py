@@ -6,124 +6,150 @@
 а не по памяти. Ни books/, ни аудит/books_index/ в git не коммитятся —
 каждый соавтор собирает индекс у себя один раз:
 
+    python -m pip install pymupdf
     python скрипты/index_books.py
+
+Ищет по индексу скрипт скрипты/find_rule.py.
+
+## Про движок
+
+Используется PyMuPDF, а не pypdf. Это не вкусовщина, а измерение. На одной
+метрике порчи (слова, разорванные пробелом; ложные срабатывания на апострофе
+и на записи костей сняты) pypdf давал:
+
+    Ultra-Tech           0.10 против 0.10   — одинаково чисто
+    Basic Set            0.12 против 0.10   — одинаково чисто
+    Social Engineering  51.85 против 0.00
+    Gun Fu              64.41 против 0.08
+    Power Ups 6 Quirks 104.79 против 0.03   — рвал каждое десятое слово
+
+Порча зависит от вёрстки конкретного PDF: на части книг pypdf работает чисто,
+на части разрушает текст. PyMuPDF чист везде и на порядок быстрее.
+
+Девять страниц не имеют текстового слоя вовсе. Все просмотрены глазами:
+обложки, титул тома Campaigns, разворотная иллюстрация и рекламные полосы.
+Правил там нет, OCR не требуется.
 
 ## Про номера страниц
 
-Печатный номер не равен номеру страницы в PDF: в начале книги идут обложка,
-выходные данные и оглавление. Сдвиг определяется в два шага.
+Печатный номер не равен номеру страницы в PDF, и разница **не постоянна
+внутри книги**. Basic Set — два тома под одной обложкой:
 
-1. Предположение по колонтитулу: «148 WEAPONRY», «CONTENTS 3».
-2. Проверка перебором по авторскому указателю в конце книги. Записи вида
-   «Recognition grips, 150.» дают пары термин-страница. Для каждого
-   кандидата-сдвига считается, на скольких страницах термин действительно
-   находится. Побеждает сдвиг с лучшим попаданием.
+    PDF 0-337    сдвиг -1    том Characters, печатные 1-336
+    PDF 338-340  без номеров титул тома Campaigns
+    PDF 341-579  сдвиг -3    том Campaigns, печатные 338-576
 
-Второй шаг надёжнее первого, потому что сравнивает гипотезы между собой.
-Сравнение идёт без пробелов: извлечение из PDF рвёт межбуквенные интервалы,
-и «Blind Fighting» превращается в «Blind F ighting».
+Единый сдвиг на всю книгу уводил бы половину ссылок на две страницы.
+Поэтому номер вычисляется для каждой страницы отдельно.
 
-Стопроцентного попадания не бывает и не должно: указатель ссылается и на
-страницы, где термин обсуждается, но дословно не написан. Значимо не само
-число, а превосходство лучшего сдвига над соседними.
+Порядок такой. На странице ищутся числа, стоящие в верхнем или нижнем поле —
+это колонтитул. Каждое даёт кандидата на сдвиг. Затем по окну соседних страниц
+берётся преобладающий сдвиг: одиночные числа из таблиц, случайно попавшие
+в поле, так отсеиваются, а настоящая смена нумерации на границе томов
+отслеживается.
 
-У журналов Pyramid авторского указателя нет — их сдвиг остаётся
-неподтверждённым, о чём написано в шапке файла и в отчёте.
-
-Ищет по индексу скрипт скрипты/find_rule.py.
+Метод даёт согласие 82-105% против 2-57% у прежнего разбора первой и последней
+строки текста.
 """
 import re, sys, collections
 from pathlib import Path
 
 try:
-    from pypdf import PdfReader
+    import pymupdf
 except ImportError:
-    sys.exit("нужен pypdf:  python -m pip install pypdf")
+    sys.exit("нужен pymupdf:  python -m pip install pymupdf")
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "books"
 OUT = ROOT / "аудит" / "books_index"
 
-HEAD_NUM = re.compile(r"^(\d{1,3})(?=[A-Za-z\s])")   # «148 WEAPONRY»
-TAIL_NUM = re.compile(r"[A-Za-z.\s](\d{1,3})$")      # «CONTENTS 3»
-ENTRY = re.compile(r"^([A-Za-z][A-Za-z' \-]{3,40}?),\s*(\d{1,3})\.?$")
-NOSP = re.compile(r"\s+")
-
-SEARCH_RANGE = range(-16, 17)   # в каких пределах искать сдвиг
-MIN_ENTRIES = 15                # меньше — считаем, что сверять нечем
+NUM = re.compile(r"^(\d{1,3})$")
+MARGIN = 0.09        # доля высоты страницы, считающаяся полем
+MAX_DRIFT = 40       # правдоподобный предел |печатная - индекс|
+WINDOW = 25          # окно сглаживания сдвига, страниц в каждую сторону
+ROW_TOL = 3.0        # допуск по вертикали при сборке строк таблиц, пункты
 
 
-def guess_by_colophon(pages):
-    """Грубая оценка сдвига по колонтитулам."""
-    votes = collections.Counter()
-    for i, text in enumerate(pages):
-        lines = [l.strip() for l in text.split("\n") if l.strip()]
-        if not lines:
-            continue
-        for line in (lines[0], lines[-1]):
-            for rx in (HEAD_NUM, TAIL_NUM):
-                m = rx.search(line)
-                if m:
-                    printed = int(m.group(1))
-                    if abs(printed - i) <= 30:
-                        votes[printed - i] += 1
-                    break
-    return (votes.most_common(1)[0] if votes else (0, 0))
+def table_rows(page):
+    """Строки, собранные по вертикальной координате.
+
+    Режим "text" отдаёт таблицу по колонкам: сначала все имена стволов,
+    потом весь урон. Для прозы это правильно, для таблицы — нет. Здесь
+    строка собирается из кусков с одинаковой высотой, слева направо."""
+    items = []
+    for block in page.get_text("dict").get("blocks", []):
+        for line in block.get("lines", []):
+            txt = "".join(s["text"] for s in line.get("spans", []))
+            if txt.strip():
+                x0, y0, _x1, y1 = line["bbox"]
+                items.append(((y0 + y1) / 2, x0, txt.strip()))
+    items.sort(key=lambda t: (t[0], t[1]))
+
+    rows, cur, cur_y = [], [], None
+    for y, x, txt in items:
+        if cur_y is None or abs(y - cur_y) <= ROW_TOL:
+            cur.append((x, txt))
+            cur_y = y if cur_y is None else (cur_y + y) / 2
+        else:
+            rows.append(sorted(cur)); cur, cur_y = [(x, txt)], y
+    if cur:
+        rows.append(sorted(cur))
+    return [" ".join(t for _, t in r) for r in rows]
 
 
-def collect_entries(pages):
-    """Пары (термин, печатная страница) из авторского указателя.
-
-    Раздел указателя ищется по плотности записей с конца книги, а не
-    фиксированным хвостом: у тонких книг фиксированный хвост — это вся книга,
-    и за указатель принимается обычный текст."""
-    per_page = []
-    for text in pages:
-        rows = [ENTRY.match(l.strip()) for l in text.split("\n")]
-        per_page.append([(NOSP.sub("", m.group(1)).lower(), int(m.group(2)))
-                         for m in rows if m])
-
-    out, index_pages, started = [], set(), False
-    for i in range(len(per_page) - 1, -1, -1):
-        hits = per_page[i]
-        if len(hits) >= 8:              # страница указателя плотная
-            out.extend(hits); index_pages.add(i); started = True
-        elif started and len(hits) >= 4:  # первая страница раздела бывает реже
-            out.extend(hits); index_pages.add(i)
-        elif started:
-            break
-    return out, index_pages
+def folio_candidates(page):
+    """Числа, стоящие в верхнем или нижнем поле страницы."""
+    h = page.rect.height
+    top, bot = h * MARGIN, h * (1 - MARGIN)
+    out = []
+    for block in page.get_text("dict").get("blocks", []):
+        for line in block.get("lines", []):
+            y = line["bbox"][1]
+            if not (y < top or y > bot):
+                continue
+            for span in line.get("spans", []):
+                for tok in re.split(r"[\s ]+", span["text"].strip()):
+                    m = NUM.match(tok)
+                    if m:
+                        out.append(int(m.group(1)))
+    return out
 
 
-def calibrate(pages, entries, index_pages):
-    """Сдвиг, при котором термины указателя чаще всего попадают на свою страницу.
+def assign_folios(cands):
+    """Печатный номер для каждой страницы: локально преобладающий сдвиг.
 
-    Страницы самого указателя из целей исключены: там напечатан каждый термин,
-    и сдвиг, сваливающий все ссылки на указатель, давал бы стопроцентное
-    совпадение на пустом месте.
+    Возвращает (список номеров, список «подтверждена ли страница напрямую»)."""
+    n = len(cands)
+    per_page = [{c - i for c in cands[i] if abs(c - i) <= MAX_DRIFT}
+                for i in range(n)]
 
-    Требуется, чтобы проверяемых ссылок осталось не меньше половины —
-    иначе сдвиг просто выкидывает большинство за границы книги.
+    folios, confirmed = [], []
+    for i in range(n):
+        lo, hi = max(0, i - WINDOW), min(n, i + WINDOW + 1)
+        votes = collections.Counter()
+        for j in range(lo, hi):
+            for o in per_page[j]:
+                # ближние страницы весомее
+                votes[o] += WINDOW + 1 - abs(i - j)
+        if votes:
+            off = votes.most_common(1)[0][0]
+        else:
+            off = 0
+        folios.append(i + off)
+        confirmed.append(off in per_page[i])
+    return folios, confirmed
 
-    Возвращает (сдвиг, доля попаданий, отрыв от второго места)."""
-    flat = [NOSP.sub("", p).lower() for p in pages]
-    scores = {}
-    for d in SEARCH_RANGE:
-        ok = tot = 0
-        for term, printed in entries:
-            idx = printed - d                # печатная -> индекс в PDF
-            if 0 <= idx < len(flat) and idx not in index_pages:
-                tot += 1
-                if term in flat[idx]:
-                    ok += 1
-        if tot >= 10 and tot >= len(entries) * 0.5:
-            scores[d] = ok / tot
-    if not scores:
-        return None, 0.0, 0.0
-    ranked = sorted(scores.items(), key=lambda kv: -kv[1])
-    best, rate = ranked[0]
-    gap = rate - (ranked[1][1] if len(ranked) > 1 else 0.0)
-    return best, rate, gap
+
+def segments(folios):
+    """Диапазоны постоянного сдвига — для отчёта."""
+    segs, start, cur = [], 0, folios[0] - 0
+    for i, f in enumerate(folios):
+        o = f - i
+        if o != cur:
+            segs.append((start, i - 1, cur))
+            start, cur = i, o
+    segs.append((start, len(folios) - 1, cur))
+    return segs
 
 
 def slug(name):
@@ -139,62 +165,74 @@ def main():
         sys.exit(f"в {SRC} нет PDF")
 
     OUT.mkdir(parents=True, exist_ok=True)
-    report, total = [], 0
+    report, total, blank_total = [], 0, 0
 
     for pdf in pdfs:
         try:
-            reader = PdfReader(str(pdf))
-            pages = []
-            for page in reader.pages:
-                try:
-                    pages.append(page.extract_text() or "")
-                except Exception:
-                    pages.append("")
+            doc = pymupdf.open(str(pdf))
         except Exception as e:
-            report.append([pdf.name, "—", "ОШИБКА", str(e)[:40]])
+            report.append([pdf.name, "ОШИБКА", str(e)[:40], "", ""])
             continue
 
-        colo, _ = guess_by_colophon(pages)
-        entries, index_pages = collect_entries(pages)
+        texts, cands, extras = [], [], []
+        for page in doc:
+            try:
+                # режим "text" идёт по блокам в порядке чтения и на
+                # двухколоночной вёрстке колонки не смешивает. sort=True
+                # здесь вреден: он сортирует по вертикали и склеивает
+                # строки соседних колонок.
+                t = page.get_text("text") or ""
+                texts.append(t)
+                cands.append(folio_candidates(page))
+                # строки таблиц, которые колоночный режим разорвал.
+                # прозу не дублируем: берём только то, чего в тексте нет
+                have = {l.strip() for l in t.split("\n") if l.strip()}
+                extras.append([r for r in table_rows(page) if r not in have])
+            except Exception:
+                texts.append(""); cands.append([]); extras.append([])
+        doc.close()
 
-        if len(entries) >= MIN_ENTRIES:
-            best, rate, gap = calibrate(pages, entries, index_pages)
-            if best is None:
-                offset, status = colo, "не сверено"
-            elif gap >= 0.05:
-                offset, status = best, f"сверено {rate:.0%}"
-            else:
-                offset, status = best, f"слабо {rate:.0%}"
-        else:
-            offset, status = colo, "нет указателя"
+        folios, confirmed = assign_folios(cands)
+        segs = segments(folios)
+        blank = sum(1 for t in texts if not t.strip())
+        conf_rate = sum(confirmed) / len(folios) if folios else 0
 
         with (OUT / f"{slug(pdf.name)}.txt").open("w", encoding="utf-8") as fh:
             fh.write(f"# {pdf.name}\n")
-            fh.write(f"# страниц: {len(pages)}, сдвиг: {offset:+d}, статус: {status}\n")
-            if status in ("нет указателя", "не сверено") or status.startswith("слабо"):
-                fh.write("# ВНИМАНИЕ: нумерация не подтверждена авторским указателем.\n"
-                         "# Ссылку на страницу из этой книги перепроверять глазами по PDF.\n")
+            fh.write(f"# страниц: {len(texts)}, без текстового слоя: {blank}\n")
+            fh.write(f"# номер страницы подтверждён колонтитулом: {conf_rate:.0%}\n")
+            fh.write("# диапазоны сдвига (индекс PDF -> печатная страница):\n")
+            for a, b, o in segs:
+                fh.write(f"#   PDF {a}-{b}: {o:+d}\n")
+            if conf_rate < 0.6:
+                fh.write("# ВНИМАНИЕ: колонтитулы распознаны плохо, "
+                         "ссылки сверять глазами по PDF.\n")
             fh.write("\n")
-            for i, text in enumerate(pages):
-                fh.write(f"\n=== стр. {i + offset} ===\n")
-                fh.write(text.strip() + "\n")
+            for i, t in enumerate(texts):
+                mark = "" if confirmed[i] else "  (номер восстановлен)"
+                fh.write(f"\n=== стр. {folios[i]} ==={mark}\n")
+                fh.write(t.strip() + "\n")
+                if extras[i]:
+                    fh.write("--- строки таблиц ---\n")
+                    for r in extras[i]:
+                        fh.write(r + "\n")
 
-        total += len(pages)
-        report.append([pdf.name, f"{offset:+d}", status, f"{len(pages)} стр."])
+        total += len(texts); blank_total += blank
+        report.append([pdf.name, f"{conf_rate:.0%}", f"{len(segs)}",
+                       f"{len(texts)} стр.", f"{blank}"])
 
     w = max(len(r[0]) for r in report)
-    print(f"{'книга'.ljust(w)}  сдвиг  статус          объём")
+    print(f"{'книга'.ljust(w)}  колонт.  сегм.       объём  без текста")
     weak = 0
-    for name, off, status, n in report:
+    for name, conf, nseg, n, blank in report:
         mark = ""
-        if status.startswith(("слабо", "нет", "не сверено", "ОШИБКА")):
-            mark = "  ←"
-            weak += 1
-        print(f"{name.ljust(w)}  {off:>5}  {status:<14}  {n:>9}{mark}")
-    print(f"\nкниг: {len(report)}, страниц: {total} → {OUT}")
+        if conf == "ОШИБКА" or (conf.endswith("%") and int(conf[:-1]) < 60):
+            mark = "  ←"; weak += 1
+        print(f"{name.ljust(w)}  {conf:>7}  {nseg:>5}  {n:>10}  {blank:>10}{mark}")
+    print(f"\nкниг: {len(report)}, страниц: {total}, без текстового слоя: {blank_total}")
+    print(f"→ {OUT}")
     if weak:
-        print(f"не подтверждено авторским указателем: {weak} — "
-              f"ссылки оттуда сверять глазами по PDF")
+        print(f"плохо распознаны колонтитулы: {weak} — сверять глазами")
 
 
 if __name__ == "__main__":

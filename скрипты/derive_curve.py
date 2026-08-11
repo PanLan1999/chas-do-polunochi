@@ -48,7 +48,8 @@ OUT = ROOT / "данные" / "curve_guns.yaml"
 PAGES = (137, 138)          # обычные смоллармы Ultra-Tech
 SRC = f"Ultra-Tech, стр. {', '.join(map(str, PAGES))}"
 
-PAGE_RE = re.compile(r"^=== стр\. (-?\d+) ===$")
+# маркер может нести пометку «(номер восстановлен)» — якорь на конец строки нельзя
+PAGE_RE = re.compile(r"^=== стр\. (-?\d+) ===")
 SECTION_RE = re.compile(r"^GUNS \(([A-Z ]+)\)")
 ROW_RE = re.compile(
     r"^(?P<tl>\d{1,2})\s+"
