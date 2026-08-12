@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Считает книжно-легальный статблок для нового ствола.
+
+ГЛАВНОЕ: урон задаёт ПАТРОН, а не ствол.
+
+Замер по 117 статблокам High-Tech (60 патронов):
+
+    по патрону       R^2 = 0.973
+    по весу оружия   R^2 = 0.652
+    по калибру       R^2 = 0.111
+
+7.62x51mm выдаёт 24.5 и из семифунтовой винтовки, и из шестидесятифунтового
+пулемёта — размах ровно 1.00x. И наоборот, Glock под .45 ACP даёт 2d, а тот
+же Glock под 10x25mm при том же весе 2.4 фунта — 3d-1: калибр больше,
+урон меньше.
+
+Порядок сборки ствола:
+
+    1. выбрать патрон — он задаёт урон и класс поражения;
+    2. длина ствола двигает урон: холдаут 0.78, короткий 0.90,
+       полный 1.00, длинный 1.10 — и больше ничем;
+    3. остальное (Acc, дальность, вес, RoF, Shots, ST, Bulk, Rcl, цена, LC)
+       принадлежит оружию и патроном не определяется;
+    4. разнообразие даёт ТИП боеприпаса — данные/ammo.yaml.
+
+Если урон не лезет в допуск, дело не в стволе: ствол столько не двигает.
+Значит заявлен не тот патрон.
+
+    python скрипты/design_weapon.py --list
+    python скрипты/design_weapon.py --ammo
+    python скрипты/design_weapon.py --class pistol --caliber 10
+    python скрипты/design_weapon.py --cartridge 8mmCL --barrel short
+    python скрипты/design_weapon.py --cartridge 8mmCL --dmg "9d pi+"
+    python скрипты/design_weapon.py --family gauss --class rifle --weight 6
+"""
+import sys, re, argparse
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:
+    sys.exit("нужен pyyaml:  pip install pyyaml")
+
+ROOT = Path(__file__).resolve().parent.parent
+CUR = yaml.safe_load((ROOT / "данные" / "curve_guns.yaml").read_text(encoding="utf-8"))
+CURVES = CUR["curves"]
+REF = CUR.get("reference", [])
+CDATA = yaml.safe_load((ROOT / "данные" / "cartridges.yaml").read_text(encoding="utf-8"))
+CARTS = CDATA["cartridges"]
+CMETA = CDATA.get("meta", {})
+BARREL = CMETA.get("barrel_factors",
+                   {"holdout": 0.78, "short": 0.90, "full": 1.0, "long": 1.10})
+
+AMMO_FILE = ROOT / "данные" / "ammo.yaml"
+AMMO = {}
+if AMMO_FILE.exists():
+    AMMO = (yaml.safe_load(AMMO_FILE.read_text(encoding="utf-8")) or {}).get("ammo", {})
+
+PROP_BY_CLASS = {"pistol": "CLP", "smg": "CLP", "hand_cannon": "CLP",
+                 "rifle": "CL", "lmg": "CL", "gatling": "CL", "autocannon": "CL"}
+GAUSS_MAP = {"pistol": "gauss", "smg": "gauss", "rifle": "gauss", "lmg": "gauss"}
+
+ap = argparse.ArgumentParser(description=__doc__,
+                             formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("--family", default="powder", choices=["powder", "gauss", "gyroc"])
+ap.add_argument("--class", dest="cls",
+                choices=["pistol", "smg", "rifle", "lmg", "hand_cannon",
+                         "gatling", "autocannon", "shotgun"])
+ap.add_argument("--cartridge", default="")
+ap.add_argument("--caliber", type=float)
+ap.add_argument("--weight", type=float)
+ap.add_argument("--tl", type=int, default=10,
+                help="ТУ ствола: цена зависит от него не меньше, чем от веса")
+ap.add_argument("--barrel", default="full", choices=sorted(BARREL))
+ap.add_argument("--dmg", default="")
+ap.add_argument("--list", action="store_true", help="все патроны")
+ap.add_argument("--ammo", action="store_true", help="все типы боеприпасов")
+a = ap.parse_args()
+
+DMG_RE = re.compile(r"^(?P<dice>\d+)d(?P<mod>[+-]\d+)?(?:\s*x\s*(?P<mult>\d+))?"
+                    r"(?:\s*\((?P<div>[\d.]+)\))?\s*"
+                    r"(?P<type>pi--|pi-|pi\+\+|pi\+|pi|cut|imp|cr|burn)?$")
+
+
+def dice_for(target):
+    best = None
+    for n in range(1, 40):
+        for m in (-2, -1, 0, 1, 2):
+            k = (abs(n * 3.5 + m - target), abs(m))
+            if best is None or k < best[0]:
+                best = (k, n, m)
+    _, n, m = best
+    return (f"{n}d{m:+d}" if m else f"{n}d"), n * 3.5 + m
+
+
+def parse_dmg(s):
+    m = DMG_RE.match(s.strip())
+    if not m:
+        return None
+    return ((int(m.group("dice")) * 3.5 + int(m.group("mod") or 0))
+            * int(m.group("mult") or 1))
+
+
+if a.ammo:
+    print("ТИПЫ БОЕПРИПАСОВ   (данные/ammo.yaml, Ultra-Tech стр. 152-156)")
+    print()
+    for k, v in AMMO.items():
+        bits = []
+        if v.get("armor_divisor"):
+            bits.append(f"делитель ({v['armor_divisor']:g})")
+        if v.get("damage_type_shift"):
+            bits.append(f"класс поражения {v['damage_type_shift']:+d}")
+        if v.get("damage_divide"):
+            bits.append(f"урон /{v['damage_divide']}")
+        if v.get("rof_multiplier"):
+            bits.append(f"RoF x{v['rof_multiplier']}")
+        if v.get("range_multiplier"):
+            bits.append(f"дальность x{v['range_multiplier']:g}")
+        if v.get("cost_multiplier", 1) != 1:
+            bits.append(f"цена x{v['cost_multiplier']}")
+        print(f"  {k:16} {v['name']}")
+        if bits:
+            print(f"  {'':16} {', '.join(bits)}")
+    sys.exit(0)
+
+if a.list:
+    print("ПАТРОНЫ КАМПАНИИ   (данные/cartridges.yaml)")
+    print()
+    print(f"{'патрон':16}{'урон':>10}{'средн.':>9}   источник")
+    for k, v in CARTS.items():
+        print(f"{k:16}{v['dmg']:>10}{v['avg']:>9g}   {str(v.get('source', ''))[:40]}")
+    sys.exit(0)
+
+if not a.cls and not a.cartridge:
+    sys.exit("нужен --class или --cartridge (или --list / --ammo)")
+
+if a.family == "gyroc":
+    print("Гирган урон не считает: его несёт ракета, а не ствол.")
+    print("Ultra-Tech стр. 145 — все гирганы дают 6d pi++, от холдаута")
+    print("в четверть фунта до двенадцатифунтового ручника.")
+    print()
+    print("Свободны: Acc, дальность (у книжных 1900), вес, RoF, Shots, цена.")
+    sys.exit(0)
+
+if a.cls == "shotgun":
+    print("Дробовик: базовый выстрел пулевой, Ultra-Tech стр. 138.")
+    print("  длинный (от 5 фунтов): 4d+4 pi++, дальность 100/500, Rcl 4")
+    print("  пистолетный:           4d pi++,   дальность 100/500, Rcl 5")
+    print()
+    print("Дробовой режим — это ТИП боеприпаса shotshell (Ultra-Tech стр. 155):")
+    print("  урон /4, pi++ -> pi, дальность вдвое короче, RoF x9, Rcl 1")
+    print("  то есть 4d+4 pi++ превращается в 1d+1 pi, RoF x9, 50/250")
+    sys.exit(0)
+
+if a.family == "powder":
+    cart = a.cartridge
+    if not cart:
+        if not a.caliber:
+            sys.exit("для пороха нужен --cartridge или --caliber")
+        cart = f"{a.caliber:g}mm{PROP_BY_CLASS.get(a.cls, 'CL')}"
+    spec = CARTS.get(cart)
+    if not spec:
+        sys.exit(f"патрона '{cart}' нет. Список: --list")
+
+    f = BARREL[a.barrel]
+    target = spec["avg"] * f
+    note, real = dice_for(target)
+    cls_name = a.cls if a.cls else "класс не указан"
+
+    print(f"=== порох / {cls_name}, патрон {cart} ===")
+    print()
+    print(f"патрон задаёт:    {spec['dmg']}   ({spec['avg']:g} среднего)")
+    print(f"источник:         {spec.get('source', '—')}")
+    if f != 1.0:
+        print(f"ствол {a.barrel:9} x{f:g}  ->  {target:.1f}")
+    print(f"ближайшая запись: {note}   ({real:.1f})")
+    print()
+    print("длина ствола двигает так и не больше:")
+    for k in ("holdout", "short", "full", "long"):
+        dn, dv = dice_for(spec["avg"] * BARREL[k])
+        print(f"   {k:9} x{BARREL[k]:<5g} {dn:>7}   ({dv:.1f})")
+
+    # Единственный книжный способ поднять урон выше патрона — исполнение
+    # ствола, а не сам ствол. Ultra-Tech стр. 139.
+    etc = AMMO.get("etc")
+    if etc:
+        en, ev = dice_for(target * etc["damage_multiplier"])
+        cell = etc.get("power_cell", {}).get(
+            "pistol" if a.cls in ("pistol", "hand_cannon") else
+            "heavy" if a.cls in ("lmg", "gatling", "autocannon") else "rifle", "B")
+        print()
+        print(f"ETC-исполнение (Ultra-Tech стр. 139): урон и дальность x"
+              f"{etc['damage_multiplier']}, цена x{etc['cost_multiplier']}")
+        print(f"   {en}   ({ev:.1f}), дальность x{etc['range_multiplier']}, "
+              f"ячейка {cell} на {etc['shots_per_cell']}")
+        print("   отдача НЕ растёт: сгорание полнее, импульс тот же")
+
+    if a.dmg:
+        got = parse_dmg(a.dmg)
+        if got is None:
+            sys.exit(f"урон '{a.dmg}' не разбирается")
+        ok = abs(got - target) <= 2.0
+        print()
+        print(f"твоя запись {a.dmg}: {got:.1f} — ожидается {target:.1f}. "
+              f"{'проходит' if ok else 'НЕ ПРОХОДИТ'}.")
+        if not ok:
+            print("  ствол столько не двигает. Значит патрон другой:")
+            best = min(CARTS.items(), key=lambda kv: abs(kv[1]["avg"] - got))
+            print(f"  ближе всего {best[0]} ({best[1]['dmg']}, {best[1]['avg']:g})")
+
+    # ---- полный статблок: остальные поля берутся у модели формы
+    FORM_FILE = ROOT / "данные" / "weapon_form.yaml"
+    if FORM_FILE.exists() and a.weight and a.cls:
+        FORM = yaml.safe_load(FORM_FILE.read_text(encoding="utf-8"))
+        wt = a.weight
+        grip = ("mounted" if a.cls == "autocannon" else
+                "two_handed" if a.cls in ("rifle", "lmg", "gatling", "smg", "shotgun")
+                else "one_handed")
+        st = FORM["st"].get(grip)
+        bulk = FORM["bulk"]
+        cost = FORM["cost"]
+        # полосы Acc и RoF раздельные по семейству; здесь ветка пороха
+        acc = (FORM["acc"].get(
+            {"pistol": "PISTOL", "hand_cannon": "PISTOL", "smg": "SMG",
+             "rifle": "RIFLE", "shotgun": "SHOTGUN", "lmg": "LMG",
+             "gatling": "MACHINE GUN", "autocannon": "CANNON"}.get(a.cls, ""))
+            or {}).get("powder")
+        mark = {"one_handed": "", "two_handed": "†", "mounted": "M"}[grip]
+        rf = f ** 1.7
+        rcl = spec.get("rcl", 2)
+        tl = a.tl
+        # цена — «база плюс за фунт», умноженная на ТУ; у пороха и
+        # электромагнита свои числа. Здесь ветка пороха.
+        cm = cost["powder"]
+        price = ((cm["base"] + cm["per_lb"] * wt)
+                 * cm["tl_factor"] ** (tl - 10))
+        print()
+        print(f"--- ПОЛНЫЙ СТАТБЛОК при весе {wt:g} фунтов, ТУ{tl} ---")
+        print(f"  Урон       {note}")
+        print(f"  Дальность  {spec['half'] * rf:.0f}/{spec['max'] * rf:.0f}")
+        print(f"  Rcl        {rcl}")
+        if acc:
+            print(f"  Acc        {acc['base']}")
+        if st:
+            print(f"  ST         "
+                  f"{st['a'] * wt ** st['b'] * rcl ** st.get('rcl', 0):.0f}{mark}")
+        print(f"  Bulk       {-bulk['a'] * wt ** bulk['b']:.0f}")
+        print(f"  Цена       ~${price:,.0f}".replace(",", " "))
+        if spec.get("cps"):
+            print(f"  Патрон     ${spec['cps']:g} за выстрел "
+                  f"({spec.get('wps', 0):g} фунта)")
+        print()
+        print("  откуда что:")
+        print(f"    урон, дальность, Rcl — патрон {cart}")
+        print(f"    дальность ещё x{rf:.2f} за ствол {a.barrel}")
+        print(f"    Rcl от веса НЕ зависит (R^2 0.02) — только от патрона")
+        if acc:
+            print(f"    Acc — класс {a.cls}, книжный разброс "
+                  f"{acc['observed'][0]}..{acc['observed'][1]}")
+        if st:
+            print(f"    ST — вес, хват {grip} и отдача "
+                  f"(медиана ошибки {st['median_error']:g})")
+        print(f"    Bulk — вес (медиана ошибки {bulk['median_error']:g})")
+        print(f"    цена — база ${cm['base']} плюс ${cm['per_lb']} за фунт, "
+              f"каждая ступень ТУ x{cm['tl_factor']} (медиана ошибки x{cm['median_error']:g})")
+        print()
+        print("  Ёмкость магазина выбирается замыслом, а из неё считается вес:")
+        # множитель на корпус магазина принадлежит заряду, а не классу
+        mf = FORM.get("shots", {}).get("magazine_factor", {})
+        kind = spec.get("propellant")
+        if spec.get("wps") and mf.get(kind):
+            for n in (10, 20, 30, 50, 100):
+                w_mag = n * spec["wps"] * mf[kind]
+                c_mag = n * spec.get("cps", 0)
+                print(f"    {n:>4} патронов — {w_mag:.2f} фунта, ${c_mag:.2f}")
+        print()
+        print("  Замыслом выбираются: RoF, Shots, LC и сам вес.")
+    elif not a.weight:
+        print()
+        print("Добавь --weight (и --class), и посчитаются ST, Bulk, Acc и цена.")
+
+    print()
+    print("Разнообразие даёт тип боеприпаса, а не урон:  --ammo")
+    sys.exit(0)
+
+# ---------------- гаусс ----------------
+key = GAUSS_MAP.get(a.cls)
+curve = CURVES.get(key) if key else None
+if not curve:
+    sys.exit(f"для gauss/{a.cls} кривой нет")
+if not a.weight:
+    sys.exit("у гаусса урон предсказывается по весу оружия: нужен --weight")
+
+target = curve["a"] * a.weight ** curve["b"]
+tol = curve["tolerance"]
+note, avg = dice_for(target)
+
+print(f"=== гаусс / {a.cls}, вес {a.weight:g} фунтов ===")
+print()
+print("у гаусса урон даёт ускоритель, а не снаряд — поэтому предиктор вес,")
+print("и один калибр при разном ускорителе законно даёт разное")
+print()
+print(f"кривая:           урон = {curve['a']:.3f} * вес^{curve['b']:.3f}"
+      f"   (R^2 {curve['r2']:.3f}, выборка {curve['sample']})")
+print(f"книжный уровень:  {target:.1f}")
+print(f"ближайшая запись: {note}   ({avg:.1f})")
+print(f"допуск:           {target / tol:.1f} … {target * tol:.1f}   (x{tol:.2f})")
+
+if a.dmg:
+    got = parse_dmg(a.dmg)
+    if got is not None:
+        r = got / target
+        print()
+        print(f"твоя запись {a.dmg}: {got:.1f} — {r:.2f}x. "
+              f"{'проходит' if 1 / tol <= r <= tol else 'НЕ ПРОХОДИТ'}.")
+
+near = sorted((r for r in REF if r.get("cls") == key),
+              key=lambda r: abs(r["weight"] - a.weight))[:4]
+if near:
+    print()
+    print("ближайшие книжные стволы:")
+    for r in near:
+        print(f"   {r['name'][:34]:34} вес {r['weight']:>5g}   урон {r['dmg']:>5g}")

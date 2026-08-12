@@ -103,8 +103,14 @@ PDF GURPS — в папку `books/`. Она в `.gitignore`, в репозит�
 |---|---|
 | `python скрипты/check_all.py` | все валидаторы разом, перед каждым коммитом |
 | `python скрипты/validate_characters.py` | листы персонажей: 250 очков, −50, 5 причуд, киберпсихоз |
-| `python скрипты/validate_weapons.py` | статблоки оружия: кривая урона, разброс по калибрам |
-| `python скрипты/render_weapons.py` | пересобрать таблицу оружия из `данные/weapons.yaml` |
+| `python скрипты/validate_weapons.py` | статблоки оружия: все 13 полей против модели |
+| `python скрипты/validate_implants.py` | импланты: сумма скобок и каждая скобка против базовой цены черты |
+| `python скрипты/design_weapon.py --list` | **все патроны кампании** |
+| `python скрипты/design_weapon.py --cartridge 8mmCL --dmg "9d pi+"` | **проверить задумку нового ствола** |
+| `python скрипты/derive_cartridges.py` | пересобрать таблицу патронов |
+| `python скрипты/derive_form.py` | пересобрать модель формы: ST, Bulk, Acc, цена |
+| `python скрипты/render_weapons.py` | пересобрать таблицы оружия из `данные/weapons.yaml` |
+| `python скрипты/render_implants.py` | пересобрать таблицы имплантов в `каталог/хром/` |
 | `python скрипты/build_book.py` | весь сеттинг в один файл для соавтора |
 | `python скрипты/build_book.py --only лор` | то же, но только лор |
 | `python скрипты/build_docx.py` | то же, но в DOCX — для тех, кто не читает markdown |
@@ -115,7 +121,7 @@ PDF GURPS — в папку `books/`. Она в `.gitignore`, в репозит�
 | `python скрипты/ask.py "ситуация"` | **найти правило по описанию ситуации, вопрос по-русски** |
 | `python скрипты/build_chunks.py` | нарезать индекс на смысловые куски |
 | `python скрипты/build_embeddings.py` | посчитать векторы для смыслового поиска |
-| `python скрипты/derive_curve.py` | пересчитать кривые урона из таблиц Ultra-Tech |
+| `python скрипты/derive_curve.py` | пересчитать кривую гаусса из таблиц Ultra-Tech |
 
 ## Книги и ссылки на правила
 

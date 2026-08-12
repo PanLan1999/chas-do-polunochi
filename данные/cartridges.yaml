@@ -1,0 +1,556 @@
+# Патроны кампании — от них оружие наследует урон.
+# СГЕНЕРИРОВАНО скриптом скрипты/derive_cartridges.py — руками не править.
+#
+# Урон задаёт патрон, а не ствол: замер по 117 статблокам High-Tech даёт
+# R^2 0.973 по патрону против 0.111 по калибру и 0.652 по весу оружия.
+# 7.62x51mm: семь стволов от 7.8 до 61 фунта, урон у всех одинаковый.
+#
+# Лесенка Ultra-Tech (стр. 137-139) достроена до калибров сеттинга её же
+# кривой — внутри выдуманной книжной лесенки калибр работает:
+#   CLP  урон = 1.9564 * калибр^0.7463   R^2 = 0.9839
+#   CL   урон = 1.6319 * калибр^1.2542   R^2 = 0.9366
+#
+# CLR (магнум-заряд) выведен из единственной книжной пары:
+#   10mmCL 24.5 -> 10mmCLR 31.5, то есть x1.286
+
+meta:
+  tolerance: 1.2      # допуск на длину ствола, из разброса High-Tech
+  barrel_factors:
+    holdout: 0.78
+    short: 0.9
+    full: 1.0
+    long: 1.1
+  note: >
+    Ствол урон почти не меняет. Холдаут теряет 22% (Ultra-Tech: 7.5mmCLP
+    даёт 7.0 из холдаута против 9.0 из полноразмерного), всё остальное
+    укладывается в 10%. Если ствол выбивается сильнее — дело не в стволе,
+    а в патроне: значит, заявлен не тот.
+
+cartridges:
+  # --- CLP ---
+  5mmCLP:
+    caliber_mm: 5
+    propellant: CLP
+    dmg: "2d"
+    avg: 7
+    rcl: 2
+    half: 110
+    max: 1350
+    stats_source: "выведено"
+    wps: 0.0018
+    cps: 0.036
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  5.7mmCLP:
+    caliber_mm: 5.7
+    propellant: CLP
+    dmg: "2d"
+    avg: 7
+    rcl: 2
+    half: 110
+    max: 1350
+    stats_source: "выведено"
+    wps: 0.0026
+    cps: 0.052
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  7mmCLP:
+    caliber_mm: 7
+    propellant: CLP
+    dmg: "3d-2"
+    avg: 8.5
+    rcl: 2
+    half: 135
+    max: 1600
+    stats_source: "выведено"
+    wps: 0.0048
+    cps: 0.096
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  7.5mmCLP:
+    caliber_mm: 7.5
+    propellant: CLP
+    dmg: "2d+2"
+    avg: 9
+    rcl: 2
+    half: 150
+    max: 1900
+    stats_source: "Ultra-Tech"
+    wps: 0.006
+    cps: 0.12
+    cps_source: "Ultra-Tech"
+    source: "Ultra-Tech"
+  8mmCLP:
+    caliber_mm: 8
+    propellant: CLP
+    dmg: "2d+2"
+    avg: 9
+    rcl: 2
+    half: 145
+    max: 1700
+    stats_source: "выведено"
+    wps: 0.0072
+    cps: 0.144
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  9mmCLP:
+    caliber_mm: 9
+    propellant: CLP
+    dmg: "3d"
+    avg: 10.5
+    rcl: 3
+    half: 170
+    max: 2000
+    stats_source: "выведено"
+    wps: 0.0102
+    cps: 0.204
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  10mmCLP:
+    caliber_mm: 10
+    propellant: CLP
+    dmg: "3d"
+    avg: 10.5
+    rcl: 3
+    half: 180
+    max: 2000
+    stats_source: "Ultra-Tech"
+    wps: 0.014
+    cps: 0.28
+    cps_source: "Ultra-Tech"
+    source: "Ultra-Tech"
+  11mmCLP:
+    caliber_mm: 11
+    propellant: CLP
+    dmg: "3d+1"
+    avg: 11.5
+    rcl: 3
+    half: 185
+    max: 2200
+    stats_source: "выведено"
+    wps: 0.0186
+    cps: 0.372
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  12mmCLP:
+    caliber_mm: 12
+    propellant: CLP
+    dmg: "3d+2"
+    avg: 12.5
+    rcl: 3
+    half: 200
+    max: 2400
+    stats_source: "выведено"
+    wps: 0.0242
+    cps: 0.484
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  12.7mmCLP:
+    caliber_mm: 12.7
+    propellant: CLP
+    dmg: "4d-1"
+    avg: 13
+    rcl: 4
+    half: 210
+    max: 2450
+    stats_source: "выведено"
+    wps: 0.0287
+    cps: 0.574
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  15mmCLP:
+    caliber_mm: 15
+    propellant: CLP
+    dmg: "4d+1"
+    avg: 15
+    rcl: 4
+    half: 235
+    max: 2600
+    stats_source: "Ultra-Tech"
+    wps: 0.06
+    cps: 1.2
+    cps_source: "Ultra-Tech"
+    source: "Ultra-Tech"
+  20mmCLP:
+    caliber_mm: 20
+    propellant: CLP
+    dmg: "5d+1"
+    avg: 18.5
+    rcl: 4
+    half: 295
+    max: 3500
+    stats_source: "выведено"
+    wps: 0.112
+    cps: 2.24
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  25mmCLP:
+    caliber_mm: 25
+    propellant: CLP
+    dmg: "6d+1"
+    avg: 22
+    rcl: 4
+    half: 350
+    max: 4200
+    stats_source: "выведено"
+    wps: 0.2188
+    cps: 4.376
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  # --- CL ---
+  5mmCL:
+    caliber_mm: 5
+    propellant: CL
+    dmg: "3d+2"
+    avg: 12.5
+    rcl: 2
+    half: 375
+    max: 2400
+    stats_source: "выведено"
+    wps: 0.005
+    cps: 0.1
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  5.7mmCL:
+    caliber_mm: 5.7
+    propellant: CL
+    dmg: "4d"
+    avg: 14
+    rcl: 2
+    half: 350
+    max: 3000
+    stats_source: "Ultra-Tech"
+    wps: 0.009
+    cps: 0.18
+    cps_source: "Ultra-Tech"
+    source: "Ultra-Tech"
+  7mmCL:
+    caliber_mm: 7
+    propellant: CL
+    dmg: "6d"
+    avg: 21
+    rcl: 2
+    half: 750
+    max: 4200
+    stats_source: "Ultra-Tech"
+    wps: 0.027
+    cps: 0.54
+    cps_source: "Ultra-Tech"
+    source: "Ultra-Tech"
+  7.5mmCL:
+    caliber_mm: 7.5
+    propellant: CL
+    dmg: "6d-1"
+    avg: 20
+    rcl: 2
+    half: 600
+    max: 3800
+    stats_source: "выведено"
+    wps: 0.0169
+    cps: 0.338
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  8mmCL:
+    caliber_mm: 8
+    propellant: CL
+    dmg: "6d+1"
+    avg: 22
+    rcl: 2
+    half: 660
+    max: 4200
+    stats_source: "выведено"
+    wps: 0.0205
+    cps: 0.41
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  9mmCL:
+    caliber_mm: 9
+    propellant: CL
+    dmg: "7d+1"
+    avg: 25.5
+    rcl: 3
+    half: 765
+    max: 4850
+    stats_source: "выведено"
+    wps: 0.0292
+    cps: 0.584
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  10mmCL:
+    caliber_mm: 10
+    propellant: CL
+    dmg: "7d"
+    avg: 24.5
+    rcl: 3
+    half: 700
+    max: 2100
+    stats_source: "Ultra-Tech"
+    wps: 0.04
+    cps: 0.8
+    cps_source: "Ultra-Tech"
+    source: "Ultra-Tech"
+  11mmCL:
+    caliber_mm: 11
+    propellant: CL
+    dmg: "10d-2"
+    avg: 33
+    rcl: 3
+    half: 990
+    max: 6250
+    stats_source: "выведено"
+    wps: 0.0532
+    cps: 1.064
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  12mmCL:
+    caliber_mm: 12
+    propellant: CL
+    dmg: "10d+2"
+    avg: 37
+    rcl: 3
+    half: 1110
+    max: 7050
+    stats_source: "выведено"
+    wps: 0.0691
+    cps: 1.382
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  12.7mmCL:
+    caliber_mm: 12.7
+    propellant: CL
+    dmg: "11d+1"
+    avg: 39.5
+    rcl: 4
+    half: 1185
+    max: 7500
+    stats_source: "выведено"
+    wps: 0.0819
+    cps: 1.638
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  15mmCL:
+    caliber_mm: 15
+    propellant: CL
+    dmg: "15d"
+    avg: 52.5
+    rcl: 4
+    half: 2000
+    max: 9000
+    stats_source: "Ultra-Tech"
+    wps: 0.2
+    cps: 4
+    cps_source: "Ultra-Tech"
+    source: "Ultra-Tech"
+  20mmCL:
+    caliber_mm: 20
+    propellant: CL
+    dmg: "20d"
+    avg: 70
+    rcl: 4
+    half: 2100
+    max: 13300
+    stats_source: "выведено"
+    wps: 0.32
+    cps: 6.4
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  25mmCL:
+    caliber_mm: 25
+    propellant: CL
+    dmg: "27d-2"
+    avg: 92.5
+    rcl: 4
+    half: 700
+    max: 8500
+    stats_source: "Ultra-Tech"
+    wps: 1
+    cps: 20
+    cps_source: "Ultra-Tech"
+    source: "достроено кривой Ultra-Tech"
+  # --- CLR ---
+  5mmCLR:
+    caliber_mm: 5
+    propellant: CLR
+    dmg: "4d+2"
+    avg: 16
+    rcl: 2
+    half: 655
+    max: 3050
+    stats_source: "выведено"
+    wps: 0.0075
+    cps: 0.15
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  5.7mmCLR:
+    caliber_mm: 5.7
+    propellant: CLR
+    dmg: "5d"
+    avg: 17.5
+    rcl: 2
+    half: 720
+    max: 3300
+    stats_source: "выведено"
+    wps: 0.0111
+    cps: 0.222
+    cps_source: "$20/фунт"
+    source: "Ultra-Tech"
+  7mmCLR:
+    caliber_mm: 7
+    propellant: CLR
+    dmg: "8d"
+    avg: 28
+    rcl: 2
+    half: 1150
+    max: 5300
+    stats_source: "выведено"
+    wps: 0.0206
+    cps: 0.412
+    cps_source: "$20/фунт"
+    source: "Ultra-Tech"
+  7.5mmCLR:
+    caliber_mm: 7.5
+    propellant: CLR
+    dmg: "7d+2"
+    avg: 26.5
+    rcl: 2
+    half: 1085
+    max: 5050
+    stats_source: "выведено"
+    wps: 0.0253
+    cps: 0.506
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  8mmCLR:
+    caliber_mm: 8
+    propellant: CLR
+    dmg: "8d"
+    avg: 28
+    rcl: 2
+    half: 1150
+    max: 5300
+    stats_source: "выведено"
+    wps: 0.0307
+    cps: 0.614
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  9mmCLR:
+    caliber_mm: 9
+    propellant: CLR
+    dmg: "10d-2"
+    avg: 33
+    rcl: 3
+    half: 1355
+    max: 6250
+    stats_source: "выведено"
+    wps: 0.0437
+    cps: 0.874
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  10mmCLR:
+    caliber_mm: 10
+    propellant: CLR
+    dmg: "9d"
+    avg: 31.5
+    rcl: 3
+    half: 1300
+    max: 5800
+    stats_source: "Ultra-Tech"
+    wps: 0.06
+    cps: 1.2
+    cps_source: "Ultra-Tech"
+    source: "Ultra-Tech"
+  11mmCLR:
+    caliber_mm: 11
+    propellant: CLR
+    dmg: "12d"
+    avg: 42
+    rcl: 3
+    half: 1720
+    max: 8000
+    stats_source: "выведено"
+    wps: 0.0799
+    cps: 1.598
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  12mmCLR:
+    caliber_mm: 12
+    propellant: CLR
+    dmg: "13d+2"
+    avg: 47.5
+    rcl: 3
+    half: 1950
+    max: 9000
+    stats_source: "выведено"
+    wps: 0.1037
+    cps: 2.074
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  12.7mmCLR:
+    caliber_mm: 12.7
+    propellant: CLR
+    dmg: "14d+2"
+    avg: 51
+    rcl: 4
+    half: 2090
+    max: 9700
+    stats_source: "выведено"
+    wps: 0.1229
+    cps: 2.458
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  15mmCLR:
+    caliber_mm: 15
+    propellant: CLR
+    dmg: "19d+1"
+    avg: 67.5
+    rcl: 4
+    half: 2770
+    max: 12800
+    stats_source: "выведено"
+    wps: 0.2025
+    cps: 4.05
+    cps_source: "$20/фунт"
+    source: "Ultra-Tech"
+  20mmCLR:
+    caliber_mm: 20
+    propellant: CLR
+    dmg: "26d-1"
+    avg: 90
+    rcl: 4
+    half: 3690
+    max: 17100
+    stats_source: "выведено"
+    wps: 0.48
+    cps: 9.6
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  25mmCLR:
+    caliber_mm: 25
+    propellant: CLR
+    dmg: "34d"
+    avg: 119
+    rcl: 4
+    half: 4880
+    max: 22600
+    stats_source: "выведено"
+    wps: 0.9375
+    cps: 18.75
+    cps_source: "$20/фунт"
+    source: "достроено кривой Ultra-Tech"
+  # --- реальные боеприпасы, ретро-стволы ТУ9 ---
+  "18.5mmPC":
+    dmg: "4d+4 pi++"
+    avg: 18
+    source: "Ultra-Tech стр. 138, дробовик"
+  ".357 Magnum":
+    dmg: "3d pi"
+    avg: 10.5
+    source: "High-Tech"
+  ".25 ACP":
+    dmg: "1d pi-"
+    avg: 3.5
+    source: "High-Tech"
+  ".44 Special":
+    dmg: "2d pi+"
+    avg: 7
+    source: "High-Tech"

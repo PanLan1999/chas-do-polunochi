@@ -1,6 +1,6 @@
 # Кривая урона обычного огнестрела.
 # СГЕНЕРИРОВАНО скриптом скрипты/derive_curve.py — руками не править.
-# Источник: Ultra-Tech, стр. 137, 138
+# Источник: Ultra-Tech, стр. 137, 138 (порох), 142, 143 (гаусс)
 #
 # Предиктор не назначен заранее, а выбран по данным: строятся обе модели,
 # берётся та, у которой R^2 выше. У пистолетов выигрывает калибр,
@@ -12,7 +12,7 @@
 # к авторским стволам, чем Ultra-Tech к своим.
 
 curves:
-  pistol:
+  clp:
     predictor: caliber
     a: 1.2463
     b: 0.9215
@@ -20,25 +20,52 @@ curves:
     tolerance: 1.173
     sample: 5
     rejected: {predictor: weight, a: 6.7561, b: 0.5258, r2: 0.7525}
-  rifle:
+  cl:
     predictor: weight
-    a: 8.6523
-    b: 0.4659
-    r2: 0.7784
-    tolerance: 1.447
+    a: 5.7294
+    b: 0.6625
+    r2: 0.9774
+    tolerance: 1.150
+    sample: 5
+    rejected: {predictor: caliber, a: 1.8380, b: 1.2112, r2: 0.9216}
+  gauss:
+    predictor: weight
+    a: 6.5286
+    b: 0.5810
+    r2: 0.9237
+    tolerance: 1.461
     sample: 7
-    rejected: {predictor: caliber, a: 5.7613, b: 0.6608, r2: 0.6383}
+    rejected: {predictor: caliber, a: 1.2961, b: 1.7365, r2: 0.7980}
+
+# Семейства, которые кривой не проверяются: урон задан не стволом.
+fixed_profiles:
+  gyroc:
+    source: "Ultra-Tech стр. 145"
+    dmg: "6d pi++"
+    note: "урон несёт ракета, ствол на него не влияет"
+  shotgun:
+    source: "Basic Set стр. 279 (12G), Ultra-Tech стр. 138 (18.5mmPC)"
+    basic_12g: "1d+1 pi, RoF x9, Rcl 1, дальность 50/125"
+    ultratech: "4d+4 pi++, Rcl 4, дальность 100/500"
+    note: "две несовместимые модели; сеттинг выбрал книжную из Basic Set"
 
 reference:
-  - {name: "Holdout Pistol", cls: pistol, caliber: 7.5, prop: CLP, dmg: 7.0, weight: 1.0}
-  - {name: "Medium Pistol", cls: pistol, caliber: 7.5, prop: CLP, dmg: 9.0, weight: 2.0}
-  - {name: "Heavy Pistol", cls: pistol, caliber: 10.0, prop: CLP, dmg: 10.5, weight: 2.5}
-  - {name: "Machine Pistol", cls: pistol, caliber: 10.0, prop: CLP, dmg: 10.5, weight: 3.0}
-  - {name: "Magnum Pistol", cls: pistol, caliber: 15.0, prop: CLP, dmg: 15.0, weight: 3.0}
-  - {name: "Personal Defense Weapon", cls: rifle, caliber: 5.7, prop: CL, dmg: 14.0, weight: 4.5}
-  - {name: "Assault Carbine", cls: rifle, caliber: 7.0, prop: CL, dmg: 21.0, weight: 7.0}
-  - {name: "Hunting Rifle", cls: rifle, caliber: 7.0, prop: CL, dmg: 22.0, weight: 7.0}
-  - {name: "Storm Carbine", cls: rifle, caliber: 10.0, prop: CL, dmg: 24.5, weight: 8.0}
-  - {name: "Storm Rifle", cls: rifle, caliber: 10.0, prop: CLR, dmg: 31.5, weight: 10.0}
-  - {name: "Anti-Materiel Rifle", cls: rifle, caliber: 15.0, prop: CL, dmg: 52.5, weight: 30.0}
-  - {name: "Payload Rifle", cls: rifle, caliber: 25.0, prop: CL, dmg: 35.0, weight: 38.0}
+  - {name: "Personal Defense Weapon", cls: cl, caliber: 5.7, prop: CL, dmg: 14.0, weight: 4.5}
+  - {name: "Assault Carbine", cls: cl, caliber: 7.0, prop: CL, dmg: 21.0, weight: 7.0}
+  - {name: "Hunting Rifle", cls: cl, caliber: 7.0, prop: CL, dmg: 22.0, weight: 7.0}
+  - {name: "Storm Carbine", cls: cl, caliber: 10.0, prop: CL, dmg: 24.5, weight: 8.0}
+  - {name: "Anti-Materiel Rifle", cls: cl, caliber: 15.0, prop: CL, dmg: 52.5, weight: 30.0}
+  - {name: "Holdout Pistol", cls: clp, caliber: 7.5, prop: CLP, dmg: 7.0, weight: 1.0}
+  - {name: "Medium Pistol", cls: clp, caliber: 7.5, prop: CLP, dmg: 9.0, weight: 2.0}
+  - {name: "Heavy Pistol", cls: clp, caliber: 10.0, prop: CLP, dmg: 10.5, weight: 2.5}
+  - {name: "Machine Pistol", cls: clp, caliber: 10.0, prop: CLP, dmg: 10.5, weight: 3.0}
+  - {name: "Magnum Pistol", cls: clp, caliber: 15.0, prop: CLP, dmg: 15.0, weight: 3.0}
+  - {name: "Storm Rifle", cls: clr, caliber: 10.0, prop: CLR, dmg: 31.5, weight: 10.0}
+  - {name: "Gauss Pistol", cls: gauss, caliber: 4.0, prop: -, dmg: 10.5, weight: 2.0}
+  - {name: "Gauss Machine Pistol", cls: gauss, caliber: 4.0, prop: -, dmg: 10.5, weight: 3.0}
+  - {name: "Gauss PDW", cls: gauss, caliber: 4.0, prop: -, dmg: 14.0, weight: 4.6}
+  - {name: "Gauss Rifle", cls: gauss, caliber: 4.0, prop: -, dmg: 23.0, weight: 8.5}
+  - {name: "Sniper Railgun", cls: gauss, caliber: 7.0, prop: -, dmg: 42.0, weight: 20.0}
+  - {name: "Gauss HMG", cls: gauss, caliber: 7.0, prop: -, dmg: 56.0, weight: 64.0}
+  - {name: "Portable Railgun", cls: gauss, caliber: 10.0, prop: G, dmg: 52.5, weight: 20.0}
+  - {name: "Payload Rifle", cls: payload, caliber: 25.0, prop: CL, dmg: 35.0, weight: 38.0}
