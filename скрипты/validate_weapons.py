@@ -87,41 +87,35 @@ LC_SHIFT = DATA.get("meta", {}).get("lc_shift", 0)
 # и Machine Pistol (ПП) оба под 10mmCLP и оба дают 3d, а Storm Carbine под
 # 10mmCL — 7d. Поэтому класс оружия здесь лишь указывает, какой заряд
 # у него по умолчанию; сам заряд можно задать полем cartridge у ствола.
+# Кривая осталась одна — у ускорителя. Пороху она не нужна: его урон задаёт
+# патрон и проверяет данные/cartridges.yaml. Классы гаусса перечислены, чтобы
+# новый класс не проскочил непроверенным.
 CLASS_MAP = {
-    "powder": {"pistol": "clp", "smg": "clp", "hand_cannon": "clp",
-               "rifle": "cl", "lmg": "cl",
-               "shotgun": None},
-    # гатлинг и автопушка — те же ускорители, только многоствольные:
-    # кривая та же, а что выше 20 фунтов она не предсказывает — скажет
-    # проверка доверительной области ниже
+    "powder": {},                     # проверяется патроном, а не кривой
     "gauss": {"pistol": "gauss", "smg": "gauss", "rifle": "gauss",
-              "lmg": "gauss", "gatling": "gauss", "hand_cannon": "gauss"},
+              "lmg": "gauss", "gatling": "gauss", "hand_cannon": "gauss",
+              "autocannon": "gauss", "shotgun": None},
     "gyroc": {"pistol": None, "rifle": None, "lmg": None},
 }
 
-# Пулемёты кривой мерить нельзя в лоб. Кривые выведены без них намеренно:
-# вес пулемёта уходит в станок, ленту и питание, поэтому весовая кривая его
-# переоценивает. Проверить это можно на самой книге: два пулемёта Ultra-Tech
-# стр. 138 ложатся на винтовочную кривую с отклонением
-#   Light Support Weapon 7mmCL  — 21.0 при 15 фунтах, кривая 29.5 -> 0.71x
-#   Storm Chaingun 10mmCLR      — 31.5 при 20 фунтах, кривая 33.7 -> 0.93x
-# Поэтому предсказание для пулемёта поправляется на среднее из этих двух.
-# Образцов всего два, и это не кривая, а поправка: замечания по пулемётам
-# идут уровнем ниже, как ориентировочные.
-LMG_FACTOR = 0.82
-LMG_SRC = "Ultra-Tech стр. 138, Light Support Weapon и Storm Chaingun"
+# Профили того, что кривой не считается, выводятся вместе с ней и лежат
+# в том же файле: скрипты/derive_curve.py. Здесь только запасные значения
+# на случай, если файл собран старой версией скрипта.
+PROFILES = (yaml.safe_load(CURVE_FILE.read_text(encoding="utf-8"))
+            or {}).get("fixed_profiles", {}) if CURVE_FILE.exists() else {}
 
 # Игольник — не слабая гауссовка, а отдельный класс: кидает дротик, и низкий
-# урон у него замысел. В Ultra-Tech их всего три и урон почти не растёт:
-# Minineedler 1d, Needler 2d, Needle Rifle 2d+1. Три точки — не выборка для
-# регрессии, поэтому проверка идёт полосой, а не кривой.
+# урон у него замысел, платят за впрыск и бронебойность. Три образца — не
+# выборка для регрессии, поэтому полоса.
+_ndl = PROFILES.get("needler", {})
 NEEDLE_MAX_CAL = 3.0
-NEEDLE_BAND = (3.5, 8.0)
-NEEDLE_SRC = "Ultra-Tech стр. 142-143, игольники 1d…2d+1"
+NEEDLE_BAND = (_ndl.get("lo", 3.5), _ndl.get("hi", 8.0))
+NEEDLE_SRC = _ndl.get("source", "Ultra-Tech стр. 142-143")
 
-# книжные эталоны для семейств без кривой
-GYROC_DMG = "6d pi++"                 # Ultra-Tech стр. 145, все без исключения
-GYROC_SRC = "Ultra-Tech стр. 145"
+# У гиргана урон несёт ракета, а не ствол.
+_gyr = PROFILES.get("gyroc", {})
+GYROC_DMG = _gyr.get("dmg", "6d pi++")
+GYROC_SRC = _gyr.get("source", "Ultra-Tech стр. 145")
 SHOTGUN_BOOK = {                      # Basic Set стр. 279
     "dmg": "1d+1 pi", "rof_mult": 9, "rcl": 1, "range": (50, 125),
     "src": "Basic Set стр. 279 (Pump Shotgun, 12G)",
@@ -307,47 +301,23 @@ for w in W:
     if not (d and curve):
         continue
 
-    x = w.get("caliber_mm") if curve["predictor"] == "caliber" else (w.get("weight") or [0])[0]
-    if not x:
-        bad("S2", wid, f"нет {curve['predictor']} — урон не с чем сверить")
+    # Урон ускорителя задают ДВА показателя: калибр несёт массу снаряда,
+    # вес — длину и энергию разгона. По отдельности они объясняют мало
+    # (R^2 0.60 и 0.80), вместе — 0.97.
+    cal = w.get("caliber_mm")
+    wt_g = (w.get("weight") or [0])[0]
+    if not cal or not wt_g:
+        bad("S2", wid, "нет калибра или веса — урон ускорителя не с чем сверить")
         continue
 
-    # Выше двадцати фунтов кривая гаусса перестаёт что-либо предсказывать:
-    # книга в этой области сама себе противоречит. При одном весе 20 фунтов
-    # Sniper Railgun даёт 42, а Portable Railgun 52.5 — разброс 1.25x; при
-    # утроении веса до 64 фунтов Gauss HMG прибавляет всего 1.33x. Причина
-    # та же, что у пулемётов: вес там уходит в ствол, ленту и станок, а не
-    # в ускоритель. Экстраполировать по нему — выдавать шум за меру.
-    if curve_key == "gauss" and curve["predictor"] == "weight" and x > 20:
-        # Прежде здесь стояло «проверено глазами, правдоподобно» — то есть
-        # не проверка, а расписка. Теперь у тяжёлого ЭМ есть своя полоса,
-        # выведенная из книги: при одном весе 20 фунтов Gauss LSW даёт 23,
-        # а Portable Railgun 52.5, и решает роль ствола, а не масса.
-        hv = FORM.get("gauss_heavy")
-        if hv:
-            lo, hi = hv["dmg"]
-            if not (lo <= d["avg"] <= hi):
-                bad("S2", wid, f"урон {d['avg']:.1f} при весе {x:g} фунтов — "
-                               f"книжное электромагнитное оружие этого веса "
-                               f"держится в {lo:g}..{hi:g} ({hv['source']}, "
-                               f"выборка {hv['sample']})")
-        continue
-
-    pred = curve["a"] * x ** curve["b"] * CAMPAIGN_FACTOR
-    note = ""
-    if cls == "lmg":
-        pred *= LMG_FACTOR
-        note = f"; поправка на пулемёт {LMG_FACTOR:g} по {LMG_SRC}"
+    pred = (curve["a"] * cal ** curve["b"] * wt_g ** curve["c"]) * CAMPAIGN_FACTOR
     ratio = d["avg"] / pred
     tol = curve["tolerance"]
     if ratio > tol or ratio < 1 / tol:
-        what = "калибре" if curve["predictor"] == "caliber" else "весе"
-        # по пулемётам поправка стоит на двух книжных образцах — это
-        # ориентир, а не мера, поэтому уровнем ниже
-        sev = "S2" if cls == "lmg" else "S1"
-        bad(sev, wid,
-            f"урон {d['avg']:.1f} при {what} {x:g} — кривая {curve_key} даёт "
-            f"{pred:.1f} ({ratio:.2f}x при допуске {tol:.2f}x){note}")
+        bad("S1", wid,
+            f"урон {d['avg']:.1f} при калибре {cal:g} мм и весе {wt_g:g} — "
+            f"кривая ускорителя даёт {pred:.1f} ({ratio:.2f}x при допуске "
+            f"{tol:.2f}x, R^2 {curve['r2']:.2f} на {curve['sample']} книжных)")
 
 # ---------- поля формы: ST, Bulk, Acc, цена, отдача, дальность ----------
 #

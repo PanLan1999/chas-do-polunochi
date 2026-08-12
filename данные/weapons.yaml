@@ -1313,7 +1313,7 @@ weapons:
     class: "rifle"
     tl: 10
     caliber_mm: 12
-    dmg: "8d pi++"
+    dmg: "14d+2 pi++"
     acc: "1"
     range: [800, 3200]
     weight: [12, 0.5]
@@ -1367,7 +1367,7 @@ weapons:
     class: "smg"
     tl: 10
     caliber_mm: 4
-    dmg: "4d+3 (3) pi-"
+    dmg: "4d (3) pi-"
     acc: "4"
     range: [800, 2700]
     weight: [3, 1]
@@ -1547,7 +1547,7 @@ weapons:
     class: "rifle"
     tl: 10
     caliber_mm: 20
-    dmg: "2d+1 x6 (3) pi-"
+    dmg: "6d x5 (3) pi-"
     acc: "6+3"
     range: [8000, 29000]
     weight: [32, 4]
