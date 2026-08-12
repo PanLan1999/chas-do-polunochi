@@ -6,10 +6,19 @@
 а не по памяти. Ни books/, ни аудит/books_index/ в git не коммитятся —
 каждый соавтор собирает индекс у себя один раз:
 
-    python -m pip install pymupdf
+    python -m pip install pymupdf pymupdf4llm pymupdf-layout
     python скрипты/index_books.py
 
 Ищет по индексу скрипт скрипты/find_rule.py.
+
+## Про порядок чтения
+
+Страница делится на колонки и врезки, каждая область читается целиком.
+Без этого на многоколоночной вёрстке текст перемешивается: на B351 заголовок
+врезки «HOLDING YOUR BREATH» оказывался склеен с текстом про лёд из соседней
+колонки — заголовок одного правила с телом другого. Для справочника это хуже
+любого другого дефекта, поэтому порядок чтения важнее полноты: разбор по
+областям теряет 0.3% текста, и теряет он колонтитулы, которые и так шум.
 
 ## Про движок
 
@@ -51,7 +60,7 @@
 Метод даёт согласие 82-105% против 2-57% у прежнего разбора первой и последней
 строки текста.
 """
-import re, sys, collections
+import re, sys, collections, statistics
 from pathlib import Path
 
 try:
@@ -60,7 +69,7 @@ except ImportError:
     sys.exit("нужен pymupdf:  python -m pip install pymupdf")
 
 try:
-    import pymupdf4llm
+    from pymupdf4llm.helpers.multi_column import column_boxes
 except ImportError:
     sys.exit("нужен pymupdf4llm:  python -m pip install pymupdf4llm pymupdf-layout")
 
@@ -77,60 +86,6 @@ ROW_TOL = 3.0        # допуск по вертикали при сборке 
 HYPH = re.compile(r"([A-Za-z]{2,})-\n([a-z]{2,})")
 WORD = re.compile(r"[A-Za-z]{2,}")
 COMPOUND = re.compile(r"\b([A-Za-z]{2,}-[a-z]{2,})\b")
-TOKEN = re.compile(r"[A-Za-z]{6,}")
-
-MD_COMMENT = re.compile(r"<!--.*?-->", re.S)
-MD_TAG = re.compile(r"</?[a-zA-Z][^>]{0,60}>")
-MD_HEAD = re.compile(r"^#+\s*", re.M)
-MD_EMPH = re.compile(r"\*\*|\*|__|~~")
-# одиночное подчёркивание курсива: «_GURPS_» — но не внутри слова
-MD_UNDER = re.compile(r"(?<![A-Za-z0-9])_(?=\S)|(?<=\S)_(?![A-Za-z0-9])")
-
-
-def clean_markdown(t):
-    """Снимает разметку, которую наводит to_markdown.
-
-    Таблицы он размечает зачёркиванием, курсив — подчёркиваниями, вставляет
-    служебные комментарии и теги подчёркивания. Для поиска по правилам это
-    мусор: из-за «_Recognition Grip:_» запрос по началу строки не срабатывал.
-    Вертикальные черты как разделитель колонок наоборот полезны и остаются."""
-    t = MD_COMMENT.sub(" ", t)
-    t = t.replace("<br>", " ")
-    t = MD_TAG.sub("", t)          # <u>…</u> и прочие теги
-    t = MD_EMPH.sub("", t)
-    t = MD_UNDER.sub("", t)
-    t = MD_HEAD.sub("", t)
-    t = re.sub(r"[ \t]+", " ", t)
-    return t
-
-
-def restore_compounds(text, plain, compound, cache):
-    """Возвращает дефис словам, которые to_markdown склеил зря.
-
-    Он сшивает перенос безусловно и превращает авторское «high-energy»
-    в «highenergy». Обратная операция по словарю корпуса: если склейки нет
-    среди настоящих слов, а форма с дефисом в книгах встречается — чиним."""
-    def repl(m):
-        w = m.group(0)
-        low = w.lower()
-        if low in cache:
-            fix = cache[low]
-            return w[:len(fix.split("-")[0])] + "-" + w[len(fix.split("-")[0]):] if fix else w
-        if plain.get(low, 0) >= 2:
-            cache[low] = None
-            return w
-        best = None
-        for i in range(3, len(w) - 2):
-            cand = f"{low[:i]}-{low[i:]}"
-            if compound.get(cand, 0) >= 2:
-                best = cand
-                break
-        cache[low] = best
-        if best:
-            i = best.index("-")
-            return w[:i] + "-" + w[i:]
-        return w
-    return TOKEN.sub(repl, text)
 
 
 def build_vocab(all_texts):
@@ -182,6 +137,106 @@ def dehyphenate_space(text, plain, compound):
             return a + b
         return m.group(0)
     return HYPH_SPACE.sub(repl, text)
+
+
+HEAD_RATIO = 1.12      # во сколько раз кегль заголовка больше основного
+PARA_FILL = 0.80       # строка короче этой доли ширины колонки — конец абзаца
+
+
+def read_region(page, rect):
+    """Текст области: заголовки помечены, строки перелиты в абзацы.
+
+    Обычное извлечение отдаёт физические строки, и заголовок «Roads» ничем
+    не отличается от строки «In fine weather, most roads count». Но в GURPS
+    заголовок набран крупнее, и кегль читается из PDF напрямую — это надёжнее
+    любых догадок по форме строки.
+
+    Абзац кончается там, где строка не дотягивает до правого края колонки:
+    так устроен выключенный по формату текст."""
+    d = page.get_text("dict", clip=rect)
+    lines = []
+    for block in d.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for ln in block.get("lines", []):
+            spans = ln.get("spans", [])
+            txt = "".join(s["text"] for s in spans).strip()
+            if not txt:
+                continue
+            lines.append({
+                "t": txt,
+                "size": max((s.get("size", 0) for s in spans), default=0),
+                "x0": ln["bbox"][0], "x1": ln["bbox"][2],
+            })
+    if not lines:
+        return ""
+
+    # основной кегль: медиана, взвешенная по длине строки
+    sizes = []
+    for l in lines:
+        sizes += [round(l["size"], 1)] * max(1, len(l["t"]) // 10)
+    body_size = statistics.median(sizes) if sizes else 0
+    left = min(l["x0"] for l in lines)
+    right = max(l["x1"] for l in lines)
+    width = max(1.0, right - left)
+
+    # Крупный кегль — необходимый признак заголовка, но не достаточный:
+    # врезки-цитаты тоже набирают крупно. Различает их длина серии: заголовок
+    # занимает одну-две строки, цитата — три и больше. Поэтому сначала
+    # размечаем крупные строки, потом смотрим, какой длины вышли серии.
+    big = [bool(body_size) and l["size"] >= body_size * HEAD_RATIO for l in lines]
+    is_head = [False] * len(lines)
+    i = 0
+    while i < len(lines):
+        if not big[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(lines) and big[j]:
+            j += 1
+        run = lines[i:j]
+        joined = " ".join(l["t"] for l in run)
+        if (j - i) <= 2 and len(joined) <= 70 and len(joined.split()) <= 9 \
+                and not joined.endswith((",", ";", ":")) \
+                and joined[:1].isupper():
+            for k in range(i, j):
+                is_head[k] = True
+        i = j
+
+    out, para = [], []
+
+    def close():
+        if not para:
+            return
+        # Строку, оканчивающуюся дефисом, приклеиваем через перенос, а не
+        # пробел. Так сохраняется форма «unsur-\nfaced», для которой правило
+        # сшивания разрешающее. Пробельная форма «four- to» намеренно
+        # обрабатывается строже: там дефис висячий и склеивать нельзя.
+        buf = ""
+        for k, piece in enumerate(para):
+            if k == 0:
+                buf = piece
+            elif buf.endswith("-"):
+                buf += "\n" + piece
+            else:
+                buf += " " + piece
+        out.append(buf.strip())
+        para.clear()
+
+    for n, l in enumerate(lines):
+        if is_head[n]:
+            close()
+            # заголовок в две строки склеиваем в один
+            if out and out[-1].startswith("## ") and n and is_head[n - 1]:
+                out[-1] = out[-1] + " " + l["t"]
+            else:
+                out.append("## " + l["t"])
+            continue
+        para.append(l["t"])
+        if (l["x1"] - left) < width * PARA_FILL:
+            close()
+    close()
+    return "\n".join(out)
 
 
 def table_rows(page):
@@ -303,17 +358,24 @@ def main():
             except Exception:
                 raws.append(""); cands.append([]); extras.append([])
 
-        # проза с правильным порядком чтения: to_markdown собирает текст
-        # через границы колонок, поэтому перенос на стыке колонок не рвёт
-        # слово пополам. Платим скоростью — примерно 0.35 с на страницу.
-        try:
-            chunks = pymupdf4llm.to_markdown(doc, page_chunks=True,
-                                             show_progress=False)
-            proses = [c["text"] for c in chunks]
-            if len(proses) != len(raws):
-                proses = raws
-        except Exception:
-            proses = raws
+        # проза в правильном порядке чтения: страница делится на колонки
+        # и врезки, каждая область читается целиком.
+        #
+        # Прежде здесь стоял to_markdown. Он лучше сшивал переносы, но путал
+        # порядок чтения на многоколоночной вёрстке: на B351 заголовок врезки
+        # «HOLDING YOUR BREATH» оказывался склеен с текстом про лёд из соседней
+        # колонки. Для справочника это хуже любого переноса — заголовок одного
+        # правила с телом другого. Разбор по областям это чинит, теряя при
+        # этом 0.3% текста (колонтитулы, которые и так шум).
+        proses = []
+        for pno, page in enumerate(doc):
+            try:
+                boxes = column_boxes(page, footer_margin=45, header_margin=45,
+                                     no_image_text=True)
+                t = "\n\n".join(read_region(page, b) for b in boxes)
+                proses.append(t if t.strip() else raws[pno])
+            except Exception:
+                proses.append(raws[pno])
         doc.close()
         books.append((pdf, raws, proses, cands, extras))
         print(f"  {pdf.name}")
@@ -323,20 +385,18 @@ def main():
     plain, compound = build_vocab([t for _, rs, _, _, _ in books for t in rs])
     print(f"  цельных слов: {len(plain)}, дефисных составных: {len(compound)}")
 
-    print("проход 3: чистка, восстановление дефисов, запись…")
-    cache = {}
-    breaks_before = breaks_after = restored = 0
+    print("проход 3: сшивание переносов и запись…")
+    breaks_before = breaks_after = 0
     for pdf, raws, proses, cands, extras in books:
         breaks_before += sum(len(HYPH.findall(t)) for t in raws)
 
         texts = []
         for t in proses:
-            t = clean_markdown(t)
-            t = dehyphenate(t, plain, compound)   # страховка, если markdown не дался
+            # чистка разметки здесь НЕ нужна и вредна: обычное извлечение
+            # markdown не наводит, а снятие подчёркиваний и звёздочек срезало бы
+            # настоящие знаки из книг — например бланки листов персонажей
+            t = dehyphenate(t, plain, compound)
             t = dehyphenate_space(t, plain, compound)
-            before_len = len(t)
-            t = restore_compounds(t, plain, compound, cache)
-            restored += (len(t) - before_len)
             texts.append(t)
         breaks_after += sum(len(HYPH.findall(t)) + len(HYPH_SPACE.findall(t))
                             for t in texts)
@@ -387,7 +447,6 @@ def main():
         print(f"{name.ljust(w)}  {conf:>7}  {nseg:>5}  {n:>10}  {blank:>10}{mark}")
     print(f"\nкниг: {len(report)}, страниц: {total}, без текстового слоя: {blank_total}")
     print(f"разрывов переноса: было {breaks_before}, осталось {breaks_after}")
-    print(f"дефисов возвращено словам, склеенным зря: {restored}")
     print(f"→ {OUT}")
     if weak:
         print(f"плохо распознаны колонтитулы: {weak} — сверять глазами")
