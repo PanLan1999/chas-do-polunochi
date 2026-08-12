@@ -1,0 +1,474 @@
+# Обвесы и оружейная электроника.
+#
+# Цифры живут здесь, таблицы в правила/01-oruzhie.md собирает
+# скрипты/render_attachments.py. Руками таблицы не править.
+#
+# Всё, кроме помеченного `homerule: true`, взято из книг со страницей.
+# Проверяется скриптом скрипты/validate_attachments.py: каждая запись
+# обязана иметь источник, цену и класс легальности.
+#
+# ЧТО УЖЕ СТОИТ НА КАЖДОМ СТВОЛЕ БЕСПЛАТНО (решение 0002, Ultra-Tech
+# стр. 149): лазерный целеуказатель (+1 к навыку в пределах 1/2D),
+# HUD-подключение (+1 Acc до 300 ярдов), распознающая рукоять,
+# диагностический компьютер и крошечный компьютер (Complexity 3).
+# Поэтому здесь только то, что покупается сверх этого.
+
+meta:
+  campaign_tl: 10
+  note: >
+    Бонусы Acc от прицелов НЕ складываются с бонусом Acc от HUD-подключения
+    (Ultra-Tech стр. 149: «not cumulative with the Acc bonus for other
+    targeting systems»). Бонус к навыку от лазера и бонус к навыку от
+    коллиматора тоже взаимоисключающи — High-Tech стр. 156 говорит прямо:
+    «If you have a sight and a laser, you must choose to use one or the
+    other – not both at once».
+
+categories:
+  sight:      "Прицелы"
+  suppressor: "Глушители"
+  stock:      "Приклады"
+  bipod:      "Сошки и станки"
+  grip:       "Рукояти"
+  rail:       "Цевьё и планки"
+  harness:    "Ремни и подвесы"
+  smartgun:   "Смарт-ган системы"
+  magazine:   "Магазины"
+  security:   "Защита от чужой руки"
+
+attachments:
+
+  # ---------------- Прицелы ----------------
+  collimator:
+    name: "Коллиматор"
+    category: sight
+    tl: 8
+    cost: 350
+    weight: 0.25
+    lc: 4
+    power: "XS/500 ч"
+    skill_bonus: 1
+    effect: >
+      +1 к навыку Guns на дистанции до 300 ярдов, снимает до -3 штрафа
+      за темноту. С увеличивающим прицелом не сочетается, с лазерным
+      целеуказателем — выбирать одно из двух.
+    source: "High-Tech стр. 156, Reflex Sight (TL8)"
+
+  scope_variable:
+    name: "Оптика переменной кратности"
+    category: sight
+    tl: 8
+    cost_per_acc: 250
+    weight: 1
+    lc: 4
+    effect: >
+      +1 Acc за каждые $250. Три кратности на выбор от 1.5x до 32x.
+      Бонус только на прицельный выстрел.
+    source: "High-Tech стр. 156, Variable-Power Scope (TL8)"
+
+  cts:
+    name: "Компактный прицельный комплекс (CTS)"
+    category: sight
+    tl: 9
+    cost: 1000
+    weight: 0.5
+    lc: 4
+    power: "A/100 ч"
+    acc_bonus: 2
+    effect: >
+      +2 к прицельному выстрелу. Гиперспектральное зрение на ТУ10,
+      увеличение 4x. Работает и как пассивный сенсор — но только по той
+      цели, на которую наведён ствол (Restricted Vision).
+    source: "Ultra-Tech стр. 149"
+
+  ets:
+    name: "Снайперский прицельный комплекс (ETS)"
+    category: sight
+    tl: 9
+    cost: 8000
+    weight: 2
+    lc: 4
+    power: "B/400 ч"
+    acc_bonus: 3
+    effect: >
+      +3 к прицельному выстрелу, увеличение 8x, гиперспектральное зрение.
+      Сам замеряет ветер, температуру воздуха и местную гравитацию
+      и вносит поправку.
+    source: "Ultra-Tech стр. 149"
+
+  thermal:
+    name: "Тепловизионный прицел"
+    category: sight
+    tl: 8
+    cost: 10000
+    weight: 1
+    lc: 3
+    power: "2xS/2 ч"
+    acc_bonus: 2
+    effect: "Инфразрение и +2 Acc, габарит не меняет."
+    source: "High-Tech стр. 157, Advanced Thermal-Imaging Sight (TL8)"
+
+  # ---------------- Глушители ----------------
+  suppressor_pistol:
+    name: "Глушитель камерный, пистолетный"
+    category: suppressor
+    tl: 6
+    cost_per_step: 250
+    weight: 1
+    bulk_penalty: -1
+    lc: 3
+    effect: >
+      -1 к слышимости за каждые $250, до -4. Урон и дальность не трогает.
+    source: "High-Tech стр. 159, Detachable Baffle Suppressor, Pistol or SMG"
+
+  suppressor_rifle:
+    name: "Глушитель камерный, винтовочный"
+    category: suppressor
+    tl: 6
+    cost_per_step: 250
+    weight: 1.5
+    bulk_penalty: -1
+    lc: 3
+    effect: "-1 к слышимости за каждые $250, от -2 до -4."
+    source: "High-Tech стр. 159, Detachable Baffle Suppressor, Rifle"
+
+  suppressor_heavy:
+    name: "Глушитель камерный, крупнокалиберный"
+    category: suppressor
+    tl: 8
+    cost_per_step: 400
+    weight: 5
+    bulk_penalty: -2
+    lc: 3
+    effect: "-1 к слышимости за каждые $400, от -2 до -4. Для 15 мм и выше."
+    source: "High-Tech стр. 159, Detachable Baffle Suppressor, Oversized (TL8)"
+
+  suppressor_wiper:
+    name: "Глушитель обтюраторный, одноразовый"
+    category: suppressor
+    tl: 6
+    cost_per_step: 150
+    weight: 0.5
+    bulk_penalty: -1
+    lc: 3
+    effect: >
+      Тише камерного и вдвое дешевле, но урон и дальность x0.8 у
+      пистолетного и x0.5 у винтовочного, а обтюратор живёт 40 выстрелов.
+      Оружие одного дела.
+    source: "High-Tech стр. 159, Detachable Wiper Suppressor"
+
+  # ---------------- Приклады ----------------
+  stock_folding:
+    name: "Складной приклад"
+    category: stock
+    tl: 7
+    cost: 100
+    weight: 0.5
+    lc: 3
+    effect: >
+      Сложенный — габарит на 1 меньше по модулю, разложенный — обычный.
+      Разложить или сложить: один манёвр Ready.
+    source: "High-Tech стр. 160, Folding Stock (TL7)"
+
+  stock_pistol:
+    name: "Приставной приклад к пистолету"
+    category: stock
+    tl: 7
+    cost: 100
+    weight: 0.5
+    lc: 3
+    effect: >
+      Превращает пистолет в подобие карабина: стрельба с упора в плечо.
+      Требование ST считается как у двуручного.
+    source: "High-Tech стр. 160, Pistol Stock (TL7)"
+
+  # ---------------- Сошки и станки ----------------
+  bipod:
+    name: "Сошки"
+    category: bipod
+    tl: 8
+    cost: 100
+    weight: 0.5
+    lc: 4
+    effect: >
+      С упора требование ST считается как у двуручного (пометка B
+      в статблоке). Разложить: один манёвр Ready.
+    source: "High-Tech стр. 160, Bipod (TL8)"
+
+  tripod:
+    name: "Станок-тренога"
+    category: bipod
+    tl: 9
+    cost: 1250
+    weight: 25
+    lc: 4
+    effect: >
+      Требование ST не действует вовсе. Держит оружие до 125 фунтов.
+      Снять или поставить оружие — три манёвра Ready.
+    source: "Ultra-Tech стр. 151, Tripod (TL9)"
+
+  servomount:
+    name: "Плечевой сервоупор"
+    category: bipod
+    tl: 9
+    cost_base: 5000
+    cost_per_lb: 1000
+    weight_per_lb: 3
+    lc: 3
+    effect: >
+      Оружие носится на плече и наводится приводом. Книжный пример:
+      упор под семифунтовый ствол — $12 000 и 21 фунт. Носить можно два,
+      по одному на плечо.
+    source: "Ultra-Tech стр. 152, Shoulder Servomount (TL9)"
+
+  # ---------------- Рукояти ----------------
+  smartgrip:
+    name: "Умная рукоять"
+    category: grip
+    tl: 10
+    cost: 500
+    weight: 0
+    lc: 4
+    st_bonus: -1
+    effect: >
+      Подстраивается под силу хвата и форму ладони. Требование ST
+      на единицу ниже.
+    source: "Ultra-Tech стр. 152, Smartgrip (TL10)"
+
+  # ---------------- Цевьё и планки ----------------
+  rail:
+    name: "Планка под обвес"
+    category: rail
+    tl: 9
+    cost: 100
+    weight: 0.2
+    lc: 4
+    effect: >
+      Место под прицел, фонарь, лазер или подствольник. Больше четырёх
+      на ствол не ставится: под стволом, над стволом, сбоку и сверху
+      приклада — и то не на всяком.
+    source: "Ultra-Tech стр. 150, Accessory Rails (TL9)"
+
+  # ---------------- Ремни и подвесы ----------------
+  harness_articulated:
+    name: "Шарнирный подвес"
+    category: harness
+    tl: 9
+    cost_per_lb: 50
+    weight_per_lb: 0.5
+    lc: 4
+    effect: >
+      Снимает вес оружия с рук. Считается по снаряжённому весу ствола.
+      Ставится на оружие с габаритом -4 и крупнее.
+    source: "Ultra-Tech стр. 150-151, Articulated Weapon Harness (TL9)"
+
+  harness_gyro:
+    name: "Гиростабилизированный подвес"
+    category: harness
+    tl: 9
+    cost_base: 1000
+    cost_per_lb: 200
+    weight_per_lb: 1
+    lc: 4
+    effect: >
+      Снимает штраф за стрельбу в движении (Move and Attack, Basic Set
+      стр. 365) полностью.
+    source: "Ultra-Tech стр. 150, Gyrostabilized Weapon Harness (TL9)"
+
+  power_holster:
+    name: "Силовая кобура"
+    category: harness
+    tl: 9
+    cost: 1000
+    weight: 2
+    lc: 4
+    power: "B/100 извлечений"
+    effect: >
+      Выбрасывает оружие в руку. Ствол считается готовым мгновенно,
+      без броска Fast-Draw.
+    source: "Ultra-Tech стр. 151, Power Holster (TL9)"
+
+  # ---------------- Магазины ----------------
+  mag_clamp:
+    name: "Спарка магазинов"
+    category: magazine
+    tl: 8
+    cost: 20
+    weight: 0.3
+    lc: 4
+    effect: "Экономит один манёвр Ready при перезарядке."
+    source: "High-Tech стр. 155, Clamped Magazines (TL8)"
+
+  # ---------------- Защита от чужой руки ----------------
+  transponder_ring:
+    name: "Кольцо-передатчик"
+    category: security
+    tl: 9
+    cost: 100
+    weight: 0
+    lc: 4
+    effect: >
+      Ствол не стреляет, пока на руке нет кольца. Дальность передатчика —
+      дюйм. Кольцо вживляется в перчатку брони, если надо.
+    source: "Ultra-Tech стр. 150, Access Control (TL9)"
+
+  self_destruct:
+    name: "Самоликвидатор"
+    category: security
+    tl: 10
+    cost: 100
+    weight: 0
+    lc: 3
+    effect: >
+      Биосенсор в рукояти читает генетический узор держащего. Чужому даётся
+      десять секунд на голосовой код — иначе ствол взрывается на 6dx4.
+      Предупреждать он не обязан.
+    source: "Ultra-Tech стр. 150, Self-Destruct Anti-Theft (TL10^)"
+
+  d_tag:
+    name: "Метка-ответчик"
+    category: security
+    tl: 9
+    cost: 20
+    weight: 0
+    lc: 4
+    effect: >
+      Крошечный приёмник в стволе. На кодовый сигнал по своей частоте
+      отвечает своим — ствол находится. Ставится и хозяином, и без
+      ведома хозяина.
+    source: "Ultra-Tech стр. 151, D-Tag (TL9)"
+
+  # ---------------- Смарт-ган системы ----------------
+  targeting_c3:
+    name: "Программа наведения (Complexity 3)"
+    category: smartgun
+    tl: 10
+    cost: 50
+    weight: 0
+    lc: 2
+    skill_bonus: 1
+    effect: >
+      +1 к одной специализации Guns или Gunner. Требует HUD-подключения
+      и компьютера Complexity 3 — и то, и другое уже стоит в каждом
+      стволе бесплатно. Цена: базовые $10 за программу Complexity 3
+      на ТУ10, умноженные на пять как за специальную.
+    source: "Ultra-Tech стр. 150 (Targeting), стр. 25 (цена по Complexity)"
+
+  targeting_c4:
+    name: "Программа наведения (Complexity 4)"
+    category: smartgun
+    tl: 10
+    cost: 150
+    weight: 0.5
+    lc: 2
+    skill_bonus: 2
+    effect: >
+      +2 к одной специализации Guns или Gunner. Требует компьютера
+      Complexity 4 — крошечного уже не хватает, нужен малый ($100,
+      0.5 фунта).
+    source: "Ultra-Tech стр. 150 (Targeting), стр. 25 (цена по Complexity)"
+
+  tacnet:
+    name: "Тактическая сеть (TacNet)"
+    category: smartgun
+    tl: 9
+    cost: 150
+    weight: 0
+    lc: 2
+    effect: >
+      Сводит данные отряда в одну картину и расставляет цели по угрозе.
+      Работает на группу, а не на ствол.
+    source: "Ultra-Tech стр. 149-150, TacNet (TL9)"
+
+  silhouette:
+    name: "Распознавание целей (Silhouette)"
+    category: smartgun
+    tl: 9
+    cost: 20
+    weight: 0
+    lc: 4
+    effect: >
+      Опознаёт технику и снаряжение в прицеле и выдаёт по ним справку.
+      Насколько подробную — зависит от базы: коммерческая подписка знает
+      мало, военная требует допуска.
+    source: "Ultra-Tech стр. 149, Silhouette (TL9)"
+
+  sensor_radar:
+    name: "Малый радар"
+    category: smartgun
+    tl: 9
+    cost: 1000
+    weight: 1
+    lc: 4
+    power: "B/8 ч"
+    effect: >
+      Обзор на десять миль, построение картинки на милю. Крепится на
+      ствол или на плечо, выводится в HUD. Излучение слышно чужим
+      приёмникам издалека — Ultra-Tech стр. 65 говорит об этом прямо.
+    source: "Ultra-Tech стр. 65, Small Radar (TL9)"
+
+  sensor_thz:
+    name: "Малый терагерцевый радар"
+    category: smartgun
+    tl: 9
+    cost: 2000
+    weight: 1
+    lc: 4
+    power: "B/10 ч"
+    effect: >
+      Двести ярдов, зато видит сквозь стены и дым. Городской вариант.
+    source: "Ultra-Tech стр. 65, Small Terahertz Radar (TL9)"
+
+  sensor_ladar:
+    name: "Малый ладар"
+    category: smartgun
+    tl: 9
+    cost: 2000
+    weight: 1
+    lc: 4
+    power: "B/8 ч"
+    effect: "Двадцать миль на ТУ10, точнее радара, выводится в HUD."
+    source: "Ultra-Tech стр. 64, Small Ladar (TL9)"
+
+  # ---- Самонаведение. Два режима, потому что рука и станок стреляют
+  #      по-разному, и книга это прямо разделяет.
+
+  autoaim_hand:
+    name: "Модуль самонаведения (ручное оружие)"
+    category: smartgun
+    tl: 9
+    homerule: true
+    cost_percent_of_weapon: 20
+    cost_min: 1000
+    weight: 0.5
+    lc: 2
+    requires: "нейроджек, беспроводной нейроджек или шлем с HUD"
+    effect: >
+      Ствол стреляет сам по навыку 12: владелец направляет его в сторону
+      цели и жмёт спуск. Каждые +50% к цене поднимают этот навык на +1.
+      Целиться не нужно — и поэтому Acc, прицелы и манёвр Aim на таком
+      стволе НЕ РАБОТАЮТ вовсе. Техники вроде Fast-Firing неприменимы;
+      каждая обходится в +50% цены. Требует умного боеприпаса.
+    why: >
+      Книжное правило (Ultra-Tech стр. 150) удваивает Acc и разрешено
+      ТОЛЬКО станковому оружию. Сеттингу нужно ручное, и механика выбрана
+      другая, авторская: не бонус, а одновременно пол и потолок. Смартган
+      за тысячу долларов стреляет на 12 — подарок курьеру с Guns-10 и
+      мусор наёмнику с Guns-17. Оружие для тех, кто стрелять не умеет,
+      работает на сеттинг сильнее, чем прибавка тем, кто и так умеет.
+    source: "хоумрул на основе Ultra-Tech стр. 150; правила/01-oruzhie.md"
+
+  autoaim_mounted:
+    name: "Самонаведение станкового оружия"
+    category: smartgun
+    tl: 9
+    cost_base: 1150
+    weight: 1
+    lc: 2
+    requires: "активный сенсор с захватом цели и программа наведения"
+    effect: >
+      Программа наведения, слитая с активным сенсором, захватившим цель,
+      даёт бонус, равный базовому Acc оружия — то есть Acc удваивается.
+      Заменяет собой бонусы всех прицелов и сенсоров, а не складывается
+      с ними. Только для оружия навыка Gunner: турели, техника, станок.
+      Цена — малый радар ($1 000) плюс программа Complexity 4 ($150).
+    source: "Ultra-Tech стр. 150, Targeting with Active Sensors"
