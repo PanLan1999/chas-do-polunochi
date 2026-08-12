@@ -409,6 +409,239 @@ def load_ammo(books=BOOKS):
     return out
 
 
+# ---------------------------------------------------------------------------
+# Гранаты и боевые части
+#
+# Гранату книга описывает не так, как ствол, и таблицы у неё другие.
+#
+# High-Tech даёт готовые изделия: «TL Weapon Damage Weight Fuse Bulk Cost LC» —
+# тридцать штук от французской Grenade a Main до M67. Урон вписан прямо.
+#
+# Ultra-Tech разбирает гранату на две части: КОРПУС и БОЕВУЮ ЧАСТЬ. Корпусов
+# всего четыре (от напёрстка на 25 мм до полноразмерной на 64 мм), и урона
+# у них нет вовсе — в статблоке стоит «64mm warhead». Урон приходит из
+# отдельной таблицы боевой части: фугасная, кумулятивная, термобарическая,
+# аэрозольная, путанка, рой. Четырнадцать таблиц, в каждой урон по калибрам.
+#
+# Это не усложнение, а экономия: четыре корпуса на четырнадцать начинок дают
+# пятьдесят шесть гранат, и все считаются, а не выдумываются.
+#
+# Разбор идёт ПО КОЛОНКАМ, а не по строкам. Таблицы боевых частей свёрстаны
+# в три колонки, и построчное чтение склеивает фугасную с бронебойной:
+# «64mm 4d cr ex [3d] (HEC) Warhead Table» — это две разные таблицы в одной
+# строке.
+
+GRENADE_HEAD = re.compile(r"^TL\s+Weapon\s+Damage\s+Weight\s+Fuse")
+WARHEAD_TITLE = re.compile(r"^(.{0,70}?)\s*Table\s*\(see\s+pp?\.\s*[\d\-, ]+\)\s*$")
+CAL_RE = re.compile(r"^([\d.]+)\s*mm$")
+COST_WORDS = {"normal": 1, "double": 2, "triple": 3, "four": 4, "five": 5,
+              "six": 6, "ten": 10, "twenty": 20}
+# Строка, которая заголовком быть не может: это либо урон, либо подпись под
+# таблицей. Без отсева в заголовки попадало «5d burn sur Swarm Warhead»
+# и «Add +1 per die at TL10-12. SEFOP…».
+NOT_TITLE = re.compile(r"(cr ex|burn|imp\b|spec\.|LC\s*\d|times normal|"
+                       r"Add \+1|per die|doses|^\d|^\W)", re.I)
+
+
+def _columns(book):
+    """Текст книги колонками: список (номер страницы, текст колонки)."""
+    p = SRC / book
+    if not p.exists():
+        return []
+    try:
+        import pymupdf
+        from pymupdf4llm.helpers.multi_column import column_boxes
+    except ImportError:
+        sys.exit("нужны pymupdf и pymupdf4llm")
+    out = []
+    doc = pymupdf.open(str(p))
+    for pno, page in enumerate(doc):
+        try:
+            boxes = column_boxes(page, footer_margin=30, header_margin=30,
+                                 no_image_text=True)
+        except Exception:
+            continue
+        for b in boxes:
+            t = page.get_text("text", clip=b)
+            if t.strip():
+                out.append((pno, norm(t)))
+    doc.close()
+    return out
+
+
+def load_warheads(books=BOOKS):
+    """Таблицы боевых частей: тип -> калибр -> урон, плюс цена и LC.
+
+    Возвращает {ключ: {name, damage: {калибр: урон}, cost_multiplier, lc}}."""
+    out = {}
+    for book in books:
+        cols = _columns(book)
+        # Отсечка по разделу. Без неё в боевые части лезут обычные таблицы
+        # оружия: заголовок у них такой же — «Grav Gun Table (see pp. …)».
+        start = next((k for k, (_, c) in enumerate(cols)
+                      if "WARHEAD AND" in c and ". . ." not in c), None)
+        if start is None:
+            continue
+        for pno, col in cols[start:]:
+            lines = [l.strip() for l in col.split("\n")]
+            i = 0
+            while i < len(lines):
+                m = WARHEAD_TITLE.match(lines[i])
+                if not m:
+                    i += 1
+                    continue
+                # Заголовок бывает разорван на две-три строки: «Armor-Piercing
+                # Hardcore / Explosive (APHEX) Warhead / Table (see...)».
+                parts = [m.group(1)] if m.group(1) else []
+                for back in (1, 2):
+                    k = i - back
+                    if k < 0:
+                        break
+                    ln = lines[k]
+                    # строчная буква в начале — это хвост подписи под
+                    # предыдущей таблицей, а не начало заголовка
+                    if (not ln or len(ln) > 60 or ln[0].islower()
+                            or NOT_TITLE.search(ln)):
+                        break
+                    parts.insert(0, ln)
+                title = re.sub(r"\s+", " ", " ".join(parts)).strip()
+                j = i + 1
+                dmg, doses = {}, {}
+                while j < len(lines):
+                    cm = CAL_RE.match(lines[j])
+                    if cm:
+                        cal = float(cm.group(1))
+                        val = lines[j + 1] if j + 1 < len(lines) else ""
+                        # у аэрозоля третья колонка — число доз
+                        nxt = lines[j + 2] if j + 2 < len(lines) else ""
+                        if val:
+                            dmg[cal] = val
+                        if re.fullmatch(r"\d+", nxt):
+                            doses[cal] = int(nxt)
+                            j += 3
+                        else:
+                            j += 2
+                        continue
+                    if dmg and lines[j] and not lines[j].startswith(("Warhead",
+                                                                    "Damage",
+                                                                    "Doses")):
+                        break
+                    j += 1
+                if len(dmg) < 2:      # таблица из одной строки — не таблица
+                    i += 1
+                    continue
+                tail = " ".join(lines[j:j + 6])
+                mult = 1
+                mc = re.search(r"are\s+(\w+)(?:\s+times)?\s+normal\s+cost", tail)
+                if mc:
+                    mult = COST_WORDS.get(mc.group(1).lower(), 1)
+                lc = None
+                lm = re.search(r"LC\s*(\d)", tail)
+                if lm:
+                    lc = int(lm.group(1))
+                key = re.sub(r"[^a-z0-9]+", "_",
+                             title.lower().replace("warhead", "")).strip("_")
+                if key and key not in out:
+                    out[key] = {"name": title, "damage": dmg, "doses": doses,
+                                "cost_multiplier": mult, "lc": lc,
+                                # прибавку за технологию книга даёт прямо
+                                # в подписи: «Add +1 per die at TL10-12»
+                                # формулировка плавает: то «Add +1 per die at
+                                # TL10-12», то «Add +1 per die to the crushing
+                                # explosive damage at TL10-12»
+                                "tl10_bonus": bool(re.search(
+                                    r"Add \+1 per die.{0,70}TL10", tail)),
+                                "book": book, "page": pno}
+                i = j
+    return out
+
+
+# Гранату разбираем справа налево — по той же причине, что и ствол: слева
+# урон переменной длины («3d [1d] cr ex», «(7 yd.)», «HT-5 aff (10 yd.)»),
+# справа поля жёсткие и по одному токену.
+DMG_START_G = re.compile(r"^(\d+d|\(|Special|spec\.|HT-\d)")
+
+
+def _grenade_ht(s):
+    """High-Tech: ТУ Имя Урон Вес Запал Габарит Цена LC [сноски]."""
+    s = re.sub(r"\s*\[[\d,\s]+\]\s*$", "", s).strip()
+    toks = s.split()
+    if len(toks) < 7 or not re.fullmatch(r"[0-4]", toks[-1]):
+        return None
+    lc = int(toks[-1]); toks = toks[:-1]
+    if not toks[-1].startswith("$"):
+        return None
+    cost = float(toks[-1][1:].replace(",", "")); toks = toks[:-1]
+    if not re.fullmatch(r"-\d+", toks[-1]):
+        return None
+    bulk = int(toks[-1]); toks = toks[:-1]
+    fuse = toks[-1]; toks = toks[:-1]
+    try:
+        wt = float(toks[-1])
+    except (ValueError, IndexError):
+        return None
+    toks = toks[:-1]
+    if not toks or not re.fullmatch(r"\d{1,2}", toks[0]):
+        return None
+    tl, rest = int(toks[0]), toks[1:]
+    di = next((k for k, x in enumerate(rest) if DMG_START_G.match(x)), None)
+    if not di:                      # None или 0 — имени нет, это не граната
+        return None
+    return {"kind": "item", "tl": tl, "name": " ".join(rest[:di]).strip(),
+            "dmg_text": " ".join(rest[di:]).strip(), "wt": wt, "fuse": fuse,
+            "bulk": bulk, "cost": cost, "lc": lc, "caliber": None}
+
+
+# Ultra-Tech: корпус без урона вовсе —
+# «9 Hand Grenade 64mm warhead 0 per ST 1 1 T(1) $40 6 -2».
+# Дальность у ручной гранаты — «per ST», то есть по силе броска, и это
+# два токена: регулярное выражение обязано знать обе формы записи.
+UT_GRENADE = re.compile(
+    r"^(?P<tl>\d{1,2})\s+(?P<name>[A-Z][A-Za-z ]{2,30}?)\s+"
+    r"(?P<cal>[\d.]+)\s*mm\s+warhead\s+(?P<acc>\d+)\s+"
+    r"(?P<range>per ST|[x¥][\d.]+/[x¥][\d.]+)\s+"
+    r"(?P<wt>[\d.]+)\s+\d+\s+T\(\d+\)\s+\$(?P<cost>[\d,.]+)\s+"
+    r"(?P<st>\d+)\s+(?P<bulk>-\d+)")
+
+
+def load_grenades(books=BOOKS):
+    """Готовые гранаты: High-Tech поимённо, Ultra-Tech корпусами.
+
+    Считаются только строки под заголовком THROWING. Иначе в гранаты
+    попадают распылители из таблицы LIQUID PROJECTOR: у них тоже нет
+    ни Acc, ни дальности, и снаружи строка выглядит так же."""
+    out = []
+    for book in books:
+        skill = ""
+        for line in _lines(book):
+            ln = norm(line).strip()
+            if SKILL.match(ln):
+                skill = ln
+                continue
+            if GRENADE_HEAD.match(ln):
+                continue
+            # корпус опознаётся по самой строке — «64mm warhead» ни с чем
+            # не спутаешь, и заголовок навыка ему не нужен
+            m = UT_GRENADE.match(ln)
+            if m:
+                g = m.groupdict()
+                out.append({"kind": "body", "tl": int(g["tl"]),
+                            "name": g["name"].strip(), "caliber": float(g["cal"]),
+                            "wt": float(g["wt"]), "acc": int(g["acc"]),
+                            "range": g["range"], "st": int(g["st"]),
+                            "bulk": int(g["bulk"]), "lc": None,
+                            "cost": float(g["cost"].replace(",", "")),
+                            "dmg_text": "", "book": book})
+                continue
+            if not skill.startswith("THROWING"):
+                continue
+            r = _grenade_ht(ln)
+            if r:
+                r["book"] = book
+                out.append(r)
+    return out
+
+
 def main():
     dump = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "--dump" else ""
     rows = load(sections=None)

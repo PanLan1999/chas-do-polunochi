@@ -1,0 +1,569 @@
+# Гранаты: корпуса, боевые части и готовые изделия.
+# СГЕНЕРИРОВАНО скриптом скрипты/derive_grenades.py — руками не править.
+#
+# Ultra-Tech разбирает гранату на КОРПУС и БОЕВУЮ ЧАСТЬ. У корпуса нет
+# урона вовсе — он есть у начинки, и зависит от калибра корпуса.
+# Цена гранаты = цена корпуса x множитель боевой части.
+#
+# High-Tech вместо этого даёт готовые изделия ТУ5-8 с вписанным уроном:
+# в 2121 году это уличный хлам и музей, но он существует.
+
+meta:
+  campaign_tl: 10
+  bodies: 4
+  warheads: 22
+  historical: 16
+  source: "Ultra-Tech Weapon Tables, High-Tech Weapon Tables, Ultra-Tech стр. 146-147 и 152-157"
+  note: >
+    Дальность броска ручной гранаты считается по силе броска
+    (Basic Set стр. 355), а не задаётся статблоком. Исключение —
+    граната-блюдце: она планирует, и у неё своя дальность.
+
+# --- КОРПУСА (Ultra-Tech, ТУ9). Цена без боевой части.
+bodies:
+  hand_grenade:
+    name: "Ручная граната"
+    name_en: "Hand Grenade"
+    tl: 9
+    caliber_mm: 64
+    weight: 1
+    cost: 40
+    st: 6
+    bulk: -2
+    acc: 0
+    range: "по силе броска"
+    source: "Ultra-Tech стр. 146-147"
+  mini_hand_grenade:
+    name: "Малая ручная граната"
+    name_en: "Mini Hand Grenade"
+    tl: 9
+    caliber_mm: 40
+    weight: 0.25
+    cost: 10
+    st: 5
+    bulk: -1
+    acc: 0
+    range: "по силе броска"
+    source: "Ultra-Tech стр. 146-147"
+  saucer_grenade:
+    name: "Граната-блюдце"
+    name_en: "Saucer Grenade"
+    tl: 9
+    caliber_mm: 40
+    weight: 0.5
+    cost: 40
+    st: 5
+    bulk: -1
+    acc: 2
+    range: "x3/x5"
+    source: "Ultra-Tech стр. 146-147"
+  thimble_grenade:
+    name: "Граната-напёрсток"
+    name_en: "Thimble Grenade"
+    tl: 9
+    caliber_mm: 25
+    weight: 0.06
+    cost: 2.5
+    st: 4
+    bulk: -1
+    acc: 0
+    range: "по силе броска"
+    source: "Ultra-Tech стр. 146-147"
+
+# --- БОЕВЫЕ ЧАСТИ. Урон зависит от калибра корпуса.
+# cost_multiplier — во сколько раз дороже обычной цены.
+# tl10_bonus — книга добавляет +1 за кубик на ТУ10-12.
+warheads:
+  armor_piercing_hardcore_explosive_aphex:
+    name: "Бронебойно-фугасная (APHEX)"
+    name_en: "Armor-Piercing Hardcore Explosive (APHEX) Warhead"
+    tl: 9
+    cost_multiplier: 4
+    lc: 1
+    tl10_bonus: true
+    damage:
+      10: "1d-4 cr ex [1d-2]"
+      15: "1d-2 cr ex [1d-1]"
+      18.5: "1d-1 cr ex [1d]"
+      25: "1d cr ex [1d+1]"
+      40: "2d cr ex [2d]"
+      64: "4d cr ex [3d]"
+      100: "8d cr ex [5d]"
+    source: "Ultra-Tech стр. 152-157"
+  biochemical_aerosol:
+    name: "Химическая аэрозольная"
+    name_en: "Biochemical Aerosol"
+    tl: 9
+    cost_multiplier: 1
+    lc: null
+    tl10_bonus: false
+    damage:
+      10: "spec. (face)"
+      15: "spec. (1 yard)"
+      18.5: "spec. (1.5 yard)"
+      25: "spec. (2 yards)"
+      40: "spec. (4 yards)"
+      64: "spec. (7 yards)"
+      100: "spec. (10 yards)"
+    doses:
+      10: 1
+      15: 3
+      18.5: 5
+      25: 10
+      40: 40
+      64: 150
+      100: 300
+    source: "Ultra-Tech стр. 152-157"
+  biochemical_liquid:
+    name: "Химическая жидкостная"
+    name_en: "Biochemical Liquid"
+    tl: 9
+    cost_multiplier: 1
+    lc: null
+    tl10_bonus: false
+    damage:
+      15: "spec. (1 yard)"
+      18.5: "spec. (1.5 yards)"
+      25: "spec. (2 yards)"
+      40: "spec. (4 yards)"
+      64: "spec. (9 yards)"
+      100: "spec. (18 yards)"
+    doses:
+      15: 1
+      18.5: 2
+      25: 4
+      40: 16
+      64: 65
+      100: 250
+    source: "Ultra-Tech стр. 152-157"
+  emp:
+    name: "Электромагнитный импульс"
+    name_en: "EMP Warhead"
+    tl: 9
+    cost_multiplier: 1
+    lc: 2
+    tl10_bonus: false
+    damage:
+      15: "spec. (1 yard) + 1d-4 cr ex"
+      18.5: "spec. (1 yard) + 1d-3 cr ex"
+      25: "spec. (2 yard) + 1d-2 cr ex"
+      40: "spec. (4 yard) + 1d cr ex"
+      64: "spec. (8 yard) + 2d cr ex"
+      100: "spec. (16 yard) + 4d cr ex"
+    source: "Ultra-Tech стр. 152-157"
+  flare:
+    name: "Осветительная"
+    name_en: "Flare"
+    tl: 9
+    cost_multiplier: 2
+    lc: 4
+    tl10_bonus: false
+    damage:
+      15: "spec. (150 yards)"
+      18.5: "spec. (185 yards)"
+      25: "spec. (250 yards)"
+      40: "spec. (400 yards)"
+      64: "spec. (600 yards)"
+      100: "spec. (1,000 yards)"
+    source: "Ultra-Tech стр. 152-157"
+  high_explosive_concussion_hec:
+    name: "Фугасная ударная (HEC)"
+    name_en: "High Explosive Concussion (HEC) Warhead"
+    tl: 9
+    cost_multiplier: 1
+    lc: 2
+    tl10_bonus: true
+    damage:
+      10: "1d cr ex"
+      15: "2d cr ex"
+      18.5: "2d+2 cr ex"
+      25: "4d cr ex"
+      40: "8d cr ex"
+      64: "8dx2 cr ex"
+      100: "6dx5 cr ex"
+    source: "Ultra-Tech стр. 152-157"
+  high_explosive_he:
+    name: "Фугасная (HE)"
+    name_en: "High Explosive (HE) Warhead"
+    tl: 9
+    cost_multiplier: 1
+    lc: 2
+    tl10_bonus: true
+    damage:
+      10: "1d cr ex [1d-2]"
+      15: "2d cr ex [1d-1]"
+      18.5: "2d+2 cr ex [1d]"
+      25: "4d cr ex [1d+1]"
+      40: "8d cr ex [2d]"
+      64: "8dx2 cr ex [3d]"
+      100: "6dx5 cr ex [5d]"
+    source: "Ultra-Tech стр. 152-157"
+  jammer:
+    name: "Постановщик помех"
+    name_en: "Jammer Warhead"
+    tl: 9
+    cost_multiplier: 5
+    lc: 3
+    tl10_bonus: false
+    damage:
+      10: "10-yard radius"
+      15: "15-yard radius"
+      18.5: "20-yard radius"
+      40: "40-yard radius"
+      64: "60-yard radius"
+      100: "100-yard radius"
+    source: "Ultra-Tech стр. 152-157"
+  shaped_charge:
+    name: "Кумулятивная"
+    name_en: "Shaped Charge Warhead"
+    tl: 9
+    cost_multiplier: 2
+    lc: 1
+    tl10_bonus: true
+    damage:
+      25: "5dx3(10) cr inc + linked 2d cr ex [1d+1]"
+      40: "6dx4(10) cr inc + linked 4d cr ex [2d]"
+      64: "6dx7(10) cr inc + linked 8d cr ex [3d]"
+      100: "6dx10(10) cr inc + linked 8dx2 cr ex [5d]"
+    source: "Ultra-Tech стр. 152-157"
+  smart_explosively_forged_projectile_sefop:
+    name: "Ударное ядро (SEFOP)"
+    name_en: "Smart Explosively Forged Projectile (SEFOP) Warhead"
+    tl: 9
+    cost_multiplier: 5
+    lc: 2
+    tl10_bonus: true
+    damage:
+      15: "4d (2) imp inc"
+      18.5: "5d (2) imp inc"
+      25: "5dx3 (3) cr inc"
+      40: "6dx4 (3) cr inc"
+      64: "6dx7 (3) cr inc"
+      100: "6dx10 (3) cr inc"
+    source: "Ultra-Tech стр. 152-157"
+  strobe:
+    name: "Стробоскопическая"
+    name_en: "Strobe Warhead"
+    tl: 9
+    cost_multiplier: 4
+    lc: 3
+    tl10_bonus: false
+    damage:
+      25: "HT-3 aff (3-yard radius)"
+      40: "HT-4 aff (4-yard radius)"
+      64: "HT-6 aff (6-yard radius)"
+      100: "HT-10 aff (10-yard radius)"
+    source: "Ultra-Tech стр. 152-157"
+  tangler:
+    name: "Путанка"
+    name_en: "Tangler Warhead"
+    tl: 9
+    cost_multiplier: 2
+    lc: 4
+    tl10_bonus: false
+    damage:
+      25: "ST 15 (+1 per additional layer)"
+      40: "ST 24 (+2 per additional layer)"
+      64: "ST 36 (+2 per additional layer); 1-yard radius"
+      100: "ST 60 (+3 per additional layer); 1-yard radius"
+    source: "Ultra-Tech стр. 152-157"
+  thermobaric:
+    name: "Термобарическая"
+    name_en: "Thermobaric Warhead"
+    tl: 9
+    cost_multiplier: 5
+    lc: 1
+    tl10_bonus: true
+    damage:
+      25: "8d cr ex inc"
+      40: "8dx2 cr ex inc"
+      64: "6dx5 cr ex inc"
+      100: "6dx10 cr ex inc"
+    source: "Ultra-Tech стр. 152-157"
+  force:
+    name: "Силовая"
+    name_en: "Force Warhead"
+    tl: 10
+    cost_multiplier: 5
+    lc: 2
+    tl10_bonus: false
+    damage:
+      15: "2d cr dkb ex"
+      18.5: "2d+2 cr dkb ex"
+      25: "4d cr dkb ex"
+      40: "8d cr dkb ex"
+      64: "8dx2 cr dkb ex"
+      100: "6dx5 cr dkb ex"
+    source: "Ultra-Tech стр. 152-157"
+  high_explosive_multi_purpose_hemp:
+    name: "Фугасная многоцелевая (HEMP)"
+    name_en: "High Explosive Multi-Purpose (HEMP) Warhead"
+    tl: 10
+    cost_multiplier: 2
+    lc: 1
+    tl10_bonus: false
+    damage:
+      10: "8d(5) imp inc + linked 1d-2 cr ex [1d-2]"
+      15: "5dx2(5) imp inc + linked 1d cr ex [1d-1]"
+      18.5: "6dx2(5) imp inc + linked 1d+1 cr ex [1d]"
+      25: "6dx3(10) cr inc + linked 2d cr ex [1d+1]"
+      40: "6dx5(10) cr inc + linked 4d cr ex [2d]"
+      64: "6dx8(10) cr inc + linked 8d cr ex [3d]"
+      100: "6dx12(10) cr inc + linked 8dx2 cr ex [5d]"
+    source: "Ultra-Tech стр. 152-157"
+  plasma:
+    name: "Плазменная"
+    name_en: "Plasma Warhead"
+    tl: 10
+    cost_multiplier: 1
+    lc: 1
+    tl10_bonus: false
+    damage:
+      10: "1d+2 burn ex sur"
+      15: "3d burn ex sur"
+      18.5: "3d+2 burn ex sur"
+      25: "6d burn ex sur"
+      40: "6dx2 burn ex sur"
+      64: "6dx4 burn ex sur"
+      100: "6dx10 burn ex sur"
+    source: "Ultra-Tech стр. 152-157"
+  stingray_round:
+    name: "Электрошоковая (Stingray)"
+    name_en: "Stingray Round"
+    tl: 10
+    cost_multiplier: 5
+    lc: 2
+    tl10_bonus: false
+    damage:
+      10: "1d-3 burn sur"
+      15: "1d-1 burn sur"
+      18.5: "1d burn sur"
+      25: "1d+1 burn sur"
+      40: "2d burn sur"
+      64: "3d burn sur"
+      100: "5d burn sur"
+    source: "Ultra-Tech стр. 152-157"
+  swarm:
+    name: "Рой микророботов"
+    name_en: "Swarm Warhead"
+    tl: 10
+    cost_multiplier: 5
+    lc: null
+    tl10_bonus: false
+    damage:
+      40: "spec. (1-square-yard swarm)"
+      64: "spec. (4-square-yard swarm)"
+      100: "spec. (16-square-yard swarm)"
+    source: "Ultra-Tech стр. 152-157"
+  implosion:
+    name: "Имплозивная"
+    name_en: "Implosion Warhead"
+    tl: 11
+    cost_multiplier: 5
+    lc: 0
+    tl10_bonus: false
+    damage:
+      40: "6dx25 cr dkb ex + 6dx40 tox rad ex"
+      64: "6dx50 cr dkb ex + 6dx60 tox rad ex"
+      100: "6dx100 cr dkb ex + 6dx100 tox rad ex"
+    source: "Ultra-Tech стр. 152-157"
+  psi_bomb:
+    name: "Пси-бомба"
+    name_en: "Psi-Bomb"
+    tl: 12
+    cost_multiplier: 1
+    lc: 2
+    tl10_bonus: false
+    damage:
+      25: "spec. (2 yard radius)"
+      40: "spec. (4 yard radius)"
+      64: "spec. (8 yard radius)"
+      100: "spec. (16 yard radius)"
+    source: "Ultra-Tech стр. 152-157"
+  stasis:
+    name: "Стазисная"
+    name_en: "Stasis Warhead"
+    tl: 12
+    cost_multiplier: 1
+    lc: 0
+    tl10_bonus: false
+    damage:
+      40: "spec. (2-yard radius)"
+      64: "spec. (3-yard radius)"
+      100: "spec. (5-yard radius)"
+    source: "Ultra-Tech стр. 152-157"
+  vortex:
+    name: "Вихревая"
+    name_en: "Vortex Warhead"
+    tl: 12
+    cost_multiplier: 1
+    lc: 0
+    tl10_bonus: false
+    damage:
+      40: "spec. (2-yard radius)"
+      64: "spec. (3-yard radius)"
+      100: "spec. (5-yard radius)"
+    source: "Ultra-Tech стр. 152-157"
+
+# --- ГОТОВЫЕ ИЗДЕЛИЯ (High-Tech, ТУ5-8). Урон вписан, не считается.
+historical:
+  grenade_a_main:
+    name: "Grenade à Main"
+    tl: 5
+    dmg: "3d [1d] cr ex"
+    weight: 2.2
+    fuse: "3-5"
+    bulk: -2
+    cost: 10
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  mk_ii:
+    name: "MK II"
+    tl: 6
+    dmg: "4d+1 [2d] cr ex"
+    weight: 1.3
+    fuse: "4-5"
+    bulk: -2
+    cost: 20
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  mk_iii:
+    name: "MK III"
+    tl: 6
+    dmg: "8d+2 cr ex"
+    weight: 1
+    fuse: "4-5"
+    bulk: -2
+    cost: 20
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  mills_number_36m_mk_i:
+    name: "Mills Number 36M Mk I"
+    tl: 6
+    dmg: "5d-1 [2d] cr ex"
+    weight: 1.7
+    fuse: "7"
+    bulk: -2
+    cost: 20
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  stielhandgranate:
+    name: "Stielhandgranate"
+    tl: 6
+    dmg: "5d cr ex"
+    weight: 1.3
+    fuse: "4-5"
+    bulk: -3
+    cost: 20
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  an_m14:
+    name: "AN-M14"
+    tl: 7
+    dmg: "Special"
+    weight: 2
+    fuse: "1-2"
+    bulk: -2
+    cost: 45
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  an_m8_smoke:
+    name: "AN-M8 Smoke"
+    tl: 7
+    dmg: "(7 yd.)"
+    weight: 1.8
+    fuse: "1-2"
+    bulk: -2
+    cost: 45
+    lc: 3
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  diehl_dm51:
+    name: "Diehl DM51"
+    tl: 7
+    dmg: "3d+2 [3d] cr ex"
+    weight: 1
+    fuse: "4-5"
+    bulk: -2
+    cost: 30
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  eihandgranate_39:
+    name: "Eihandgranate 39"
+    tl: 7
+    dmg: "6d+1 cr ex"
+    weight: 0.6
+    fuse: "4-5"
+    bulk: -1
+    cost: 20
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  m26:
+    name: "M26"
+    tl: 7
+    dmg: "8d+2 [2d] cr ex"
+    weight: 1
+    fuse: "4-5"
+    bulk: -2
+    cost: 30
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  m34_wp:
+    name: "M34 WP"
+    tl: 7
+    dmg: "2d [1d(0.2)] burn ex"
+    weight: 1.5
+    fuse: "4-5"
+    bulk: -2
+    cost: 50
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  m67:
+    name: "M67"
+    tl: 7
+    dmg: "9d [2d] cr ex"
+    weight: 0.9
+    fuse: "4-5"
+    bulk: -1
+    cost: 30
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  rpg_43:
+    name: "RPG-43"
+    tl: 7
+    dmg: "6d(10) cr ex"
+    weight: 2.6
+    fuse: "Impact"
+    bulk: -2
+    cost: 30
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  schermuly_stun:
+    name: "Schermuly Stun"
+    tl: 7
+    dmg: "HT-5 aff (10 yd.)"
+    weight: 0.5
+    fuse: "1-2"
+    bulk: -2
+    cost: 30
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  arges_hg_86:
+    name: "ARGES HG 86"
+    tl: 8
+    dmg: "3d-1 [2d] cr ex"
+    weight: 0.4
+    fuse: "4-5"
+    bulk: -1
+    cost: 25
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
+  m452_stingball:
+    name: "M452 Stingball"
+    tl: 8
+    dmg: "1d+1 [1d-1 cr] cr ex"
+    weight: 0.5
+    fuse: "2-3"
+    bulk: -1
+    cost: 30
+    lc: 1
+    source: "High-Tech Weapon Tables, таблица ручных гранат"
