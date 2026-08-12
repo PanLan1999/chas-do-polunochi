@@ -32,12 +32,18 @@ except ImportError:
              "(на Ubuntu/Debian добавь --break-system-packages)")
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = yaml.safe_load((ROOT / "данные" / "weapons.yaml").read_text(encoding="utf-8"))
-W = DATA["weapons"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--family", default="", help="проверять только одно семейство")
+# нужен, чтобы проверку можно было натравить на подпорченную копию каталога
+# и убедиться, что она краснеет: скрипты/test_validators.py
+ap.add_argument("--file", default="", help="другой файл каталога вместо "
+                                           "данные/weapons.yaml")
 a = ap.parse_args()
+
+DATA = yaml.safe_load(Path(a.file if a.file else ROOT / "данные" / "weapons.yaml")
+                      .read_text(encoding="utf-8"))
+W = DATA["weapons"]
 if a.family:
     W = [w for w in W if w.get("family") == a.family]
 
@@ -364,6 +370,19 @@ def grip_of(w):
         return "two_handed"
     return "one_handed"
 
+
+# Молчаливый пропуск здесь уже случался однажды с кривыми: файл переименовали,
+# проверка перестала работать и не сказала об этом ни слова — замечаний стало
+# «11 -> 4», что выглядело улучшением. Модель формы несёт двенадцать полей
+# из тринадцати, и её отсутствие обязано быть громким.
+if not FORM:
+    bad("S0", "<модель>", "нет данные/weapon_form.yaml — двенадцать полей "
+                          "статблока из тринадцати не проверены. "
+                          "Собери: python скрипты/derive_form.py")
+if not CARTS:
+    bad("S0", "<модель>", "нет данные/cartridges.yaml — урон, отдача и "
+                          "дальность не проверены. "
+                          "Собери: python скрипты/derive_cartridges.py")
 
 if FORM:
     for w in W:

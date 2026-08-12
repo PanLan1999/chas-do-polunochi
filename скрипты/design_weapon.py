@@ -60,6 +60,19 @@ if AMMO_FILE.exists():
 PROP_BY_CLASS = {"pistol": "CLP", "smg": "CLP", "hand_cannon": "CLP",
                  "rifle": "CL", "lmg": "CL", "gatling": "CL", "autocannon": "CL"}
 GAUSS_MAP = {"pistol": "gauss", "smg": "gauss", "rifle": "gauss", "lmg": "gauss"}
+SECTION = {"pistol": "PISTOL", "hand_cannon": "PISTOL", "smg": "SMG",
+           "rifle": "RIFLE", "shotgun": "SHOTGUN", "lmg": "LMG",
+           "gatling": "MACHINE GUN", "autocannon": "CANNON"}
+# класс поражения по заряду: пистолетный патрон тупее и шире, винтовочный
+# острее. Ultra-Tech стр. 137-139.
+DMG_TYPE = {"CLP": "pi+", "CL": "pi", "CLR": "pi+"}
+
+# мета каталога: сдвиг легальности объявлен там одной строкой
+WEAPONS_FILE = ROOT / "данные" / "weapons.yaml"
+WEAPONS_META = {}
+if WEAPONS_FILE.exists():
+    WEAPONS_META = (yaml.safe_load(WEAPONS_FILE.read_text(encoding="utf-8"))
+                    or {}).get("meta", {})
 
 ap = argparse.ArgumentParser(description=__doc__,
                              formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -74,6 +87,11 @@ ap.add_argument("--tl", type=int, default=10,
                 help="ТУ ствола: цена зависит от него не меньше, чем от веса")
 ap.add_argument("--barrel", default="full", choices=sorted(BARREL))
 ap.add_argument("--dmg", default="")
+ap.add_argument("--yaml", action="store_true",
+                help="напечатать готовую запись для данные/weapons.yaml")
+ap.add_argument("--rof", type=int, help="темп: выбор схемы, а не расчёт")
+ap.add_argument("--shots", type=int, help="ёмкость магазина")
+ap.add_argument("--lc", type=int, help="класс легальности")
 ap.add_argument("--list", action="store_true", help="все патроны")
 ap.add_argument("--ammo", action="store_true", help="все типы боеприпасов")
 a = ap.parse_args()
@@ -276,6 +294,56 @@ if a.family == "powder":
                 print(f"    {n:>4} патронов — {w_mag:.2f} фунта, ${c_mag:.2f}")
         print()
         print("  Замыслом выбираются: RoF, Shots, LC и сам вес.")
+
+        # --- готовая запись каталога.
+        #
+        # Нужна не для удобства, а чтобы замкнуть круг: то, что посчитал
+        # конструктор, обязано проходить проверку. Если конструктор и
+        # валидатор разойдутся, это видно сразу и на одной команде, а не
+        # через полгода на чужом стволе. Проверяется в
+        # скрипты/test_validators.py.
+        if a.yaml:
+            rof_m = (FORM.get("rof", {}).get(SECTION.get(a.cls, ""))
+                     or {}).get("powder") or {}
+            lc_m = FORM.get("lc", {}).get(SECTION.get(a.cls, "")) or {}
+            shots = a.shots or 20
+            rof = a.rof or rof_m.get("median", 3)
+            # LC по умолчанию — книжная норма роли, БЕЗ сдвига кампании.
+            # Сдвиг разрешает поднять на ступень, но не обязывает: у книги
+            # в классе «винтовка» лежат и охотничьи, и штурмовые, и норма
+            # там средняя. Ставить черновику самый мягкий режим — врать
+            # в сторону, которую потом никто не перепроверит.
+            lc = a.lc if a.lc is not None else lc_m.get("typical", 3)
+            mag = shots * spec["wps"] * mf.get(kind, 1)
+            slug = re.sub(r"[^a-z0-9]+", "-",
+                          f"{cart}-{a.cls}-{wt:g}".lower()).strip("-")
+            print()
+            print("--- ЗАПИСЬ ДЛЯ данные/weapons.yaml ---")
+            print(f"""  - id: novyy-{slug}
+    name: "Безымянный {cart} {a.cls}"
+    family: "powder"
+    class: "{a.cls}"
+    tl: {tl}
+    caliber_mm: {spec.get('caliber_mm', 0):g}
+    cartridge: "{cart}"
+    barrel: "{a.barrel}"
+    dmg: "{note} {spec['dmg_type'] if spec.get('dmg_type') else DMG_TYPE.get(spec.get('propellant'), 'pi')}"
+    acc: "{acc['base'] if acc else 2}"
+    range: [{spec['half'] * rf:.0f}, {spec['max'] * rf:.0f}]
+    weight: [{wt:g}, {mag:.2f}]
+    rof: "{rof}"
+    shots: "{shots}"
+    st: "{st['a'] * wt ** st['b'] * rcl ** st.get('rcl', 0):.0f}{mark}"
+    bulk: "{-bulk['a'] * wt ** bulk['b']:.0f}"
+    rcl: "{rcl}"
+    cost: {round(price)}
+    lc: {lc}""")
+            shift = WEAPONS_META.get("lc_shift", 0)
+            if shift and a.lc is None:
+                print()
+                print(f"  LC поставлен книжной нормой роли. Сдвиг кампании "
+                      f"(+{shift}) разрешает до LC{min(4, lc + shift)}, "
+                      f"если ствол продаётся легально.")
     elif not a.weight:
         print()
         print("Добавь --weight (и --class), и посчитаются ST, Bulk, Acc и цена.")

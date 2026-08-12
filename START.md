@@ -102,11 +102,13 @@ PDF GURPS — в папку `books/`. Она в `.gitignore`, в репозит�
 | Команда (Windows; на Linux/Mac `python3`) | Что делает |
 |---|---|
 | `python скрипты/check_all.py` | все валидаторы разом, перед каждым коммитом |
+| `python скрипты/test_validators.py` | **проверка проверок**: подкладывает ошибку в каждое поле и требует, чтобы валидатор её поймал |
 | `python скрипты/validate_characters.py` | листы персонажей: 250 очков, −50, 5 причуд, киберпсихоз |
 | `python скрипты/validate_weapons.py` | статблоки оружия: все 13 полей против модели |
 | `python скрипты/validate_implants.py` | импланты: сумма скобок и каждая скобка против базовой цены черты |
 | `python скрипты/design_weapon.py --list` | **все патроны кампании** |
 | `python скрипты/design_weapon.py --cartridge 8mmCL --dmg "9d pi+"` | **проверить задумку нового ствола** |
+| `python скрипты/design_weapon.py --class rifle --cartridge 8mmCL --weight 9 --yaml` | **готовая запись для `данные/weapons.yaml`** |
 | `python скрипты/derive_cartridges.py` | пересобрать таблицу патронов |
 | `python скрипты/derive_form.py` | пересобрать модель формы: ST, Bulk, Acc, цена |
 | `python скрипты/render_weapons.py` | пересобрать таблицы оружия из `данные/weapons.yaml` |
