@@ -604,6 +604,77 @@ UT_GRENADE = re.compile(
     r"(?P<st>\d+)\s+(?P<bulk>-\d+)")
 
 
+# Мина — не граната: у неё вместо запала и габарита стоит Holdout, то есть
+# насколько трудно её заметить установленной. Заголовок навыка над таблицей
+# тоже свой и без «(DX-4)»: «EXPLOSIVES (DEMOLITION)+4, SOLDIER, or TRAPS+2»,
+# поэтому опознаётся таблица по шапке столбцов, а не по навыку.
+MINE_HEAD = re.compile(r"^TL\s+Weapon\s+Damage\s+Weight\s+Holdout")
+# «9 Limpet Mine Dispenser varies C,1 no $200 2/0.6 - See p. 163»
+LIMPET = re.compile(
+    r"^(?P<tl>\d{1,2})\s+(?P<name>Limpet Mine[A-Za-z ]*)\s+varies\s+\S+\s+\S+\s+"
+    r"\$(?P<cost>[\d,]+)\s+(?P<wt>[\d.]+)/(?P<awt>[\d.]+)")
+
+
+def _mine_ht(s):
+    """High-Tech: ТУ Имя Урон Вес Holdout Цена LC [сноски]."""
+    s = re.sub(r"\s*\[[\d,\s]+\]\s*$", "", s).strip()
+    toks = s.split()
+    if len(toks) < 6 or not re.fullmatch(r"[0-4]", toks[-1]):
+        return None
+    lc = int(toks[-1]); toks = toks[:-1]
+    if not toks[-1].startswith("$"):
+        return None
+    cost = float(toks[-1][1:].replace(",", "")); toks = toks[:-1]
+    if not re.fullmatch(r"-\d+", toks[-1]):
+        return None
+    holdout = int(toks[-1]); toks = toks[:-1]
+    try:
+        wt = float(toks[-1])
+    except (ValueError, IndexError):
+        return None
+    toks = toks[:-1]
+    if not toks or not re.fullmatch(r"\d{1,2}", toks[0]):
+        return None
+    tl, rest = int(toks[0]), toks[1:]
+    di = next((k for k, x in enumerate(rest) if DMG_START_G.match(x)), None)
+    if not di:
+        return None
+    return {"tl": tl, "name": " ".join(rest[:di]).strip(),
+            "dmg_text": " ".join(rest[di:]).strip(), "wt": wt,
+            "holdout": holdout, "cost": cost, "lc": lc}
+
+
+def load_mines(books=BOOKS):
+    """Мины: наземные из High-Tech и липучка-раздатчик из Ultra-Tech."""
+    out = []
+    for book in books:
+        in_table = False
+        for line in _lines(book):
+            ln = norm(line).strip()
+            if MINE_HEAD.match(ln):
+                in_table = True
+                continue
+            m = LIMPET.match(ln)
+            if m:
+                g = m.groupdict()
+                out.append({"tl": int(g["tl"]), "name": g["name"].strip(),
+                            "dmg_text": "по боевой части 25 мм",
+                            "wt": float(g["wt"]), "holdout": None,
+                            "cost": float(g["cost"].replace(",", "")),
+                            "lc": None, "caliber": 25.0, "book": book})
+                continue
+            if not in_table:
+                continue
+            r = _mine_ht(ln)
+            if r:
+                r["caliber"] = None
+                r["book"] = book
+                out.append(r)
+            elif re.match(r"^(Notes|GURPS|[A-Z]{4,})", ln):
+                in_table = False
+    return out
+
+
 def load_grenades(books=BOOKS):
     """Готовые гранаты: High-Tech поимённо, Ultra-Tech корпусами.
 

@@ -36,7 +36,8 @@ import re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from book_guns import load_grenades, load_warheads
+from book_guns import (load_grenades, load_warheads, load_mines, load_ammo,
+                       load)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "данные" / "grenades.yaml"
@@ -121,6 +122,8 @@ def main():
 
     print(f"корпусов: {len(bodies)}, боевых частей: {len(W)}, "
           f"готовых изделий: {len(items)}")
+    print(f"гранатомётов: {len(load(sections=('GRENADE LAUNCHER',)))}, "
+          f"мин: {len(load_mines())}")
     print(f"сочетаний корпус x начинка: {len(bodies) * len(W)}\n")
 
     L = [
@@ -139,6 +142,8 @@ def main():
         f"  bodies: {len(bodies)}",
         f"  warheads: {len(W)}",
         f"  historical: {len(items)}",
+        f"  launchers: {len(load(sections=('GRENADE LAUNCHER',)))}",
+        f"  mines: {len(load_mines())}",
         "  source: \"Ultra-Tech Weapon Tables, High-Tech Weapon Tables, "
         "Ultra-Tech стр. 146-147 и 152-157\"",
         "  note: >",
@@ -189,6 +194,102 @@ def main():
             for cal in sorted(w["doses"]):
                 L.append(f"      {cal:g}: {w['doses'][cal]}")
         L.append("    source: \"Ultra-Tech стр. 152-157\"")
+
+    # --- ПУСКОВЫЕ. Разбираются обычным загрузчиком: у гранатомёта статблок
+    #     ствола, а не гранаты, и все тринадцать полей на месте.
+    launchers = load(sections=("GRENADE LAUNCHER",))
+    L += ["",
+          "# --- ГРАНАТОМЁТЫ. Подствольные считаются обвесом: книга и цену им",
+          "# пишет со знаком плюс, как надбавку к стволу-носителю.",
+          "launchers:"]
+    for g in sorted(launchers, key=lambda x: (x["tl"], x["wt"])):
+        key = re.sub(r"[^a-z0-9]+", "_",
+                     f"{g['name']} {g['cartridge']}".lower()).strip("_")
+        under = "underbarrel" in g["name"].lower()
+        L += [f"  {key}:",
+              f"    name: \"{g['name']}\"",
+              f"    tl: {g['tl']}",
+              f"    cartridge: \"{g['cartridge']}\"" if g["cartridge"]
+              else "    cartridge: null",
+              f"    underbarrel: {'true' if under else 'false'}",
+              f"    dmg: \"{g['dmg_text']}\"",
+              f"    acc: {g['acc']}",
+              f"    range: [{g['half']:g}, {g['max']:g}]" if g["half"]
+              else "    range: null",
+              f"    weight: {g['wt']:g}",
+              f"    rof: {g['rof']}",
+              f"    shots: {g['shots']:g}" if g["shots"] else "    shots: null",
+              f"    st: \"{g['st']}\"",
+              f"    rcl: {g['rcl']}" if g["rcl"] else "    rcl: null",
+              f"    cost: {g['cost']:g}",
+              f"    lc: {g['lc'] if g['lc'] is not None else 'null'}",
+              "    source: \"Ultra-Tech и High-Tech Weapon Tables, "
+              "таблицы гранатомётов\""]
+
+    # --- ВЫСТРЕЛЫ. Вес и цена — из книжной таблицы боеприпасов; цена
+    #     конкретного выстрела = базовая цена x множитель боевой части.
+    AMMO = load_ammo()
+    rounds = {}
+    for name, a in AMMO.items():
+        m = re.match(r"^([\d.]+)mm(PC|PLB|G)$", name)
+        if not m:
+            continue
+        # Выстрел опознаётся по суффиксу, а не по калибру. PC — payload
+        # carrier, PLB — пластиковый корпус под начинку, G — электромагнитный
+        # гранатный. Именно они несут боевую часть; всё остальное того же
+        # калибра (15mmCL, 25mmCL, 40mm гаусс) — обычные патроны, и по
+        # калибру от выстрелов не отличается ничем.
+        cal = float(m.group(1))
+        if not any(cal in w["damage"] for w in W.values()):
+            continue
+        # ТУ сверяется потому, что обозначения повторяются: у КБП ГП-25
+        # (ТУ7) патрон записан как «40mm», и без сверки он цеплялся
+        # к электромагнитному 40-мм снаряду ТУ10.
+        # ищем по всем стволам, а не только по разделу гранатомётов:
+        # 15-мм выстрел кидает Splat Gun из раздела пулемётов, а 64-мм —
+        # миномётный ящик из раздела пушек
+        used = sorted({g["name"] for g in load(sections=None)
+                       if (g["cartridge"] or "").lower() == name.lower()
+                       and abs(g["tl"] - a["tl"]) <= 1})
+        rounds[name] = {"caliber": cal, "tl": a["tl"], "wps": a["wps"],
+                        "cps": a["cps"], "lc": a["lc"], "launchers": used}
+    L += ["",
+          "# --- ВЫСТРЕЛЫ К ГРАНАТОМЁТАМ. Урон берётся из таблицы боевых",
+          "# частей по калибру; здесь вес и БАЗОВАЯ цена выстрела.",
+          "# Цена конкретного выстрела = cps x cost_multiplier боевой части:",
+          "# фугасный 40-мм стоит $10, кумулятивный вдвое, термобарический впятеро.",
+          "launcher_rounds:"]
+    for name, r in sorted(rounds.items(), key=lambda kv: kv[1]["caliber"]):
+        L += [f"  \"{name}\":",
+              f"    caliber_mm: {r['caliber']:g}",
+              f"    tl: {r['tl']}",
+              f"    wps: {r['wps']:g}",
+              f"    cps: {r['cps']:g}",
+              f"    lc: {r['lc']}",
+              "    launchers: [" + ", ".join(f"\"{x}\"" for x in r["launchers"])
+              + "]",
+              "    source: \"Ultra-Tech Weapon Tables, таблица боеприпасов\""]
+
+    # --- МИНЫ
+    mines = load_mines()
+    L += ["",
+          "# --- МИНЫ. У мины вместо запала и габарита стоит Holdout:",
+          "# насколько трудно заметить её установленной.",
+          "mines:"]
+    for m_ in sorted(mines, key=lambda x: (x["tl"], x["name"])):
+        key = re.sub(r"[^a-z0-9]+", "_", m_["name"].lower()).strip("_")
+        L += [f"  {key}:",
+              f"    name: \"{m_['name']}\"",
+              f"    tl: {m_['tl']}",
+              f"    dmg: \"{m_['dmg_text']}\"",
+              f"    weight: {m_['wt']:g}",
+              f"    holdout: {m_['holdout'] if m_['holdout'] is not None else 'null'}",
+              f"    cost: {m_['cost']:g}",
+              f"    lc: {m_['lc'] if m_['lc'] is not None else 'null'}"]
+        if m_.get("caliber"):
+            L.append(f"    caliber_mm: {m_['caliber']:g}")
+        L.append("    source: \"High-Tech стр. 189 (наземные), "
+                 "Ultra-Tech стр. 163 (липучка)\"")
 
     L += ["",
           "# --- ГОТОВЫЕ ИЗДЕЛИЯ (High-Tech, ТУ5-8). Урон вписан, не считается.",

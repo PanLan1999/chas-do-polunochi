@@ -4,11 +4,14 @@
 
     python скрипты/render_grenades.py
 
-Три таблицы, три маркера:
+Шесть таблиц, шесть маркеров:
 
-    <!-- GRENADES:bodies -->      корпуса
+    <!-- GRENADES:bodies -->      корпуса ручных гранат
     <!-- GRENADES:warheads -->    боевые части
     <!-- GRENADES:historical -->  готовые изделия ТУ5-8
+    <!-- GRENADES:launchers -->   гранатомёты, включая подствольные
+    <!-- GRENADES:rounds -->      выстрелы к ним
+    <!-- GRENADES:mines -->       мины
 
 Колонки боевых частей — 25, 40 и 64 мм: ровно те калибры, под которые
 есть корпуса. Остальные (10, 15, 18.5, 100) существуют для подствольников
@@ -110,8 +113,49 @@ def historical_table():
     return "\n".join(out)
 
 
+def launchers_table():
+    out = ["| ТУ | Гранатомёт | Выстрел | Урон | Acc | Дальность | Вес | "
+           "RoF | Выстр. | ST | Rcl | Цена | LC |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for g in sorted(DATA.get("launchers", {}).values(),
+                    key=lambda x: (x["tl"], x["weight"])):
+        rng = f"{g['range'][0]:g}/{g['range'][1]:g}" if g.get("range") else "—"
+        # подствольный ставится на ствол-носитель, и книга пишет ему цену
+        # надбавкой: «+$300», а не «$300»
+        cost = ("+" if g.get("underbarrel") else "") + money(g["cost"])
+        out.append(f"| {g['tl']} | {g['name']} | {g.get('cartridge') or '—'} | "
+                   f"{g['dmg']} | {g['acc']} | {rng} | {g['weight']:g} | "
+                   f"{g['rof']} | {g.get('shots') or '—'} | {g['st']} | "
+                   f"{g.get('rcl') or '—'} | {cost} | {g.get('lc') or '—'} |")
+    return "\n".join(out)
+
+
+def rounds_table():
+    out = ["| ТУ | Выстрел | Калибр | Вес | Базовая цена | LC | Чем стреляют |",
+           "|---|---|---|---|---|---|---|"]
+    for name, r in sorted(DATA.get("launcher_rounds", {}).items(),
+                          key=lambda kv: (kv[1]["caliber_mm"], kv[1]["tl"])):
+        used = ", ".join(r.get("launchers") or []) or "—"
+        out.append(f"| {r['tl']} | {name} | {r['caliber_mm']:g} мм | "
+                   f"{r['wps']:g} | {money(r['cps'])} | {r['lc']} | {used} |")
+    return "\n".join(out)
+
+
+def mines_table():
+    out = ["| ТУ | Мина | Урон | Вес | Holdout | Цена | LC |",
+           "|---|---|---|---|---|---|---|"]
+    for m in sorted(DATA.get("mines", {}).values(),
+                    key=lambda x: (x["tl"], x["name"])):
+        ho = m.get("holdout")
+        out.append(f"| {m['tl']} | {m['name']} | {ru(m['dmg'])} | "
+                   f"{m['weight']:g} | {ho if ho is not None else '—'} | "
+                   f"{money(m['cost'])} | {m.get('lc') or '—'} |")
+    return "\n".join(out)
+
+
 TABLES = {"bodies": bodies_table, "warheads": warheads_table,
-          "historical": historical_table}
+          "historical": historical_table, "launchers": launchers_table,
+          "rounds": rounds_table, "mines": mines_table}
 
 txt = TARGET.read_text(encoding="utf-8")
 BLOCK = re.compile(r"<!-- GRENADES:([a-z_]+) -->.*?<!-- GRENADES:END -->", re.S)
@@ -135,6 +179,9 @@ if not found:
     sys.exit(1)
 TARGET.write_text(new, encoding="utf-8")
 print(f"обновлено таблиц: {len(found)} в {TARGET.name}")
+# ключ маркера и ключ данных совпадают не везде: выстрелы лежат
+# в launcher_rounds, а маркер называется коротко
+DATA_KEY = {"rounds": "launcher_rounds"}
 for k in sorted(found):
-    n = len(DATA.get(k, {}))
+    n = len(DATA.get(DATA_KEY.get(k, k), {}))
     print(f"   {k:12} {n} записей")

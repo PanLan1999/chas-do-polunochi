@@ -13,6 +13,8 @@ meta:
   bodies: 4
   warheads: 22
   historical: 16
+  launchers: 13
+  mines: 5
   source: "Ultra-Tech Weapon Tables, High-Tech Weapon Tables, Ultra-Tech стр. 146-147 и 152-157"
   note: >
     Дальность броска ручной гранаты считается по силе броска
@@ -404,6 +406,330 @@ warheads:
       64: "spec. (3-yard radius)"
       100: "spec. (5-yard radius)"
     source: "Ultra-Tech стр. 152-157"
+
+# --- ГРАНАТОМЁТЫ. Подствольные считаются обвесом: книга и цену им
+# пишет со знаком плюс, как надбавку к стволу-носителю.
+launchers:
+  buck_hafla_35mm:
+    name: "Buck HAFLA"
+    tl: 7
+    cartridge: "35mm"
+    underbarrel: false
+    dmg: "1d-2 [1d(0.2)] burn ex"
+    acc: 0
+    range: [10, 90]
+    weight: 1.4
+    rof: 1
+    shots: 1
+    st: "5"
+    rcl: 2
+    cost: 100
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  kbp_gp_25_40mm:
+    name: "KBP GP-25"
+    tl: 7
+    cartridge: "40mm"
+    underbarrel: false
+    dmg: "4d+2 [2d] cr ex"
+    acc: 1
+    range: [25, 440]
+    weight: 3.9
+    rof: 1
+    shots: 1
+    st: "9"
+    rcl: 2
+    cost: 500
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  colt_m203_40x46mmsr:
+    name: "Colt M203, 40x46mmSR"
+    tl: 7
+    cartridge: null
+    underbarrel: false
+    dmg: "4d-1 [2d] cr ex"
+    acc: 1
+    range: [30, 440]
+    weight: 4.1
+    rof: 1
+    shots: 1
+    st: "9"
+    rcl: 2
+    cost: 1250
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  h_k_hk69a1_40x46mmsr:
+    name: "H&K HK69A1, 40x46mmSR"
+    tl: 7
+    cartridge: null
+    underbarrel: false
+    dmg: "4d-1 [2d] cr ex"
+    acc: 1
+    range: [30, 440]
+    weight: 6.3
+    rof: 1
+    shots: 1
+    st: "8"
+    rcl: 2
+    cost: 1550
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  colt_m79_40x46mmsr:
+    name: "Colt M79, 40x46mmSR"
+    tl: 7
+    cartridge: null
+    underbarrel: false
+    dmg: "4d-1 [2d] cr ex"
+    acc: 1
+    range: [30, 440]
+    weight: 6.5
+    rof: 1
+    shots: 1
+    st: "8"
+    rcl: 2
+    cost: 500
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  h_k_ag36_40x46mmsr:
+    name: "H&K AG36, 40x46mmSR"
+    tl: 8
+    cartridge: null
+    underbarrel: false
+    dmg: "4d-1 [2d] cr ex"
+    acc: 1
+    range: [30, 440]
+    weight: 3.8
+    rof: 1
+    shots: 1
+    st: "9"
+    rcl: 2
+    cost: 1550
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  atk_h_k_m29_20x28mm:
+    name: "ATK-H&K M29"
+    tl: 8
+    cartridge: "20x28mm"
+    underbarrel: false
+    dmg: "1d+1 [1d] cr ex"
+    acc: 3
+    range: [30, 2200]
+    weight: 15
+    rof: 2
+    shots: 6
+    st: "11"
+    rcl: 3
+    cost: 12000
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  milkor_mgl_40x46mmsr:
+    name: "Milkor MGL, 40x46mmSR"
+    tl: 8
+    cartridge: null
+    underbarrel: false
+    dmg: "4d-1 [2d] cr ex"
+    acc: 1
+    range: [30, 440]
+    weight: 15.3
+    rof: 3
+    shots: 6
+    st: "10"
+    rcl: 2
+    cost: 1500
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  hawk_mm1_40x46mmsr:
+    name: "Hawk MM1, 40x46mmSR"
+    tl: 8
+    cartridge: null
+    underbarrel: false
+    dmg: "4d-1 [2d] cr ex"
+    acc: 1
+    range: [30, 440]
+    weight: 18.5
+    rof: 3
+    shots: 12
+    st: "10"
+    rcl: 2
+    cost: 2000
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  underbarrel_grenade_launcher_25mmpc:
+    name: "Underbarrel Grenade Launcher"
+    tl: 9
+    cartridge: "25mmPC"
+    underbarrel: true
+    dmg: "4d pi++"
+    acc: 4
+    range: [360, 2200]
+    weight: 1.5
+    rof: 1
+    shots: 3
+    st: "10"
+    rcl: 3
+    cost: 300
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  underbarrel_grenade_launcher_40mmplb:
+    name: "Underbarrel Grenade Launcher"
+    tl: 9
+    cartridge: "40mmPLB"
+    underbarrel: true
+    dmg: "1d pi++"
+    acc: 2
+    range: [75, 450]
+    weight: 3
+    rof: 3
+    shots: 5
+    st: "10"
+    rcl: 1
+    cost: 200
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  underbarrel_emgl_25mmg:
+    name: "Underbarrel EMGL"
+    tl: 10
+    cartridge: "25mmG"
+    underbarrel: true
+    dmg: "4d pi++"
+    acc: 4
+    range: [360, 2200]
+    weight: 2
+    rof: 1
+    shots: 3
+    st: "10"
+    rcl: 2
+    cost: 1000
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+  emgl_40mmg:
+    name: "EMGL"
+    tl: 10
+    cartridge: "40mmG"
+    underbarrel: false
+    dmg: "4d pi++"
+    acc: 3
+    range: [150, 1000]
+    weight: 10
+    rof: 1
+    shots: 3
+    st: "8"
+    rcl: 2
+    cost: 7000
+    lc: 1
+    source: "Ultra-Tech и High-Tech Weapon Tables, таблицы гранатомётов"
+
+# --- ВЫСТРЕЛЫ К ГРАНАТОМЁТАМ. Урон берётся из таблицы боевых
+# частей по калибру; здесь вес и БАЗОВАЯ цена выстрела.
+# Цена конкретного выстрела = cps x cost_multiplier боевой части:
+# фугасный 40-мм стоит $10, кумулятивный вдвое, термобарический впятеро.
+launcher_rounds:
+  "15mmPLB":
+    caliber_mm: 15
+    tl: 9
+    wps: 0.27
+    cps: 7
+    lc: 2
+    launchers: ["Splat Gun"]
+    source: "Ultra-Tech Weapon Tables, таблица боеприпасов"
+  "18.5mmPC":
+    caliber_mm: 18.5
+    tl: 9
+    wps: 0.092
+    cps: 1.8
+    lc: 3
+    launchers: ["Civilian Shotgun", "Close Assault Weapon", "Shotgun Pistol", "Underbarrel Shotgun"]
+    source: "Ultra-Tech Weapon Tables, таблица боеприпасов"
+  "25mmPC":
+    caliber_mm: 25
+    tl: 9
+    wps: 0.22
+    cps: 4.4
+    lc: 3
+    launchers: ["Underbarrel Grenade Launcher"]
+    source: "Ultra-Tech Weapon Tables, таблица боеприпасов"
+  "25mmG":
+    caliber_mm: 25
+    tl: 10
+    wps: 0.09
+    cps: 0.9
+    lc: 3
+    launchers: ["Underbarrel EMGL"]
+    source: "Ultra-Tech Weapon Tables, таблица боеприпасов"
+  "40mmPLB":
+    caliber_mm: 40
+    tl: 9
+    wps: 0.4
+    cps: 10
+    lc: 3
+    launchers: ["Mortar Box", "Underbarrel Grenade Launcher"]
+    source: "Ultra-Tech Weapon Tables, таблица боеприпасов"
+  "40mmG":
+    caliber_mm: 40
+    tl: 10
+    wps: 0.33
+    cps: 5
+    lc: 3
+    launchers: ["Auto EMGL", "EMGL"]
+    source: "Ultra-Tech Weapon Tables, таблица боеприпасов"
+  "64mmPLB":
+    caliber_mm: 64
+    tl: 9
+    wps: 2
+    cps: 40
+    lc: 2
+    launchers: ["Mortar Box"]
+    source: "Ultra-Tech Weapon Tables, таблица боеприпасов"
+
+# --- МИНЫ. У мины вместо запала и габарита стоит Holdout:
+# насколько трудно заметить её установленной.
+mines:
+  tmi35:
+    name: "TMi35"
+    tl: 6
+    dmg: "5dx8 cr ex"
+    weight: 19
+    holdout: -4
+    cost: 130
+    lc: 1
+    source: "High-Tech стр. 189 (наземные), Ultra-Tech стр. 163 (липучка)"
+  m18a1_claymore:
+    name: "M18A1 Claymore"
+    tl: 7
+    dmg: "6dx3 cr ex"
+    weight: 3.5
+    holdout: -3
+    cost: 50
+    lc: 1
+    source: "High-Tech стр. 189 (наземные), Ultra-Tech стр. 163 (липучка)"
+  ozm_3:
+    name: "OZM-3"
+    tl: 7
+    dmg: "5d [4d] cr ex"
+    weight: 7
+    holdout: -3
+    cost: 60
+    lc: 1
+    source: "High-Tech стр. 189 (наземные), Ultra-Tech стр. 163 (липучка)"
+  m86_pdm:
+    name: "M86 PDM"
+    tl: 8
+    dmg: "8d [2d] cr ex"
+    weight: 1.2
+    holdout: -2
+    cost: 45
+    lc: 1
+    source: "High-Tech стр. 189 (наземные), Ultra-Tech стр. 163 (липучка)"
+  limpet_mine_dispenser:
+    name: "Limpet Mine Dispenser"
+    tl: 9
+    dmg: "по боевой части 25 мм"
+    weight: 2
+    holdout: null
+    cost: 200
+    lc: null
+    caliber_mm: 25
+    source: "High-Tech стр. 189 (наземные), Ultra-Tech стр. 163 (липучка)"
 
 # --- ГОТОВЫЕ ИЗДЕЛИЯ (High-Tech, ТУ5-8). Урон вписан, не считается.
 historical:

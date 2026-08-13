@@ -82,6 +82,49 @@ for bkey, b in BODIES.items():
         bad("S2", bkey, f"под калибр {cal:g} мм всего {len(have)} боевых частей "
                         f"— похоже, разбор потерял таблицы")
 
+LAUNCHERS = DATA.get("launchers", {})
+ROUNDS = DATA.get("launcher_rounds", {})
+MINES = DATA.get("mines", {})
+
+for key, g in LAUNCHERS.items():
+    for f in ("name", "tl", "dmg", "weight", "cost"):
+        if g.get(f) in (None, ""):
+            bad("S1", key, f"нет поля {f}")
+    if g.get("lc") is not None and not 0 <= g["lc"] <= 4:
+        bad("S1", key, f"LC={g['lc']} вне диапазона 0-4")
+    r = g.get("range")
+    if isinstance(r, list) and len(r) == 2 and r[0] >= r[1]:
+        bad("S1", key, f"1/2D {r[0]:g} не меньше Max {r[1]:g}")
+
+for name, r in ROUNDS.items():
+    for f in ("caliber_mm", "wps", "cps", "tl"):
+        if r.get(f) in (None, ""):
+            bad("S1", name, f"нет поля {f}")
+    if (r.get("wps") or 0) <= 0 or (r.get("cps") or 0) <= 0:
+        bad("S1", name, "вес или цена выстрела не положительны")
+    # связность в другую сторону: выстрел без боевой части своего калибра
+    # бесполезен — стрелять есть чем, а попадать нечем
+    cal = r.get("caliber_mm")
+    if cal is not None and not any(
+            cal in w.get("damage", {}) or float(cal) in w.get("damage", {})
+            for w in WARHEADS.values()):
+        bad("S0", name, f"под калибр {cal:g} мм нет ни одной боевой части — "
+                        f"выстрел без урона")
+
+for key, m in MINES.items():
+    for f in ("name", "tl", "dmg", "weight", "cost"):
+        if m.get(f) in (None, ""):
+            bad("S1", key, f"нет поля {f}")
+    d = str(m.get("dmg", ""))
+    # у липучки урона своего нет: он приходит от 25-мм боевой части
+    if d and not DMG_OK.search(d) and not m.get("caliber_mm"):
+        bad("S1", key, f"урон '{d}' не разбирается и калибр не указан")
+    if m.get("caliber_mm") and not any(
+            m["caliber_mm"] in w.get("damage", {})
+            for w in WARHEADS.values()):
+        bad("S1", key, f"мина ссылается на калибр {m['caliber_mm']:g} мм, "
+                       f"которого нет ни в одной боевой части")
+
 for key, g in HIST.items():
     for f in ("name", "tl", "dmg", "weight", "cost", "lc"):
         if g.get(f) in (None, ""):
@@ -97,6 +140,8 @@ for sev, key, msg in problems:
 at_tl = sum(1 for w in WARHEADS.values() if (w.get("tl") or 99) <= TL)
 print(f"\nпроверено: корпусов {len(BODIES)}, боевых частей {len(WARHEADS)} "
       f"(доступно на ТУ{TL}: {at_tl}), готовых изделий {len(HIST)}")
+print(f"           гранатомётов {len(LAUNCHERS)}, выстрелов {len(ROUNDS)}, "
+      f"мин {len(MINES)}")
 print(f"сочетаний корпус x начинка: {len(BODIES) * at_tl} на ТУ{TL}")
 print(f"замечаний: {len(problems)}  "
       f"(S0: {sum(1 for p in problems if p[0]=='S0')}, "
