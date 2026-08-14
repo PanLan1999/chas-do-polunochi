@@ -43,6 +43,22 @@ meta:
     appearance: "Внешность"
     brain: "Мозг"
 
+  # ------------------------------------------------------- категория хрома
+  # Решение 0033. Часть тела говорит, КУДА поставлено железо; категория —
+  # ЧТО оно с тобой делает. По категории с наибольшей Нагрузкой Хром 2.0
+  # определяет доминанту и, значит, дугу распада (§2 правила/03-kiberpsihoz.md).
+  # Без этого поля §2 не запускается вообще.
+  #
+  # Категория НЕ выводится из части тела механически: боевой ускоритель
+  # лежит в cns, кожа-маска — в skin, сенсорные подушечки — в arms.
+  # Спорные случаи разобраны в решении 0033.
+  categories:
+    боевой:     "Встроенное оружие, прицельные системы, боевые ускорители, рефлекс-бустеры"
+    телесный:   "Скелет, синтмышцы, конечности, броня, органы, усиленное движение"
+    сенсорный:  "Кибер-глаза, уши, обоняние, сенсоры, сканеры, вибрчувство"
+    нейро:      "Нейроинтерфейсы, кибермозг, компьютер-импланты, чип-слоты, сетевой хром"
+    социальный: "Внешность, голос, феромоны, персона-чипы, биоскульпт, сэнси"
+
   # ------------------------------------------------------- рукопашный хром
   # Решение 0030. Имплант ближнего боя не имеет своих кубиков: он усиливает
   # удар владельца. Урон считается от СИЛЫ бойца, попадание — БОЕВЫМ навыком,
@@ -208,6 +224,7 @@ implants:
   - id: bio-sculpting
     name: "Bio-Sculpting"
     part: appearance
+    category: социальный
     tl: 9
     points: -16
     cost: 1000
@@ -220,6 +237,7 @@ implants:
   - id: bioplast-module-mr-studd-ms-studd
     name: "Bioplast module “MR STUDD” & “MS STUDD”"
     part: appearance
+    category: социальный
     tl: 10
     points: 11
     brackets: [8, 3]
@@ -233,6 +251,7 @@ implants:
   - id: fully-art-designed-body
     name: "Fully art-designed body"
     part: appearance
+    category: социальный
     tl: 10
     points: 20
     cost: 1000
@@ -245,6 +264,7 @@ implants:
   - id: pheromone-sprayer
     name: "Pheromone sprayer"
     part: appearance
+    category: социальный
     tl: 10
     points: 2
     cost: 10000
@@ -257,6 +277,7 @@ implants:
   - id: reproduction-cycle-controller
     name: "Reproduction cycle controller"
     part: appearance
+    category: социальный
     tl: 10
     cost: 600
     lc: 4
@@ -269,6 +290,7 @@ implants:
   - id: sexmorph
     name: "Sexmorph"
     part: appearance
+    category: социальный
     tl: 10
     source: {book: ultra-tech, page: 214}   # книжный статблок Sexmorph
     points: 5
@@ -283,6 +305,7 @@ implants:
   - id: bionic-arm-or-hand
     name: "Bionic Arm or Hand"
     part: arms
+    category: телесный
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -292,6 +315,7 @@ implants:
     name: Bionic Hand
     name_ru: Бионическая кисть
     part: arms
+    category: телесный
     tl: 9
     source:
       book: ultra-tech
@@ -325,6 +349,7 @@ implants:
     name: Heavy Weapon Arm
     name_ru: Рука под тяжёлое оружие
     part: arms
+    category: телесный
     tl: 9
     source:
       book: ultra-tech
@@ -351,6 +376,7 @@ implants:
   - id: one-bionic-arm
     name: "One Bionic Arm"
     part: arms
+    category: телесный
     tl: 9
     source: {book: ultra-tech, page: 209}   # книжный статблок One Bionic Arm
     points: 5
@@ -367,6 +393,7 @@ implants:
     name: Two Bionic Arms
     name_ru: Две бионические руки
     part: arms
+    category: телесный
     tl: 9
     source:
       book: ultra-tech
@@ -404,6 +431,7 @@ implants:
     name: Hypersense Hands / Finger Pads
     name_ru: Гиперсенсорные ладони
     part: arms
+    category: сенсорный
     tl: 10
     homebrew: true
     traits:
@@ -428,6 +456,7 @@ implants:
     name: Monkey Hands
     name_ru: Обезьяньи кисти
     part: arms
+    category: телесный
     tl: 10
     homebrew: true
     traits:
@@ -467,6 +496,7 @@ implants:
     name: Multimicromotoric Hands
     name_ru: Мультимикромоторные кисти
     part: arms
+    category: телесный
     tl: 10
     homebrew: true
     per_level: true
@@ -500,6 +530,7 @@ implants:
     name: Tsonda IKA Arms
     name_ru: Руки Tsonda IKA
     part: arms
+    category: телесный
     tl: 10
     homebrew: true
     traits:
@@ -546,6 +577,7 @@ implants:
   - id: servo-sbruya
     name: "СЕРВО-СБРУЯ"
     part: arms
+    category: телесный
     tl: 10
     cost: 6000
     lc: 4
@@ -558,6 +590,7 @@ implants:
   - id: braintap
     name: "Braintap"
     part: brain
+    category: нейро
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -565,6 +598,7 @@ implants:
   - id: braintap-jack
     name: "Braintap Jack"
     part: brain
+    category: нейро
     tl: 9
     source: {book: ultra-tech, page: 215}   # книжный статблок Braintap Jack
     brackets: [7]
@@ -580,6 +614,7 @@ implants:
   - id: wireless-braintap
     name: "Wireless Braintap"
     part: brain
+    category: нейро
     tl: 9
     source: {book: ultra-tech, page: 215}   # книжный статблок Wireless Braintap
     brackets: [12]
@@ -595,6 +630,7 @@ implants:
   - id: besprovodnoy-neyrodzhek
     name: "Беспроводной Нейроджек"
     part: brain
+    category: нейро
     tl: 9
     points: 17
     brackets: [17]
@@ -607,6 +643,7 @@ implants:
   - id: besprovodnoy-sensi-dzhek
     name: "Беспроводной Сэнси-Джек"
     part: brain
+    category: нейро
     tl: 9
     brackets: [9]
     cost: 4500
@@ -618,6 +655,7 @@ implants:
   - id: kompyuternyy-implantat
     name: "Компьютерный имплантат"
     part: brain
+    category: нейро
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -625,6 +663,7 @@ implants:
   - id: kompyuternyy-implantat-2
     name: "Компьютерный имплантат"
     part: brain
+    category: нейро
     tl: 9
     points: 7
     brackets: [1, 6]
@@ -638,6 +677,7 @@ implants:
   - id: neyrodzhek
     name: "Нейроджек"
     part: brain
+    category: нейро
     tl: 9
     points: 9
     brackets: [9]
@@ -650,6 +690,7 @@ implants:
   - id: neyrointerfeysnyy-implantat
     name: "Нейроинтерфейсный имплантат"
     part: brain
+    category: нейро
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -657,6 +698,7 @@ implants:
   - id: neyroterapevticheskiy-implantat
     name: "Нейротерапевтический имплантат"
     part: brain
+    category: нейро
     tl: 9
     points: -1
     cost: 500
@@ -668,6 +710,7 @@ implants:
   - id: psiho-implant
     name: "Психо-Имплант"
     part: brain
+    category: нейро
     tl: 9
     points: -1
     cost: 1000
@@ -679,6 +722,7 @@ implants:
   - id: skip-slot
     name: "СКИП-СЛОТ"
     part: brain
+    category: нейро
     tl: 9
     brackets: [14]
     cost: 17000
@@ -690,6 +734,7 @@ implants:
   - id: sensi-dzhek
     name: "Сэнси-Джек"
     part: brain
+    category: нейро
     tl: 9
     brackets: [5]
     cost: 2500
@@ -701,6 +746,7 @@ implants:
   - id: chip-slot
     name: "Чип-Слот"
     part: brain
+    category: нейро
     tl: 9
     cost: 5000
     lc: 3
@@ -711,6 +757,7 @@ implants:
   - id: biological-operating-system-bos-implant
     name: "Biological Operating System (BOS) Implant"
     part: brain
+    category: нейро
     tl: 10
     source: {book: ultra-tech, page: 217}   # книжный статблок Biological Operating System (BOS) Implant
     points: 8
@@ -724,6 +771,7 @@ implants:
   - id: si-universal-translator
     name: "SI Universal Translator"
     part: brain
+    category: нейро
     tl: 10
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -731,6 +779,7 @@ implants:
   - id: kognitivnoe-uluchshenie
     name: "Когнитивное улучшение"
     part: brain
+    category: нейро
     tl: 10
     brackets: [10, 5, 45, 15, 10, 15, 5, 10]
     cost: 5000
@@ -742,6 +791,7 @@ implants:
   - id: sensi-transiver
     name: "Сэнси Трансивер"
     part: brain
+    category: нейро
     tl: 10
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -749,6 +799,7 @@ implants:
   - id: combine-battlefield-controller
     name: "Combine Battlefield Controller"
     part: cns
+    category: боевой
     tl: 9
     points: 34
     brackets: [34]
@@ -762,6 +813,7 @@ implants:
   - id: gyrobalance
     name: "Gyrobalance"
     part: cns
+    category: телесный
     tl: 9
     source: {book: ultra-tech, page: 211}   # книжный статблок Gyrobalance
     points: 10
@@ -776,6 +828,7 @@ implants:
   - id: painwall
     name: "Painwall"
     part: cns
+    category: телесный
     tl: 9
     points: 8
     brackets: [8]
@@ -788,6 +841,7 @@ implants:
   - id: accelerated-reflexes
     name: "Accelerated Reflexes"
     part: cns
+    category: боевой
     tl: 10
     source: {book: ultra-tech, page: 212}   # книжный статблок Accelerated Reflexes
     points: 20
@@ -802,6 +856,7 @@ implants:
   - id: arm-controller
     name: "Arm Controller"
     part: cns
+    category: телесный
     tl: 10
     points: 4
     brackets: [4]
@@ -814,6 +869,7 @@ implants:
   - id: sandy
     name: "Sandy"
     part: cns
+    category: боевой
     tl: 10
     points: 16
     brackets: [21, -5]
@@ -827,6 +883,7 @@ implants:
   - id: implant-radio
     name: "Implant Radio"
     part: comms
+    category: нейро
     tl: 9
     source: {book: ultra-tech, page: 211}   # книжный статблок Implant Radio
     points: 7
@@ -841,6 +898,7 @@ implants:
   - id: implant-video-comm
     name: "Implant Video Comm"
     part: comms
+    category: нейро
     tl: 9
     source: {book: ultra-tech, page: 211}   # книжный статблок Implant Video Comm
     points: 9
@@ -855,6 +913,7 @@ implants:
   - id: memory-flesh
     name: "Memory Flesh"
     part: comms
+    category: социальный
     tl: 9
     source: {book: ultra-tech, page: 211}   # книжный статблок Memory Flesh
     points: 5
@@ -869,6 +928,7 @@ implants:
   - id: tactical-network-controller
     name: "Tactical Network Controller"
     part: comms
+    category: нейро
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -876,6 +936,7 @@ implants:
   - id: boosted-reflexes
     name: "Boosted Reflexes"
     part: endocrine
+    category: боевой
     tl: 9
     source: {book: ultra-tech, page: 210}   # книжный статблок Boosted Reflexes
     points: 18
@@ -890,6 +951,7 @@ implants:
   - id: radiation-absorber
     name: "Radiation absorber"
     part: endocrine
+    category: телесный
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -897,6 +959,7 @@ implants:
   - id: melatonin-controller-system
     name: "Melatonin controller system"
     part: endocrine
+    category: телесный
     tl: 10
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -904,6 +967,7 @@ implants:
   - id: cyberhair
     name: "Cyberhair"
     part: hair
+    category: социальный
     tl: 10
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -911,6 +975,7 @@ implants:
   - id: gorgona-crown
     name: "Gorgona Crown"
     part: hair
+    category: социальный
     tl: 10
     points: 15
     brackets: [15]
@@ -924,6 +989,7 @@ implants:
   - id: knee-length-cyberhair
     name: "Knee-Length Cyberhair"
     part: hair
+    category: социальный
     tl: 10
     source: {book: ultra-tech, page: 213}   # книжный статблок Knee-Length Cyberhair
     points: 20
@@ -938,6 +1004,7 @@ implants:
   - id: shoulder-length-cyberhair
     name: "Shoulder-Length Cyberhair"
     part: hair
+    category: социальный
     tl: 10
     source: {book: ultra-tech, page: 212}   # книжный статблок Shoulder-Length Cyberhair
     points: 3
@@ -952,6 +1019,7 @@ implants:
   - id: waist-length-cyberhair
     name: "Waist-Length Cyberhair"
     part: hair
+    category: социальный
     tl: 10
     source: {book: ultra-tech, page: 213}   # книжный статблок Waist-Length Cyberhair
     points: 8
@@ -966,6 +1034,7 @@ implants:
   - id: vysokopodvizhnye-sustavy-i-svyazki-iz-nanovolokna-ne
     name: "Высокоподвижные суставы и связки из нановолокна + Нейропроцессоры"
     part: joints
+    category: телесный
     tl: 10
     points: 16
     cost: 20000
@@ -978,6 +1047,7 @@ implants:
   - id: bionic-leg
     name: "Bionic Leg"
     part: legs
+    category: телесный
     tl: 9
     source: {book: ultra-tech, page: 210}   # книжный статблок Bionic Leg
     points: 3
@@ -991,6 +1061,7 @@ implants:
   - id: nogi-dlya-podvodnyh-rabot
     name: "Ноги для подводных работ"
     part: legs
+    category: телесный
     tl: 9
     cost: 25000
     lc: 3
@@ -1000,6 +1071,7 @@ implants:
   - id: rollery
     name: "Роллеры"
     part: legs
+    category: телесный
     tl: 9
     points: 6
     brackets: [3, 4, 8, -9]
@@ -1012,6 +1084,7 @@ implants:
   - id: tsonda-ika-legs
     name: "Tsonda IKA Legs"
     part: legs
+    category: телесный
     tl: 10
     points: 33
     brackets: [19, 7, 8, 8, -9]
@@ -1025,6 +1098,7 @@ implants:
   - id: begovye-pruzhiny
     name: "Беговые Пружины"
     part: legs
+    category: телесный
     tl: 10
     points: 56
     brackets: [4, 30, 8, 15, 8, -9]
@@ -1038,6 +1112,7 @@ implants:
   - id: koshachi-lapki
     name: "Кошачьи Лапки"
     part: legs
+    category: телесный
     tl: 10
     cost: 18000
     lc: 4
@@ -1051,6 +1126,7 @@ implants:
   - id: nogi-kuznechika
     name: "Ноги Кузнечика"
     part: legs
+    category: телесный
     tl: 10
     homebrew: true
     traits:
@@ -1108,6 +1184,7 @@ implants:
   - id: nogi-obezyany
     name: "Ноги обезьяны"
     part: legs
+    category: телесный
     tl: 10
     points: 22
     brackets: [9, 4, 8, 2, 8, -9]
@@ -1121,6 +1198,7 @@ implants:
   - id: bionic-voicebox
     name: "Bionic Voicebox"
     part: mouth
+    category: социальный
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1128,6 +1206,7 @@ implants:
   - id: cybervoder
     name: "Cybervoder"
     part: mouth
+    category: социальный
     tl: 9
     source: {book: ultra-tech, page: 210}   # книжный статблок Cybervoder
     points: -3
@@ -1142,6 +1221,7 @@ implants:
   - id: scramble
     name: "Scramble"
     part: mouth
+    category: социальный
     tl: 9
     points: 14
     brackets: [8, 8, 1, -3]
@@ -1155,6 +1235,7 @@ implants:
   - id: advanced-scramble
     name: "Advanced Scramble"
     part: mouth
+    category: социальный
     tl: 10
     points: 30
     brackets: [8, 8, 8, 8, 1, -3]
@@ -1168,6 +1249,7 @@ implants:
   - id: silvertongue-implant
     name: "Silvertongue Implant"
     part: mouth
+    category: социальный
     tl: 10
     source: {book: ultra-tech, page: 210}   # книжный статблок Silvertongue Implant
     points: 5
@@ -1182,6 +1264,7 @@ implants:
   - id: tsonda-vocaloid
     name: "TSONDA VOCALOID"
     part: mouth
+    category: социальный
     tl: 10
     cost: 16000
     lc: 3
@@ -1194,6 +1277,7 @@ implants:
   - id: taste-boost
     name: "Taste Boost"
     part: mouth
+    category: сенсорный
     tl: 10
     points: 8
     brackets: [8]
@@ -1206,6 +1290,7 @@ implants:
   - id: sintmyshcy
     name: "Синтмышцы"
     part: muscles
+    category: телесный
     tl: 10
     points: 8
     cost: 15000
@@ -1217,6 +1302,7 @@ implants:
   - id: filter-implant
     name: "Filter Implant"
     part: organs
+    category: телесный
     tl: 9
     source: {book: ultra-tech, page: 211}   # книжный статблок Filter Implant
     brackets: [5]
@@ -1232,6 +1318,7 @@ implants:
   - id: kidney-blood-cleaner
     name: "Kidney Blood Cleaner"
     part: organs
+    category: телесный
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1239,6 +1326,7 @@ implants:
   - id: boosted-heart
     name: "Boosted Heart"
     part: organs
+    category: телесный
     tl: 10
     source: {book: ultra-tech, page: 210}   # книжный статблок Boosted Heart
     points: 19
@@ -1253,6 +1341,7 @@ implants:
   - id: decentralized-heart
     name: "Decentralized heart"
     part: organs
+    category: телесный
     tl: 10
     points: 11
     brackets: [3, 4, 4]
@@ -1266,6 +1355,7 @@ implants:
   - id: endure-lungs
     name: "Endure lungs"
     part: organs
+    category: телесный
     tl: 10
     points: 12
     brackets: [8, 4]
@@ -1279,6 +1369,7 @@ implants:
   - id: gastrointestinal-isolation-package
     name: "Gastrointestinal Isolation Package"
     part: organs
+    category: телесный
     tl: 10
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1286,6 +1377,7 @@ implants:
   - id: gill-implant
     name: "Gill Implant"
     part: organs
+    category: телесный
     tl: 10
     source: {book: ultra-tech, page: 213}   # книжный статблок Gill Implant
     points: 4
@@ -1300,6 +1392,7 @@ implants:
   - id: intestinal-recycler
     name: "Intestinal Recycler"
     part: organs
+    category: телесный
     tl: 10
     source: {book: ultra-tech, page: 213}   # книжный статблок Intestinal Recycler
     points: 4
@@ -1314,6 +1407,7 @@ implants:
   - id: liver-toxin-controller
     name: "Liver toxin controller"
     part: organs
+    category: телесный
     tl: 10
     points: 7
     brackets: [5, 1, 1]
@@ -1326,6 +1420,7 @@ implants:
   - id: oxygen-recycler
     name: "Oxygen Recycler"
     part: organs
+    category: телесный
     tl: 10
     points: 12
     cost: 10000
@@ -1337,6 +1432,7 @@ implants:
   - id: stomach-digestive-convector
     name: "Stomach digestive convector"
     part: organs
+    category: телесный
     tl: 10
     needs_review: true
     review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1345,6 +1441,7 @@ implants:
   - id: tetravalle-oxys
     name: "Tetravalle Oxys"
     part: organs
+    category: телесный
     tl: 10
     points: 25
     brackets: [15, 5, 5]
@@ -1357,6 +1454,7 @@ implants:
   - id: turbo-lungs
     name: "Turbo lungs"
     part: organs
+    category: телесный
     tl: 10
     points: 16
     brackets: [4, 12]
@@ -1370,6 +1468,7 @@ implants:
   - id: s-ur-du-marathonien
     name: "Сœur du marathonien"
     part: organs
+    category: телесный
     tl: 10
     points: 16
     brackets: [12, 4]
@@ -1383,6 +1482,7 @@ implants:
   - id: einziger-doppelherz
     name: "EINZIGER Doppelherz"
     part: organs
+    category: телесный
     tl: 11
     points: 14
     brackets: [10, 4]
@@ -1396,6 +1496,7 @@ implants:
   - id: advanced-bionic-ears
     name: "Advanced Bionic Ears"
     part: senses
+    category: сенсорный
     tl: 9
     source: {book: ultra-tech, page: 209}   # книжный статблок Advanced Bionic Ears
     points: 11
@@ -1410,6 +1511,7 @@ implants:
   - id: bionic-ear
     name: "Bionic Ear"
     part: senses
+    category: сенсорный
     tl: 9
     source: {book: ultra-tech, page: 209}   # книжный статблок Bionic Ear
     points: -3
@@ -1424,6 +1526,7 @@ implants:
   - id: bionic-ears
     name: "Bionic Ears"
     part: senses
+    category: сенсорный
     tl: 9
     source: {book: ultra-tech, page: 209}   # книжный статблок Bionic Ears
     points: -1
@@ -1438,6 +1541,7 @@ implants:
   - id: bionic-eyes
     name: "Bionic Eyes"
     part: senses
+    category: сенсорный
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1445,6 +1549,7 @@ implants:
   - id: ears
     name: "Ears"
     part: senses
+    category: сенсорный
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1452,6 +1557,7 @@ implants:
   - id: lars
     name: "LARS"
     part: senses
+    category: сенсорный
     tl: 9
     cost: 4000
     lc: 3
@@ -1464,6 +1570,7 @@ implants:
   - id: one-bionic-eye
     name: "One Bionic Eye"
     part: senses
+    category: сенсорный
     tl: 9
     source: {book: ultra-tech, page: 209}   # книжный статблок One Bionic Eye
     points: 4
@@ -1477,6 +1584,7 @@ implants:
   - id: sound-controller
     name: "Sound Controller"
     part: senses
+    category: сенсорный
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1484,6 +1592,7 @@ implants:
   - id: two-bionic-eyes
     name: "Two Bionic Eyes"
     part: senses
+    category: сенсорный
     tl: 9
     source: {book: ultra-tech, page: 209}   # книжный статблок Two Bionic Eyes
     points: -1
@@ -1497,6 +1606,7 @@ implants:
   - id: wide-angle-advansed-optical-system
     name: "Wide-angle advansed optical system"
     part: senses
+    category: сенсорный
     tl: 9
     points: 8
     brackets: [9, 1, 2, 2, 5, 4, -15]
@@ -1509,6 +1619,7 @@ implants:
   - id: advansed-smell-sensors
     name: "Advansed smell sensors"
     part: senses
+    category: сенсорный
     tl: 10
     points: 6
     brackets: [6]
@@ -1522,6 +1633,7 @@ implants:
   - id: dog-nose
     name: "Dog Nose"
     part: senses
+    category: сенсорный
     tl: 10
     points: 12
     brackets: [12]
@@ -1535,6 +1647,7 @@ implants:
   - id: hawon-ultrasenses-module
     name: "HAWON ULTRASENSES Module"
     part: senses
+    category: сенсорный
     tl: 10
     points: 20
     brackets: [20]
@@ -1548,6 +1661,7 @@ implants:
   - id: spider-eyes
     name: "Spider Eyes"
     part: senses
+    category: сенсорный
     tl: 10
     points: 18
     brackets: [19, 1, 2, 2, 5, 4, -15]
@@ -1560,6 +1674,7 @@ implants:
   - id: thermal-imaging-eyes
     name: "Thermal Imaging Eyes"
     part: senses
+    category: сенсорный
     tl: 10
     source: {book: ultra-tech, page: 214}   # книжный статблок Thermal Imaging Eyes
     points: 0
@@ -1574,6 +1689,7 @@ implants:
   - id: vibrosense-transducer
     name: "Vibrosense transducer"
     part: senses
+    category: сенсорный
     tl: 10
     points: 12
     brackets: [12]
@@ -1587,6 +1703,7 @@ implants:
   - id: hyperspectral-eyes
     name: "Hyperspectral Eyes"
     part: senses
+    category: сенсорный
     tl: 11
     source: {book: ultra-tech, page: 215}   # книжный статблок Hyperspectral Eyes
     points: 13
@@ -1601,6 +1718,7 @@ implants:
   - id: armaham-combatant
     name: "Armaham Combatant"
     part: skeleton
+    category: телесный
     tl: 9
     points: 18
     brackets: [7, 11]
@@ -1613,6 +1731,7 @@ implants:
   - id: tescler-bob
     name: "Tescler Bob"
     part: skeleton
+    category: телесный
     tl: 9
     points: 5
     brackets: [5]
@@ -1625,6 +1744,7 @@ implants:
   - id: implantiruemyy-ekzoskelet
     name: "Имплантируемый Экзоскелет"
     part: skeleton
+    category: телесный
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1632,6 +1752,7 @@ implants:
   - id: mercel-sceletal-frame
     name: "MERCEL SCELETAL FRAME"
     part: skeleton
+    category: телесный
     tl: 10
     points: 93
     brackets: [16, 33, 12, 20, 12]
@@ -1645,6 +1766,7 @@ implants:
   - id: tetracortex
     name: "TETRACORTEX"
     part: skeleton
+    category: телесный
     tl: 10
     points: 81
     brackets: [12, 30, 10, 25, 4]
@@ -1658,6 +1780,7 @@ implants:
   - id: tescler-terminator
     name: "Tescler TERMINATOR"
     part: skeleton
+    category: телесный
     tl: 10
     points: 120
     brackets: [19, 31, 70]
@@ -1670,6 +1793,7 @@ implants:
   - id: ximei-w-d
     name: "XIMEI Wúdí"
     part: skeleton
+    category: телесный
     tl: 10
     points: 15
     brackets: [3, 12]
@@ -1682,6 +1806,7 @@ implants:
   - id: usilennyy-skelet
     name: "Усиленный Скелет"
     part: skeleton
+    category: телесный
     tl: 10
     points: 50
     brackets: [10, 30, 10]
@@ -1695,6 +1820,7 @@ implants:
   - id: tsonda-genesys
     name: "TSONDA GENESYS"
     part: skeleton
+    category: телесный
     tl: 11
     points: 124
     brackets: [10, 60, 22, 12, 20]
@@ -1708,6 +1834,7 @@ implants:
   - id: sverhplotnyy-skelet
     name: "Сверхплотный скелет"
     part: skeleton
+    category: телесный
     tl: 11
     points: 90
     brackets: [10, 60, 20]
@@ -1721,6 +1848,7 @@ implants:
   - id: zapominayuschaya-plot
     name: "Запоминающая Плоть"
     part: skin
+    category: социальный
     tl: 9
     brackets: [5]
     cost: 20000
@@ -1732,6 +1860,7 @@ implants:
   - id: podkozhnaya-bronya
     name: "Подкожная броня"
     part: skin
+    category: телесный
     tl: 9
     points: 28
     brackets: [16, 12]
@@ -1745,6 +1874,7 @@ implants:
   - id: defense-skin-liquid-spines
     name: "Defense Skin Liquid Spines"
     part: skin
+    category: боевой
     tl: 10
     points: 1
     brackets: [1]
@@ -1756,6 +1886,7 @@ implants:
   - id: bioplastovaya-kozha
     name: "Биопластовая кожа"
     part: skin
+    category: телесный
     tl: 10
     points: 35
     brackets: [20, 15]
@@ -1769,6 +1900,7 @@ implants:
   - id: variskin
     name: "Варискин"
     part: skin
+    category: телесный
     tl: 10
     points: 7
     brackets: [1, 6]
@@ -1781,6 +1913,7 @@ implants:
   - id: nanovoloknistaya-podkozhnaya-bronya
     name: "Нановолокнистая Подкожная Броня"
     part: skin
+    category: телесный
     tl: 10
     points: 42
     brackets: [24, 18]
@@ -1794,6 +1927,7 @@ implants:
   - id: poliskin
     name: "Полискин"
     part: skin
+    category: социальный
     tl: 10
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -1801,6 +1935,7 @@ implants:
   - id: poliskinovoe-lico
     name: "Полискиновое лицо"
     part: skin
+    category: социальный
     tl: 10
     points: 11
     brackets: [11]
@@ -1814,6 +1949,7 @@ implants:
   - id: poliskinovoe-telo
     name: "Полискиновое тело"
     part: skin
+    category: социальный
     tl: 10
     points: 16
     brackets: [16]
@@ -1827,6 +1963,7 @@ implants:
   - id: slikskin
     name: "Сликскин"
     part: skin
+    category: телесный
     tl: 10
     points: 6
     brackets: [6]
@@ -1839,6 +1976,7 @@ implants:
   - id: monokrizovaya-podkozhnaya-bronya
     name: "Монокризовая Подкожная Броня"
     part: skin
+    category: телесный
     tl: 11
     points: 56
     brackets: [32, 24]
@@ -1853,6 +1991,7 @@ implants:
     name: "Chainsaw handblade"
     name_ru: "Ручная бензопила"
     part: weapons
+    category: боевой
     tl: 9
     homebrew: true
     traits:
@@ -1888,6 +2027,7 @@ implants:
     name: "Cyber Claws"
     name_ru: "Киберкогти"
     part: weapons
+    category: боевой
     tl: 9
     source: {book: ultra-tech, page: 211}   # книжный статблок Cyber Claws
     traits:
@@ -1920,6 +2060,7 @@ implants:
     name: "Hammer Hand"
     name_ru: "Рука-молот"
     part: weapons
+    category: боевой
     tl: 9
     homebrew: true
     traits:
@@ -1958,6 +2099,7 @@ implants:
     name: "Mantis Blades"
     name_ru: "Клинки богомола"
     part: weapons
+    category: боевой
     tl: 9
     homebrew: true
     traits:
@@ -1988,6 +2130,7 @@ implants:
   - id: smoke-launching-system
     name: "Smoke Launching System"
     part: weapons
+    category: боевой
     tl: 9
     points: 37
     brackets: [23, 14]
@@ -2001,6 +2144,7 @@ implants:
   - id: stinger
     name: "Stinger"
     part: weapons
+    category: боевой
     tl: 9
     source: {book: ultra-tech, page: 212}   # книжный статблок Stinger
     points: 2
@@ -2018,6 +2162,7 @@ implants:
     name: "Zapfist"
     name_ru: "Зап-кулак"
     part: weapons
+    category: боевой
     tl: 9
     traits:
     - trait: innate_burning
@@ -2063,6 +2208,7 @@ implants:
   - id: bionicheskoe-vzhivlennoe-oruzhie
     name: "Бионическое вживленное оружие"
     part: weapons
+    category: боевой
     tl: 9
     brackets: [2]
     needs_review: true
@@ -2072,6 +2218,7 @@ implants:
   - id: vstroennoe-oruzhie
     name: "Встроенное оружие"
     part: weapons
+    category: боевой
     tl: 9
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -2079,6 +2226,7 @@ implants:
   - id: implantirovannaya-bomba
     name: "Имплантированная бомба"
     part: weapons
+    category: боевой
     tl: 9
     needs_review: true
     review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -2089,6 +2237,7 @@ implants:
     name: "ARMAHAM WINDOWMAKER"
     name_ru: "Армахам «Вдоводел»"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     military: true
@@ -2131,6 +2280,7 @@ implants:
     name: "Advanced Mantis Blades"
     name_ru: "Клинки богомола, улучшенные"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     traits:
@@ -2163,6 +2313,7 @@ implants:
     name: "Advanced hammer Hand"
     name_ru: "Рука-молот, улучшенная"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     traits:
@@ -2205,6 +2356,7 @@ implants:
     name: "Armaham Doomfist"
     name_ru: "Армахам «Кулак судьбы»"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     military: true
@@ -2258,6 +2410,7 @@ implants:
     name: "ESCADRON RAPTOR"
     name_ru: "Эскадрон «Раптор»"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     military: true
@@ -2323,6 +2476,7 @@ implants:
     name: "Flail Fist"
     name_ru: "Кулак-цеп"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     traits:
@@ -2362,6 +2516,7 @@ implants:
     name: "Implanted Monowire Whip"
     name_ru: "Встроенный монострунный хлыст"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     traits:
@@ -2401,6 +2556,7 @@ implants:
   - id: nanodart-launcher
     name: "Nanodart launcher"
     part: weapons
+    category: боевой
     tl: 10
     points: 19
     brackets: [2, 17]
@@ -2415,6 +2571,7 @@ implants:
     name: "Neurotuch Hands"
     name_ru: "Нейрокасание"
     part: weapons
+    category: боевой
     tl: 10
     traits:
     - trait: affliction
@@ -2458,6 +2615,7 @@ implants:
   - id: perturbator
     name: "Perturbator"
     part: weapons
+    category: боевой
     tl: 10
     points: 38
     brackets: [38]
@@ -2471,6 +2629,7 @@ implants:
     name: "Raptor Claws"
     name_ru: "Когти раптора"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     traits:
@@ -2506,6 +2665,7 @@ implants:
     name: "Retractable Tentacles"
     name_ru: "Выдвижные щупальца"
     part: weapons
+    category: боевой
     tl: 10
     homebrew: true
     traits:
@@ -2548,6 +2708,7 @@ implants:
   - id: ripsnake
     name: "Ripsnake"
     part: weapons
+    category: боевой
     tl: 10
     source: {book: ultra-tech, page: 214}   # книжный статблок Ripsnake
     points: 32
@@ -2562,6 +2723,7 @@ implants:
   - id: sonic-shuriken-launch-system
     name: "Sonic Shuriken launch system"
     part: weapons
+    category: боевой
     tl: 10
     points: 17
     brackets: [17]
@@ -2575,6 +2737,7 @@ implants:
   - id: thunderclap-inductor
     name: "Thunderclap Inductor"
     part: weapons
+    category: боевой
     tl: 10
     points: 20
     brackets: [20]
@@ -2589,6 +2752,7 @@ implants:
     name: "Untouchable Skin"
     name_ru: "Неприкасаемая кожа"
     part: weapons
+    category: боевой
     tl: 10
     military: true
     traits:
@@ -2637,6 +2801,7 @@ implants:
   - id: voice-of-doom
     name: "Voice of Doom"
     part: weapons
+    category: боевой
     tl: 10
     needs_review: true
     review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
@@ -2644,6 +2809,7 @@ implants:
   - id: zero-field
     name: "ZERO-FIELD"
     part: weapons
+    category: боевой
     tl: 10
     points: 39
     brackets: [39]
@@ -2659,6 +2825,7 @@ implants:
     name: "Zapskin"
     name_ru: "Зап-кожа"
     part: weapons
+    category: боевой
     tl: 10
     traits:
     - trait: innate_burning
@@ -2714,6 +2881,7 @@ implants:
     name: Bionic Arm
     name_ru: Бионическая рука
     part: arms
+    category: телесный
     tl: 9
     source:
       book: ultra-tech
@@ -2750,6 +2918,7 @@ implants:
     name: Gorilla Arms
     name_ru: Руки гориллы
     part: arms
+    category: телесный
     tl: 10
     homebrew: true
     traits:
