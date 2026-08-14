@@ -713,6 +713,183 @@ def load_grenades(books=BOOKS):
     return out
 
 
+# ---------------------------------------------------------------------------
+# БРОНЯ. Живёт в основной книге, а не в сводных таблицах: приложений
+# «Ultra-Tech Armor Tables» издательство не выпускало. Поэтому здесь
+# единственное место, где читается основной PDF, — и читается тем же
+# сборщиком строк, что и всё остальное.
+ARMOR_BOOK = "GURPS 4E Ultra Tech.pdf"
+
+# Таблицы брони и страница, на которой каждая напечатана. Список закрытый
+# нарочно: строка вида «имя, место, число, $число, число, LC» встречается
+# и в прозе, и без привязки к таблице её не отличить от статблока.
+ARMOR_TABLES = {
+    "Concealable Ballistic Armor Table": ("ballistic", 172),
+    "Tactical Vest Table":               ("tactical_vest", 173),
+    "Assault Boots Table":               ("boots", 173),
+    "Laser-Resistant Armor Table":       ("laser_resistant", 174),
+    "Bioplas Armor Table":               ("bioplas", 174),
+    "Energy Cloth Table":                ("energy_cloth", 174),
+    "Rigid Body Armor Table":            ("rigid", 176),
+    "Clamshell Armor Table":             ("clamshell", 176),
+    "Environmental Gear Table":          ("environmental", 177),
+    "Civilian Survival Suits Table":     ("survival", 178),
+    "Tacsuit Table":                     ("tacsuit", 178),
+    "Counterpressure Vacc Suit Table":   ("vacc", 179),
+    "Sealed Combat Armor Table":         ("sealed_combat", 180),
+    "Sealed Helmets Table":              ("helmets", 180),
+    "Powered Exoskeleton Table":         ("exoskeleton", 182),
+    "Battlesuit Table":                  ("battlesuit", 186),
+}
+
+# Места попадания — закрытый словарь. Он же граница между именем и местом:
+# слева от первого места кончается название, поэтому имя из трёх слов
+# («Ablative Nanoplas Jacket») разбирается без угадывания.
+ARMOR_LOC = ("all", "body", "limbs", "torso", "groin", "arms", "legs",
+             "feet", "hands", "head", "skull", "face", "eyes", "neck",
+             "vitals")
+
+ARMOR_DR = re.compile(r"^\+?(\d+)(?:/(\d+))?(\*?)$")
+ARMOR_COST = re.compile(r"^\+?\$([\d,]+)$")
+ARMOR_WT = re.compile(r"^\+?([\d,.]+)$")
+# Питание: «C/12 hr.», «2C/1 wk.», «10 yr.», «–». Стоит между весом и LC
+# и есть только у герметичных и силовых доспехов.
+ARMOR_POWER = re.compile(
+    r"((?:\d*[A-E]/[\d.]+|[\d.]+)\s*(?:yr|wk|hr|min|day)s?\.?|[–-])$")
+
+
+def parse_armor_row(line, table, page, prev_tl=None, prev_name=None):
+    """Один статблок брони. None, если строка не статблок.
+
+    Разбор справа налево по той же причине, что у оружия: справа поля
+    жёсткие и по одному токену, слева имя переменной длины."""
+    toks = norm(line).strip().split()
+    if len(toks) < 5:
+        return None
+
+    if not re.fullmatch(r"[0-4]", toks[-1]):
+        return None
+    lc = int(toks[-1])
+    toks = toks[:-1]
+
+    power = ""
+    m = ARMOR_POWER.search(" ".join(toks))
+    if m:
+        power = m.group(1).strip()
+        toks = " ".join(toks)[:m.start()].split()
+
+    if len(toks) < 4:
+        return None
+    wt_t, cost_t, dr_t = toks[-1], toks[-2], toks[-3]
+    toks = toks[:-3]
+    mw, mc, md = ARMOR_WT.match(wt_t), ARMOR_COST.match(cost_t), ARMOR_DR.match(dr_t)
+    if not (mc and md):
+        return None
+    if not mw and wt_t not in ("neg.", "–", "-"):
+        return None
+
+    # Место: наибольший хвост из словаря мест.
+    i = len(toks)
+    while i > 0 and toks[i - 1].rstrip(",").lower() in ARMOR_LOC:
+        i -= 1
+    if i == len(toks) or i == 0:
+        return None
+    loc = [t.rstrip(",").lower() for t in toks[i:]]
+    head = toks[:i]
+
+    # ТУ. «11^» — сверхнаука. Ведущий «+» или его отсутствие означает
+    # довеску к предыдущей строке: пластины в жилет, визор в шлем.
+    tl, superscience, addon = None, False, False
+    mt = re.fullmatch(r"(\d{1,2})(\^?)", head[0])
+    if mt:
+        tl, superscience = int(mt.group(1)), bool(mt.group(2))
+        head = head[1:]
+    else:
+        if head[0] == "+":
+            head = head[1:]
+        addon, tl = True, prev_tl
+    if not head or tl is None:
+        return None
+    if dr_t.startswith("+") or cost_t.startswith("+"):
+        addon = True
+
+    return {
+        "table": table, "page": page, "tl": tl, "superscience": superscience,
+        "name": " ".join(head), "location": loc,
+        # К чему довеска. Без этого два «+ Helmet» на ТУ10 — у штурмового
+        # доспеха DR 105 и у тяжёлого DR 150 — неразличимы.
+        "addon_to": prev_name if addon else None,
+        "dr": int(md.group(1)),
+        "dr_reduced": int(md.group(2)) if md.group(2) else None,
+        "flexible": bool(md.group(3)),
+        "cost": float(mc.group(1).replace(",", "")),
+        "weight": (0.0 if wt_t in ("neg.", "–", "-")
+                   else float(mw.group(1).replace(",", ""))),
+        "weight_negligible": wt_t == "neg.",
+        "power": power, "lc": lc, "addon": addon,
+    }
+
+
+def load_armor(book=ARMOR_BOOK):
+    """Броня из таблиц Ultra-Tech. Строка принимается только внутри
+    таблицы из ARMOR_TABLES — иначе в выборку лезет проза."""
+    p = SRC / book
+    if not p.exists():
+        return []
+    try:
+        import pymupdf
+    except ImportError:
+        sys.exit("нужен pymupdf:  python -m pip install pymupdf")
+    from index_books import table_rows
+    doc = pymupdf.open(str(p))
+    out, seen = [], set()
+    pages = sorted({pg for _, pg in ARMOR_TABLES.values()})
+    for pi in pages:
+        table, prev_tl, prev_name = None, None, None
+        for line in table_rows(doc[pi]):
+            ln = norm(line).strip()
+            if ln in ARMOR_TABLES:
+                table, prev_tl, prev_name = ARMOR_TABLES[ln][0], None, None
+                continue
+            if not table:
+                continue
+            r = parse_armor_row(ln, table, pi, prev_tl, prev_name)
+            if not r:
+                continue
+            prev_tl = r["tl"]
+            if not r["addon"]:
+                prev_name = r["name"]
+            key = (r["table"], r["tl"], r["name"], r["addon_to"],
+                   tuple(r["location"]), r["dr"])
+            if key in seen:
+                continue
+            seen.add(key)
+            r["book"] = book
+            out.append(r)
+    doc.close()
+    return out
+
+
+# Правила пошива брони, Ultra-Tech стр. 175. Множители покрытия читаются
+# из «Coverage Table»; стиль и крой напечатаны прозой и лежат здесь.
+def load_coverage(book=ARMOR_BOOK):
+    """Множители покрытия по местам: «Coverage Table», Ultra-Tech стр. 175."""
+    p = SRC / book
+    if not p.exists():
+        return {}
+    import pymupdf
+    from index_books import table_rows
+    doc = pymupdf.open(str(p))
+    out = {}
+    for line in table_rows(doc[175]):
+        m = re.fullmatch(r"(0?\.\d+)\s+((?:both\s+)?[a-z]+(?:\s+and\s+[a-z]+)?)",
+                         norm(line).strip())
+        if m:
+            out[m.group(2)] = float(m.group(1))
+    doc.close()
+    return out
+
+
 def main():
     dump = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "--dump" else ""
     rows = load(sections=None)
