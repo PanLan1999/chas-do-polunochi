@@ -1,0 +1,2780 @@
+# Импланты — единственный источник истины по цифрам.
+# Таблицы в каталог/хром/*.md генерирует скрипты/render_implants.py
+#
+# Очковая стоимость несёт двойную нагрузку: она не тратится при
+# создании персонажа (решение 0001), но копится в счётчике
+# киберпсихоза. Ошибка в скобке бьёт дважды.
+#
+# ПЕРЕНОС из прозы каталога сделан скриптом transfer_implants.py
+# (решение 0022), как и у оружия. Значения перенесены КАК ЕСТЬ,
+# включая заведомо неверные. Правки — только через решения/.
+#
+# ДВЕ ЦЕНЫ, и это книжное различие (Ultra-Tech стр. 207):
+#   cost        — цена самого изделия
+#   install     — счёт клиники за операцию, по её типу и числу
+#   cost_total  — сколько на самом деле платит персонаж
+
+meta:
+  campaign_tl: 10
+  points_are_madness: true
+  surgery_levels: [simple, minor, major, radical]
+  # Ultra-Tech стр. 207. Источник — данные/book_implants.yaml,
+  # rules.procedures; здесь копия, чтобы файл читался целиком.
+  surgery_fees:
+    simple: 100
+    minor: 1000
+    major: 10000
+    radical: 100000
+  parts:
+    arms: "Руки"
+    legs: "Ноги"
+    senses: "Органы чувств"
+    organs: "Внутренние органы"
+    mouth: "Рот и голос"
+    comms: "Связь"
+    muscles: "Мышечная масса"
+    joints: "Суставы"
+    skin: "Броня и кожа"
+    weapons: "Встроенное оружие"
+    cns: "Центральная нервная система"
+    endocrine: "Эндокринная система"
+    hair: "Волосы"
+    skeleton: "Скелет"
+    appearance: "Внешность"
+    brain: "Мозг"
+
+  # ------------------------------------------------------- рукопашный хром
+  # Решение 0030. Имплант ближнего боя не имеет своих кубиков: он усиливает
+  # удар владельца. Урон считается от СИЛЫ бойца, попадание — БОЕВЫМ навыком,
+  # к урону идут бонусы Драки и Карате. Подробности — правила/06-rukopashnyy-hrom.md
+  melee:
+    chassis:
+      fist:
+        ru: "Кулак"
+        base: "Striker (дробящий; Limb, Arm) + Arm ST"
+        damage: "thr рабочей руки, +1 за кубик"
+        skill: "Драка или Карате, по обычным правилам удара кулаком"
+        parry: "рукой как оружием, без штрафа -3 за голые руки"
+        source: {book: martial-arts, page: 47}
+      blade:
+        ru: "Клинок"
+        base: "Striker нужного типа урона (+ Long на вылет)"
+        damage: "thr, +1 за кубик, тип урона по клинку"
+        skill: "по форме клинка — см. meta.melee.skills"
+        parry: "по большему из (DX/2)+3 и парирования Дракой"
+        source: {book: basic-set, page: 88}
+      contact:
+        ru: "Контакт"
+        base: "Affliction, доставляется чужой атакой — см. meta.melee.delivery"
+        damage: "не наносит урона сам, идёт ВМЕСТЕ с касанием"
+        skill: "бросок несущей атаки; своего броска нет"
+        parry: "как несущая атака; аура не парирует вовсе"
+        source: {book: ultra-tech, page: 165}
+
+    # Как контактный слой доходит до цели. Решение 0031.
+    # Имплант этого шасси НЕ тратит атаку: он срабатывает на том касании,
+    # которое уже произошло. Способа три, и книга их различает.
+    delivery:
+      follow_up:
+        ru: "Через клинок (follow-up)"
+        mod: follow_up_natural
+        source: {book: basic-set, page: 105}
+        needs_carrier: true
+        rule: >
+          Эффект несёт клинок или коготь. Срабатывает, только если носитель
+          попал И пробил DR — зато тогда DR на сам эффект не действует вовсе.
+          Делитель брони на такой слой ставить нельзя: оба «модификатора
+          пробития» (Basic Set стр. 102).
+      simultaneous:
+        ru: "Вместе с ударом"
+        mod: melee_attack_c_no_parry
+        source: {book: ultra-tech, page: 165}
+        needs_carrier: false
+        rule: >
+          «Boxing, Brawling or Karate allow the zap and normal damage
+          simultaneously; Judo, Wrestling or a normal grapple apply the zap
+          before any other effect.» Пробивать DR ударом не нужно: у слоя
+          свой делитель брони и своя проверка. При рукопожатии броска
+          на попадание не требуется вовсе.
+      aura:
+        ru: "Аура, в обе стороны"
+        mod: aura
+        source: {book: basic-set, page: 102}
+        needs_carrier: false
+        rule: >
+          Срабатывает на любом касании: твоём, чужом захвате, чужом
+          парировании голой рукой об тебя, и даже на оружии, которым тебя
+          ударили. Броска на попадание нет. Включается и выключается
+          свободным действием в начале хода.
+
+    # Сколько слоёв работает за одну атаку. Хоумрул решения 0031.
+    layer_stacking:
+      per_limb: 1
+      rule: >
+        Одна конечность доставляет ОДИН слой за атаку: электроды, шина
+        питания и контур замыкания у имплантов кисти общие. Если стоят
+        и зап-кулак, и нейрокасание — какой активен, выбирается свободным
+        действием в начале хода. Аура кожи идёт отдельным каналом
+        и работает всегда, в том числе в тот же ход.
+
+    # Martial Arts стр. 47: способность, похожая на оружие, может кидаться
+    # против обычного боевого навыка вместо навыка «Врождённая атака».
+    # «This is a "special effect"... It doesn't affect point cost.»
+    # Отсюда таблица: форма клинка -> каким навыком он бьётся.
+    skills:
+      source: {book: martial-arts, page: 47}
+      table:
+        knuckle:   {ru: "Шипы между костяшками", skill: "Драка",         alt: "Нож"}
+        short:     {ru: "Короткий выкидной клинок", skill: "Нож",        alt: "Драка"}
+        forearm:   {ru: "Клинок предплечья",    skill: "Короткий меч",   alt: "Нож"}
+        long:      {ru: "Длинный клинок-рычаг", skill: "Меч",            alt: "Короткий меч"}
+        flail:     {ru: "Цеп, кистень",         skill: "Кистень",        alt: "Топор/Булава"}
+        tentacle:  {ru: "Щупальце-манипулятор", skill: "Драка",          alt: "Хлыст"}
+        whip:      {ru: "Гибкая моноструна",    skill: "Монострунный хлыст", alt: "Кусари"}
+        rigid_mono: {ru: "Жёсткая моноструна",  skill: "Силовой меч",    alt: "любой мечевой -3"}
+        fist:      {ru: "Кулак, молот, голень", skill: "Драка",          alt: "Карате"}
+        skin:      {ru: "Кожа целиком (аура)", skill: "броска на попадание нет", alt: "—"}
+
+    # Материал клинка. Ultra-Tech стр. 163-164. Делитель брони берётся
+    # ТОЛЬКО отсюда: он больше не выдумывается под имплант.
+    #
+    # ВАЖНО: книжные прибавки к урону (+2 суперфайну, +1к вибро) на ударник
+    # НЕ переносятся. Ударник уже даёт +1 за кубик, и это тот же слот —
+    # складывать значит платить за одно дважды. Материал даёт делитель, точка.
+    materials:
+      alloy:
+        ru: "Сплав или керамика"
+        tl: 9
+        divisor: null
+        mod: null
+        cost_mult: 1
+        lc: 4
+      superfine:
+        ru: "Суперфайн"
+        tl: 9
+        divisor: 2
+        mod: armor_divisor_2
+        cost_mult: 6
+        lc: 4
+        source: {book: ultra-tech, page: 163}
+      vibro:
+        ru: "Вибро"
+        tl: 10
+        divisor: 3
+        mod: armor_divisor_3
+        cost_mult: 10
+        lc: 3
+        source: {book: ultra-tech, page: 164}
+      vibro_superfine:
+        ru: "Вибро-суперфайн"
+        tl: 10
+        divisor: 5
+        mod: armor_divisor_5
+        cost_mult: 30
+        lc: 3
+        source: {book: ultra-tech, page: 164}
+      monowire:
+        ru: "Моноклинок"
+        tl: 9
+        divisor: 10
+        mod: armor_divisor_10
+        cost_mult: 10
+        lc: 3
+        cutting_only: true
+        source: {book: ultra-tech, page: 163}
+        note: >
+          «Since the monowire is only along a blade's edge, it cannot cut
+          into a flat surface.» Моноструна идёт по КРОМКЕ, поэтому делитель
+          (10) бывает только у режущего клинка. Пронзающий имплант
+          с делителем (10) — ошибка каталога, см. решение 0030.
+      hyperdense:
+        ru: "Гипердензный"
+        tl: 11
+        divisor: 5
+        mod: armor_divisor_5
+        cost_mult: 10
+        lc: 3
+        source: {book: ultra-tech, page: 164}
+
+    # Цена изделия выводится из очков по книжной медиане (решение 0023):
+    # 48 книжных имплантов с положительными очками дают $812 за очко.
+    # Это цена СТАНДАРТНОГО класса. Уличный -50%, персональный и военный x5,
+    # шедевральный x20 — множители из правила/02-hrom.md, они применяются
+    # поверх и в таблицу не входят.
+    price_per_point: 812
+
+implants:
+
+  - id: bio-sculpting
+    name: "Bio-Sculpting"
+    part: appearance
+    tl: 9
+    points: -16
+    cost: 1000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 11000
+    stats_raw: "(вы можете изменить свою внешность на 3 категории вверх или вниз. От Отвратительная (Hideous) -16 очков Уродливая (Ugly) -8 очков и Непривлекательной(Unattractive) -4 очка до Привлекательная (Attractive) 4, Красивая (Handsome or Beautiful) 12 очков и Очень красивая (или Очень прекрасная) (Very Handsome or Very Beautiful) 16 очков. В том числе вы можете взять себе противоестественно черту внешности. (Ограничение типовая красота -50% очков)) Со скидкой за то, что это результат имплантации хирургии, в 20%. Цена 1000$ за очко +-оп. Доступность Серьезная Операция КЛ4"
+
+  - id: bioplast-module-mr-studd-ms-studd
+    name: "Bioplast module “MR STUDD” & “MS STUDD”"
+    part: appearance
+    tl: 10
+    points: 11
+    brackets: [8, 3]
+    cost: 5000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 15000
+    stats_raw: "(Феноменальная гибкость (Временные недостатки, Электрический -20% Только Имплант, -20% Требует обслуживания 1ч\\нед -5%) [8] Растягивание (Временные недостатки, Электрический -20% Только Имплант, -20% Требует обслуживания 1ч\\нед -5%) [3] 11 очков. Цена 5.000$ КЛ 4 Доступность: Одна серьезная операция. Примечание: Этот имплант дает бонус в +10 на Эротическое Искусство, но снижает вашу собственную чувствительность +0,5 от ЗД на проверки умения."
+
+  - id: fully-art-designed-body
+    name: "Fully art-designed body"
+    part: appearance
+    tl: 10
+    points: 20
+    cost: 1000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 11000
+    stats_raw: "(Вы можете как угодно изменять свою внешность от Исключительная (Transcendent) красоты 20 очков, до Ужасающей -24 очка, вам доступно сделать себя настолько чуждым, что вы сможете вселять Ужас 30 очков (временный недостаток постоянное -20%) или наоборот стать на кого-то похожим -5 очков, Жалким-5 очков или иметь неестественные черты -1\\штука) Цена 1000$ за итоговое +- очко. Доступность Серьезная Операция КЛ4"
+
+  - id: pheromone-sprayer
+    name: "Pheromone sprayer"
+    part: appearance
+    tl: 10
+    points: 2
+    cost: 10000
+    lc: 4
+    surgery: {level: simple, count: 1}
+    install: 100
+    cost_total: 10100
+    stats_raw: "Харизма x8 (Временные недостатки: только обоняние -20% -Респираторное действие -50%, Электрический -20%, Требует обслуживания 1ч\\нед -5%) 2 очка. 10,000$ КЛ4 Доступность Простая операция"
+
+  - id: reproduction-cycle-controller
+    name: "Reproduction cycle controller"
+    part: appearance
+    tl: 10
+    cost: 600
+    lc: 4
+    surgery: {level: simple, count: 1}
+    install: 100
+    cost_total: 700
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки"
+
+  - id: sexmorph
+    name: "Sexmorph"
+    part: appearance
+    tl: 10
+    source: {book: ultra-tech, page: 214}   # книжный статблок Sexmorph
+    points: 5
+    brackets: [5]
+    cost: 10000
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
+    stats_raw: "Hermaphromorph (Temporary Disadvantage, Electrical, -20%; transsexual form also, +20%) [5]. 5 points. Availability: Major procedure (minor at TL12). $10,000, LC3"
+
+  - id: bionic-arm-or-hand
+    name: "Bionic Arm or Hand"
+    part: arms
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  # разобран на черты вручную — решение 0006
+  - id: bionic-hand
+    name: Bionic Hand
+    name_ru: Бионическая кисть
+    part: arms
+    tl: 9
+    source:
+      book: ultra-tech
+      page: 209
+    traits:
+    - trait: arm_st
+      levels: 1
+      variant: one_arm
+      mods:
+      - temp_disadv_electrical
+      points: 3
+    - trait: dr
+      levels: 2
+      mods:
+      - dr_one_hand
+      points: 2
+    - trait: one_hand
+      mods:
+      - mitigator_70
+      points: -4
+    points: 1
+    cost: 8000
+    lc: 4
+    surgery:
+      level: major
+      count: 1
+    desc_ru: Кибернетическая кисть с запястьем.
+
+  # разобран на черты вручную — решение 0006
+  - id: heavy-weapon-arm
+    name: Heavy Weapon Arm
+    name_ru: Рука под тяжёлое оружие
+    part: arms
+    tl: 9
+    source:
+      book: ultra-tech
+      page: 212
+    traits:
+    - trait: extra_arm
+      levels: 1
+      mods:
+      - weapon_mount
+      points: 2
+    - trait: one_arm
+      points: -20
+    points: -18
+    cost_formula: 100 * вес оружия в фунтах
+    lc: null
+    surgery:
+      level: minor
+      count: 1
+    desc_ru: 'Замена руки шаровым узлом и твёрдой точкой под ствол, обычно винтовочного
+      размера. Оружие должно весить не больше Basic Lift.
+  
+      '
+
+  - id: one-bionic-arm
+    name: "One Bionic Arm"
+    part: arms
+    tl: 9
+    source: {book: ultra-tech, page: 209}   # книжный статблок One Bionic Arm
+    points: 5
+    brackets: [5, 6, -6]
+    cost: 12000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 22000
+    stats_raw: "Arm ST+2 (One arm; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [5]; DR 2 (One arm, -40%) [6]; One Arm (Mitigator, -70%) [-6]. 5 points. Availability: Major procedure. $12,000. LC4."
+
+  # разобран на черты вручную — решение 0006
+  - id: two-bionic-arms
+    name: Two Bionic Arms
+    name_ru: Две бионические руки
+    part: arms
+    tl: 9
+    source:
+      book: ultra-tech
+      page: 209
+    traits:
+    - trait: arm_st
+      levels: 2
+      variant: both_arms
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 8
+    - trait: dr
+      levels: 2
+      mods:
+      - dr_arms
+      points: 8
+    - trait: no_fine_manipulators
+      mods:
+      - mitigator_70
+      points: -9
+    points: 7
+    cost: 24000
+    lc: 4
+    surgery:
+      level: major
+      count: 2
+    note_ru: 'Если одна бионическая рука уже стоит, доступность считать как за одну
+      руку.
+  
+      '
+
+  # разобран на черты вручную — решение 0006
+  - id: hypersense-hands
+    name: Hypersense Hands / Finger Pads
+    name_ru: Гиперсенсорные ладони
+    part: arms
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: sensitive_touch
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_yearly
+      points: 8
+    points: 8
+    cost: 8000
+    lc: 4
+    surgery:
+      level: minor
+      count: 1
+    desc_ru: 'Сверхчувствительное покрытие ладоней или подушечек пальцев, дающее чувство
+      текстуры и объёма за человеческим пределом.
+  
+      '
+
+  # разобран на черты вручную — решение 0006
+  - id: mankey-hands
+    name: Monkey Hands
+    name_ru: Обезьяньи кисти
+    part: arms
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: clinging
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      - only_arms
+      points: 4
+      pending: '0007'
+    - trait: arm_st
+      levels: 1
+      variant: both_arms
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 4
+    - trait: high_manual_dexterity
+      levels: 1
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 4
+    points: 12
+    cost: 10000
+    lc: 4
+    surgery:
+      level: minor
+      count: 2
+    desc_ru: 'Невероятно цепкие кисти и компенсирующие запястья: лазание городского
+      хищника.
+  
+      '
+
+  # разобран на черты вручную — решение 0006
+  - id: multimicroimotoric-hands
+    name: Multimicromotoric Hands
+    name_ru: Мультимикромоторные кисти
+    part: arms
+    tl: 10
+    homebrew: true
+    per_level: true
+    levels_max: 4
+    traits:
+    - trait: high_manual_dexterity
+      levels: 1
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 4
+    points: 4
+    cost: 4000
+    lc: 4
+    surgery:
+      level: minor
+      count: 1
+    requires:
+    - bionic-hand
+    desc_ru: 'Высокоточные микромоторы и контроллеры в кистях, делающие руки необычайно
+      ловкими.
+  
+      '
+    conflict_ru: 'В каталоге проза говорит «3 очка за уровень», а скобка даёт [4]. Книжный
+      расчёт на стороне скобки: 5 × 0.75 = 3.75, вверх до 4.
+  
+      '
+
+  # разобран на черты вручную — решение 0006
+  - id: tsonda-ika-arms
+    name: Tsonda IKA Arms
+    name_ru: Руки Tsonda IKA
+    part: arms
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: stretching
+      levels: 2
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      - only_arms
+      points: 7
+    - trait: arm_st
+      levels: 1
+      variant: both_arms
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 4
+    - trait: dr
+      levels: 2
+      mods:
+      - dr_arms
+      points: 8
+    - trait: double_jointed
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      - only_arms
+      points: 8
+    - trait: no_fine_manipulators
+      mods:
+      - mitigator_70
+      points: -9
+    points: 18
+    cost: 20000
+    lc: 4
+    surgery:
+      level: major
+      count: 2
+    desc_ru: 'Высокоподвижные манипуляторы с подозрительно большим числом сочленений.
+      По желанию вытягиваются в щупальца с запястьем на конце.
+  
+      '
+
+  - id: servo-sbruya
+    name: "СЕРВО-СБРУЯ"
+    part: arms
+    tl: 10
+    cost: 6000
+    lc: 4
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 106000
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки"
+
+  - id: braintap
+    name: "Braintap"
+    part: brain
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: braintap-jack
+    name: "Braintap Jack"
+    part: brain
+    tl: 9
+    source: {book: ultra-tech, page: 215}   # книжный статблок Braintap Jack
+    brackets: [7]
+    cost: 3000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 13000
+    needs_review: true
+    review_reason: "не прочитаны очки"
+    stats_raw: "Cable Jack (Send Only, -50%; Sensie, +80%) [7]. Availability: Major procedure (minor at TL10-12). $3,000. LC4."
+
+  - id: wireless-braintap
+    name: "Wireless Braintap"
+    part: brain
+    tl: 9
+    source: {book: ultra-tech, page: 215}   # книжный статблок Wireless Braintap
+    brackets: [12]
+    cost: 12000
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 22000
+    needs_review: true
+    review_reason: "не прочитаны очки"
+    stats_raw: "Radio (Secure, +20%; Reduced Range,x1/10, -30%; Send Only, -50%; Sensie, +80%) [12]. Availability: Major procedure (minor at TL10-12). $12,000. LC3."
+
+  - id: besprovodnoy-neyrodzhek
+    name: "Беспроводной Нейроджек"
+    part: brain
+    tl: 9
+    points: 17
+    brackets: [17]
+    cost: 5000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Радио (Уменьшенная дальность действия, х1/10, -30%; Защищенность, +20%; Sensie, +80%) [17]. 17 очков. Доступность: Крупная операция (Прсотая на ТУ 10-12). 5000 $. LC3."
+
+  - id: besprovodnoy-sensi-dzhek
+    name: "Беспроводной Сэнси-Джек"
+    part: brain
+    tl: 9
+    brackets: [9]
+    cost: 4500
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитан тип операции"
+    stats_raw: "Радио (Защищено, +20%; Уменьшенная дальность действия, x1/10, -30%; Только Сэнси, +0%) [9]. Доступность: Основная процедура (Малая на ТУ 10-12). 4500 $. LC3 ### **Как заебенится Хромом?**"
+
+  - id: kompyuternyy-implantat
+    name: "Компьютерный имплантат"
+    part: brain
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: kompyuternyy-implantat-2
+    name: "Компьютерный имплантат"
+    part: brain
+    tl: 9
+    points: 7
+    brackets: [1, 6]
+    cost: 4000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 14000
+    stats_raw: "Аксессуар (крошечный компьютер) [1]; Фотографическая память (Временный недостаток, электрическая, -20%; Только записанные данные, -20%) [6]. 7 очков. **Доступность: **Большая операция (малая в TL10-12). 4000 $ + стоимость крошечного компьютера (стр. 22) с опцией compact. LC4. Считайте, что в него заранее встроен аналог **Marquee Interface **как вид нейроинтерфейса**.**"
+
+  - id: neyrodzhek
+    name: "Нейроджек"
+    part: brain
+    tl: 9
+    points: 9
+    brackets: [9]
+    cost: 4000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Разъем для подключения кабеля (Sensie, +80%) [9]. 9 очков. Доступность: Крупная операция (Малая на ТЛ 10-12). 4000$. LC3."
+
+  - id: neyrointerfeysnyy-implantat
+    name: "Нейроинтерфейсный имплантат"
+    part: brain
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: neyroterapevticheskiy-implantat
+    name: "Нейротерапевтический имплантат"
+    part: brain
+    tl: 9
+    points: -1
+    cost: 500
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Добавьте ограничение на снижение риска (-70%). Доступность: Перед установкой нейротерапевтического имплантата требуется личная карта пациента; см. Brainscanner (стр. 203). Эти данные используются для программирования имплантата. Основная процедура (второстепенная на уровне 10-12 дней). 500 $ за -1 очко стоимости недостатка. LC 3."
+
+  - id: psiho-implant
+    name: "Психо-Имплант"
+    part: brain
+    tl: 9
+    points: -1
+    cost: 1000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Недостаток полученный Психо-Имплантом будет иметь смягчение: (Temporary Disadvantage, Electrical, -20%). Недостаток подавленный Психо-Имплантом будет иметь: (Mitigator, -70%) Смягчение. Доступность: Доступность: Требуется карта личности пациента; см. Brainscanner (стр. 203). Эти данные используются для программирования имплантата. Крупная операция (Малая на ТЛ 10-12). $1,000 за -1 очко недостатка полученного или смягченного. LC 3 для клиник и психиатрических больниц закрытого типа. На улице LC 2. *Этот имплант часто используют для лечения кибер-психоза и его последствий, уже после удаления осн"
+
+  - id: skip-slot
+    name: "СКИП-СЛОТ"
+    part: brain
+    tl: 9
+    brackets: [14]
+    cost: 17000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитан тип операции"
+    stats_raw: "Количество слотов для микросхем 1 (4) (Временный недостаток, из-за электричества, -20%) [14]. Доступность: Основная Операция (второстепенная в TL10-12). $17,000. LC3."
+
+  - id: sensi-dzhek
+    name: "Сэнси-Джек"
+    part: brain
+    tl: 9
+    brackets: [5]
+    cost: 2500
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитан тип операции"
+    stats_raw: "Разъем для подключения кабеля (только для Сэнси устройств, +0%) [5]. Доступность: Крупная операция (незначительная на TL10-12). 2500 $. LC4."
+
+  - id: chip-slot
+    name: "Чип-Слот"
+    part: brain
+    tl: 9
+    cost: 5000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитан тип операции"
+    stats_raw: "переменная. Приобретите чип-слот преимущество (стр. 71) с ограничением (Временный недостаток, электричество, -20%). Рекомендуемое максимальное количество слотов составляет (TL-7). Рекомендуемое максимальное количество очков за чип составляет (TL-7) х 5. Доступность: Крупная операция (Малая - TL10-12). Стоимость составляет 5000$ за слот плюс 3000$ за каждое очко способностей, которое может содержать чип. LC3."
+
+  - id: biological-operating-system-bos-implant
+    name: "Biological Operating System (BOS) Implant"
+    part: brain
+    tl: 10
+    source: {book: ultra-tech, page: 217}   # книжный статблок Biological Operating System (BOS) Implant
+    points: 8
+    brackets: [1, 1, 1, 1]   # сумма 4 != итог 8
+    cost: 10000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции; сумма скобок не сходится с итогом"
+    stats_raw: "Толерантность к алкоголю [1], Крепкий сон [1], Контроль обмена веществ [1], Отсутствие похмелья [1]. 8 очков. Доступность: Крупная операция (Малая при TL11-12). $10,000. LC3"
+
+  - id: si-universal-translator
+    name: "SI Universal Translator"
+    part: brain
+    tl: 10
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: kognitivnoe-uluchshenie
+    name: "Когнитивное улучшение"
+    part: brain
+    tl: 10
+    brackets: [10, 5, 45, 15, 10, 15, 5, 10]
+    cost: 5000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитан тип операции"
+    stats_raw: "Выберите от ИН+1 до ИН+3 [20/Уровень], 3D Spatial Sense [10], Eidetic Memory [5], Enhanced Time Sense [45], Intuition [15], Language Talent [10], Lightning Calculator [2 or 5], Oracle [15], Mathematical Ability [10/level], Musical Ability [10/level], Single-Minded [5],Visualization [10]. Максимальное количество очков за операцию 15 на TL10, 45 на TL11, и 60 на TL12. Добавьте в подсчет недостатки (Electrical, -20%). Availability:Крупная операция. $5,000 x За очко цены (До добавления недостатков в очковую стоимость). LC3."
+
+  - id: sensi-transiver
+    name: "Сэнси Трансивер"
+    part: brain
+    tl: 10
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: combine-battlefield-controller
+    name: "Combine Battlefield Controller"
+    part: cns
+    tl: 9
+    points: 34
+    brackets: [34]
+    cost: 34000
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 44000
+    stats_raw: "(Ускоренное мышление (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [34]) Итого 34 очка. Цена $ 34.000 КЛ2 Доступность 1 серьезная операция."
+
+  - id: gyrobalance
+    name: "Gyrobalance"
+    part: cns
+    tl: 9
+    source: {book: ultra-tech, page: 211}   # книжный статблок Gyrobalance
+    points: 10
+    brackets: [-2, 12]
+    cost: 7000
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 8000
+    stats_raw: "Klutz (Mitigator, -70%) [-2]; Perfect Balance (Temporary Disadvantage, Electrical, -20%) [12]. 10 points. Availability: Minor procedure. $7,000. LC4"
+
+  - id: painwall
+    name: "Painwall"
+    part: cns
+    tl: 9
+    points: 8
+    brackets: [8]
+    cost: 5000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "(Высокий болевой порог (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [8]) Итого 8 очков. Цена $5,000 КЛ3 Доступность 1 операция."
+
+  - id: accelerated-reflexes
+    name: "Accelerated Reflexes"
+    part: cns
+    tl: 10
+    source: {book: ultra-tech, page: 212}   # книжный статблок Accelerated Reflexes
+    points: 20
+    brackets: [20]
+    cost: 50000
+    lc: 2
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 150000
+    stats_raw: "Extra Attack 1 (Temporary Disadvantage, Electrical, -20%) [20]. 20 points. Availability: Radical procedure (major at TL12). $50,000. LC2"
+
+  - id: arm-controller
+    name: "Arm Controller"
+    part: cns
+    tl: 10
+    points: 4
+    brackets: [4]
+    cost: 3000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "(Обоюдорукость (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [4]) Итого 4 очка. Цена $3,000 КЛ4 Доступность 1 операция."
+
+  - id: sandy
+    name: "Sandy"
+    part: cns
+    tl: 10
+    points: 16
+    brackets: [21, -5]
+    cost: 100000
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 110000
+    stats_raw: "(Ускоренный ход времени (Временные недостатки: Ограниченное использование ЗД-3 р\\д -20%, Электрический -20%, Требует обслуживания 1ч 1\\нед -5%, Вызывает усталость 1 -10%) [21]), (Истощение (Draining), редкое (Смягчение, -70%) [-5]) Итого: 16 очков. Цена $100,000 КЛ2 Доступность 1 серьезная операция."
+
+  - id: implant-radio
+    name: "Implant Radio"
+    part: comms
+    tl: 9
+    source: {book: ultra-tech, page: 211}   # книжный статблок Implant Radio
+    points: 7
+    brackets: [7]
+    cost: 100
+    lc: 4
+    surgery: {level: simple, count: 1}
+    install: 100
+    cost_total: 200
+    stats_raw: "Radio (Reduced Range, 1/10, -30%; Secure, +20%; Temporary Disadvantage, Electrical, -20%) [7]. 7 points. Availability: Simple procedure. $100. LC4"
+
+  - id: implant-video-comm
+    name: "Implant Video Comm"
+    part: comms
+    tl: 9
+    source: {book: ultra-tech, page: 211}   # книжный статблок Implant Video Comm
+    points: 9
+    brackets: [9]
+    cost: 200
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 1200
+    stats_raw: "Radio (Reduced Range,x1/10, -30%; Temporary Disadvantage, Electrical, -20%; Video, +40%) [9]. 9 points. Availability: Minor procedure (simple at TL10-12). $200. LC4."
+
+  - id: memory-flesh
+    name: "Memory Flesh"
+    part: comms
+    tl: 9
+    source: {book: ultra-tech, page: 211}   # книжный статблок Memory Flesh
+    points: 5
+    brackets: [5]
+    cost: 20000
+    lc: 3
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 120000
+    stats_raw: "Alternate Form (Cosmetic, -50%, Temporary Disadvantage, Electrical, -20%) [5]. 5 points. Availability: Radical procedure (major at TL10-12). $20,000. LC3. If the subject already has bioplastic skin (p. 212), this is a minor procedure."
+
+  - id: tactical-network-controller
+    name: "Tactical Network Controller"
+    part: comms
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: boosted-reflexes
+    name: "Boosted Reflexes"
+    part: endocrine
+    tl: 9
+    source: {book: ultra-tech, page: 210}   # книжный статблок Boosted Reflexes
+    points: 18
+    brackets: [18]
+    cost: 9000
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 19000
+    stats_raw: "Basic Speed +2 (Costs Fatigue, 2 FP, -10%) [18]. 18 points. Availability: Major procedure (minor at TL10-12). $9,000. LC3"
+
+  - id: radiation-absorber
+    name: "Radiation absorber"
+    part: endocrine
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: melatonin-controller-system
+    name: "Melatonin controller system"
+    part: endocrine
+    tl: 10
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: cyberhair
+    name: "Cyberhair"
+    part: hair
+    tl: 10
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: gorgona-crown
+    name: "Gorgona Crown"
+    part: hair
+    tl: 10
+    points: 15
+    brackets: [15]
+    cost: 18000
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 28000
+    stats_raw: "Extra Arms 6 (Extra-Flexible, +50%; No Physical Attack, -50%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/4 body ST, -50%) [15]. 15 points. Availability: Major procedure (minor at TL11-12). $18,000. LC3. Примечания, каждый дополнительный дред поверх 6 стоит 3 очка и 3000$. *И да, с этой штукой на башке вы реальный киберпанк.*"
+
+  - id: knee-length-cyberhair
+    name: "Knee-Length Cyberhair"
+    part: hair
+    tl: 10
+    source: {book: ultra-tech, page: 213}   # книжный статблок Knee-Length Cyberhair
+    points: 20
+    brackets: [20]
+    cost: 10000
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
+    stats_raw: "Extra Arm 1 (Extra-Flexible, +50%; Long, +100%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/2 body ST, -25%) [20]. 20 points. Availability: Major procedure (minor at TL11-12). $10,000. LC3."
+
+  - id: shoulder-length-cyberhair
+    name: "Shoulder-Length Cyberhair"
+    part: hair
+    tl: 10
+    source: {book: ultra-tech, page: 212}   # книжный статблок Shoulder-Length Cyberhair
+    points: 3
+    brackets: [3]
+    cost: 3000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 13000
+    stats_raw: "Extra Arm 1 (Extra-Flexible, +50%; Short, -50%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/4 body ST, -50%) [3]. 3 points. Availability: Major procedure (minor at TL11-12). $3,000. LC4."
+
+  - id: waist-length-cyberhair
+    name: "Waist-Length Cyberhair"
+    part: hair
+    tl: 10
+    source: {book: ultra-tech, page: 213}   # книжный статблок Waist-Length Cyberhair
+    points: 8
+    brackets: [8]
+    cost: 4000
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 14000
+    stats_raw: "Extra Arm 1 (Extra-Flexible, +50%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/4 body ST, -50%) [8]. 8 points. Availability: Major procedure (minor at TL11-12). $4,000. LC3."
+
+  - id: vysokopodvizhnye-sustavy-i-svyazki-iz-nanovolokna-ne
+    name: "Высокоподвижные суставы и связки из нановолокна + Нейропроцессоры"
+    part: joints
+    tl: 10
+    points: 16
+    cost: 20000
+    lc: 4
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 120000
+    stats_raw: "* *Статистика: Вы можете добавить себе дополнительной ЛВ в пределах 100% от стартовой (Временные недостатки Электрический -20% Требует обслуживания 1ч 1\\нед -5%) 16 очков за единицу. Цена $20 000 за единицу. КЛ4 Доступность Радикальная операция Примечания: Прокачка выше 50% от старта требует от вас основы конструкции в виде любого Усиленного Скелета."
+
+  - id: bionic-leg
+    name: "Bionic Leg"
+    part: legs
+    tl: 9
+    source: {book: ultra-tech, page: 210}   # книжный статблок Bionic Leg
+    points: 3
+    brackets: [9, -6]
+    cost: 8000
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 18000
+    stats_raw: "DR 3 (One leg, -40%) [9]; Missing Legs (Mitigator, -70%) [-6]. 3 points. Availability: Major procedure. $8,000."
+
+  - id: nogi-dlya-podvodnyh-rabot
+    name: "Ноги для подводных работ"
+    part: legs
+    tl: 9
+    cost: 25000
+    lc: 3
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитан тип операции"
+
+  - id: rollery
+    name: "Роллеры"
+    part: legs
+    tl: 9
+    points: 6
+    brackets: [3, 4, 8, -9]
+    cost: 17000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "((Увеличенное движение х3 (земля) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%, Магистральный -50%, Колесный-20%) [3]), ((Базовая движение +1 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [4]), DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] Итого: 6 очков. Цена $ 17,000 КЛ 4 Примечания: За 50% цены Пары Кибер-ног вы можете приобрести сменные ноги ниже колена, лишающие вас скорости, но позволяющие обходится без колеса."
+
+  - id: tsonda-ika-legs
+    name: "Tsonda IKA Legs"
+    part: legs
+    tl: 10
+    points: 33
+    brackets: [19, 7, 8, 8, -9]
+    cost: 40000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 50000
+    stats_raw: "* *(2 дополнительные руки 20 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%, Ноги-манипуляторы -30%, Очень гибкие +50%) [19] , (Растягивание 2 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%, Только ноги -20%) [7], DR 2 (Ноги, -20%) [8], (Феноменальна гибкость (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%, Только ноги -20%) [8]), Безногий (Смягчение, -70%) [-9] 33 очка. Цена 40 000$ КЛ 4 Доступность 2 серьезные операции."
+
+  - id: begovye-pruzhiny
+    name: "Беговые Пружины"
+    part: legs
+    tl: 10
+    points: 56
+    brackets: [4, 30, 8, 15, 8, -9]
+    cost: 42000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 52000
+    stats_raw: "(Гибкость (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [4]), ((Увеличенное движение +2 (земля) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [30])), ((Базовая движение +2 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [8])), (Супер-прыжки х2 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [15]), DR 2 (Ноги, -20%) [8]; Безногий (Смягчение, -70%) [-9]. **56 очков **Доступность: Две большие операции. $ 42,"
+
+  - id: koshachi-lapki
+    name: "Кошачьи Лапки"
+    part: legs
+    tl: 10
+    cost: 18000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 28000
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки"
+
+  # перестроен на шасси «Кулак» (голень) — решение 0030
+  - id: nogi-kuznechika
+    name: "Ноги Кузнечика"
+    part: legs
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: striker_crushing
+      mods: [striker_limb_shin, double_knockback,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    - trait: striking_st
+      levels: 3
+      mods: [only_legs, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 9
+    - trait: super_jump
+      levels: 2
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 15
+    - trait: enhanced_move
+      levels: 2
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 30
+    - trait: basic_move
+      levels: 4
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 15
+    - trait: dr
+      levels: 3
+      mods: [dr_legs]
+      points: 12
+    - trait: legless
+      mods: [mitigator_70]
+      points: -9
+    points: 76
+    melee:
+      chassis: fist
+      form: fist
+      material: alloy
+      damage_type: cr
+      reach: "C"
+      parry: "нет — ногой не парируют"
+      skill: "Драка −2"
+      skill_alt: "Карате −2"
+      double_knockback: true
+      note: >
+        Удар ногой считается от thrust, а не thrust−1, и получает +1 за кубик
+        от голени-ударника (Martial Arts стр. 47, ограничение Limb, Shin).
+        Ударная сила +3 работает только на ноги.
+    cost: 61700
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 71700
+    was_ru: "79 очков, $60 000, врождённая тупая атака 4к+1 «Толкание»"
+    # stats_raw убран: он описывал старую сборку и после решения 0030 врал бы
+    # против разобранных черт. Прежний текст сохранён в каталоге через was_ru.
+
+  - id: nogi-obezyany
+    name: "Ноги обезьяны"
+    part: legs
+    tl: 10
+    points: 22
+    brackets: [9, 4, 8, 2, 8, -9]
+    cost: 20000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 30000
+    stats_raw: "* *(2 дополнительные руки (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%, Ноги-манипуляторы -30%) [9]). Базовое Движение +1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%) [4]; Супер-прыжки 1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%) [8], Супер-Лазание 1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%) [2], DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] итого 22 очка. Цена $20.000 КЛ 4 Доступность 2 серьезные операции."
+
+  - id: bionic-voicebox
+    name: "Bionic Voicebox"
+    part: mouth
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: cybervoder
+    name: "Cybervoder"
+    part: mouth
+    tl: 9
+    source: {book: ultra-tech, page: 210}   # книжный статблок Cybervoder
+    points: -3
+    brackets: [-3]
+    cost: 1000
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 2000
+    stats_raw: "Cannot Speak (Mitigator, -70%) [-3]. -3 points. Availability: Minor procedure. $1,000. LC4."
+
+  - id: scramble
+    name: "Scramble"
+    part: mouth
+    tl: 9
+    points: 14
+    brackets: [8, 8, 1, -3]
+    cost: 14000
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 15000
+    stats_raw: "(Мимикрия 10 (Временные недостатки: Электрический -20%)[8]), Голос (Временные недостатки, Электрический, -20%) [8] Пронзительный голос [1], Не может говорить (Смягчение, -70%) [-3]; Итого 14 очков. Цена $14,000 КЛ 3 Доступность: Небольшая операция"
+
+  - id: advanced-scramble
+    name: "Advanced Scramble"
+    part: mouth
+    tl: 10
+    points: 30
+    brackets: [8, 8, 8, 8, 1, -3]
+    cost: 15000
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 16000
+    stats_raw: "(Инфразвуковая речь(Временные недостатки: Электрический -20%) [8]), (Ультразвуковая речь(Временные недостатки: Электрический -20%) [8]), (Мимикрия 10 (Временные недостатки: Электрический -20%)[8]), Голос (Временные недостатки, Электрический, -20%) [8] Пронзительный голос [1], Не может говорить (Смягчение, -70%) [-3]; Итого 30 очков. Цена $15,000 КЛ 3 Доступность: Небольшая операция"
+
+  - id: silvertongue-implant
+    name: "Silvertongue Implant"
+    part: mouth
+    tl: 10
+    source: {book: ultra-tech, page: 210}   # книжный статблок Silvertongue Implant
+    points: 5
+    brackets: [-3, 8]
+    cost: 5000
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 6000
+    stats_raw: "Cannot Speak (Mitigator, -70%) [-3]; Voice (Temporary Disadvantage, Electrical, -20%) [8]. 5 points. Availability: Minor procedure. $5,000. LC4."
+
+  - id: tsonda-vocaloid
+    name: "TSONDA VOCALOID"
+    part: mouth
+    tl: 10
+    cost: 16000
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 17000
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки"
+
+  - id: taste-boost
+    name: "Taste Boost"
+    part: mouth
+    tl: 10
+    points: 8
+    brackets: [8]
+    cost: 5000
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 6000
+    stats_raw: "(Необычный вкус (Временные недостатки: Электрический -20%) [8]) Итого 8 очков. $5,000 Доступность: Небольшая операция"
+
+  - id: sintmyshcy
+    name: "Синтмышцы"
+    part: muscles
+    tl: 10
+    points: 8
+    cost: 15000
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 115000
+    stats_raw: "Вы можете добавить себе дополнительной СЛ в пределах 100% от стартовой (Временные недостатки Электрический -20% Требует обслуживания 1ч 1\\нед -5%) 8 очков за единицу. Цена$ 15.000 за ед. Доступность Радикальная операция. *Примечания: Прокачка выше 50% от старта требует от вас основы конструкции в виде любого Усиленного Скелета.*"
+
+  - id: filter-implant
+    name: "Filter Implant"
+    part: organs
+    tl: 9
+    source: {book: ultra-tech, page: 211}   # книжный статблок Filter Implant
+    brackets: [5]
+    cost: 2500
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 3500
+    needs_review: true
+    review_reason: "не прочитаны очки"
+    stats_raw: "Filter Lungs [5]. Availability: Minor procedure (simple at TL11-12). $2,500. LC4."
+
+  - id: kidney-blood-cleaner
+    name: "Kidney Blood Cleaner"
+    part: organs
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: boosted-heart
+    name: "Boosted Heart"
+    part: organs
+    tl: 10
+    source: {book: ultra-tech, page: 210}   # книжный статблок Boosted Heart
+    points: 19
+    brackets: [15, 4]
+    cost: 10000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
+    stats_raw: "Basic Speed +1 (Costs Fatigue 1, -5%; Temporary Disadvantage, Electrical, -20%) [15]; Immunity to Heart Attack (Temporary Disadvantage, Electrical, -20%) [4]. 19 points. Availability: Major procedure (minor at TL11-12). $10,000. LC4"
+
+  - id: decentralized-heart
+    name: "Decentralized heart"
+    part: organs
+    tl: 10
+    points: 11
+    brackets: [3, 4, 4]
+    cost: 30000
+    lc: 4
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 130000
+    stats_raw: "Нет жизненно важных органов 5 (Временные недостатки только сердце -50%) [3]), (Иммунитет к сердечному приступу (Временные недостатки, электрический, -20%) [4]), Контроль метаболизма (Временные недостатки: электрический, -20%) [4], 11 очков 30.000$ КЛ4 Доступность 1 Радикальная операция."
+
+  - id: endure-lungs
+    name: "Endure lungs"
+    part: organs
+    tl: 10
+    points: 12
+    brackets: [8, 4]
+    cost: 12000
+    lc: 4
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 112000
+    stats_raw: "** (Задержка дыхания 5 (Временные недостатки: электрический, -20%) [8]), (Фильтрация воздуха (Временные недостатки: электрический, -20%) [4]) 12 очков. $12,000. КЛ 4 Доступность 1 радикальная операция."
+
+  - id: gastrointestinal-isolation-package
+    name: "Gastrointestinal Isolation Package"
+    part: organs
+    tl: 10
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: gill-implant
+    name: "Gill Implant"
+    part: organs
+    tl: 10
+    source: {book: ultra-tech, page: 213}   # книжный статблок Gill Implant
+    points: 4
+    brackets: [4]
+    cost: 8000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 18000
+    stats_raw: "Doesn’t Breathe (Gills, -50%; Temporary Disadvantages, Maintenance, 1 hour, daily, -10%, and Electrical, -20%) [4]. 4 points. Availability: Major procedure (minor at TL11-12). $8,000. LC4"
+
+  - id: intestinal-recycler
+    name: "Intestinal Recycler"
+    part: organs
+    tl: 10
+    source: {book: ultra-tech, page: 213}   # книжный статблок Intestinal Recycler
+    points: 4
+    brackets: [4]
+    cost: 4000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 14000
+    stats_raw: "Reduced Consumption 2 [4]. 4 points. Availability: Major procedure (minor at TL11-12). $4,000. LC4."
+
+  - id: liver-toxin-controller
+    name: "Liver toxin controller"
+    part: organs
+    tl: 10
+    points: 7
+    brackets: [5, 1, 1]
+    cost: 10000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "(Устойчивость к токсинам, +8 (Basic Set стр. 80) [5]); Толерантность к алкоголю [1]; Отсутствие похмелья [1]. 7 очков 10,000$ КЛ 4"
+
+  - id: oxygen-recycler
+    name: "Oxygen Recycler"
+    part: organs
+    tl: 10
+    points: 12
+    cost: 10000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "(Не дышит (Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\\день -10% [12) 12 очков $10,000. LC4"
+
+  - id: stomach-digestive-convector
+    name: "Stomach digestive convector"
+    part: organs
+    tl: 10
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    stats_raw: "(Универсальное Пищеварение (Временные недостатки: Электрический 20%, Требует обслуживания 1ч 1\\мес -1%) Стерильный метаболизм 1, Нет"
+
+  - id: tetravalle-oxys
+    name: "Tetravalle Oxys"
+    part: organs
+    tl: 10
+    points: 25
+    brackets: [15, 5, 5]
+    cost: 20000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "** (Не дышит (Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\\нед -5%) [15], (Тишина 5 (Только дыхание -50%( Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\\месяц -10% [5])) (Filter Lungs [5]) 25 очков $20,000. LC4"
+
+  - id: turbo-lungs
+    name: "Turbo lungs"
+    part: organs
+    tl: 10
+    points: 16
+    brackets: [4, 12]
+    cost: 25000
+    lc: 4
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 125000
+    stats_raw: "** (Фильтрация воздуха (Временные недостатки: электрический, -20%) [4]), (Очень Спортивный (Временные недостатки: электрический, -20%) [12]), (При беге и плавании вы совершаете броски ЗД против усталости с бонусом равным 1\\5 ТУ или другой активной нагрузке.) 16 очков. $25,000. КЛ 4 Доступность 1 радикальная операция. Шедевральное качество позволяет импланту давать бонус на броски ЗД от усталости при беге и плавании в 1\\2 ТУ."
+
+  - id: s-ur-du-marathonien
+    name: "Сœur du marathonien"
+    part: organs
+    tl: 10
+    points: 16
+    brackets: [12, 4]
+    cost: 30000
+    lc: 4
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 130000
+    stats_raw: "(Очень Спортивный (Временные недостатки, электрический, -20%; [12])), (Иммунитет к сердечному приступу (Временные недостатки, электрический, -20%) [4])) 16 очков $30,000. КЛ4 4 Доступность 1 радикальная операция."
+
+  - id: einziger-doppelherz
+    name: "EINZIGER Doppelherz"
+    part: organs
+    tl: 11
+    points: 14
+    brackets: [10, 4]
+    cost: 75000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 85000
+    stats_raw: "(Бессмертие 1 Временные недостатки -30% Только экстренные случаи (Emergencies Only) Ахиллесова пята частые -30% (раны в голову), Электрический -20%) [10]), (Иммунитет к сердечному приступу (Временные недостатки, электрический, -20%) [4]) 14 очков 75,000$ КЛ4 Доступность 2 серьезные операции."
+
+  - id: advanced-bionic-ears
+    name: "Advanced Bionic Ears"
+    part: senses
+    tl: 9
+    source: {book: ultra-tech, page: 209}   # книжный статблок Advanced Bionic Ears
+    points: 11
+    brackets: [12, 5, -6]
+    cost: 5000
+    lc: 4
+    surgery: {level: minor, count: 2}
+    install: 2000
+    cost_total: 7000
+    stats_raw: "Discriminatory Hearing (Temporary Disadvantage, Electrical, -20%) [12]; Protected Hearing [5]; Deafness (Mitigator, -70%) [-6]. 11 points. Operation: Two minor procedures. $5,000. LC4. Acute Senses (Hearing) p35 Parabolic Hearing p72"
+
+  - id: bionic-ear
+    name: "Bionic Ear"
+    part: senses
+    tl: 9
+    source: {book: ultra-tech, page: 209}   # книжный статблок Bionic Ear
+    points: -3
+    brackets: [-3]
+    cost: 500
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 1500
+    stats_raw: "Hard of Hearing (Mitigator, -70%) [-3]. -3 points. Operation: Minor procedure. $500. LC4."
+
+  - id: bionic-ears
+    name: "Bionic Ears"
+    part: senses
+    tl: 9
+    source: {book: ultra-tech, page: 209}   # книжный статблок Bionic Ears
+    points: -1
+    brackets: [5, -6]
+    cost: 1000
+    lc: 4
+    surgery: {level: minor, count: 2}
+    install: 2000
+    cost_total: 3000
+    stats_raw: "Protected Hearing [5]; Deafness (Mitigator, -70%) [-6]. -1 point. Operation: Two minor procedures. $1,000. LC4."
+
+  - id: bionic-eyes
+    name: "Bionic Eyes"
+    part: senses
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: ears
+    name: "Ears"
+    part: senses
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: lars
+    name: "LARS"
+    part: senses
+    tl: 9
+    cost: 4000
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 5000
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки"
+
+  - id: one-bionic-eye
+    name: "One Bionic Eye"
+    part: senses
+    tl: 9
+    source: {book: ultra-tech, page: 209}   # книжный статблок One Bionic Eye
+    points: 4
+    brackets: [1, 1, 2, 4, -4]
+    cost: 5000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Accessory (Video Display) [1]; Nictitating Membrane 2 (One eye, -50%) [1]; Night Vision 2 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [2]; Telescopic Vision 1 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [4]; One Eye (Mitigator, -70%) [-4]. 4 points. Availability: Major eye procedure. $5,000. LC4."
+
+  - id: sound-controller
+    name: "Sound Controller"
+    part: senses
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: two-bionic-eyes
+    name: "Two Bionic Eyes"
+    part: senses
+    tl: 9
+    source: {book: ultra-tech, page: 209}   # книжный статблок Two Bionic Eyes
+    points: -1
+    brackets: [1, 2, 2, 5, 4, -15]
+    cost: 10000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. -1 points. Availability: Two major eye procedures. $10,000. LC4"
+
+  - id: wide-angle-advansed-optical-system
+    name: "Wide-angle advansed optical system"
+    part: senses
+    tl: 9
+    points: 8
+    brackets: [9, 1, 2, 2, 5, 4, -15]
+    cost: 12000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Peripheral Vision 15 (Temporary Disadvantage, Electrical, -20%; Easy to hit, -20%) [9] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 8 points. Availability: Two major eye procedures. $12,000. LC4"
+
+  - id: advansed-smell-sensors
+    name: "Advansed smell sensors"
+    part: senses
+    tl: 10
+    points: 6
+    brackets: [6]
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    needs_review: true
+    review_reason: "не прочитана цена"
+    stats_raw: "(Обостренное чувство 4 (Обоняние) (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\год -1%) [6]) 6 очков. КЛ4. Доступность 1 небольшая операция."
+
+  - id: dog-nose
+    name: "Dog Nose"
+    part: senses
+    tl: 10
+    points: 12
+    brackets: [12]
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    needs_review: true
+    review_reason: "не прочитана цена"
+    stats_raw: "(Необычное обоняние (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\мес -1%) [12]) 12 очков. КЛ4. Доступность 1 серьезная операция."
+
+  - id: hawon-ultrasenses-module
+    name: "HAWON ULTRASENSES Module"
+    part: senses
+    tl: 10
+    points: 20
+    brackets: [20]
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    needs_review: true
+    review_reason: "не прочитана цена"
+    stats_raw: "(Необычное обоняние Чувство Эмоций +50 (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\мес -1%) [20]) 20 очков. КЛ4. Доступность 1 серьезная операция."
+
+  - id: spider-eyes
+    name: "Spider Eyes"
+    part: senses
+    tl: 10
+    points: 18
+    brackets: [19, 1, 2, 2, 5, 4, -15]
+    cost: 12000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "360 Vision (Temporary Disadvantage, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [19] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 18 points. Availability: Two major eye procedures. $12,000. LC4"
+
+  - id: thermal-imaging-eyes
+    name: "Thermal Imaging Eyes"
+    part: senses
+    tl: 10
+    source: {book: ultra-tech, page: 214}   # книжный статблок Thermal Imaging Eyes
+    points: 0
+    brackets: [1, 8, 2, 4, -15]
+    cost: 8000
+    lc: 4
+    surgery: {level: major, count: 2}
+    install: 20000
+    cost_total: 28000
+    stats_raw: "Accessory (HUD) [1]; Infravision (Temporary Disadvantage, Electrical, -20%) [8]; Nictitating Membrane 2 [2]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 0 points. Availability: Two major procedures (minor if replacing existing bionic eyes). $8,000. LC4"
+
+  - id: vibrosense-transducer
+    name: "Vibrosense transducer"
+    part: senses
+    tl: 10
+    points: 12
+    brackets: [12]
+    cost: 8000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 18000
+    stats_raw: "(Чувство вибрации Действует в любой среде +50% (Временные недостатки Электрический -20%, Требует обслуживания 1ч 1\\год -1%) [12] 12 очков. Цена 8.000$ КЛ 4 Доступность 1 Серьезная операция"
+
+  - id: hyperspectral-eyes
+    name: "Hyperspectral Eyes"
+    part: senses
+    tl: 11
+    source: {book: ultra-tech, page: 215}   # книжный статблок Hyperspectral Eyes
+    points: 13
+    brackets: [1, 20, 3, 4, -15]
+    cost: 12000
+    lc: 4
+    surgery: {level: major, count: 2}
+    install: 20000
+    cost_total: 32000
+    stats_raw: "Accessory (HUD) [1]; Hyperspectral Vision (Temporary Disadvantage, Electrical, -20%) [20]; Nictitating Membrane 3 [3]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 13 points. Availability: Two major procedures (minor if replacing existing bionic eyes). $12,000. LC4."
+
+  - id: armaham-combatant
+    name: "Armaham Combatant"
+    part: skeleton
+    tl: 9
+    points: 18
+    brackets: [7, 11]
+    cost: 10000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -5%)[7]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -10%)[11]) 18 Очков 10,000$ КЛ3 Примечания: **Armaham Combatant M21 **дает +5 подемной и +5 ударной силы и стоит 28 очков. Цена 50,000$ КЛ 2. **Это военный имплант!**"
+
+  - id: tescler-bob
+    name: "Tescler Bob"
+    part: skeleton
+    tl: 9
+    points: 5
+    brackets: [5]
+    cost: 5000
+    lc: 4
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -5%)[5]) 5 Очков 5,000$ КЛ 4 Примечания: **Bob Max **дает +5 подъемной силы и стоит 9 очков, цена 9,000$. **Bob Max Pro **дает +10 подъемной силы и стоит 18 очков, цена 25,000$ КЛ 3."
+
+  - id: implantiruemyy-ekzoskelet
+    name: "Имплантируемый Экзоскелет"
+    part: skeleton
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: mercel-sceletal-frame
+    name: "MERCEL SCELETAL FRAME"
+    part: skeleton
+    tl: 10
+    points: 93
+    brackets: [16, 33, 12, 20, 12]
+    cost: 94000
+    lc: 2
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 194000
+    stats_raw: "HP+8 [16]; DR 22 (Skull only, -70%) [33]; DR 12 (Limited, Crushing, -40%; Tough Skin, -40%) [12]; HT+2 [20]; Very Rapid Healing (Electronic, -20%) [12]. Total: 93 points. Availability: Radical procedure (major at TL11-12). $94,000. LC2 *Это военный имплант!*"
+
+  - id: tetracortex
+    name: "TETRACORTEX"
+    part: skeleton
+    tl: 10
+    points: 81
+    brackets: [12, 30, 10, 25, 4]
+    cost: 85000
+    lc: 2
+    surgery: {level: radical, count: 2}
+    install: 200000
+    cost_total: 285000
+    stats_raw: "HP+6 [12]; DR 20 (Skull only, -70%) [30]; DR 10 (Limited, Crushing, -40%; Tough Skin, -40%) [10]; Improved G-Tolerance 10 [25]; Rapid Healing (Electronic -20%) [4] 81 points. Availability: 2 Radical procedure (major at TL11-12). $85,000. LC2 *Это военный имплант!*"
+
+  - id: tescler-terminator
+    name: "Tescler TERMINATOR"
+    part: skeleton
+    tl: 10
+    points: 120
+    brackets: [19, 31, 70]
+    cost: 175000
+    lc: 2
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "** (**Подъемная сила +25** (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\\нед -5%; Ограниченный рацион -10% (электричество); Парализованный -40%) (электричество)[19]). ( **Ударная сила +25** (Временные недостатки: электрический, -20%; ; Ограниченный рацион -10% (электричество); Парализованный -40%; Нуждается в обслуживании 1 чел. 1\\нед -5%)[31]). (**Сопротивление Повреждениям : **(**DR 70** Только руки, ноги и спина -20%, Только Фронт и Тыл -40%; Распространенный тип повреждений -20%)[70]) Итого: 120 Очков Цена: 175.000$ КЛ 2 **Это военный имплант!**"
+
+  - id: ximei-w-d
+    name: "XIMEI Wúdí"
+    part: skeleton
+    tl: 10
+    points: 15
+    brackets: [3, 12]
+    cost: 7000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "(Подъемная сила +1 (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\\нед -5%)[3]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -5%)[12]) 15 Очков Цена: 7.000$ КЛ 3"
+
+  - id: usilennyy-skelet
+    name: "Усиленный Скелет"
+    part: skeleton
+    tl: 10
+    points: 50
+    brackets: [10, 30, 10]
+    cost: 50000
+    lc: 3
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 150000
+    stats_raw: "HP+5 [10]; DR 20 (Skull only, -70%) [30]; DR 10 (Limited, Crushing, -40%; Tough Skin, -40%) [10]. 50 points. Availability: Radical procedure (major at TL11-12). $50,000. LC3"
+
+  - id: tsonda-genesys
+    name: "TSONDA GENESYS"
+    part: skeleton
+    tl: 11
+    points: 124
+    brackets: [10, 60, 22, 12, 20]
+    cost: 200000
+    lc: 2
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 300000
+    stats_raw: "HP+5 [10]; DR 40 (Skull only, -70%) [60]; DR 22 (Limited, Crushing, -40%; Tough Skin, -40%) [22]; Very Rapid Healing (Electronic, -20%) [12]; Increased Dexterity +1 [20]. Total: 124 points. Availability: Radical procedure (major at TL12). $200,000. LC2"
+
+  - id: sverhplotnyy-skelet
+    name: "Сверхплотный скелет"
+    part: skeleton
+    tl: 11
+    points: 90
+    brackets: [10, 60, 20]
+    cost: 100000
+    lc: 2
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 200000
+    stats_raw: "HP+5 [10]; DR 40 (Skull only, -70%) [60]; DR 20 (Limited, Crushing, -40%; Tough Skin, -40%) [20]. 90 points. Availability: Radical procedure (major at TL12). $100,000. LC2"
+
+  - id: zapominayuschaya-plot
+    name: "Запоминающая Плоть"
+    part: skin
+    tl: 9
+    brackets: [5]
+    cost: 20000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитан тип операции"
+    stats_raw: "Альтернативная форма (косметическая -50%, Временный недостаток, электрическая -20%) [5]. 5 баллов. Доступность: Радикальная процедура (основная при TL10-12). $20,000. LC3. Если у пациента уже есть биопластическая кожа (стр. 212), это незначительная процедура."
+
+  - id: podkozhnaya-bronya
+    name: "Подкожная броня"
+    part: skin
+    tl: 9
+    points: 28
+    brackets: [16, 12]
+    cost: 2000
+    lc: 3
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 102000
+    stats_raw: "DR 8 (Limited, Piercing and Cutting, -20%; Tough Skin, -40%) [16]; DR 4 (Tough Skin, -40%) [12]. 28 points. Availability: Radical procedure (mainor at TL10-12). $2,000. LC3."
+
+  - id: defense-skin-liquid-spines
+    name: "Defense Skin Liquid Spines"
+    part: skin
+    tl: 10
+    points: 1
+    brackets: [1]
+    cost: 4000
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Шипы [1] Итого 1 очко. Цена: $4,000 Доступность: Небольшая процедура."
+
+  - id: bioplastovaya-kozha
+    name: "Биопластовая кожа"
+    part: skin
+    tl: 10
+    points: 35
+    brackets: [20, 15]
+    cost: 20000
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 30000
+    stats_raw: "DR 10 (Limited, Burning and Piercing damage, -20%; Tough Skin, -40%) [20]; DR 5 (Tough Skin, -40%) [15]. 35 points. Доступность: Major procedure. $20,000. LC3."
+
+  - id: variskin
+    name: "Варискин"
+    part: skin
+    tl: 10
+    points: 7
+    brackets: [1, 6]
+    cost: 1000
+    lc: 2
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Аксессуар (видеотерминал) [1]; Хамелеон 1 (управляемый), +20%) [6]. 7 очки. Доступность: Небольшая процедура (простая при TL11+). 1000$. LC2. Если у пациента биопластическая кожа (стр. 212), процедура становится простой."
+
+  - id: nanovoloknistaya-podkozhnaya-bronya
+    name: "Нановолокнистая Подкожная Броня"
+    part: skin
+    tl: 10
+    points: 42
+    brackets: [24, 18]
+    cost: 5000
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 15000
+    stats_raw: "DR 12 (Limited, Piercing and Cutting, -20%; Tough Skin, -40%) [24]; DR 6 (Tough Skin, -40%) [18]. 42 points. Availability: Major procedure (minor at TL11-12). $5,000. LC2"
+
+  - id: poliskin
+    name: "Полискин"
+    part: skin
+    tl: 10
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: poliskinovoe-lico
+    name: "Полискиновое лицо"
+    part: skin
+    tl: 10
+    points: 11
+    brackets: [11]
+    cost: 15000
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 25000
+    stats_raw: "Elastic Skin (face only, -25%; Temporary Disadvantage, Electrical, -20%) [11]. 11 points. Availability: Major procedure. $15,000. LC2."
+
+  - id: poliskinovoe-telo
+    name: "Полискиновое тело"
+    part: skin
+    tl: 10
+    points: 16
+    brackets: [16]
+    cost: 36000
+    lc: 2
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 136000
+    stats_raw: "Elastic Skin (Temporary Disadvantage, Electrical, -20%) [16]. 16 points. Availability: Radical procedure. $36,000. LC2. This is only a major procedure if the recipient already has bioplastic or living metal skin."
+
+  - id: slikskin
+    name: "Сликскин"
+    part: skin
+    tl: 10
+    points: 6
+    brackets: [6]
+    cost: 12000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Скользкий 3 [6]. 6 очков. Доступность: Основная процедура (второстепенная в 11-12 TL). 12 000 $ Lc 3"
+
+  - id: monokrizovaya-podkozhnaya-bronya
+    name: "Монокризовая Подкожная Броня"
+    part: skin
+    tl: 11
+    points: 56
+    brackets: [32, 24]
+    cost: 10000
+    lc: 2
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "DR 16 (Ограниченный, колющий и режущий, -20%; Жесткая кожа, -40%) [32]; DR8 (Жесткая кожа, -40%) [24]. 56 очков. Доступность: Основная процедура. $10,000. LC2."
+
+  # перестроен на шасси «Клинок» — решение 0030
+  - id: chainsaw-handblade
+    name: "Chainsaw handblade"
+    name_ru: "Ручная бензопила"
+    part: weapons
+    tl: 9
+    homebrew: true
+    traits:
+    - trait: striker_cutting
+      mods: [striker_long_1sm, armor_divisor_2, striker_cannot_parry,
+             switchable, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 14
+    points: 14
+    melee:
+      chassis: blade
+      form: forearm
+      material: superfine
+      damage_type: cut
+      reach: "C,1"
+      parry: "нет"
+      skill: "Короткий меч"
+      skill_alt: "Драка"
+    cost: 11400
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 12400
+    desc_ru: >
+      Уличная поделка из спасательного или лесорубного комплекта: полотно
+      с цепью выкидывается из предплечья. Парировать ей нельзя — цепь вяжет
+      и бьёт отдачей.
+    variant_ru: >
+      За $20 300 (моноклинковая цепь) делитель брони становится (10),
+      а очковая стоимость — 25. Ultra-Tech стр. 163.
+    was_ru: "13 очков, $1 500, врождённая режущая атака 2к с делителем (5)"
+
+  - id: cyber-claws
+    name: "Cyber Claws"
+    name_ru: "Киберкогти"
+    part: weapons
+    tl: 9
+    source: {book: ultra-tech, page: 211}   # книжный статблок Cyber Claws
+    traits:
+    - trait: claws_sharp
+      mods: [switchable]
+      points: 6
+    points: 6
+    melee:
+      chassis: blade
+      form: knuckle
+      material: alloy
+      damage_type: cut
+      reach: "C"
+      parry: "нет"
+      skill: "Драка"
+      skill_alt: "Карате, с разрешения ГМ — Martial Arts стр. 57"
+      damage_note: "когти дают thr-1, без прибавки за кубик: Basic Set стр. 42"
+    cost: 6000
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 7000
+    note_ru: >
+      Книжная запись, и она же образец: Ultra-Tech строит когти как черту
+      Claws, а не как врождённую атаку. Если когти ставятся в уже готовую
+      бионическую руку — цена вдвое меньше, операция простая.
+
+  # перестроен на шасси «Кулак» — решение 0030
+  - id: hammer-hand
+    name: "Hammer Hand"
+    name_ru: "Рука-молот"
+    part: weapons
+    tl: 9
+    homebrew: true
+    traits:
+    - trait: arm_st
+      levels: 2
+      variant: both_arms
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 8
+    - trait: striker_crushing
+      mods: [striker_limb_arm, double_knockback,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    points: 12
+    melee:
+      chassis: fist
+      form: fist
+      material: alloy
+      damage_type: cr
+      reach: "C"
+      parry: "рукой как оружием"
+      skill: "Драка"
+      skill_alt: "Карате"
+      double_knockback: true
+    cost: 9700
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 10700
+    desc_ru: >
+      Кисть и предплечье превращены в молот: сложная механика ускорения
+      добавляет силы самому удару. Бьётся как кулак, но кулак теперь чужой.
+    was_ru: "7 очков, $10 000, врождённая дробящая атака 3к"
+
+  # перестроен на шасси «Клинок» — решение 0030
+  - id: mantis-blades
+    name: "Mantis Blades"
+    name_ru: "Клинки богомола"
+    part: weapons
+    tl: 9
+    homebrew: true
+    traits:
+    - trait: striker_cutting
+      mods: [striker_long_1sm, armor_divisor_2, switchable,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 17
+    points: 17
+    melee:
+      chassis: blade
+      form: forearm
+      material: superfine
+      damage_type: cut
+      reach: "C,1"
+      parry: "да"
+      skill: "Короткий меч"
+      skill_alt: "Нож"
+    cost: 13800
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 23800
+    desc_ru: >
+      Складные клинки-рычаги в предплечьях: раскрываются наружу и удлиняют
+      руку на ярд. Стильно и, что важнее, ими можно защищаться.
+    was_ru: "11 очков, $10 000, «Очень длинные когти», без досягаемости и без парирования"
+
+  - id: smoke-launching-system
+    name: "Smoke Launching System"
+    part: weapons
+    tl: 9
+    points: 37
+    brackets: [23, 14]
+    cost: 20000
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 30000
+    stats_raw: "(Smoke) (+190% 130/+100% 40): Воздействие 1 (HT; Область действия, 2 ярда, +50%; Кашель, +20%; Дрейф, +20%; Связь, +10%; Продолжительность, +40%; Респираторное действие, +50%, Перезарядка -35%, Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [23] + Глушение 5 (Зрение; Дрейф, +20%; Расширенное, Ладар, +20%; Связь, +10%; Дистанционность, +50%, Перезарядка -35%, Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [14]. Итого: 37 очков. Цена $20,000. КЛ 2 Доступность 1 серьезная операция. Примечания: Поднимает облако дыма, достаточно обширное, чтобы скрыться за ним. Те, кто попытается пр"
+
+  - id: stinger
+    name: "Stinger"
+    part: weapons
+    tl: 9
+    source: {book: ultra-tech, page: 212}   # книжный статблок Stinger
+    points: 2
+    brackets: [2]
+    cost: 500
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 1500
+    stats_raw: "Extra Arm (Switchable, +10%; Takes Recharge, -10%; Weapon Mount, -80%) [2]. 2 points. Availability: Minor procedure. $500 (hypos not included). LC3."
+
+  # шасси «Контакт» — решение 0030. Скобки не пересчитывались: арифметика
+  # авторских воздействий разбирается отдельно (аудит/otchet-implanty.md, §4).
+  - id: zapfist
+    name: "Zapfist"
+    name_ru: "Зап-кулак"
+    part: weapons
+    tl: 9
+    traits:
+    - trait: innate_burning
+      levels: 2
+      mods: [armor_divisor_2, melee_attack_c_no_parry, no_incendiary,
+             side_effect_stunning, surge, variable_5, takes_recharge_5s,
+             temp_disadv_electrical, maintenance_1p_weekly, costs_fatigue_2fp]
+      points: 14
+    points: 14
+    melee:
+      chassis: contact
+      form: fist
+      delivery: simultaneous
+      layer: true
+      limb: hand
+      effect: "2к жгучий (2), оглушение побочным эффектом"
+      divisor: 2
+      reach: "C"
+      parry: "как обычный удар"
+      skill: "бросок несущей атаки — Драка, Бокс или Карате"
+      recharge: "5 сек"
+      vs_armor: "нет — оглушение требует пробить DR"
+    cost: 11400
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 21400
+    desc_ru: >
+      Кисть под напряжением. Бьёшь как обычно — разряд идёт тем же движением.
+      При рукопожатии бросок на попадание не нужен вовсе. Мощность
+      регулируется: от «уронить» до «остановить сердце».
+    was_ru: "28 очков, $18 000, Воздействие ЗД−4"
+    fixed_ru: >
+      Переведён на книжное шасси удара током: Bio-Tech стр. 45 собирает
+      Bioelectric Organ ЖГУЧЕЙ атакой с побочным оглушением, а не
+      Воздействием. Тот же шаблон в решённом примере Basic Set стр. 114.
+      Заодно выправлен паритет с книжным снаряжением: зап-перчатка
+      Ultra-Tech стр. 165 за $400 даёт ЗД−6(2) и режим «убить» на 2к —
+      имплант с Воздействием ЗД−4 был СЛАБЕЕ перчатки при цене в 45 раз
+      выше. Теперь 2к(2) жгучий плюс оглушение, а Регулируемая мощность
+      (+5%, как у книжного органа) заменяет два режима перчатки.
+
+  - id: bionicheskoe-vzhivlennoe-oruzhie
+    name: "Бионическое вживленное оружие"
+    part: weapons
+    tl: 9
+    brackets: [2]
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    stats_raw: "Дополнительная Рука (крепление для оружия, -80%) [2]. Доступность: Незначительная процедура. (доступна только с бионической рукой или кистью) 100 долларов за фунт веса оружия. LC оружия."
+
+  - id: vstroennoe-oruzhie
+    name: "Встроенное оружие"
+    part: weapons
+    tl: 9
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: implantirovannaya-bomba
+    name: "Имплантированная бомба"
+    part: weapons
+    tl: 9
+    needs_review: true
+    review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    stats_raw: "Имплантированная бомба может квалифицироваться как атрибут недостатка Служба. Доступность: Простая процедура. Воспользуйтесь легальностью и ценой на Умную гранату (стр. 146); 25 мм или 40 мм могут поместиться в туловище, 15 мм - в конечностях, 10 мм - в других частях тела."
+
+  # перестроен на шасси «Клинок» — решение 0030
+  - id: armaham-windowmaker
+    name: "ARMAHAM WINDOWMAKER"
+    name_ru: "Армахам «Вдоводел»"
+    part: weapons
+    tl: 10
+    homebrew: true
+    military: true
+    traits:
+    - trait: striker_cutting
+      mods: [striker_long_2sm, armor_divisor_10, switchable,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 34
+    - trait: enhanced_parry
+      levels: 1
+      variant: one_skill
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    points: 38
+    melee:
+      chassis: blade
+      form: long
+      material: monowire
+      damage_type: cut
+      reach: "C,1,2"
+      parry: "да, +1 от встроенного стабилизатора"
+      skill: "Меч"
+      skill_alt: "Короткий меч"
+    cost: 30900
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 40900
+    desc_ru: >
+      Военная гордость «Армахам»: два длинных рычага с монокромкой, режущих
+      сталь, плюс контур стабилизации, который держит клинок в защите.
+      Достаёт на два ярда.
+    was_ru: "70 очков, $50 000, «Очень длинные когти» + пронзающая атака 3к с делителем (10)"
+    fixed_ru: >
+      Пронзающий урон с делителем (10) невозможен: моноструна идёт по кромке
+      и режет, а не колет (Ultra-Tech стр. 163). Клинок сделан режущим.
+
+  # перестроен на шасси «Клинок» — решение 0030
+  - id: advanced-mantis-blades
+    name: "Advanced Mantis Blades"
+    name_ru: "Клинки богомола, улучшенные"
+    part: weapons
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: striker_cutting
+      mods: [striker_long_1sm, armor_divisor_10, switchable,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 27
+    points: 27
+    melee:
+      chassis: blade
+      form: forearm
+      material: monowire
+      damage_type: cut
+      reach: "C,1"
+      parry: "да"
+      skill: "Короткий меч"
+      skill_alt: "Нож"
+    cost: 21900
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 31900
+    desc_ru: >
+      Те же складные рычаги, но с монокромкой: тот же замах, вчетверо злее
+      против брони.
+    was_ru: "31 очко, $15 000, «Очень длинные когти» + пронзающая атака 1к с делителем (10)"
+
+  # перестроен на шасси «Кулак» — решение 0030
+  - id: advanced-hammer-hand
+    name: "Advanced hammer Hand"
+    name_ru: "Рука-молот, улучшенная"
+    part: weapons
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: arm_st
+      levels: 4
+      variant: both_arms
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 15
+    - trait: striker_crushing
+      mods: [striker_limb_arm, double_knockback,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    - trait: dr
+      levels: 2
+      mods: [dr_arms]
+      points: 8
+    points: 27
+    melee:
+      chassis: fist
+      form: fist
+      material: alloy
+      damage_type: cr
+      reach: "C"
+      parry: "рукой как оружием"
+      skill: "Драка"
+      skill_alt: "Карате"
+      double_knockback: true
+    cost: 21900
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 22900
+    desc_ru: >
+      Второе поколение молотов: вдвое больше силы в самом ударе, броня на
+      предплечьях и корпус, который уже не выпирает под рукавом.
+    was_ru: "23 очка, $16 000, врождённая проникающая атака 10к"
+
+  # перестроен на шасси «Кулак» — решение 0030
+  - id: armaham-doomfist
+    name: "Armaham Doomfist"
+    name_ru: "Армахам «Кулак судьбы»"
+    part: weapons
+    tl: 10
+    homebrew: true
+    military: true
+    traits:
+    - trait: arm_st
+      levels: 6
+      variant: both_arms
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 23
+    - trait: striker_crushing
+      mods: [striker_limb_arm, double_knockback,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    - trait: striker_impaling
+      mods: [armor_divisor_5, switchable,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 19
+    - trait: dr
+      levels: 3
+      mods: [dr_arms]
+      points: 12
+    points: 58
+    melee:
+      chassis: fist
+      form: fist
+      material: vibro_superfine
+      damage_type: cr
+      alt_damage_type: imp
+      reach: "C"
+      parry: "рукой как оружием"
+      skill: "Драка"
+      skill_alt: "Карате"
+      double_knockback: true
+      note: >
+        Два режима. Кулак — дробящий, с удвоенным отбрасыванием. Штырь —
+        пронзающий с делителем (5), выкидывается из-под костяшек за
+        свободное действие (Switchable).
+    cost: 47100
+    lc: 2
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 48100
+    desc_ru: >
+      Потомок рук-молотов. К удару, которому нет равных, добавлен штырь
+      из вибро-суперфайна: в момент касания он выходит из промежутка между
+      костяшками и вскрывает бронеплиту как консервную банку.
+    was_ru: "103 очка, $60 000, врождённая тупая атака 10к с переключением на проникающую 10к"
+
+  # перестроен на шасси «Клинок» — решение 0030
+  - id: escadron-raptor
+    name: "ESCADRON RAPTOR"
+    name_ru: "Эскадрон «Раптор»"
+    part: weapons
+    tl: 10
+    homebrew: true
+    military: true
+    traits:
+    - trait: striker_impaling
+      mods: [armor_divisor_5, switchable,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 19
+    - trait: affliction
+      levels: 4
+      mods: [follow_up_natural, takes_recharge_5s,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 26
+    points: 45
+    melee:
+      chassis: blade
+      form: knuckle
+      material: vibro_superfine
+      damage_type: imp
+      reach: "C"
+      parry: "да"
+      skill: "Драка"
+      skill_alt: "Нож"
+      layer_delivery: follow_up
+      layer_effect: "ЗД−4, электрическое оглушение"
+      layer_carrier: striker_impaling
+    cost: 36500
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 46500
+    desc_ru: >
+      Те же шипы, но они ещё и электроды. Разряд идёт по клинку: пробил
+      броню — ток входит в тело напрямую, и никакая броня его уже
+      не задерживает.
+    was_ru: "93 очка, $100 000, «Длинные когти» + пронзающая атака 3к с делителем (10)"
+    fixed_ru: >
+      Воздействие переведено с «Контактного боя» на Follow-Up через сам
+      коготь (Basic Set стр. 105): «If the carrier attack is a natural
+      weapon, such as Claws or Teeth, Follow-Up is a +0% enhancement.»
+      Это ровно то, что описано в прозе — когти СЛУЖАТ электродами.
+      Очки не изменились: авторские +10% и +20% («Выбор», «Импульс»)
+      с Follow-Up не нужны и ровно на столько же снималось Контактным боем.
+      40 x (1 + 0% − 10% − 20% − 5%) = 40 x 0.65 = 26, как и было.
+      Делитель брони на слой при этом ставить нельзя: Follow-Up и делитель
+      оба «модификаторы пробития» (Basic Set стр. 102). Он и не нужен —
+      после пробития DR на follow-up не действует вовсе.
+    exception_ru: >
+      ЕДИНСТВЕННЫЙ электрошок, оставшийся на Воздействии после решения 0032.
+      Причина не во вкусе, а в прямом запрете: побочный эффект несовместим
+      с Follow-Up. Basic Set стр. 109 — «you cannot combine it with
+      penetration modifiers other than Armor Divisor»; Follow-Up книга
+      прямо называет модификатором пробития (стр. 102). Значит доставку
+      через клинок и оглушение побочным эффектом в одном статблоке
+      не соединить: либо ток идёт по когтю — и это Воздействие, либо
+      жгучая атака с оглушением — но тогда через кожу, а не через клинок.
+      Для импланта, у которого когти И ЕСТЬ электроды, выбран первый путь.
+      Побочный плюс: это единственный электрошок каталога, которому
+      броня не мешает — после пробития когтем DR не считается вовсе.
+
+  # перестроен на шасси «Кулак» — решение 0030
+  - id: flail-fist
+    name: "Flail Fist"
+    name_ru: "Кулак-цеп"
+    part: weapons
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: striker_crushing
+      mods: [striker_long_1sm, striker_cannot_parry, striker_clumsy_1,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 6
+    points: 6
+    melee:
+      chassis: fist
+      form: flail
+      material: alloy
+      damage_type: cr
+      reach: "C,1"
+      parry: "нет"
+      skill: "Кистень"
+      skill_alt: "Топор/Булава"
+      to_hit: -1
+    cost: 4900
+    lc: 3
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 5900
+    requires: [bionic-hand]
+    desc_ru: >
+      Кисть срывается с запястья на приводной цепи. Копам от этого головная
+      боль с опознанием размазанных черепов, владельцу — минус к попаданию:
+      цеп летит куда хочет.
+    was_ru: "-1 очко, $1 000, врождённая дробящая атака 1к+4 плюс чужой смягчитель на кисть"
+    fixed_ru: >
+      Скобка «Одна кисть (Смягчитель −70%) [−5]» убрана: смягчитель
+      принадлежит самой бионической кисти и уже посчитан в её статблоке.
+      Считать его дважды значит выдавать скидку за чужой имплант.
+
+  # переведён в книжное крепление оружия — решение 0030
+  - id: implanted-monowire-whip
+    name: "Implanted Monowire Whip"
+    name_ru: "Встроенный монострунный хлыст"
+    part: weapons
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: extra_arm
+      mods: [weapon_mount, switchable,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 1
+    points: 1
+    melee:
+      chassis: gear
+      form: whip
+      material: monowire
+      damage_type: cut
+      damage: "sw+1к-2 (10) реж"
+      reach: "1-7"
+      parry: "-2U"
+      skill: "Монострунный хлыст"
+      skill_alt: "Кусари −3, Хлыст −3"
+      source_weapon: {book: ultra-tech, page: 163, name: "Monowire Whip"}
+    cost: 950
+    lc: 2
+    surgery: {level: simple, count: 1}
+    install: 100
+    cost_total: 1050
+    desc_ru: >
+      Катушка на четырнадцать ярдов моноструны в пазу запястья. Хлыст режет
+      сталь, но кидается навыком «Монострунный хлыст» — DX−6, и это не
+      опечатка. Половина владельцев режет себя.
+    was_ru: "5 очков, $4 000, врождённая режущая атака 1к-2 с делителем (10)"
+    fixed_ru: >
+      Это не природное оружие, а предмет Ultra-Tech стр. 163, встроенный
+      в конечность. Книга такое считает креплением оружия: Дополнительная
+      Рука (Weapon Mount −80%), Ultra-Tech стр. 212. Урон и досягаемость
+      берутся из книжной таблицы, а не выдумываются — и хлыст сам собой
+      начинает масштабироваться от силы владельца (sw, не фикс. кубики).
+
+  - id: nanodart-launcher
+    name: "Nanodart launcher"
+    part: weapons
+    tl: 10
+    points: 19
+    brackets: [2, 17]
+    cost: 12000
+    lc: 2
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Дротик с транквилизатором (Tranquilizer Dart) (-35%/+210%): Малая пробивающая атака 1к (Точность +1, +5%; Делитель брони (0.2), -50%; Увеличенная 1/2Д, ×5, +10%) [2] + Воздействие 1 (ЗД; Нужен носитель, Малая пробивающая атака, +10%; Потеря сознания, +200%, Перезарядка -30%, Электрический -20%, Малозаметный +10%) [17]. Итого: 19 очков. Цена $12,000 КЛ 2 Доступность 1 операция. Примечания: метает крохотный дротик, который не пробьет броню и не нанесет серьезного вреда… Состоящий, кстати из кристаллического яда. Но если он наносит хоть какой-то вред, жертва должна будет сделать бросок ЗД или пот"
+
+  # шасси «Контакт» — решение 0030
+  - id: neurotuch-hands
+    name: "Neurotuch Hands"
+    name_ru: "Нейрокасание"
+    part: weapons
+    tl: 10
+    traits:
+    - trait: affliction
+      levels: 6
+      mods: [armor_divisor_2, melee_attack_c_no_parry, takes_recharge_5s,
+             temp_disadv_electrical, maintenance_1p_weekly, fragile_20]
+      points: 36
+    points: 36
+    melee:
+      chassis: contact
+      form: fist
+      delivery: simultaneous
+      layer: true
+      limb: hand
+      effect: "ЗД−6, нервный шок"
+      divisor: 2
+      reach: "C"
+      parry: "как несущая атака"
+      skill: "бросок несущей атаки — Драка, Бокс или Карате"
+      recharge: "5 сек"
+      vs_armor: "да — Воздействие, делитель (2)"
+    cost: 29200
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 39200
+    desc_ru: >
+      Хотите валить людей одним касанием, но нет времени учить кунг-фу?
+      Ставится поверх любого импланта кисти: рука-молот бьёт, нейрокасание
+      добивает.
+    was_ru: "15 очков, $5 000"
+    fixed_ru: >
+      Скобка держалась на ограничении «Нельзя парировать −40%». Это
+      ограничение УДАРНИКА (Basic Set стр. 88); у контактной атаки надбавка
+      за невозможность парировать своя и мельче — «If your attack cannot
+      parry, it is worth an extra -5%» (Basic Set стр. 112), то есть −35%
+      вместо −30%. Пересчёт: 60 x (1 + 50% − 35% − 10% − 20% − 5% − 20%
+      хрупкий) = 60 x 0.60 = 36. Ограничение «Хрупкий −20%» оставлено как
+      авторское и помечено неподтверждённым.
+
+  - id: perturbator
+    name: "Perturbator"
+    part: weapons
+    tl: 10
+    points: 38
+    brackets: [38]
+    cost: 15000
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Оглушение (Sonic Stun): Воздействие 1 (ЗД; Основан на чувстве (слух) +150%; Зависит от окружения, Вода/Воздух -5%; Потеря сознания, +200%; Уменьшение дистанции х5 -20%, Электрический -20%, Требует обслуживания 1ч\\нед -5%, Перезарядка 4 -20%) [38]. Итого: 38 очков. Цена 15.000$ Примечания: Похож на нейронный станнер. Эта выводящая из строя атака полезна для героев, не любящих убивать. Пертурбатор питается от А-ячеек. Перезарядка занимает 3 секунды."
+
+  # перестроен на шасси «Клинок» — решение 0030
+  - id: raptor-claws
+    name: "Raptor Claws"
+    name_ru: "Когти раптора"
+    part: weapons
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: striker_impaling
+      mods: [armor_divisor_2, switchable,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 11
+    points: 11
+    melee:
+      chassis: blade
+      form: knuckle
+      material: superfine
+      damage_type: imp
+      reach: "C"
+      parry: "да"
+      skill: "Драка"
+      skill_alt: "Нож"
+    cost: 8900
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 18900
+    desc_ru: >
+      Два суперфайновых шипа выходят из промежутков между костяшками каждой
+      кисти. Коротко, тихо и точно в шов бронежилета.
+    was_ru: "28 очков, $50 000, «Длинные когти» + пронзающая атака 1к с делителем (10)"
+    fixed_ru: >
+      Цена $50 000 совпадала с «Вдоводелом» при вдвое меньших очках — похоже
+      на перенесённое число, а не на прейскурант. Пересчитана по медиане.
+
+  # перестроен на шасси «Клинок» — решение 0030
+  - id: retractable-tentacles
+    name: "Retractable Tentacles"
+    name_ru: "Выдвижные щупальца"
+    part: weapons
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: striker_crushing
+      mods: [striker_long_1sm, striker_cannot_parry, striker_clumsy_1,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 6
+    - trait: stretching
+      levels: 2
+      mods: [temp_disadv_electrical, maintenance_1p_weekly, only_arms]
+      points: 7
+    - trait: double_jointed
+      mods: [temp_disadv_electrical, maintenance_1p_weekly, only_arms]
+      points: 8
+    - trait: no_fine_manipulators
+      mods: [mitigator_70]
+      points: -9
+    points: 12
+    melee:
+      chassis: fist
+      form: tentacle
+      material: alloy
+      damage_type: cr
+      reach: "C,1"
+      parry: "нет"
+      skill: "Драка"
+      skill_alt: "Хлыст"
+      to_hit: -1
+    cost: 9700
+    lc: 2
+    surgery: {level: simple, count: 1}
+    install: 100
+    cost_total: 9800
+    desc_ru: >
+      Телескопические хлысты из нановолокна с хватательными зацепами.
+      Оружие посредственное, зато достают туда, куда рука не лезет.
+    note_ru: "Если ставится только одно щупальце — половина очков и половина цены."
+    was_ru: "8 очков, $10 000, врождённая атака 1к-2 с делителем (2)"
+
+  - id: ripsnake
+    name: "Ripsnake"
+    part: weapons
+    tl: 10
+    source: {book: ultra-tech, page: 214}   # книжный статблок Ripsnake
+    points: 32
+    brackets: [20, 12]
+    cost: 26000
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 36000
+    stats_raw: "Extra Attack 1 (Ripsnake Only, -20%) [20]; Impaling Striker (Cannot Parry, -40%; Long, +1 SM, +100%; Temporary Disadvantage, Electrical, -20%) [12]. 32 points. Availability: Major procedure. $26,000. LC2."
+
+  - id: sonic-shuriken-launch-system
+    name: "Sonic Shuriken launch system"
+    part: weapons
+    tl: 10
+    points: 17
+    brackets: [17]
+    cost: 10000
+    lc: 2
+    surgery: {level: simple, count: 1}
+    install: 100
+    cost_total: 10100
+    stats_raw: "** **Режущая атака 1к (Дист. 10\\100, Точ. 6, сс1, отд1) (Делитель брони (5), +150%; Точность +2 +10%, 1 заряд Перезарядка -20%, Электрический -20%, Требует обслуживания 1ч 1\\нед -5%, Незаметность +20%) [17] Итого 17 очков. Цена 10.000$ КЛ2 Доступность 1 простая операция. Примечания: 1 Звуковой сюрикен стоит $400. Катапульта питается А ячейкой и тратит 1 на выстрел. Перезарядка занимает 3 секунды. За дополнительную плату на сюрикен может быть нанесен яд."
+
+  - id: thunderclap-inductor
+    name: "Thunderclap Inductor"
+    part: weapons
+    tl: 10
+    points: 20
+    brackets: [20]
+    cost: 10000
+    lc: 3
+    needs_review: true
+    review_reason: "не прочитан тип операции"
+    stats_raw: "Грохот (Thunderclap) (+195%): Воздействие 1 (ЗД; Область действия, 8 ярдов, +100%; Недостаток, Глухота, +20%; Зависит от окружения, Воздух/Вода, -5%; Действует на слух, +150%; Оглушение, +10%; Рассеивание -50%; Перезарядка -25%; Требуется обслуживание 1ч 1\\нед -5%) [20]. Итого 20 очков. Цена $10.000 КЛ3 Доступность 1 операция. Примечания: Громкий звук взрыва, вызывающий глухоту и оглушение тех, кто находится в области. Может расколоть очень хрупкие предметы."
+
+  # шасси «Контакт» — решение 0030
+  - id: untouchable-skin
+    name: "Untouchable Skin"
+    name_ru: "Неприкасаемая кожа"
+    part: weapons
+    tl: 10
+    military: true
+    traits:
+    - trait: innate_burning
+      levels: 3
+      mods: [aura, melee_attack_c, armor_divisor_2, no_incendiary,
+             side_effect_stunning, surge, takes_recharge_5s,
+             temp_disadv_electrical, maintenance_1p_weekly, costs_fatigue_2fp]
+      points: 33
+    points: 33
+    melee:
+      chassis: contact
+      form: skin
+      delivery: aura
+      layer: true
+      limb: skin
+      effect: "3к жгучий (2), оглушение побочным эффектом"
+      divisor: 2
+      reach: "C"
+      parry: "аура не парирует"
+      skill: "броска на попадание нет"
+      recharge: "5 сек"
+      vs_armor: "нет — оглушение требует пробить DR"
+    cost: 26800
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 36800
+    desc_ru: >
+      Мощные линии тока под кожей, изолированные магнитным полем и особым
+      диэлектриком. Владелец становится электрическим скатом: всё, что его
+      коснулось, горит.
+    was_ru: "63 очка, $100 000, Воздействие ЗД−3 (аура) + жгучая 2к+2 (аура)"
+    fixed_ru: >
+      Две авторские атаки слиты в одну книжную. Прежняя связка держалась
+      на скобке [31] за жгучую 2к+2, которая не сходилась: 2к+2 это
+      2.6 кубика (Basic Set стр. 62), жгучий по 5 за кубик = 13, при
+      авторских +25% выходит 16.25 -> [17], а не 31 — разница в 14 очков.
+      Оглушение отдельным Воздействием при этом дублировало то, что книга
+      делает побочным эффектом жгучей атаки (Bio-Tech стр. 45). Собрано
+      как одна жгучая 3к: чуть сильнее авторских 2к+2, зато и оглушение,
+      и урон идут с одного броска. 15 x (1 + 80% + (−30%) + 50% + (−10%)
+      + 50% + 20% + (−10%) + (−20%) + (−5%) + (−10%)) = 15 x 2.15
+      = 32.25 -> 33.
+    stats_raw: "** **Электрическая кожа (Electrified Skin) (+5%/+25%): Воздействие 3 (ЗД-3; Аура, +80%; Контактный бой, дистанция C, -30%; Требует перезарядки, 5 сек, -10%; Электрический, -20%; Требует обслуживания 1ч 1\\нед, -5%; Вызывает усталость, 2 ЕУ, -10%) [32] + Обжигающая атака 2к+2 (Аура, +80%; Контактный бой, -30%; Нет зажигательного эффекта, -10%; Замыкание, +20%;, Перезарядка 4 -10%, Электрический -20%, Требует обслуживание 1ч 1\\нед -5%) [31]. 63 очка.$100,000 Доступность 2 серьезные операции. Примечания: Требуется имплант кожи. владелец становится похожим на электрического ската. Враги, коснувшиес"
+
+  - id: voice-of-doom
+    name: "Voice of Doom"
+    part: weapons
+    tl: 10
+    needs_review: true
+    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+
+  - id: zero-field
+    name: "ZERO-FIELD"
+    part: weapons
+    tl: 10
+    points: 39
+    brackets: [39]
+    cost: 50000
+    lc: 2
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 60000
+    stats_raw: "*: ЭМП (Electromagnetic field) (+90%): Глушение 10 (Радар; Область действия, 8 ярдов, +100%; Расширенный,радио, сотовый, нейросвязь, тв сигнал, +80%;, Рассеивание -50%,Электрический -20%, Требует обслуживания 1ч 1\\нед -5%, Неудобства -10%) [39]. Итого: 39 очков Цена $ 50,000 КЛ 2 Доступность 1 серьезная операция. Примечание: **Это военный имплант! **Гражданская версия имеет глушение 5 и стоит 20 очков, ценой в 25.000$ КЛ3"
+
+  # шасси «Контакт» — решение 0030
+  - id: zapskin
+    name: "Zapskin"
+    name_ru: "Зап-кожа"
+    part: weapons
+    tl: 10
+    traits:
+    - trait: innate_burning
+      levels: 2
+      mods: [aura, melee_attack_c, armor_divisor_2, no_incendiary,
+             side_effect_stunning, surge, takes_recharge_15s,
+             temp_disadv_electrical, maintenance_1p_weekly, only_zapfist]
+      points: 20
+    points: 20
+    melee:
+      chassis: contact
+      form: skin
+      delivery: aura
+      layer: true
+      limb: skin
+      effect: "2к жгучий (2), оглушение побочным эффектом"
+      divisor: 2
+      reach: "C"
+      parry: "аура не парирует"
+      skill: "броска на попадание нет"
+      recharge: "15 сек"
+      vs_armor: "нет — оглушение требует пробить DR"
+    cost: 16200
+    lc: 3
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 26200
+    requires: [zapfist]
+    desc_ru: >
+      Линии тока пропущены сквозь кожу, плоть изолирована. Работает в обе
+      стороны: бьёшь — разряд идёт с ударом; хватают тебя — разряд идёт
+      в того, кто схватил.
+    was_ru: "30 очков, $18 000, контактная атака без ауры"
+    fixed_ru: >
+      Две правки сразу. ПЕРВАЯ, решение 0031: чтобы кожа срабатывала
+      на ЧУЖОМ касании — на захвате, на парировании голой рукой об тебя,
+      на оружии, которым тебя ударили, — нужна Аура (Basic Set стр. 102,
+      +80%). Без неё имплант работал только на своих же ударах и «кожным»
+      был лишь на словах. Надбавка −5% за невозможность парировать при
+      этом снята: книга её с аурой запрещает прямо.
+      ВТОРАЯ, решение 0032: шасси переведено с Воздействия на жгучую атаку
+      с побочным оглушением, как собран Bioelectric Organ в Bio-Tech
+      стр. 45. Пересчёт: 10 x (1 + 80% аура − 30% контакт + 50% делитель
+      − 10% без поджига + 50% побочное оглушение + 20% замыкание
+      − 20% перезарядка − 20% электрический − 5% обслуживание
+      − 20% только с зап-кулаком) = 10 x 1.95 = 19.5 -> 20.
+      Итоговая цена $16 200 почти совпала с авторской $18 000 —
+      прейскурант автора был ближе к истине, чем его же скобка.
+
+  # --- разобраны вручную, пары в прозе каталога не нашлось
+
+  - id: bionic-arm
+    name: Bionic Arm
+    name_ru: Бионическая рука
+    part: arms
+    tl: 9
+    source:
+      book: ultra-tech
+      page: 209
+    traits:
+    - trait: arm_st
+      levels: 2
+      variant: one_arm
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 5
+    - trait: dr
+      levels: 2
+      mods:
+      - dr_one_arm
+      points: 6
+    - trait: one_arm
+      mods:
+      - mitigator_70
+      points: -6
+    points: 5
+    cost: 12000
+    lc: 4
+    surgery:
+      level: major
+      count: 1
+    desc_ru: 'Немного сильнее исходной, но упирается в предел живого плеча, к которому
+      прикручена.
+  
+      '
+
+  - id: gorilla-arms
+    name: Gorilla Arms
+    name_ru: Руки гориллы
+    part: arms
+    tl: 10
+    homebrew: true
+    traits:
+    - trait: arm_st
+      levels: 10
+      variant: both_arms
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 38
+    - trait: dr
+      levels: 2
+      mods:
+      - dr_arms
+      points: 8
+    - trait: no_fine_manipulators
+      mods:
+      - mitigator_70
+      points: -9
+    points: 37
+    cost: 50000
+    lc: 3
+    surgery:
+      level: major
+      count: 2
+    desc_ru: 'Очень крупные и сильные, но неудобные манипуляторы.
+  
+      '
