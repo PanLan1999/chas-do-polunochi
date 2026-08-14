@@ -1,0 +1,1289 @@
+# Справочник черт GURPS, из которых собраны импланты.
+#
+# Нужен затем, что очковая стоимость импланта — не декоративное число,
+# а счётчик киберпсихоза (решение 0001). Без базовых цен проверить можно
+# только сумму скобок; с ними — саму скобку.
+#
+# Каждая цена подтверждена поиском по аудит/books_index/. Где строка
+# не нашлась — стоит НЕ НАЙДЕНО, и валидатор такую черту не пересчитывает,
+# а сообщает об этом. Выдумывать проценты нельзя.
+#
+# Округление: Basic Set стр. 9 — «Round up for point costs. When you modify
+# a point cost by a percentage, or multiply it by a factor, round all
+# fractions up.» На отрицательных ценах правило читается двояко
+# (−4.5 → −4 или −5), поэтому валидатор принимает оба варианта.
+
+meta:
+  rounding_rule: "Basic Set стр. 9"
+  cybernetics_basis: >
+    Basic Set стр. 46, врезка Cybernetics: «Treat most cybernetic implants as
+    equivalent advantages… Some implants may qualify for the Temporary
+    Disadvantage limitation (p. 115); suitable temporary disadvantages include
+    Electrical (p. 134) and Maintenance (p. 143).» Это книжное основание
+    для того, как каталог считает хром.
+
+# ---------------------------------------------------------------- черты
+
+traits:
+  arm_st:
+    name: Arm ST
+    source: {book: basic-set, page: 40}
+    # цена зависит от числа рук — колонка выбирается полем variant
+    per_level:
+      one_arm: 3
+      both_arms: 5
+      three_arms: 8
+
+  arm_dx:
+    name: Arm DX
+    source: {book: basic-set, page: 40}
+    per_level:
+      one_arm: 12
+      both_arms: 16
+
+  dr:
+    name: Damage Resistance
+    ru: ["DR"]
+    source: {book: basic-set, page: 46}
+    per_level: 5
+
+  extra_arm:
+    name: Extra Arms
+    ru: ["Дополнительная Рука", "Дополнительные руки", "дополнительные руки"]
+    source: {book: basic-set, page: 53}
+    per_level: 10          # цена за одну дополнительную руку
+
+  sensitive_touch:
+    name: Sensitive Touch
+    source: {book: basic-set, page: 83}
+    flat: 10
+
+  high_manual_dexterity:
+    name: High Manual Dexterity
+    source: {book: basic-set, page: 59}
+    per_level: 5
+    max_levels: 4
+
+  clinging:
+    name: Clinging
+    source: {book: basic-set, page: 43}
+    flat: 20
+
+  stretching:
+    name: Stretching
+    source: {book: basic-set, page: 88}
+    per_level: 6
+
+  double_jointed:
+    name: Flexibility (Double-Jointed)
+    source: {book: basic-set, page: 56}
+    flat: 15
+
+  flexibility:
+    name: Flexibility
+    ru: ["Гибкость"]
+    source: {book: basic-set, page: 56}
+    flat: 5
+
+  # --- недостатки: цена отрицательная
+
+  one_arm:
+    name: One Arm
+    source: {book: basic-set, page: 147}
+    flat: -20
+
+  one_hand:
+    name: One Hand
+    source: {book: basic-set, page: 147}
+    flat: -15
+
+  no_fine_manipulators:
+    name: No Fine Manipulators
+    source: {book: basic-set, page: 145}
+    flat: -30
+    note: >
+      Строка с ценой не извлеклась из PDF, подтверждена только страница.
+      Значение −30 сходится с арифметикой самого Ultra-Tech: у Two Bionic
+      Arms стоит «No Fine Manipulators (Mitigator, −70%) [−9]», а −30 × 0.30
+      это ровно −9.
+
+# ------------------------------------------------------------ модификаторы
+#
+# percent складываются, не умножаются: Basic Set считает модификаторы
+# суммой процентов.
+
+  # ---- врождённая атака: цена за кубик зависит от типа урона.
+  # Basic Set стр. 61: «An Innate Attack inflicts 1d damage per level.
+  # Its cost per level depends on the type of damage it inflicts.»
+  # Этим считаются почти все имплант-оружия каталога.
+  innate_crushing:
+    name: Crushing Attack
+    ru: ["Тупая атака", "Дробящая атака", "Ударная атака"]
+    source: {book: basic-set, page: 61}
+    per_level: 5
+  innate_burning:
+    name: Burning Attack
+    ru: ["Жгучая атака", "Огненная атака", "Электрическая атака", "Обжигающая атака"]
+    source: {book: basic-set, page: 61}
+    per_level: 5
+  innate_cutting:
+    name: Cutting Attack
+    ru: ["Режущая атака", "Реж"]
+    source: {book: basic-set, page: 61}
+    per_level: 7
+  innate_impaling:
+    name: Impaling Attack
+    ru: ["Пронзающая атака", "Колющая атака"]
+    source: {book: basic-set, page: 61}
+    per_level: 8
+  innate_pi_small:
+    name: Small Piercing Attack
+    ru: ["Малая проникающая атака", "Малая пробивающая атака"]
+    source: {book: basic-set, page: 61}
+    per_level: 3
+  innate_pi:
+    name: Piercing Attack
+    ru: ["Проникающая атака", "Проникающая Атака", "Пробивающая атака"]
+    source: {book: basic-set, page: 61}
+    per_level: 5
+  innate_pi_large:
+    name: Large Piercing Attack
+    ru: ["Большая проникающая атака"]
+    source: {book: basic-set, page: 61}
+    per_level: 6
+  innate_pi_huge:
+    name: Huge Piercing Attack
+    ru: ["Огромная проникающая атака"]
+    source: {book: basic-set, page: 61}
+    per_level: 8
+
+  # ---- когти. Цена фиксированная, уровней нет.
+  claws_blunt:
+    name: Blunt Claws
+    ru: ["Тупые когти"]
+    source: {book: basic-set, page: 42}
+    flat: 3
+  claws_sharp:
+    name: Sharp Claws
+    ru: ["Острые когти"]
+    source: {book: basic-set, page: 42}
+    flat: 5
+  claws_talons:
+    name: Talons
+    ru: ["Длинные когти"]
+    source: {book: basic-set, page: 42}
+    flat: 8
+  claws_long_talons:
+    name: Long Talons
+    ru: ["Очень Длинные когти", "Очень длинные когти"]
+    source: {book: basic-set, page: 42}
+    flat: 11
+
+  # ---- ударники (Strikers). Basic Set стр. 88.
+  #
+  # Цена зависит ТОЛЬКО от типа урона: «Damage is crushing or piercing for
+  # 5 points, large piercing for 6 points, cutting for 7 points, or impaling
+  # for 8 points.» Урон — базовый thrust с +1 за кубик; кубики не покупаются,
+  # они берутся из силы бойца. Именно этим ударник отличается от врождённой
+  # атаки и именно поэтому он лёг в основу рукопашного хрома (решение 0030).
+  #
+  # Ударником МОЖНО ПАРИРОВАТЬ: «You can also use it to parry as if you had
+  # a weapon. Use the higher of (DX/2) + 3 or your Brawling parry.»
+  striker_crushing:
+    name: "Striker (crushing or piercing)"
+    ru: ["Ударник дробящий", "Дробящий ударник", "Ударник проникающий"]
+    source: {book: basic-set, page: 88}
+    flat: 5
+  striker_pi_large:
+    name: "Striker (large piercing)"
+    ru: ["Ударник большой проникающий"]
+    source: {book: basic-set, page: 88}
+    flat: 6
+  striker_cutting:
+    name: "Striker (cutting)"
+    ru: ["Ударник режущий", "Режущий ударник"]
+    source: {book: basic-set, page: 88}
+    flat: 7
+  striker_impaling:
+    name: "Striker (impaling)"
+    ru: ["Ударник пронзающий", "Пронзающий ударник"]
+    source: {book: basic-set, page: 88}
+    flat: 8
+
+  # ---- защита, которую даёт хром бойцу. Basic Set стр. 51.
+  # «Enhanced Parry: You have +1 to your Parry score. You may take this
+  # advantage for bare hands (5 points), for any one Melee Weapon skill
+  # (5 points), or for all parries (10 points).»
+  enhanced_parry:
+    name: Enhanced Parry
+    ru: ["Улучшенное парирование"]
+    source: {book: basic-set, page: 51}
+    per_level:
+      bare_hands: 5
+      one_skill: 5
+      all_parries: 10
+
+  # Перк — ровно одно очко, модификаторы к нему не применяются
+  # (Basic Set стр. 100). Нужен, чтобы «прошивки» кибер-конечностей
+  # считались как черта, а не как безымянная скобка.
+  perk:
+    name: Perk
+    ru: ["Перк"]
+    source: {book: basic-set, page: 100}
+    flat: 1
+
+  # ---- сила
+  striking_st:
+    name: Striking ST
+    ru: ["Ударная сила"]
+    source: {book: basic-set, page: 88}
+    per_level: 5
+  lifting_st:
+    name: Lifting ST
+    ru: ["Подъемная сила", "Подъёмная сила"]
+    source: {book: basic-set, page: 65}
+    per_level: 3
+
+  # ---- прочее, встречающееся в каталоге
+  hp:
+    name: Hit Points
+    ru: ["HP", "ХП"]
+    source: {book: basic-set, page: 16}
+    per_level: 2
+  basic_move:
+    name: Basic Move
+    ru: ["Базовая движение", "Базовое движение"]
+    source: {book: basic-set, page: 17}
+    per_level: 5
+  basic_speed:
+    name: Basic Speed
+    ru: ["Базовая скорость"]
+    source: {book: basic-set, page: 17}
+    per_level: 20
+  super_jump:
+    name: Super Jump
+    ru: ["Супер-прыжки", "Суперпрыжок"]
+    source: {book: basic-set, page: 89}
+    per_level: 10
+  extra_attack:
+    name: Extra Attack
+    ru: ["Дополнительная атака"]
+    source: {book: basic-set, page: 53}
+    per_level: 25
+  affliction:
+    name: Affliction
+    ru: ["Воздействие"]
+    source: {book: basic-set, page: 35}
+    per_level: 10
+
+  # ---------------------------------------------------------------------
+  # Черты, выведенные ОБРАТНЫМ СЧЁТОМ из книжных статблоков Ultra-Tech.
+  #
+  # Книга печатает решённые примеры: «Deafness (Mitigator, -70%) [-6]».
+  # Скобка и процент известны, значит база вычисляется однозначно:
+  # -6 / 0.30 = -20. Это надёжнее памяти и подтверждается страницей,
+  # на которой стоит сам пример, — она записана в source, а сам пример
+  # в derived_from.
+  #
+  # Так поднято 52 черты, которых не удалось найти в таблицах Basic Set:
+  # их списки в PDF не извлекаются построчно, и номер страницы по памяти
+  # был бы грубой ошибкой (CLAUDE.md).
+  3d_spatial_sense:
+    name: 3D Spatial Sense
+    flat: 10
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Cognitive Enhancement — [10] при +0%"
+
+  accessory:
+    name: Accessory
+    ru: ["Аксессуар"]
+    flat: 1
+    source: {book: ultra-tech, page: 209}
+    derived_from: "Biomonitor Implant — [1] при +0%"
+
+  alcohol_tolerance:
+    name: Alcohol Tolerance
+    ru: ["Толерантность к алкоголю"]
+    flat: 1
+    source: {book: ultra-tech, page: 217}
+    derived_from: "Biological Operating System (BOS) Implant — [1] при +0%"
+
+  alternate_form:
+    name: Alternate Form
+    ru: ["Альтернативная форма"]
+    flat: 17
+    source: {book: ultra-tech, page: 211}
+    derived_from: "Memory Flesh — [5] при -70%"
+
+  bad_grip:
+    name: Bad Grip
+    ru: ["Слабый хват"]
+    flat: -5
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Finger Paws — [-5] при +0%"
+
+  blindness:
+    name: Blindness
+    ru: ["Слепота"]
+    flat: -50
+    source: {book: ultra-tech, page: 209}
+    derived_from: "Two Bionic Eyes — [-15] при -70%"
+
+  cable_jack:
+    name: Cable Jack
+    ru: ["Разъем для подключения кабеля", "Разъём для подключения кабеля"]
+    flat: 5
+    source: {book: ultra-tech, page: 215}
+    derived_from: "Braintap Jack — [7] при +30%"
+
+  cannot_speak:
+    name: Cannot Speak
+    ru: ["Не может говорить"]
+    flat: -10
+    source: {book: ultra-tech, page: 210}
+    derived_from: "Cybervoder — [-3] при -70%"
+
+  chameleon:
+    name: Chameleon
+    ru: ["Хамелеон"]
+    flat: 5
+    source: {book: ultra-tech, page: 213}
+    derived_from: "Variskin — [6] при +20%"
+
+  chip_slots:
+    name: Chip Slots
+    ru: ["Количество слотов для микросхем", "Слоты для микросхем"]
+    flat: 18
+    source: {book: ultra-tech, page: 216}
+    derived_from: "Skip Slot — [14] при -20%"
+
+
+  deafness:
+    name: Deafness
+    ru: ["Глухота"]
+    flat: -20
+    source: {book: ultra-tech, page: 209}
+    derived_from: "Advanced Bionic Ears — [-6] при -70%"
+
+  deep_sleeper:
+    name: Deep Sleeper
+    ru: ["Крепкий сон"]
+    flat: 1
+    source: {book: ultra-tech, page: 217}
+    derived_from: "Biological Operating System (BOS) Implant — [1] при +0%"
+
+  discriminatory_hearing:
+    name: Discriminatory Hearing
+    ru: ["Различающий слух"]
+    flat: 15
+    source: {book: ultra-tech, page: 209}
+    derived_from: "Advanced Bionic Ears — [12] при -20%"
+
+  doesn_t_breathe:
+    name: Doesn't Breathe
+    ru: ["Не дышит"]
+    flat: 20
+    source: {book: ultra-tech, page: 213}
+    derived_from: "Gill Implant — [4] при -80%"
+
+  eidetic_memory:
+    name: Eidetic Memory
+    flat: 5
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Cognitive Enhancement — [5] при +0%"
+
+  elastic_skin:
+    name: Elastic Skin
+    ru: ["Эластичная кожа"]
+    flat: 20
+    source: {book: ultra-tech, page: 214}
+    derived_from: "Polyskin Body — [16] при -20%"
+
+  enhanced_time_sense:
+    name: Enhanced Time Sense
+    ru: ["Ускоренный ход времени", "Ускоренное мышление"]
+    flat: 45
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Cognitive Enhancement — [45] при +0%"
+
+  filter_lungs:
+    name: Filter Lungs
+    ru: ["Фильтрация воздуха"]
+    ru: ["Фильтрующие лёгкие", "Filter Lungs", "Фильтрация воздуха"]
+    flat: 5
+    source: {book: ultra-tech, page: 211}
+    derived_from: "Filter Implant — [5] при +0%"
+
+  foot_manipulators:
+    name: Foot Manipulators
+    ru: ["Ноги-манипуляторы"]
+    flat: -6
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Finger Paws — [-6] при +0%"
+
+
+  hard_of_hearing:
+    name: Hard of Hearing
+    ru: ["Тугоухость"]
+    flat: -10
+    source: {book: ultra-tech, page: 209}
+    derived_from: "Bionic Ear — [-3] при -70%"
+
+  hard_to_kill:
+    name: Hard to Kill
+    ru: ["Трудно убить"]
+    flat: 5
+    source: {book: ultra-tech, page: 210}
+    derived_from: "Bionic Organ Transplants — [4] при -20%"
+
+  hermaphromorph:
+    name: Hermaphromorph
+    ru: ["Гермафроморф"]
+    flat: 5
+    source: {book: ultra-tech, page: 214}
+    derived_from: "Sexmorph — [5] при +0%"
+
+  hyperspectral_vision:
+    name: Hyperspectral Vision
+    ru: ["Гиперспектральное зрение"]
+    flat: 25
+    source: {book: ultra-tech, page: 215}
+    derived_from: "Hyperspectral Eyes — [20] при -20%"
+
+  iq:
+    name: IQ
+    ru: ["Интеллект"]   # «ИН» как синоним НЕЛЬЗЯ: ловится внутри слов
+    flat: 20
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Neural Uplift — [16] при -20%"
+
+  immunity_to_heart_attack:
+    name: Immunity to Heart Attack
+    ru: ["Иммунитет к сердечному приступу"]
+    flat: 5
+    source: {book: ultra-tech, page: 210}
+    derived_from: "Boosted Heart — [4] при -20%"
+
+  # ОТМЕНЕНО решением 0030. Обратный счёт по Ripsnake дал 9, но черта нашлась
+  # в книге напрямую: Basic Set стр. 88 печатает 8 за пронзающий ударник.
+  # Проверка: 8 x (1 + 100% Long - 40% Cannot Parry - 20% Electrical) = 11.2,
+  # вверх ровно 12 — как в статблоке. База 9 давала 12.6 и сходилась только
+  # округлением вниз. Пользоваться striker_impaling.
+  impaling_striker:
+    name: Impaling Striker
+    ru: ["Пронзающий ударник"]
+    flat: 8
+    source: {book: basic-set, page: 88}
+    superseded_by: striker_impaling
+
+  infravision:
+    name: Infravision
+    ru: ["Инфразрение"]
+    flat: 10
+    source: {book: ultra-tech, page: 214}
+    derived_from: "Thermal Imaging Eyes — [8] при -20%"
+
+  intuition:
+    name: Intuition
+    flat: 15
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Cognitive Enhancement — [15] при +0%"
+
+  klutz:
+    name: Klutz
+    ru: ["Неуклюжий"]
+    flat: -7
+    source: {book: ultra-tech, page: 211}
+    derived_from: "Gyrobalance — [-2] при -70%"
+
+  language_talent:
+    name: Language Talent
+    flat: 10
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Cognitive Enhancement — [10] при +0%"
+
+  legless:
+    name: Legless
+    ru: ["Безногий"]
+    flat: -30
+    source: {book: ultra-tech, page: 210}
+    derived_from: "Bionic Leg — [-9] при -70%"
+
+  metabolism_control:
+    name: Metabolism Control
+    ru: ["Контроль метаболизма"]
+    ru: ["Контроль обмена веществ"]
+    flat: 5
+    source: {book: ultra-tech, page: 217}
+    derived_from: "Biological Operating System (BOS) Implant — [5] при +0%"
+
+  missing_legs:
+    name: Missing Legs
+    ru: ["Нет ног"]
+    flat: -20
+    source: {book: ultra-tech, page: 209}
+    derived_from: "Bionic Leg — [-6] при -70%"
+
+  nictitating_membrane:
+    name: Nictitating Membrane
+    ru: ["Мигательная перепонка"]
+    per_level: 1
+    source: {book: ultra-tech, page: 209}
+    derived_from: "One Bionic Eye — [1] при -50%"
+
+  no_hangover:
+    name: No Hangover
+    ru: ["Отсутствие похмелья"]
+    flat: 1
+    source: {book: ultra-tech, page: 217}
+    derived_from: "Biological Operating System (BOS) Implant — [1] при +0%"
+
+  one_eye:
+    name: One Eye
+    ru: ["Одноглазый"]
+    flat: -13
+    source: {book: ultra-tech, page: 209}
+    derived_from: "One Bionic Eye — [-4] при -70%"
+
+  oracle:
+    name: Oracle
+    flat: 15
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Cognitive Enhancement — [15] при +0%"
+
+  payload:
+    name: Payload
+    ru: ["Полезная нагрузка"]
+    per_level: 1
+    source: {book: ultra-tech, page: 211}
+    derived_from: "Hidden Compartments — [1] при +0%"
+
+  perfect_balance:
+    name: Perfect Balance
+    ru: ["Идеальное равновесие"]
+    flat: 15
+    source: {book: ultra-tech, page: 211}
+    derived_from: "Gyrobalance — [12] при -20%"
+
+  photographic_memory:
+    name: Photographic Memory
+    ru: ["Фотографическая память"]
+    flat: 10
+    source: {book: ultra-tech, page: 215}
+    derived_from: "Computer Implant — [6] при -40%"
+
+  protected_hearing:
+    name: Protected Hearing
+    ru: ["Защищенный слух", "Защищённый слух"]
+    flat: 5
+    source: {book: ultra-tech, page: 209}
+    derived_from: "Advanced Bionic Ears — [5] при +0%"
+
+  protected_vision:
+    name: Protected Vision
+    ru: ["Защищенное зрение", "Защищённое зрение"]
+    flat: 5
+    source: {book: ultra-tech, page: 209}
+    derived_from: "Two Bionic Eyes — [5] при +0%"
+
+  radio:
+    name: Radio
+    ru: ["Радио"]
+    flat: 10
+    source: {book: ultra-tech, page: 211}
+    derived_from: "Implant Radio — [7] при -30%"
+
+  reduced_consumption:
+    name: Reduced Consumption
+    ru: ["Пониженное потребление"]
+    per_level: 2
+    source: {book: ultra-tech, page: 213}
+    derived_from: "Intestinal Recycler — [4] при +0%"
+
+  sealed:
+    name: Sealed
+    ru: ["Герметичность"]
+    flat: 15
+    source: {book: ultra-tech, page: 215}
+    derived_from: "Living Metal Skin — [15] при +0%"
+
+  single_minded:
+    name: Single-Minded
+    flat: 5
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Cognitive Enhancement — [5] при +0%"
+
+  slippery:
+    name: Slippery
+    ru: ["Скользкий"]
+    per_level: 2
+    source: {book: ultra-tech, page: 214}
+    derived_from: "Slickskin — [6] при +0%"
+
+  stress_atavism:
+    name: Stress Atavism
+    ru: ["Стрессовый атавизм"]
+    flat: -10
+    source: {book: ultra-tech, page: 218}
+    derived_from: "Neural Uplift — [-10] при +0%"
+
+  temperature_tolerance:
+    name: Temperature Tolerance
+    ru: ["Устойчивость к температуре"]
+    per_level: 1
+    source: {book: ultra-tech, page: 215}
+    derived_from: "Living Metal Skin — [5] при +0%"
+
+  terminally_ill:
+    name: Terminally Ill
+    ru: ["Смертельно болен"]
+    flat: -100
+    source: {book: ultra-tech, page: 210}
+    derived_from: "Bionic Organ Transplants — [-30] при -70%"
+
+  voice:
+    name: Voice
+    ru: ["Голос"]
+    flat: 10
+    source: {book: ultra-tech, page: 210}
+    derived_from: "Silvertongue Implant — [8] при -20%"
+
+
+  enhanced_move:
+    name: Enhanced Move
+    ru: ["Увеличенное движение", "Увеличенная движение"]
+    source: {book: basic-set, page: 52}
+    per_level: 20
+    note: >
+      Заголовок черты в индексе: «Enhanced Move 3 1 20 points/level».
+      Уровень удваивает Базовую Скорость по земле; половина уровня
+      стоит 10 очков.
+
+
+  # ---------------------------------------------------------------------
+  # Черты из списка недостающих (решение 0026). Цена подтверждена
+  # заголовком статьи в Basic Set: строка вида «## Night Vision 3 1
+  # point/level» — это имя, тип, уровни и цена.
+
+  night_vision:
+    name: Night Vision
+    ru: ["Ночное зрение"]
+    source: {book: basic-set, page: 71}
+    per_level: 1
+  telescopic_vision:
+    name: Telescopic Vision
+    ru: ["Телескопическое зрение"]
+    source: {book: basic-set, page: 92}
+    per_level: 5
+  peripheral_vision:
+    name: Peripheral Vision
+    ru: ["Периферийное зрение", "Боковое зрение"]
+    source: {book: basic-set, page: 74}
+    flat: 15
+  vision_360:
+    name: 360 Vision
+    ru: ["Круговое зрение"]
+    source: {book: ultra-tech, page: 215}
+    flat: 25
+    derived_from: "Spider Eyes — [19] при -25%: 19 / 0.75 = 25"
+  high_pain_threshold:
+    name: High Pain Threshold
+    ru: ["Высокий болевой порог"]
+    source: {book: basic-set, page: 59}
+    flat: 10
+  ambidexterity:
+    name: Ambidexterity
+    ru: ["Обоюдорукость", "Амбидекстрия"]
+    source: {book: basic-set, page: 39}
+    flat: 5
+  super_climbing:
+    name: Super Climbing
+    ru: ["Супер-Лазание", "Суперлазание"]
+    source: {book: basic-set, page: 89}
+    per_level: 3
+  subsonic_speech:
+    name: Subsonic Speech
+    ru: ["Инфразвуковая речь"]
+    source: {book: basic-set, page: 90}
+    flat: 10
+    note: "«0 or 10 points»: ноль, если раса говорит так вся целиком."
+  ultrasonic_speech:
+    name: Ultrasonic Speech
+    ru: ["Ультразвуковая речь"]
+    source: {book: basic-set, page: 94}
+    flat: 10
+    note: "«0 or 10 points», как и инфразвуковая."
+  acute_senses:
+    name: Acute Senses
+    ru: ["Обостренное чувство", "Обострённое чувство"]
+    source: {book: basic-set, page: 35}
+    per_level: 2
+  discriminatory_smell:
+    name: Discriminatory Smell
+    ru: ["Необычное обоняние", "Различающее обоняние"]
+    source: {book: basic-set, page: 49}
+    flat: 15
+  discriminatory_taste:
+    name: Discriminatory Taste
+    ru: ["Необычный вкус", "Различающий вкус"]
+    source: {book: basic-set, page: 49}
+    flat: 10
+  vibration_sense:
+    name: Vibration Sense
+    ru: ["Чувство вибрации"]
+    source: {book: basic-set, page: 96}
+    flat: 10
+  improved_g_tolerance:
+    name: Improved G-Tolerance
+    ru: ["Улучшенная переносимость перегрузок"]
+    source: {book: basic-set, page: 60}
+    flat: 25
+    note: >
+      Цена ступенчатая и зависит от того, во сколько раз поднят предел
+      перегрузки; 25 — верхняя ступень, она и стоит в TETRACORTEX.
+  unkillable:
+    name: Unkillable
+    ru: ["Бессмертие", "Неубиваемость"]
+    source: {book: basic-set, page: 95}
+    flat: 50
+    note: >
+      «50 to 150 points» — три ступени. Взята первая; если в статблоке
+      подразумевается вторая или третья, это надо писать уровнем.
+  ht:
+    name: HT
+    ru: ["Здоровье"]   # «ЗД» как синоним НЕЛЬЗЯ: находится внутри «воздуха»
+    source: {book: basic-set, page: 15}
+    per_level: 10
+  mimicry:
+    name: Mimicry
+    ru: ["Мимикрия"]
+    source: {book: basic-set, page: 68}
+    flat: 10
+    confirmed: false
+    note: >
+      НЕ НАЙДЕНО заголовком черты: в индексе «Mimicry† IQ/Hard» — это
+      НАВЫК, а не преимущество. База 10 сходится с собственной скобкой
+      каталога (10 × 0.8 = 8), но книгой не подтверждена. Проверить
+      глазами.
+  no_vitals:
+    name: Injury Tolerance (No Vitals)
+    ru: ["Нет жизненно важных органов"]
+    source: {book: basic-set, page: 60}
+    flat: 5
+    confirmed: false
+    note: >
+      НЕ НАЙДЕНО: список Injury Tolerance из PDF построчно не извлекается.
+      5 очков — распространённое значение, книгой здесь не подтверждено.
+
+
+  fit:
+    name: Fit
+    ru: ["Спортивный"]
+    source: {book: basic-set, page: 55}
+    flat: 5
+  very_fit:
+    name: Very Fit
+    ru: ["Очень Спортивный", "Очень спортивный"]
+    source: {book: basic-set, page: 55}
+    flat: 15
+    note: "«## Fit 3 5 or 15 points»: 5 за обычный, 15 за Very Fit."
+  rapid_healing:
+    name: Rapid Healing
+    ru: ["Быстрое исцеление"]
+    source: {book: ultra-tech, page: 214}
+    flat: 5
+    derived_from: "TETRACORTEX/книжные статблоки — [4] при -20%"
+  very_rapid_healing:
+    name: Rapid Healing, Very
+    ru: ["Very Rapid Healing", "Rapid Healing, Very", "Очень быстрое исцеление"]
+    source: {book: ultra-tech, page: 214}
+    flat: 15
+    derived_from: "MERCEL — [12] при -20%"
+  visualization:
+    name: Visualization
+    ru: ["Визуализация"]
+    source: {book: basic-set, page: 96}
+    flat: 10
+  dx:
+    name: DX
+    ru: ["Increased Dexterity", "Ловкость"]
+    source: {book: basic-set, page: 15}
+    per_level: 20
+  spines:
+    name: Spines
+    ru: ["Шипы"]
+    source: {book: basic-set, page: 88}
+    flat: 1
+    note: >
+      «Short Spines … 1 point. Long Spines … 3 points». Взят короткий;
+      длинные надо писать отдельной чертой.
+
+
+  obscure:
+    name: Obscure
+    ru: ["Глушение", "Затемнение"]
+    source: {book: basic-set, page: 71}
+    per_level: 2
+  alcohol_tolerance:
+    name: Alcohol Tolerance
+    ru: ["Толерантность к алкоголю"]
+    source: {book: basic-set, page: 100}
+    flat: 1
+    note: "Перк, цена в заголовке не напечатана; в статблоках стоит [1]."
+  no_hangover:
+    name: No Hangover
+    ru: ["Отсутствие похмелья"]
+    source: {book: basic-set, page: 101}
+    flat: 1
+    note: "Перк; в статблоках стоит [1]."
+  payload:
+    name: Payload
+    ru: ["Полезная нагрузка"]
+    source: {book: basic-set, page: 74}
+    per_level: 1
+  elastic_skin:
+    name: Elastic Skin
+    ru: ["Эластичная кожа"]
+    source: {book: basic-set, page: 51}
+    flat: 20
+
+
+  resistant:
+    name: Resistant
+    ru: ["Устойчивость к токсинам", "Устойчивость"]
+    source: {book: basic-set, page: 80}
+    flat: 5
+    note: >
+      Цена переменная и зависит от величины бонуса к ЗД и от широты
+      категории. 5 — это «+8 против одной категории» (яды/токсины),
+      то значение, что стоит в статблоках каталога.
+  draining:
+    name: Draining
+    ru: ["Истощение"]
+    source: {book: basic-set, page: 130}
+    flat: -15
+    note: >
+      Недостаток. Цена по редкости вещества: редкое −15, нечастое −10,
+      обычное −5. В каталоге стоит «редкое».
+  breath_holding:
+    name: Breath-Holding
+    ru: ["Задержка дыхания"]
+    source: {book: basic-set, page: 41}
+    per_level: 2
+
+
+# Правила, без которых врождённые атаки каталога не считаются.
+# Обе страницы сверены с разворотом Basic Set 61-62 (снимок от соавтора).
+attack_rules:
+  partial_dice:
+    source: {book: basic-set, page: 62}
+    text: >
+      Целые кубики покупать не обязательно. Каждый ±1 к урону считается
+      за ±0.3 кубика, итоговая цена округляется ВВЕРХ. Пример книги:
+      врождённая атака 1к+2 это 1.6 кубика, дробящая (5 за кубик) —
+      1.6 x 5 = 8 очков. Атака ровно в 1 очко урона считается за
+      0.25 кубика.
+    formula: "кубиков = целые + 0.3 x модификатор урона; цена = кубики x цена_за_кубик"
+  alternative_attacks:
+    source: {book: basic-set, page: 61}
+    text: >
+      Несколько врождённых атак можно объявить одной способностью
+      с разными режимами. Полную цену платит САМАЯ ДОРОГАЯ, каждая
+      следующая стоит 1/5 её цены (округление вверх). Платой за это
+      идут ограничения: режимы нельзя применять одновременно, с ними
+      не работает Link, критический сбой выводит из строя все сразу,
+      и если дорогую атаку подавили — дешёвые тоже не работают.
+    note: >
+      Это книжный ответ на авторское «Тупая атака 10к ИЛИ Проникающая
+      атака 10к». Через Switchable такие связки считать не нужно.
+
+
+modifiers:
+  temp_disadv_electrical:
+    name: "Temporary Disadvantage, Electrical"
+    percent: -20
+    source: {book: basic-set, page: 115}
+    note: "Сам недостаток Electrical — Basic Set стр. 134."
+
+  maintenance_1p_weekly:
+    name: "Maintenance, 1 человек, еженедельно"
+    percent: -5
+    source: {book: basic-set, page: 143}
+    confirmed: false
+    note: >
+      НЕ НАЙДЕНО: таблица частот Maintenance не извлеклась из PDF, черта
+      значится как Variable. −5% взято из каталога, книгой не подтверждено.
+      Проверить глазами по Basic Set стр. 143.
+
+      ВАЖНЕЕ ДРУГОЕ: сама частота в каталоге неверна. Ultra-Tech стр. 207
+      про Mitigator −70% на заменяющих частях: «This limitation is assumed
+      to include the effects of the Electrical, Maintenance (1 person,
+      monthly) (p. B143), and Unhealing (p. B160) disadvantages for that
+      body part.» Канон — ежемесячное обслуживание, каталог повсеместно
+      пишет еженедельное. См. аудит/otchet-hrom-2.0.md и решения/0008.
+
+  maintenance_1p_yearly:
+    name: "Maintenance, 1 человек, ежегодно"
+    percent: 0
+    source: {book: basic-set, page: 143}
+    confirmed: false
+    note: >
+      НЕ НАЙДЕНО. Каталог указывает такое обслуживание словами, но процент
+      не проставляет, и арифметика статблока сходится только при нуле.
+      Либо частота слишком редкая, чтобы что-то стоить, либо в каталоге
+      потерян процент. Тот же вопрос, что и у еженедельного.
+
+  mitigator_70:
+    name: "Mitigator, −70%"
+    percent: -70
+    source: {book: basic-set, page: 112}
+    note: >
+      Применяется только к недостатку: имплант временно снимает недостаток,
+      которым сам же и является. Так книга считает протезы.
+
+  mitigator_60:
+    name: "Mitigator, −60%"
+    percent: -60
+    source: {book: basic-set, page: 112}
+
+  weapon_mount:
+    name: "Weapon Mount"
+    percent: -80
+    source: {book: ultra-tech, page: 212}
+    note: "Введён в статблоке Heavy Weapon Arm, отдельной строкой правила нет."
+
+  # --- Partial: DR закрывает только часть тела. Basic Set стр. 47.
+  #     Проценты по частям тела — из таблицы попаданий.
+
+  dr_arms:
+    name: "Partial: обе руки"
+    percent: -20
+    source: {book: basic-set, page: 47}
+
+  dr_one_arm:
+    name: "Partial: одна рука"
+    percent: -40
+    source: {book: basic-set, page: 47}
+
+  dr_one_hand:
+    name: "Partial: одна кисть"
+    percent: -80
+    source: {book: basic-set, page: 47}
+
+  dr_legs:
+    name: "Partial: обе ноги"
+    percent: -20
+    source: {book: basic-set, page: 47}
+
+  dr_one_leg:
+    name: "Partial: одна нога"
+    percent: -40
+    source: {book: basic-set, page: 47}
+
+  only_legs:
+    name: "Только ноги"
+    percent: -20
+    source: {book: basic-set, page: 110}
+    confirmed: false
+    note: >
+      Зеркало only_arms и с тем же изъяном: как отдельное правило НЕ НАЙДЕНО.
+      Похоже на самодельное ограничение по охвату (Accessibility). Стоит
+      у Ударной силы «Ног Кузнечика»: усиление касается только ударов ногой.
+      Требует либо книжного основания, либо записи в решения/.
+
+  only_arms:
+    name: "Только руки"
+    percent: -20
+    source: {book: basic-set, page: 110}
+    confirmed: false
+    note: >
+      НЕ НАЙДЕНО как отдельное правило. В каталоге стоит у Цепкости и
+      Гибкости со значением −20%. Похоже на самодельное ограничение по
+      охвату. Требует либо книжного основания, либо записи в решения/.
+
+  # ---- модификаторы атак. Basic Set стр. 102-116.
+  armor_divisor_2:
+    name: "Armor Divisor (2)"
+    ru: ["Делитель брони 2", "Делитель Брони 2"]
+    percent: 50
+    source: {book: basic-set, page: 102}
+  armor_divisor_3:
+    name: "Armor Divisor (3)"
+    ru: ["Делитель брони 3", "Делитель Брони 3"]
+    percent: 100
+    source: {book: basic-set, page: 102}
+  armor_divisor_5:
+    name: "Armor Divisor (5)"
+    ru: ["Делитель брони 5", "Делитель Брони 5"]
+    percent: 150
+    source: {book: basic-set, page: 102}
+  armor_divisor_10:
+    name: "Armor Divisor (10)"
+    ru: ["Делитель брони 10", "Делитель Брони 10"]
+    percent: 200
+    source: {book: basic-set, page: 102}
+  double_knockback:
+    name: "Double Knockback"
+    ru: ["Удвоенное отбрасывание"]
+    percent: 20
+    source: {book: basic-set, page: 104}
+  switchable:
+    name: "Switchable"
+    ru: ["Переключение"]
+    percent: 10
+    source: {book: basic-set, page: 115}
+  melee_attack_c:
+    name: "Melee Attack, Reach C"
+    ru: ["Контактный бой", "Контактное"]
+    percent: -30
+    source: {book: basic-set, page: 112}
+
+  # ---- доставка контактного слоя. Решение 0031.
+  #
+  # Контактный имплант не тратит атаку: он срабатывает на том касании,
+  # которое уже произошло. Способов доставки три, и книга их различает.
+
+  aura:
+    name: "Aura"
+    ru: ["Аура"]
+    percent: 80
+    source: {book: basic-set, page: 102}
+    requires: melee_attack_c
+    note: >
+      «Your attack takes the form of a malefic aura that affects anyone you
+      touch (reach C) or who touches you. If a weapon strikes you, your aura
+      affects the weapon... You must take Aura in conjunction with Melee
+      Attack (p. 112) at the -30% level (reach C), and you cannot claim the
+      extra -5% for "cannot parry" — an aura cannot parry in the first place.»
+      Отсюда следует: с аурой ставится melee_attack_c (−30%), а НЕ
+      melee_attack_c_no_parry (−35%). Аура — единственный способ сработать
+      на чужом захвате и на чужом парировании.
+
+  melee_attack_c_no_parry:
+    name: "Melee Attack, Reach C, нельзя парировать"
+    ru: ["Контактный бой, дистанция C, нельзя парировать"]
+    percent: -35
+    source: {book: basic-set, page: 112}
+    note: >
+      Досягаемость C это −30%; «If your attack cannot parry, it is worth an
+      extra -5%.» Итого −35%. Ставить сюда −40% (ограничение УДАРНИКА
+      Cannot Parry, Basic Set стр. 88) — ошибка: у контактной атаки надбавка
+      за невозможность парировать своя и мельче.
+
+  follow_up_natural:
+    name: "Follow-Up на природном оружии"
+    ru: ["Носитель — природное оружие"]
+    percent: 0
+    source: {book: basic-set, page: 105}
+    note: >
+      «If the carrier attack is a natural weapon, such as Claws or Teeth,
+      Follow-Up is a +0% enhancement.» Эффект доставляется несущей атакой:
+      попадает, только если попал носитель, но если носитель ПРОБИЛ DR,
+      то DR на follow-up не действует вовсе. Это электроды на клинке.
+      Делитель брони с Follow-Up несовместим — оба «модификаторы пробития»
+      (Basic Set стр. 102).
+
+  link_10:
+    name: "Link, только вместе"
+    ru: ["Связь"]
+    percent: 10
+    source: {book: basic-set, page: 106}
+    note: >
+      «You can use two or more advantages simultaneously, as if they were
+      a single ability... You must add this enhancement to all the abilities
+      you wish to link.» Нужен, когда связываются ДВЕ купленные способности.
+      Для «имплант плюс обычный удар» не нужен: Ultra-Tech стр. 165 разрешает
+      это прямо в описании контактного оружия.
+
+  link_20:
+    name: "Link, можно и порознь"
+    ru: ["Связь, раздельно"]
+    percent: 20
+    source: {book: basic-set, page: 106}
+
+  # ---- перезарядка. Basic Set стр. 115, теперь с подтверждённой таблицей.
+  takes_recharge_5s:
+    name: "Takes Recharge, 5 секунд"
+    ru: ["Требует перезарядки, 5 сек", "Перезарядка 4", "Перезарядка 5"]
+    percent: -10
+    source: {book: basic-set, page: 115}
+    note: "«five seconds... is -10%». Авторские «Перезарядка 4» сюда же."
+  takes_recharge_15s:
+    name: "Takes Recharge, 15 секунд"
+    ru: ["Требует перезарядки, 15 сек"]
+    percent: -20
+    source: {book: basic-set, page: 115}
+  takes_recharge_1h:
+    name: "Takes Recharge, час"
+    ru: ["Требует перезарядки, час"]
+    percent: -30
+    source: {book: basic-set, page: 115}
+
+  costs_fatigue_2fp:
+    name: "Costs Fatigue, 2 ЕУ"
+    ru: ["Вызывает усталость, 2 ЕУ"]
+    percent: -10
+    source: {book: basic-set, page: 111}
+    note: "«This is worth -5% per FP per use.» Два ЕУ — −10%."
+
+  no_incendiary:
+    name: "No Incendiary Effect"
+    ru: ["Нет зажигательного эффекта"]
+    percent: -10
+    source: {book: bio-tech, page: 45}
+    derived_from: "Bioelectric Organ — книжный статблок, [7] при +25%"
+    note: >
+      В списке ограничений урона Basic Set стр. 111 такой строки нет
+      (там No Blunt Trauma, No Knockback, No Wounding). Зато он стоит
+      в РЕШЁННОМ статблоке Bio-Tech стр. 45: жгучая атака электрическая,
+      она бьёт током, а не поджигает. Проверка всего статблока сходится
+      с этим −10% до очка, значит процент книжный.
+
+  surge:
+    name: "Surge (sur)"
+    ru: ["Замыкание"]
+    percent: 20
+    source: {book: basic-set, page: 105}
+    note: >
+      «The attack produces an electrical surge or pulse that can disable
+      electronics or anything with the Electrical disadvantage (p. 134).»
+      Подтверждается и решённым примером Basic Set стр. 114: «Lightning
+      Bolt: Burning Attack 6d (Side Effect, Stunning, +50%; Surge, +20%)
+      [51]» — 30 x 1.70 = 51.
+
+  # Книжный способ собрать удар током: не Воздействие, а ЖГУЧАЯ АТАКА,
+  # у которой оглушение идёт побочным эффектом от прошедшего урона.
+  # Так собран Bioelectric Organ (Bio-Tech стр. 45) и «молния» из примера
+  # Basic Set стр. 114. Разница с Воздействием принципиальная: побочный
+  # эффект требует, чтобы урон ПРОБИЛ DR, — сквозь бронежилет он не идёт.
+  side_effect_stunning:
+    name: "Side Effect, Stunning"
+    ru: ["Побочный эффект, оглушение"]
+    percent: 50
+    source: {book: basic-set, page: 109}
+    note: >
+      «If any damage penetrates the target's DR, he must make a HT roll,
+      at -1 per 2 points of penetrating damage, or suffer a "side effect."»
+      Величина +50% для оглушения — из решённого примера Basic Set стр. 114
+      и статблока Bio-Tech стр. 45. Совмещается только с делителем брони:
+      «you cannot combine it with penetration modifiers other than Armor
+      Divisor».
+
+  variable_5:
+    name: "Variable"
+    ru: ["Регулируемая мощность"]
+    percent: 5
+    source: {book: bio-tech, page: 45}
+    derived_from: "Bioelectric Organ — книжный статблок, [7] при +25%"
+    note: >
+      Позволяет бить вполсилы: у книжного органа — чтобы работать
+      дефибриллятором. Для хрома это переключатель «оглушить / убить»,
+      как у зап-перчатки Ultra-Tech стр. 165.
+
+  fragile_20:
+    name: "Хрупкий (авторское)"
+    percent: -20
+    source: {book: basic-set, page: 111}
+    confirmed: false
+    note: >
+      НЕ НАЙДЕНО. Авторское ограничение: излучатель легко вывести из строя
+      попаданием по кисти. Ни в списке ограничений Basic Set, ни в Ultra-Tech
+      такого модификатора нет. Требует книжного основания либо записи
+      в решения/. Стоит у «Нейрокасания».
+
+  only_zapfist:
+    name: "Только с зап-кулаком"
+    percent: -20
+    source: {book: basic-set, page: 110}
+    confirmed: false
+    note: >
+      НЕ НАЙДЕНО как отдельное правило; по смыслу это Accessibility.
+      Зап-кожа не работает без зап-кулака: питание и контур замыкания
+      у них общие.
+
+  # ---- модификаторы ударников. Basic Set стр. 88, Martial Arts стр. 44 и 47.
+  #
+  # Melee Attack к ударнику НЕ применяется: ударник и так контактное оружие,
+  # это уже учтено в его базовой цене. Ставить его сверху — двойная скидка.
+
+  striker_long_1sm:
+    name: "Long, +1 SM (ударник)"
+    ru: ["Длинный +1 SM", "Long, +1 SM"]
+    percent: 100
+    source: {book: basic-set, page: 88}
+    note: >
+      «+100% per +1 to SM if you can attack at any reach from C to maximum.»
+      Для клинка предплечья это Досягаемость C,1: он и в упор работает,
+      и на вытянутой руке.
+
+  striker_long_1sm_far_only:
+    name: "Long, +1 SM, только на дальнем краю"
+    ru: ["Длинный +1 SM только дальний"]
+    percent: 75
+    source: {book: basic-set, page: 88}
+    note: "+75%, если бить можно ТОЛЬКО с максимальной досягаемости."
+
+  striker_long_2sm:
+    name: "Long, +2 SM (ударник)"
+    ru: ["Длинный +2 SM"]
+    percent: 200
+    source: {book: basic-set, page: 88}
+
+  striker_cannot_parry:
+    name: "Cannot Parry (ударник)"
+    ru: ["Нельзя парировать", "Нет парирования"]
+    percent: -40
+    source: {book: basic-set, page: 88}
+
+  striker_clumsy_1:
+    name: "Clumsy −1 (ударник)"
+    ru: ["Неуклюжий −1"]
+    percent: -20
+    source: {book: basic-set, page: 88}
+    note: "−20% за каждый −1 к попаданию."
+
+  striker_limited_arc:
+    name: "Limited Arc (ударник)"
+    ru: ["Ограниченный сектор"]
+    percent: -40
+    source: {book: basic-set, page: 88}
+
+  striker_weak:
+    name: "Weak (ударник)"
+    ru: ["Слабый ударник"]
+    percent: -50
+    source: {book: basic-set, page: 88}
+    note: >
+      «It inflicts only basic thrust damage, without the +1 per die.»
+      Тупой или лёгкий ударник, не берущий полную силу владельца.
+
+  striker_limb_arm:
+    name: "Limb, Arm (ударник)"
+    ru: ["Конечность, рука"]
+    percent: -20
+    source: {book: martial-arts, page: 47}
+    note: >
+      Ударник не отдельный орган, а сама конечность. Бьёт Дракой или Карате
+      по обычным правилам удара кулаком, +1 за кубик сверху, и ПАРИРУЕТ рукой
+      как оружием. Не складывается с когтями. Для кибер-руки это точное
+      описание: молот в предплечье — это и есть предплечье.
+
+  striker_limb_shin:
+    name: "Limb, Shin (ударник)"
+    ru: ["Конечность, голень"]
+    percent: -20
+    source: {book: martial-arts, page: 47}
+    note: "То же для голени: усиливает удар ногой."
+
+  multi_strike:
+    name: "Multi-Strike"
+    ru: ["Мультиудар"]
+    percent: 20
+    source: {book: martial-arts, page: 44}
+    note: "Позволяет бить одной и той же конечностью дважды за ход."
+
+  single_skill:
+    name: "Single Skill"
+    ru: ["Один навык"]
+    percent: -20
+    source: {book: martial-arts, page: 44}

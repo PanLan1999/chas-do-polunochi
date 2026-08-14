@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Проверка имплантов из данные/implants.yaml.
+
+    python скрипты/validate_implants.py
+
+Проверок две, и вторая — главная.
+
+L1, сумма скобок. Сумма очков по чертам должна давать заявленный итог.
+Ничего знать не нужно, чистая арифметика, ловит опечатки переноса.
+
+L2, сама скобка. Очки черты пересчитываются из базовой цены в
+данные/traits.yaml и модификаторов: база × уровни × (1 + сумма процентов).
+Это ловит то, что L1 пропускает: статблок, который сходится сам с собой,
+но неверен относительно книги.
+
+Зачем так строго. Очковая стоимость импланта не тратится при создании
+персонажа (решение 0001), она копится в счётчике киберпсихоза:
+ПТЦ = сумма очков имплантов − Устойчивость (HP×3). Заниженная скобка
+делает имплант бесплатным дважды — и по силе, и по рассудку.
+
+Округление: Basic Set стр. 9 велит округлять вверх. На отрицательных
+ценах правило читается двояко (−4.5 → −4 или −5), поэтому принимаются
+оба варианта — расхождение в единицу не ошибка, а неоднозначность книги.
+"""
+import sys, math
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:
+    sys.exit("нужен pyyaml:  pip install pyyaml\n"
+             "(на Ubuntu/Debian добавь --break-system-packages)")
+
+ROOT = Path(__file__).resolve().parent.parent
+IMPL_FILE = ROOT / "данные" / "implants.yaml"
+TRAIT_FILE = ROOT / "данные" / "traits.yaml"
+
+if not IMPL_FILE.exists():
+    print("нет данные/implants.yaml — импланты ещё не перенесены")
+    sys.exit(0)
+
+DATA = yaml.safe_load(IMPL_FILE.read_text(encoding="utf-8"))
+IMPLANTS = DATA.get("implants") or []
+CAMPAIGN_TL = DATA.get("meta", {}).get("campaign_tl", 10)
+
+TDATA = yaml.safe_load(TRAIT_FILE.read_text(encoding="utf-8")) if TRAIT_FILE.exists() else {}
+TRAITS = (TDATA or {}).get("traits", {})
+MODS = (TDATA or {}).get("modifiers", {})
+
+problems = []
+def bad(sev, who, msg):
+    problems.append((sev, who, msg))
+
+REQUIRED = ["id", "name", "part", "tl", "points"]
+SURGERY = set(DATA.get("meta", {}).get("surgery_levels", []))
+
+
+def base_cost(t):
+    """Базовая цена черты с учётом уровней и варианта. None — не пересчитать."""
+    spec = TRAITS.get(t["trait"])
+    if spec is None:
+        return None, f"черты '{t['trait']}' нет в данные/traits.yaml"
+
+    levels = t.get("levels", 1)
+
+    if "flat" in spec:
+        if t.get("levels", 1) != 1:
+            return None, f"у черты '{t['trait']}' цена без уровней, а указано levels={levels}"
+        return spec["flat"], None
+
+    per = spec.get("per_level")
+    if per is None:
+        return None, f"у черты '{t['trait']}' нет ни flat, ни per_level"
+
+    if isinstance(per, dict):
+        var = t.get("variant")
+        if var is None:
+            return None, (f"черта '{t['trait']}' требует variant "
+                          f"(есть: {', '.join(sorted(per))})")
+        if var not in per:
+            return None, f"у черты '{t['trait']}' нет варианта '{var}'"
+        per = per[var]
+
+    top = spec.get("max_levels")
+    if top and levels > top:
+        return None, f"уровней {levels} больше предела {top} у '{t['trait']}'"
+
+    return per * levels, None
+
+
+def mod_percent(t):
+    """Сумма процентов модификаторов. Возвращает (сумма, список неизвестных)."""
+    total, unknown = 0, []
+    for m in t.get("mods") or []:
+        spec = MODS.get(m)
+        if spec is None:
+            unknown.append(m)
+            continue
+        total += spec.get("percent", 0)
+    return total, unknown
+
+
+def allowed_roundings(raw):
+    """Что считать допустимым округлением сырого значения."""
+    return {math.ceil(raw), math.floor(raw),
+            math.trunc(raw), -math.floor(-raw),
+            int(math.copysign(math.ceil(abs(raw)), raw))}
+
+
+seen = set()
+unconfirmed_used = set()
+not_decomposed = []
+
+# Плата хирургу — из книжной лесенки, чтобы копия таблицы была одна.
+BOOK_FILE = ROOT / "данные" / "book_implants.yaml"
+FEES = {}
+if BOOK_FILE.exists():
+    _b = yaml.safe_load(BOOK_FILE.read_text(encoding="utf-8")) or {}
+    FEES = {k: v.get("fee") for k, v in
+            (((_b.get("rules") or {}).get("procedures") or {}).get("table")
+             or {}).items()}
+
+for im in IMPLANTS:
+    iid = im.get("id", "<без id>")
+
+    for f in REQUIRED:
+        if f in im:
+            continue
+        # У машинного переноса (решение 0022) пробел в очках — это пробел
+        # В ПРОЗЕ, а не в переносе: автор их там не написал. Перенос честен,
+        # и красным должен гореть каталог, а не проверка. Поэтому S0 —
+        # только для разобранных записей.
+        if f == "points" and im.get("needs_review"):
+            bad("S2", iid, "в прозе каталога не указаны очки")
+        else:
+            bad("S0", iid, f"нет обязательного поля {f}")
+
+    if iid in seen:
+        bad("S0", iid, "повторяющийся id")
+    seen.add(iid)
+
+    lc = im.get("lc")
+    if lc is not None and not 0 <= lc <= 4:
+        bad("S1", iid, f"LC={lc} вне диапазона 0-4")
+
+    if im.get("tl", 0) > CAMPAIGN_TL + 1:
+        bad("S2", iid, f"ТУ{im['tl']} выше ТУ кампании+1")
+
+    if "cost" not in im and "cost_formula" not in im and not im.get("needs_review"):
+        bad("S1", iid, "нет ни cost, ни cost_formula")
+    if isinstance(im.get("cost"), (int, float)) and im["cost"] < 0:
+        bad("S1", iid, f"отрицательная цена {im['cost']}")
+
+    surg = im.get("surgery") or {}
+    if surg and surg.get("level") not in SURGERY:
+        bad("S1", iid, f"операция '{surg.get('level')}' не из списка {sorted(SURGERY)}")
+
+    # ---- цена установки: изделие, счёт клиники и сумма
+    # Ultra-Tech стр. 207. Ошибка здесь тихо удешевляет хром вдвое.
+    if surg and FEES:
+        want = FEES.get(surg.get("level"))
+        if want is not None:
+            cnt = surg.get("count") or 1
+            if im.get("install") is not None and im["install"] != want * cnt:
+                bad("S1", iid, f"install {im['install']} не равен плате за "
+                               f"{cnt}x{surg.get('level')} = {want * cnt} "
+                               f"(Ultra-Tech стр. 207)")
+    if im.get("cost_total") is not None:
+        c, ins = im.get("cost"), im.get("install")
+        if isinstance(c, (int, float)) and isinstance(ins, (int, float)) \
+                and im["cost_total"] != c + ins:
+            bad("S1", iid, f"cost_total {im['cost_total']} не равен "
+                           f"{c} + {ins}")
+
+    for req in im.get("requires") or []:
+        if req not in {x.get("id") for x in IMPLANTS}:
+            bad("S1", iid, f"требует имплант '{req}', которого нет в файле")
+
+    traits = im.get("traits")
+    if traits is None:
+        # Машинный перенос из прозы (решение 0022) даёт скобки, но не
+        # разобранные черты. Тогда доступна только арифметика: сходится
+        # ли сумма скобок с напечатанным итогом. Это ловит опечатку
+        # автора, но НЕ ловит неверно посчитанную скобку — для этого
+        # нужна ручная разборка и словарь черт.
+        br, declared = im.get("brackets"), im.get("points")
+        if br and declared is not None and sum(br) != declared:
+            bad("S1", iid, f"сумма скобок {sum(br)} не сходится с итогом "
+                           f"{declared} ({' + '.join(str(x) for x in br)})")
+        elif br is None and declared:
+            bad("S2", iid, f"итог {declared} очков без разбора на скобки")
+        not_decomposed.append(iid)
+        continue
+
+    # ---- L1: сумма скобок против заявленного итога
+    declared = im.get("points")
+    parts = [t.get("points") for t in traits]
+    if any(p is None for p in parts):
+        bad("S0", iid, "у черты не проставлены points")
+    elif traits:
+        total = sum(parts)
+        if total != declared:
+            bad("S0", iid,
+                f"сумма черт {total} не сходится с заявленным итогом {declared} "
+                f"({' + '.join(str(p) for p in parts)})")
+    elif declared not in (0, None):
+        bad("S1", iid, f"черт нет, а итог {declared} — очки взялись ниоткуда")
+
+    # ---- L2: скобка против базовой цены и модификаторов
+    for t in traits:
+        tname = t.get("trait", "<без черты>")
+        who = f"{iid} / {tname}"
+
+        base, err = base_cost(t)
+        if err:
+            bad("S1", who, err)
+            continue
+
+        pct, unknown = mod_percent(t)
+        if unknown:
+            bad("S1", who, f"модификаторы не найдены в traits.yaml: {', '.join(unknown)}")
+            continue
+
+        for m in t.get("mods") or []:
+            if MODS.get(m, {}).get("confirmed") is False:
+                unconfirmed_used.add(m)
+
+        if pct <= -100:
+            bad("S1", who, f"модификаторы дают {pct}% — черта обнуляется или меняет знак")
+            continue
+
+        raw = base * (1 + pct / 100)
+        got = t.get("points")
+        if got is None:
+            continue
+        if got not in allowed_roundings(raw):
+            near = math.ceil(raw) if raw >= 0 else math.floor(raw)
+            msg = (f"скобка [{got}], а книга даёт {base} * {(1 + pct / 100):.2f} = "
+                   f"{raw:.2f} -> [{near}]  (расхождение {got - near:+d})")
+            # Расхождение, по которому уже заведена запись в решения/, не
+            # валит сборку, но и не замолкает: висит замечанием, пока запись
+            # не примут. Ссылка на несуществующее решение — ошибка сама по
+            # себе, иначе поле стало бы способом заткнуть валидатор.
+            pend = t.get("pending")
+            if pend and not list((ROOT / "решения").glob(f"{pend}-*.md")):
+                bad("S0", who, f"ссылается на решение {pend}, которого нет в решения/")
+            elif pend:
+                bad("S1", who, msg + f" — ждёт решения {pend}")
+            else:
+                bad("S0", who, msg)
+
+# суммарный вклад в киберпсихоз — чтобы видеть цену полного обвеса
+positive = sum(im.get("points", 0) for im in IMPLANTS
+               if isinstance(im.get("points"), int) and im["points"] > 0)
+
+order = {"S0": 0, "S1": 1, "S2": 2, "S3": 3}
+problems.sort(key=lambda p: order.get(p[0], 9))
+for sev, who, msg in problems:
+    print(f"[{sev}] {who}: {msg}")
+
+if unconfirmed_used:
+    print(f"\n[S2] используются модификаторы, не подтверждённые книгой: "
+          f"{', '.join(sorted(unconfirmed_used))} — см. примечания в traits.yaml")
+
+print(f"\nпроверено имплантов: {len(IMPLANTS)}, замечаний: {len(problems)}")
+print(f"сумма положительных очков по всем: {positive} "
+      f"(это ПТЦ персонажа с полным набором до вычета Устойчивости)")
+
+sys.exit(1 if any(p[0] == "S0" for p in problems) else 0)

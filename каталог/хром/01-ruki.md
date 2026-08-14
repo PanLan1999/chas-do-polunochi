@@ -1,5 +1,24 @@
 #### **Руки**
 
+Цифры ниже — из `данные/implants.yaml`, таблица собирается скриптом
+`скрипты/render_implants.py`. Руками её не править: перезапишется.
+Проза под таблицей пока не разобрана и остаётся как была.
+
+<!-- IMPLANTS:START -->
+| ТУ | Имплант | Очки | Цена | LC | Операция | Источник |
+|---|---|---|---|---|---|---|
+| 9 | Bionic Arm | +5 | $12 000 | 4 | серьёзная | ultra-tech стр. 209 |
+| 9 | Bionic Hand | +1 | $8 000 | 4 | серьёзная | ultra-tech стр. 209 |
+| 9 | Heavy Weapon Arm | -18 | 100 * вес оружия в фунтах | по оружию | простая | ultra-tech стр. 212 |
+| 9 | Two Bionic Arms | +7 | $24 000 | 4 | серьёзная x2 | ultra-tech стр. 209 |
+| 10 | Gorilla Arms | +37 | $50 000 | 3 | серьёзная x2 | хоумрул |
+| 10 | Hypersense Hands / Finger Pads | +8 | $8 000 | 4 | простая | хоумрул |
+| 10 | Monkey Hands | +12 | $10 000 | 4 | простая x2 | хоумрул |
+| 10 | Multimicromotoric Hands | +4/ур. | $4 000/ур. | 4 | простая | хоумрул |
+| 10 | Servo Harness | 0 | $6 000 | 4 | радикальная | хоумрул |
+| 10 | Tsonda IKA Arms | +18 | $20 000 | 4 | серьёзная x2 | хоумрул |
+<!-- IMPLANTS:END -->
+
 **Bionic Arm or Hand (TL9)**
 This is slightly stronger than the original, but constrained by the limits of the flesh-and-bone shoulder it is attached to. One Bionic Arm (TL9) Statistics: Arm ST+2 (One arm; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [5]; DR 2 (One arm, -40%) [6]; One Arm (Mitigator, -70%) [-6]. 5 points. Availability: Major procedure. $12,000. LC4. 
 
