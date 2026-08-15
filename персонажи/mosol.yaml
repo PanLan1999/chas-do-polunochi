@@ -85,32 +85,40 @@ skills:
   - {name: "Работа с компьютером",           attr: iq, difficulty: E, level: 11, points: 1}
 
 # ------------------------------------------------------------------ Хром 2.0
+# Решение 0037: Нагрузка расщеплена на Телесную (по классу хрома)
+# и Разумную (по весам категорий).
 chrome:
-  load: 110
-  body_threshold: 56    # HT 14 × 4
+  load_raw: 110         # сырая сумма очков имплантов, до множителей
+  # --- телесный фронт: весь хром уличный, множитель ×1,5
+  load_body: 165        # 110 × 1,5
+  body_threshold: 66    # HT 14 × 4 = 56, плюс Имплантинекс (класс II) +10
+  body_excess: 99
+  tier: 4               # ⌈99 / 25⌉ — шкала отторжения
+  # --- разумный фронт: класс не влияет, веса по категориям
+  # 49×0,75 + 43×0,5 + 11×1,25 + 7×1,5 = 36,75 + 21,5 + 13,75 + 10,5 = 82,5
+  load_mind: 83
   mind_threshold: 44    # Воля 11 × 4
-  body_excess: 54
-  mind_excess: 66
-  tier: 3               # ⌈54 / 25⌉ — шкала отторжения
-  drift: 3              # ⌈66 / 25⌉ — шкала месячного дрейфа Диссонанса
-  dissonance_start: 14  # ⌈66 / 5⌉
+  mind_excess: 39
+  drift: 2              # ⌈39 / 25⌉ — шкала месячного дрейфа Диссонанса
+  dissonance_start: 8   # ⌈39 / 5⌉
   by_category: {боевой: 49, телесный: 43, сенсорный: 11, нейро: 7}
-  dominant: боевой      # дуга ХИЩНИКА
+  dominant: боевой      # дуга ХИЩНИКА, по сырой Нагрузке
   secondary_arc: телесный   # 43 ≥ половины от 49 → дуга МЯСНИКА со стадии IV
-  susceptible_to_disease: 3 # min(Тир 3, 5, HT−3 = 11)
+  susceptible_to_disease: 4 # min(Тир 4, 5, HT−3 = 11)
   immik: "Имплантинекс, класс II, $250/нед"
-  rejection_target: 9       # 10 + Тир 3 − 4 = 9 → 38 %
+  immik_class: 2            # даёт +10 к Телесному порогу (§7.1)
+  rejection_target: 10      # 10 + Тир 4 − 4 = 10 → 50 %
   # Все импланты — ТУ9, уличного класса, поставлены в 2096–2104.
   # Boosted Reflexes переключаемый (Costs Fatigue 2 FP) → в Нагрузку вполовину.
   implants:
-    - {id: combine-battlefield-controller, points: 34, category: боевой}
-    - {id: boosted-reflexes,   points: 9,  category: боевой, switchable: true, full: 18}
-    - {id: cyber-claws,        points: 6,  category: боевой}
-    - {id: podkozhnaya-bronya, points: 28, category: телесный}
-    - {id: one-bionic-arm,     points: 5,  category: телесный}   # левая, UT209
-    - {id: gyrobalance,        points: 10, category: телесный}
-    - {id: advanced-bionic-ears, points: 11, category: сенсорный}
-    - {id: implant-radio,      points: 7,  category: нейро}
+    - {id: combine-battlefield-controller, points: 34, category: боевой, class: уличный}
+    - {id: boosted-reflexes,   points: 9,  category: боевой, class: уличный, switchable: true, full: 18}
+    - {id: cyber-claws,        points: 6,  category: боевой, class: уличный}
+    - {id: podkozhnaya-bronya, points: 28, category: телесный, class: уличный}
+    - {id: one-bionic-arm,     points: 5,  category: телесный, class: уличный}   # левая, UT209
+    - {id: gyrobalance,        points: 10, category: телесный, class: уличный}
+    - {id: advanced-bionic-ears, points: 11, category: сенсорный, class: уличный}
+    - {id: implant-radio,      points: 7,  category: нейро, class: уличный}
   # Стартовая позиция на дуге — решение ГМ, см. открытый вопрос 2 в .md
   arc_traits:
     - {name: "Callous B125", points: 5, note: "очков персонажа не стоит"}

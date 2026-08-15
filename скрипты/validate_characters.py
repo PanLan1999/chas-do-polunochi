@@ -18,6 +18,15 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 LIMIT_POINTS, LIMIT_DISAD, LIMIT_QUIRKS = 250, -50, 5
 
+# Хром 2.0, решение 0037. Множители и веса — источник истины в
+# данные/implants.yaml (meta.chrome_classes, meta.category_mind_weight);
+# здесь читаются оттуда, чтобы правка YAML не требовала правки скрипта.
+_IMPL = yaml.safe_load((ROOT / "данные" / "implants.yaml").read_text(encoding="utf-8"))
+CLASS_LOAD = {k: v["load_mult"] for k, v in _IMPL["meta"]["chrome_classes"].items()}
+MIND_WEIGHT = dict(_IMPL["meta"]["category_mind_weight"])
+# Бонус иммика к Телесному порогу по классу препарата (§7.1 правила).
+IMMIK_THRESHOLD = {0: 0, 1: 5, 2: 10, 3: 20, 4: 30}
+
 ATTR_COST = {"st": 10, "dx": 20, "iq": 20, "ht": 10}
 SEC_COST  = {"hp": 2, "fp": 3, "will": 5, "per": 5, "move": 5}   # speed отдельно
 # базовые уровни навыка при 1/2/4 очках, по сложности
@@ -83,36 +92,74 @@ def check(path):
     if qpts < -LIMIT_QUIRKS:
         out.append(("S0", f"причуды дают {qpts}, лимит −{LIMIT_QUIRKS}"))
 
-    # Хром 2.0 (решения 0008, 0033). Порог расколот на два: Телесный держит
-    # отторжение, Разумный — дрейф Диссонанса. Старая единая формула
-    # (HT + Воля) × 2 заводила Волю в бросок отторжения, то есть сила
-    # характера защищала от иммунного ответа.
+    # Хром 2.0 (решения 0008, 0033, 0037). Два фронта, и у каждого своя
+    # Нагрузка. ТЕЛЕСНАЯ множится на класс хрома: качество сборки решает,
+    # как железо приживается. РАЗУМНАЯ взвешивается по категории: с ума
+    # сводит то, что лезет в голову. Порог тоже двойной — Телесный держит
+    # отторжение и поднимается иммиком, Разумный держит дрейф Диссонанса
+    # и не поднимается ничем.
     ch = c.get("chrome", {})
     if ch:
-        load = ch.get("load")
+        implants = ch.get("implants") or []
         will = s.get("will", a["iq"])
-        body_thr = a["ht"] * 4
+
+        # --- сырая Нагрузка и обе производные, по списку имплантов
+        load_raw = sum(i.get("points", 0) for i in implants)
+        load_body = load_mind = 0.0
+        for i in implants:
+            pts = i.get("points", 0)
+            cls = i.get("class", "стандартный")
+            cat = i.get("category")
+            if cls not in CLASS_LOAD:
+                out.append(("S0", f"имплант {i.get('id')}: класс «{cls}» "
+                                  f"не из {sorted(CLASS_LOAD)}"))
+                continue
+            if cat not in MIND_WEIGHT:
+                out.append(("S0", f"имплант {i.get('id')}: категория «{cat}» "
+                                  f"не из {sorted(MIND_WEIGHT)}"))
+                continue
+            load_body += pts * CLASS_LOAD[cls]
+            load_mind += pts * MIND_WEIGHT[cat]
+        load_body = math.ceil(load_body)
+        load_mind = math.ceil(load_mind)
+
+        immik = ch.get("immik_class", 0)
+        if immik not in IMMIK_THRESHOLD:
+            out.append(("S0", f"класс иммика {immik} не из {sorted(IMMIK_THRESHOLD)}"))
+            immik = 0
+        body_thr = a["ht"] * 4 + IMMIK_THRESHOLD[immik]
         mind_thr = will * 4
-        body_exc = max(0, load - body_thr)
-        mind_exc = max(0, load - mind_thr)
-        tier = math.ceil(body_exc / 25)
-        for label, got, exp in (
-                ("Телесный порог",  ch.get("body_threshold"),  body_thr),
-                ("Разумный порог",  ch.get("mind_threshold"),  mind_thr),
-                ("Телесное превышение", ch.get("body_excess"), body_exc),
-                ("Разумное превышение", ch.get("mind_excess"), mind_exc),
-                ("Тир",             ch.get("tier"),            tier),
-                ("Диссонанс на старте", ch.get("dissonance_start"),
-                 math.ceil(mind_exc / 5))):
+        body_exc = max(0, load_body - body_thr)
+        mind_exc = max(0, load_mind - mind_thr)
+
+        checks = [
+            ("сырая Нагрузка",       ch.get("load_raw"),        load_raw),
+            ("Телесная Нагрузка",    ch.get("load_body"),       load_body),
+            ("Разумная Нагрузка",    ch.get("load_mind"),       load_mind),
+            ("Телесный порог",       ch.get("body_threshold"),  body_thr),
+            ("Разумный порог",       ch.get("mind_threshold"),  mind_thr),
+            ("Телесное превышение",  ch.get("body_excess"),     body_exc),
+            ("Разумное превышение",  ch.get("mind_excess"),     mind_exc),
+            ("Тир",                  ch.get("tier"),            math.ceil(body_exc / 25)),
+            ("Дрейф",                ch.get("drift"),           math.ceil(mind_exc / 25)),
+            ("Диссонанс на старте",  ch.get("dissonance_start"), math.ceil(mind_exc / 5)),
+        ]
+        for label, got, exp in checks:
             if got is not None and got != exp:
                 out.append(("S1", f"{label}: на листе {got}, по формуле {exp}"))
 
-        # Категория с наибольшей Нагрузкой задаёт дугу распада (§2).
+        # Отменённое поле: единая Нагрузка больше не существует (решение 0037).
+        if ch.get("load") is not None:
+            out.append(("S0", "поле chrome.load отменено решением 0037 — "
+                              "нужны load_raw, load_body, load_mind"))
+
+        # Категория с наибольшей СЫРОЙ Нагрузкой задаёт дугу распада (§2):
+        # дуга про то, чего в тебе больше, а не про то, что сильнее давит.
         cats = ch.get("by_category") or {}
         if cats:
-            if sum(cats.values()) != load:
+            if sum(cats.values()) != load_raw:
                 out.append(("S0", f"Нагрузка по категориям {sum(cats.values())} "
-                                  f"≠ заявленной {load}"))
+                                  f"≠ сырой {load_raw}"))
             top = max(cats.values())
             dom = [k for k, v in cats.items() if v == top]
             got = ch.get("dominant")
