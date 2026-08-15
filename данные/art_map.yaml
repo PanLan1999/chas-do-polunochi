@@ -1,0 +1,90 @@
+meta:
+  note: 'Карта «ствол -> арт» для библиотеки GMentor (решение 0039). Пути от корня проекта. Подбор по классу и семейству: пороховое получает реалистичные рендеры, гаусс и гироджет - футуристичные. Повторы допустимы: артов 49 на 86 стволов.'
+  source: арты и картинки/пушки
+weapons:
+  armaham-10mm: арты и картинки/пушки/порох и странное/dmitry-karasev-kb-style1-dmitry-karasev.jpg
+  chiparm-solovev: арты и картинки/пушки/порох и странное/dmitry-karasev-shortcut2-dmitry-karasev.jpg
+  volia-pdw-9mm: арты и картинки/пушки/порох и странное/andrey-terentev-7.jpg
+  armaham-magnum-classic-rhino-357m: арты и картинки/пушки/порох и странное/wang-bida-dascs.jpg
+  h-k-usp-ng4-9mm: арты и картинки/пушки/порох и странное/zongwei-zongwei-pistol-44.jpg
+  fn-valag-10mm: арты и картинки/пушки/порох и странное/cane-t-4-render.jpg
+  sig-millenium-9mm: арты и картинки/пушки/порох и странное/6oabfERSqb4.jpg
+  glock-m2121-9mm: арты и картинки/пушки/порох и странное/dmitry-karasev-kb-style1-dmitry-karasev.jpg
+  volia-freelancer-10mm: арты и картинки/пушки/порох и странное/dmitry-karasev-shortcut2-dmitry-karasev.jpg
+  phoenix-arm-nomad-10mm: арты и картинки/пушки/порох и странное/andrey-terentev-7.jpg
+  r-sh-22-vityas-12-7mm: арты и картинки/пушки/порох и странное/jason-song-gun.jpg
+  pdw-colonist-44s: арты и картинки/пушки/порох и странное/225f7aba946e1df326a4407ea1862582.jpg
+  cobra-dvi-7-mm: арты и картинки/пушки/порох и странное/wang-bida-dascs.jpg
+  armacham-back-up-9mm: арты и картинки/пушки/порох и странное/zongwei-zongwei-pistol-44.jpg
+  lorcin-l-125-girly: арты и картинки/пушки/порох и странное/dmitry-karasev-kb-style1-dmitry-karasev.jpg
+  armaham-center-contender-11mm: арты и картинки/пушки/порох и странное/cane-t-4-render.jpg
+  pardino-sp-hi-tech-10mm: арты и картинки/пушки/порох и странное/6oabfERSqb4.jpg
+  aesir-brazilla-12mm: арты и картинки/пушки/порох и странное/jordan-clarry-shotgun-3q.jpg
+  safety-r-msb-56-12mm: арты и картинки/пушки/порох и странное/maksim-sapsai-shg-b-01-c1.jpg
+  armaham-cyclone-smg-10mm: арты и картинки/пушки/порох и странное/andrey-terentev-1.jpg
+  volia-escadron-5mm-smg: арты и картинки/пушки/порох и странное/a-g-r-e-code-v2-render-setup-374.jpg
+  aec-10c-10mm: арты и картинки/пушки/порох и странное/e8249be95109edce6b3fec7f17b19ad5.jpg
+  fn-ccg-9mm: арты и картинки/пушки/порох и странное/dragos-casian-view-1.jpg
+  tecsler-sqs-8mm: арты и картинки/пушки/порох и странное/dragos-casian-view-7.jpg
+  miao-8mm: арты и картинки/пушки/порох и странное/mikhail-solovarov-005.jpg
+  tetravalle-g99-9mm: арты и картинки/пушки/порох и странное/73e85c961e99c8344a583640bb68ecc7.jpg
+  ak-2047-flatline-8mm: арты и картинки/пушки/порох и странное/alex-senechal-front-main-a.jpg
+  rg-62-2100-svo-5mm: арты и картинки/пушки/порох и странное/cane-t-1st.jpg
+  armaham-patriot-5mm: арты и картинки/пушки/порох и странное/cane-t-render-1.jpg
+  armaham-fn-evo-8mm: арты и картинки/пушки/порох и странное/zsolt-kuczora-bullpup-2021-01-black-01.jpg
+  tex-zayin-8mm: арты и картинки/пушки/порох и странное/tuna-tolga-gulsen-new-render-032-3.jpg
+  h-k-g301-5mm: арты и картинки/пушки/порох и странное/ben-bolton-ss-011.jpg
+  qbz-tactic-5mm: арты и картинки/пушки/порох и странное/filippo-ubertino-mauser-m2-138-finale1low.jpg
+  armaham-m1-fundator-8mm: арты и картинки/пушки/порох и странное/mace-skinner-4.jpg
+  phoenix-arm-repeater-10mm: арты и картинки/пушки/порох и странное/peterku-02.jpg
+  taiga-export-12mm: арты и картинки/пушки/порох и странное/225f7aba946e1df326a4407ea1862582.jpg
+  armaham-peacemaker-12mm: арты и картинки/пушки/порох и странное/sam-white-p1.jpg
+  armaham-m7-super-12mm: арты и картинки/пушки/порох и странное/peterku-02.jpg
+  armaham-tunder-15mm: арты и картинки/пушки/порох и странное/maksim-sapsai-shg-b-01-c1.jpg
+  volia-bullhouse-12mm: арты и картинки/пушки/порох и странное/cane-t-6-render.jpg
+  hawon-ultras-15mm: арты и картинки/пушки/порох и странное/cane-t-6-render.jpg
+  ak-orkestra-12mm: арты и картинки/пушки/порох и странное/clement-kerhouant-tv3.jpg
+  eve-mumbai-20mm: арты и картинки/пушки/порох и странное/194baa40ef7c1e24cc1fc40327efef60.jpg
+  armaham-tac-505-8mm: арты и картинки/пушки/порох и странное/a-g-r-e-code-v2-render-setup-374.jpg
+  armaham-carber-15mm: арты и картинки/пушки/порох и странное/ben-bolton-ss-011.jpg
+  arisaka-genesis-8mm: арты и картинки/пушки/порох и странное/alex-senechal-front-main-a.jpg
+  tetra-awm-21-8mm: арты и картинки/пушки/порох и странное/ben-bolton-ss-011.jpg
+  h-k-tsu: арты и картинки/пушки/порох и странное/filippo-ubertino-mauser-m2-138-finale1low.jpg
+  lobanov-akula-500: арты и картинки/пушки/порох и странное/mace-skinner-4.jpg
+  volia-escadron-5mm-lmg: арты и картинки/пушки/порох и странное/pavel-pustovoit-au-mg-v1.jpg
+  armaham-minimi-5mm: арты и картинки/пушки/порох и странное/a50943abfcd28c1d67af7fac1dd0e9ef.jpg
+  armaham-gear-m101-8mm: арты и картинки/пушки/порох и странное/sam-white-1.jpg
+  qbz-do-fang-8mm: арты и картинки/пушки/порох и странное/ca1f54d15a3631ba40d9dee12774b3c8.jpg
+  rpk-2100-8mm: арты и картинки/пушки/порох и странное/pavel-pustovoit-au-mg-v1.jpg
+  h-k-mg-21-8mm: арты и картинки/пушки/порох и странное/a50943abfcd28c1d67af7fac1dd0e9ef.jpg
+  armaham-ultrasaw-8mm: арты и картинки/пушки/порох и странное/suicideneil-minigun-55.jpg
+  armaham-superhornet-12mm: арты и картинки/пушки/порох и странное/sam-white-1.jpg
+  armaham-autocannon-25mm: арты и картинки/пушки/порох и странное/a50943abfcd28c1d67af7fac1dd0e9ef.jpg
+  armaham-defender-4mm: арты и картинки/пушки/порох и странное/wang-bida-dascs.jpg
+  fn-orage-4mm: арты и картинки/пушки/порох и странное/clement-kerhouant-pc1.jpg
+  qbz-sh-ng-chu-ng-4mm: арты и картинки/пушки/Гаусс/mace-skinner-1.jpg
+  tex-vz-2mm: арты и картинки/пушки/порох и странное/zongwei-zongwei-pistol-44.jpg
+  phoenix-arm-railman-12mm: арты и картинки/пушки/порох и странное/cane-t-render-1 (2).jpg
+  armaham-commander-4mm: арты и картинки/пушки/порох и странное/pengzhen-zhang-smg-6.jpg
+  fn-quadra-4mm: арты и картинки/пушки/порох и странное/dovydas-budrys-ppt1.jpg
+  h-k-volt-4mm: арты и картинки/пушки/порох и странное/dovydas-budrys-ppt1 (1).jpg
+  tetra-pdw-4mm: арты и картинки/пушки/порох и странное/moxdl3fh.jpg
+  tex-zion-2mm: арты и картинки/пушки/порох и странное/dovydas-budrys-side-white.jpg
+  armaham-storm-4mm: арты и картинки/пушки/порох и странное/cane-t-render-1 (1).jpg
+  armaham-nailgun-7mm: арты и картинки/пушки/порох и странное/cane-t-render-1 (1).jpg
+  dell-axxes-4mm: арты и картинки/пушки/порох и странное/cane-t-render-1 (2).jpg
+  tescler-havoc-7mm: арты и картинки/пушки/порох и странное/zongwei-12-7-429.jpg
+  tex-harmattan-3mm: арты и картинки/пушки/порох и странное/subin-you-untitled11111-1.jpg
+  armaham-r85-7mm: арты и картинки/пушки/порох и странное/a-g-e-laser-blaster3-337455585.jpg
+  armaham-take-2-10mm: арты и картинки/пушки/порох и странное/subin-you-untitled11111-1.jpg
+  tetravalle-linear-particle-accelerator-20mm: арты и картинки/пушки/порох и странное/zongwei-12-7-429.jpg
+  armaham-devotion-m85-4mm: арты и картинки/пушки/порох и странное/sam-white-1.jpg
+  tex-za-am-ha-el-4mm: арты и картинки/пушки/порох и странное/suicideneil-minigun-55.jpg
+  armaham-exxtreme-15mm: арты и картинки/пушки/Гаусс/mace-skinner-1.jpg
+  baec-bulldog: арты и картинки/пушки/порох и странное/zongwei-zongwei-pistol-44.jpg
+  armaham-yankee-15mm: арты и картинки/пушки/порох и странное/194baa40ef7c1e24cc1fc40327efef60.jpg
+  armaham-m20-chainsaw-15mm: арты и картинки/пушки/порох и странное/pavel-pustovoit-au-mg-v1.jpg
+  armaham-mr-smarty-10mm: арты и картинки/пушки/порох и странное/ca1f54d15a3631ba40d9dee12774b3c8.jpg
+  arisaka-tsuba-10mm: арты и картинки/пушки/порох и странное/cane-t-4-render.jpg
+  armaham-ms-smarty-10mm: арты и картинки/пушки/порох и странное/andrey-terentev-1.jpg
+  hawon-khan-10mm: арты и картинки/пушки/порох и странное/e8249be95109edce6b3fec7f17b19ad5.jpg

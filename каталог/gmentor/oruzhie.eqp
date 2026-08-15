@@ -1,0 +1,2198 @@
+<!--?xml version="1.0" encoding="UTF-8" ?-->
+<name>Час до Полуночи: оружие</name>
+<notes>Стволы кампании из данные/weapons.yaml. 86 шт.</notes>
+<equipment_list>
+<equipment_container open="no">
+	<description>Пистолеты</description>
+	<notes>21 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>ARMAHAM EXXTREME 15мм</description>
+	<value>1200</value>
+	<weight>1</weight>
+	<quantity>1</quantity>
+	<notes>15 мм · снаряжение 0.4 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d pi++</v></damage>
+		<strength>9</strength>
+		<accuracy>1</accuracy>
+		<range>1900</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>4(3i)</shots>
+		<bulk>-2</bulk>
+		<recoil>1</recoil>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>gyroc</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armacham BACK UP 9mm</description>
+	<value>2000</value>
+	<weight>1.4</weight>
+	<quantity>1</quantity>
+	<notes>9 мм · 9mmCLP · ствол holdout · снаряжение 0.11 фн</notes>
+	<ranged_weapon>
+		<damage><v>2d+1 pi+</v></damage>
+		<strength>8</strength>
+		<accuracy>1</accuracy>
+		<range>110/1200</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>5+1</shots>
+		<bulk>-1</bulk>
+		<recoil>3</recoil>
+		<ammo>9mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>компакт для скрытого ношения, 1.4 фунта, Acc 1</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham 10mm</description>
+	<value>1080</value>
+	<weight>2.5</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 0.7 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>10</strength>
+		<accuracy>2</accuracy>
+		<range>180/2000</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>20+1</shots>
+		<bulk>-3</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Center Contender 11мм</description>
+	<value>1560</value>
+	<weight>3.5</weight>
+	<quantity>1</quantity>
+	<notes>11 мм · 11mmCLP · ствол long · снаряжение 0.026 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+2 pi</v></damage>
+		<strength>11</strength>
+		<accuracy>3</accuracy>
+		<range>220/2600</range>
+		<rate_of_fire>1</rate_of_fire>
+		<shots>1(3)</shots>
+		<bulk>-3</bulk>
+		<recoil>3</recoil>
+		<ammo>11mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>однозарядный спортивный, ствол 420 ярдов 1/2D, Acc 3</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Defender 4mm</description>
+	<value>1700</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 0.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d (3) pi-</v></damage>
+		<strength>9</strength>
+		<accuracy>3</accuracy>
+		<range>500/2100</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>40(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Magnum Classic Rhino .357</description>
+	<value>2000</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>9.1 мм · .357 Magnum · ствол full · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi</v></damage>
+		<strength>12</strength>
+		<accuracy>2</accuracy>
+		<range>235/2600</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>5(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>4</recoil>
+		<ammo>.357 Magnum</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>ретро-ствол на реальном боеприпасе</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>BAEC BULLDOG</description>
+	<value>3200</value>
+	<weight>1.5</weight>
+	<quantity>1</quantity>
+	<notes>снаряжение 0.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d pi++</v></damage>
+		<strength>10</strength>
+		<accuracy>1</accuracy>
+		<range>1900</range>
+		<rate_of_fire>2</rate_of_fire>
+		<shots>6(3)</shots>
+		<bulk>-3</bulk>
+		<recoil>1</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>gyroc</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>CHIPARM SOLOVEV</description>
+	<value>599</value>
+	<weight>2.5</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 0.8 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>10</strength>
+		<accuracy>2</accuracy>
+		<range>180/2000</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>18(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Cobra DVI 7 mm*</description>
+	<value>1680</value>
+	<weight>1.9</weight>
+	<quantity>1</quantity>
+	<notes>7 мм · 7mmCLP · ствол short · снаряжение 0.07 фн</notes>
+	<ranged_weapon>
+		<damage><v>2d+1 pi</v></damage>
+		<strength>8</strength>
+		<accuracy>2</accuracy>
+		<range>115/1350</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>7+1</shots>
+		<bulk>-1</bulk>
+		<recoil>2</recoil>
+		<ammo>7mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>разборный компакт, 1.9 фунта</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>FN ORAGE 4mm</description>
+	<value>2200</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 0.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d (3) pi-</v></damage>
+		<strength>9</strength>
+		<accuracy>3</accuracy>
+		<range>600/2200</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>40(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>FN-Valag 10mm</description>
+	<value>1800</value>
+	<weight>1.7</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 0.4 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d (2) pi</v></damage>
+		<strength>8</strength>
+		<accuracy>2</accuracy>
+		<range>170/2700</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>20+1(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Glock M2121 9mm</description>
+	<value>1200</value>
+	<weight>1.9</weight>
+	<quantity>1</quantity>
+	<notes>9 мм · 9mmCLP · ствол short · снаряжение 0.6 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d-1 pi</v></damage>
+		<strength>8</strength>
+		<accuracy>2</accuracy>
+		<range>140/1650</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>17+1</shots>
+		<bulk>-2</bulk>
+		<recoil>3</recoil>
+		<ammo>9mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>компактная рамка, 1.9 фунта</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>H&amp;K USP NG4 9mm</description>
+	<value>1540</value>
+	<weight>2.3</weight>
+	<quantity>1</quantity>
+	<notes>9 мм · 9mmCLP · ствол full · снаряжение 0.29 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>9</strength>
+		<accuracy>2</accuracy>
+		<range>170/2000</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>13+1(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>3</recoil>
+		<ammo>9mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Lorcin L-125 Girly</description>
+	<value>300</value>
+	<weight>0.9</weight>
+	<quantity>1</quantity>
+	<notes>6.35 мм · .25 ACP · ствол holdout · снаряжение 0.2 фн</notes>
+	<ranged_weapon>
+		<damage><v>1d-1 pi-</v></damage>
+		<strength>5</strength>
+		<accuracy>0</accuracy>
+		<range>135/1425</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>6+1</shots>
+		<bulk>-1</bulk>
+		<recoil>2</recoil>
+		<ammo>.25 ACP</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>ретро-ствол на реальном боеприпасе; карманный дешёвый, ST 5, 0.9 фунта</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Pardino SP HI-TECH 10мм</description>
+	<value>3870</value>
+	<weight>2.8</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол long · снаряжение 0.18 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+1 pi+</v></damage>
+		<strength>10</strength>
+		<accuracy>3</accuracy>
+		<range>210/2350</range>
+		<rate_of_fire>2</rate_of_fire>
+		<shots>6+1</shots>
+		<bulk>-4</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>матчевый пистолет, Acc 3</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Phoenix Arm. Nomad 10mm</description>
+	<value>2600</value>
+	<weight>4.6</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 0.21 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>12</strength>
+		<accuracy>2</accuracy>
+		<range>180/2000</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>7+1</shots>
+		<bulk>-4</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>QBZ Сhōng-chuáng 4mm</description>
+	<value>2000</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 0.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d (3) pi-</v></damage>
+		<strength>9</strength>
+		<accuracy>3</accuracy>
+		<range>500/2100</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>40(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>SIG Millenium 9mm</description>
+	<value>1680</value>
+	<weight>2.4</weight>
+	<quantity>1</quantity>
+	<notes>9 мм · 9mmCLP · ствол full · снаряжение 0.6 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi</v></damage>
+		<strength>9</strength>
+		<accuracy>2</accuracy>
+		<range>170/2000</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>15+1</shots>
+		<bulk>-2</bulk>
+		<recoil>3</recoil>
+		<ammo>9mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>TEX VZ 2mm</description>
+	<value>800</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>2 мм · снаряжение 0.3 фн</notes>
+	<ranged_weapon>
+		<damage><v>1d (3) pi-</v></damage>
+		<strength>3</strength>
+		<accuracy>1</accuracy>
+		<range>100/300</range>
+		<rate_of_fire>4</rate_of_fire>
+		<shots>25(3)</shots>
+		<bulk>-1</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>VOLIA Freelancer 10mm</description>
+	<value>2500</value>
+	<weight>4.6</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 0.31 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>12</strength>
+		<accuracy>2</accuracy>
+		<range>180/2000</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>10+1</shots>
+		<bulk>-4</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>VOLIA PDW 9mm</description>
+	<value>950</value>
+	<weight>1.9</weight>
+	<quantity>1</quantity>
+	<notes>9 мм · 9mmCLP · ствол short · снаряжение 0.13 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d-1 pi+</v></damage>
+		<strength>8</strength>
+		<accuracy>2</accuracy>
+		<range>140/1650</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>6+1(3)</shots>
+		<bulk>-1</bulk>
+		<recoil>3</recoil>
+		<ammo>9mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>укороченный PDW-пистолет, 1.9 фунта, 6 патронов</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>hand_cannon</description>
+	<notes>1 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>R-SH 22 VItyas 12,7mm</description>
+	<value>3600</value>
+	<weight>4.6</weight>
+	<quantity>1</quantity>
+	<notes>12.7 мм · 12.7mmCLP · ствол full · снаряжение 0.6 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d-1 pi+</v></damage>
+		<strength>13</strength>
+		<accuracy>2</accuracy>
+		<range>210/2450</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>5</shots>
+		<bulk>-4</bulk>
+		<recoil>4</recoil>
+		<ammo>12.7mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>hand_cannon</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>ручная пушка: крупнейший пистолетный заряд, решение 0005</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Винтовки</description>
+	<notes>28 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>AK 2047 Flatline 8мм</description>
+	<value>3600</value>
+	<weight>8</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол full · снаряжение 0.65 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+1 pi+</v></damage>
+		<strength>10†</strength>
+		<accuracy>3</accuracy>
+		<range>660/4200</range>
+		<rate_of_fire>10</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>ARMAHAM Yankee 15мм</description>
+	<value>2000</value>
+	<weight>4</weight>
+	<quantity>1</quantity>
+	<notes>15 мм · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d pi++</v></damage>
+		<strength>7†</strength>
+		<accuracy>2</accuracy>
+		<range>1900</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>10(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>1</recoil>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gyroc</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Arisaka Genesis 8мм</description>
+	<value>10200</value>
+	<weight>15.6</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол long · снаряжение 0.43 фн</notes>
+	<ranged_weapon>
+		<damage><v>7d pi</v></damage>
+		<strength>11B†</strength>
+		<accuracy>5+2</accuracy>
+		<range>775/4950</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>20+1(3)</shots>
+		<bulk>-6*</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>снайперская самозарядная</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Carber 15мм</description>
+	<value>20000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>15 мм · 15mmCL · ствол long · снаряжение 1.06 фн</notes>
+	<ranged_weapon>
+		<damage><v>16d+2 pi+</v></damage>
+		<strength>12B†</strength>
+		<accuracy>6+3</accuracy>
+		<range>2350/10600</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>5+1(3)</shots>
+		<bulk>-6</bulk>
+		<recoil>4</recoil>
+		<ammo>15mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>противоматериальная, 30 фунтов</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham FN EVO 8мм</description>
+	<value>3800</value>
+	<weight>8.8</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол full · снаряжение 0.43 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+1 pi++</v></damage>
+		<strength>10†</strength>
+		<accuracy>4</accuracy>
+		<range>660/4200</range>
+		<rate_of_fire>9</rate_of_fire>
+		<shots>20+1(3)</shots>
+		<bulk>-5*</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham M1 Fundator 8мм</description>
+	<value>6400</value>
+	<weight>10</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол long · снаряжение 0.43 фн</notes>
+	<ranged_weapon>
+		<damage><v>7d pi+</v></damage>
+		<strength>15+</strength>
+		<accuracy>4</accuracy>
+		<range>775/4950</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>20+1 (3)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>самозарядная винтовка ТУ9, дальность 2000</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham NAILGUN 7mm</description>
+	<value>8000</value>
+	<weight>9</weight>
+	<quantity>1</quantity>
+	<notes>7 мм · снаряжение 1.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+2 (2) pi</v></damage>
+		<strength>10†</strength>
+		<accuracy>3</accuracy>
+		<range>400/2000</range>
+		<rate_of_fire>10</rate_of_fire>
+		<shots>20(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Patriot 5мм</description>
+	<value>1900</value>
+	<weight>8</weight>
+	<quantity>1</quantity>
+	<notes>5 мм · 5mmCL · ствол short · снаряжение 0.16 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+1 pi+</v></damage>
+		<strength>9†</strength>
+		<accuracy>4</accuracy>
+		<range>315/2000</range>
+		<rate_of_fire>15</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+		<ammo>5mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>укороченная штурмовая, дальность 750</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham R85 7mm</description>
+	<value>18000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>7 мм · снаряжение 1.4 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d x2 (3) pi</v></damage>
+		<strength>11B†</strength>
+		<accuracy>7+3</accuracy>
+		<range>2400/10000</range>
+		<rate_of_fire>1</rate_of_fire>
+		<shots>30(3)</shots>
+		<bulk>-6</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham STORM 4mm</description>
+	<value>7100</value>
+	<weight>8.5</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 1.4 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+2 (3) pi-</v></damage>
+		<strength>10†</strength>
+		<accuracy>7+2</accuracy>
+		<range>1200/4800</range>
+		<rate_of_fire>12</rate_of_fire>
+		<shots>60(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham TAC 505 8мм</description>
+	<value>11600</value>
+	<weight>20.1</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол long · снаряжение 0.11 фн</notes>
+	<ranged_weapon>
+		<damage><v>7d pi</v></damage>
+		<strength>10B†</strength>
+		<accuracy>6+3</accuracy>
+		<range>775/4950</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>5+1(3)</shots>
+		<bulk>-7</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>снайперская, Acc 6+3, сошки</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Take-2 10mm</description>
+	<value>18000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · снаряжение 1.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>5d x3 (3) pi+</v></damage>
+		<strength>10†</strength>
+		<accuracy>4+2</accuracy>
+		<range>3000/12000</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>25(3)</shots>
+		<bulk>-6</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>DELL AXXES 4mm</description>
+	<value>8000</value>
+	<weight>10</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 2 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+3 (3) pi</v></damage>
+		<strength>12†</strength>
+		<accuracy>3</accuracy>
+		<range>600/2400</range>
+		<rate_of_fire>12</rate_of_fire>
+		<shots>36(3)</shots>
+		<bulk>-5</bulk>
+		<recoil>3</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>H&amp;K G301 5мм</description>
+	<value>2200</value>
+	<weight>9</weight>
+	<quantity>1</quantity>
+	<notes>5 мм · 5mmCL · ствол full · снаряжение 0.16 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+2 pi+</v></damage>
+		<strength>9†</strength>
+		<accuracy>5+1</accuracy>
+		<range>375/2400</range>
+		<rate_of_fire>12</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-5*</bulk>
+		<recoil>2</recoil>
+		<ammo>5mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>H&amp;K TSU</description>
+	<value>18200</value>
+	<weight>18.5</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол long · снаряжение 0.11 фн</notes>
+	<ranged_weapon>
+		<damage><v>7d pi</v></damage>
+		<strength>10†</strength>
+		<accuracy>6+3</accuracy>
+		<range>775/4950</range>
+		<rate_of_fire>4</rate_of_fire>
+		<shots>5+1(3)</shots>
+		<bulk>-6</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>снайперская ТУ11</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Lobanov AKULA 500</description>
+	<value>9000</value>
+	<weight>10.1</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол long · снаряжение 0.22 фн</notes>
+	<ranged_weapon>
+		<damage><v>7d pi+</v></damage>
+		<strength>10B†</strength>
+		<accuracy>5+2</accuracy>
+		<range>775/4950</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>10+1(3)</shots>
+		<bulk>-5</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>снайперская</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>PDW Colonist 44s</description>
+	<value>3200</value>
+	<weight>2.5</weight>
+	<quantity>1</quantity>
+	<notes>5 мм · 5mmCL · ствол full · снаряжение 0.05 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+2 pi+</v></damage>
+		<strength>10</strength>
+		<accuracy>2</accuracy>
+		<range>375/2400</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>10+1</shots>
+		<bulk>-3</bulk>
+		<recoil>2</recoil>
+		<ammo>5mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Phoenix Arm Railman 12мм</description>
+	<value>5000</value>
+	<weight>12</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · снаряжение 0.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>14d+2 pi++</v></damage>
+		<strength>12†</strength>
+		<accuracy>1</accuracy>
+		<range>800/3200</range>
+		<rate_of_fire>6</rate_of_fire>
+		<shots>6(4)</shots>
+		<bulk>-5</bulk>
+		<recoil>3</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Phoenix Arm. Repeater 10мм</description>
+	<value>10000</value>
+	<weight>12</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLR · ствол long · снаряжение 0.76 фн</notes>
+	<ranged_weapon>
+		<damage><v>10d pi+</v></damage>
+		<strength>15+</strength>
+		<accuracy>4</accuracy>
+		<range>1500/12700</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>12+1 (3)</shots>
+		<bulk>-4</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLR</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>тяжёлая самозарядная под магнум-заряд, книжный Storm Rifle; тяжёлая самозарядная, 12 фунтов</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>QBZ Tactic 5mm</description>
+	<value>1500</value>
+	<weight>9.2</weight>
+	<quantity>1</quantity>
+	<notes>5 мм · 5mmCL · ствол full · снаряжение 0.16 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+2 pi+</v></damage>
+		<strength>9†</strength>
+		<accuracy>5</accuracy>
+		<range>375/2400</range>
+		<rate_of_fire>11</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+		<ammo>5mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>RG-62 2100 SVO 5мм</description>
+	<value>3200</value>
+	<weight>7</weight>
+	<quantity>1</quantity>
+	<notes>5 мм · 5mmCL · ствол full · снаряжение 0.16 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+2 pi+</v></damage>
+		<strength>9†</strength>
+		<accuracy>4</accuracy>
+		<range>375/2400</range>
+		<rate_of_fire>11</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+		<ammo>5mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>TESCLER HAVOC 7mm</description>
+	<value>9000</value>
+	<weight>10</weight>
+	<quantity>1</quantity>
+	<notes>7 мм · снаряжение 2 фн</notes>
+	<ranged_weapon>
+		<damage><v>8d (2) pi</v></damage>
+		<strength>11†</strength>
+		<accuracy>4</accuracy>
+		<range>400/2000</range>
+		<rate_of_fire>15</rate_of_fire>
+		<shots>36(3)</shots>
+		<bulk>-5</bulk>
+		<recoil>3</recoil>
+	</ranged_weapon>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>TEX Harmattan 3mm</description>
+	<value>3100</value>
+	<weight>6</weight>
+	<quantity>1</quantity>
+	<notes>3 мм · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>2d+1 (3) pi-</v></damage>
+		<strength>8†</strength>
+		<accuracy>4</accuracy>
+		<range>500/2000</range>
+		<rate_of_fire>12</rate_of_fire>
+		<shots>100(3)</shots>
+		<bulk>-3</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>TEX Zayin 8мм</description>
+	<value>3000</value>
+	<weight>11.2</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол full · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+1 pi+</v></damage>
+		<strength>9†</strength>
+		<accuracy>5+2</accuracy>
+		<range>660/4200</range>
+		<rate_of_fire>13</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-5</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Taiga Export 12мм</description>
+	<value>16000</value>
+	<weight>18</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · 12mmCL · ствол long · снаряжение 0.59 фн</notes>
+	<ranged_weapon>
+		<damage><v>11d+2 pi+</v></damage>
+		<strength>18+</strength>
+		<accuracy>6</accuracy>
+		<range>1305/8300</range>
+		<rate_of_fire>1</rate_of_fire>
+		<shots>8+1(3)</shots>
+		<bulk>-6</bulk>
+		<recoil>3</recoil>
+		<ammo>12mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>тяжёлая снайперская 12мм, Acc 6</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Tetra AWM 21 8мм</description>
+	<value>9400</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол long · снаряжение 0.22 фн</notes>
+	<ranged_weapon>
+		<damage><v>7d pi+</v></damage>
+		<strength>11B†</strength>
+		<accuracy>6+3</accuracy>
+		<range>775/4950</range>
+		<rate_of_fire>1</rate_of_fire>
+		<shots>10+1(3)</shots>
+		<bulk>-6</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>снайперская болтовая, RoF 1</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Tetravalle Linear particle accelerator 20мм</description>
+	<value>100000</value>
+	<weight>32</weight>
+	<quantity>1</quantity>
+	<notes>20 мм · снаряжение 4 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d x5 (3) pi-</v></damage>
+		<strength>11B†</strength>
+		<accuracy>6+3</accuracy>
+		<range>8000/29000</range>
+		<rate_of_fire>1</rate_of_fire>
+		<shots>6(5)</shots>
+		<bulk>-8</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>VOLIA ESCADRON PDW 5мм</description>
+	<value>2000</value>
+	<weight>4.5</weight>
+	<quantity>1</quantity>
+	<notes>5 мм · 5mmCL · ствол short · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+1 pi-</v></damage>
+		<strength>9+</strength>
+		<accuracy>4</accuracy>
+		<range>315/2000</range>
+		<rate_of_fire>10</rate_of_fire>
+		<shots>100+1(5)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+		<ammo>5mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Винтовки</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>PDW винтовочного патрона: Max 4500, есть пулемётная версия; PDW, укороченный</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Дробовики</description>
+	<notes>9 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>AESIR BRAZILLA 12mm</description>
+	<value>1000</value>
+	<weight>4.6</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · 18.5mmPC · снаряжение 0.6 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d pi++</v></damage>
+		<strength>13</strength>
+		<accuracy>2</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>2</rate_of_fire>
+		<shots>4+1(2)</shots>
+		<bulk>-4</bulk>
+		<recoil>5</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>AK Orkestra 12mm</description>
+	<value>3500</value>
+	<weight>12.2</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · 18.5mmPC · снаряжение 2 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d+4 pi++</v></damage>
+		<strength>11†</strength>
+		<accuracy>3</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>5</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-5</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham M7 Super 12mm</description>
+	<value>2000</value>
+	<weight>8.2</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · 18.5mmPC · снаряжение 0.8 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d+4 pi++</v></damage>
+		<strength>10†</strength>
+		<accuracy>3</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>10+1(2i)</shots>
+		<bulk>-5</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Peacemaker 12mm</description>
+	<value>1200</value>
+	<weight>7.6</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · 18.5mmPC · снаряжение 0.6 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d+4 pi++</v></damage>
+		<strength>10†</strength>
+		<accuracy>3</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>5+1(2i)</shots>
+		<bulk>-6</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham TUNDER 15mm</description>
+	<value>1900</value>
+	<weight>13</weight>
+	<quantity>1</quantity>
+	<notes>15 мм · 18.5mmPC · снаряжение 2 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d+4 pi++</v></damage>
+		<strength>11†</strength>
+		<accuracy>3</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>5</rate_of_fire>
+		<shots>20+1(2i)</shots>
+		<bulk>-6</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>EVE MUMBAI 20mm</description>
+	<value>4600</value>
+	<weight>14.2</weight>
+	<quantity>1</quantity>
+	<notes>20 мм · 18.5mmPC · снаряжение 2 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d+4 pi++</v></damage>
+		<strength>12†</strength>
+		<accuracy>3</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>8</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-5</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>HAWON ULTRAS 15mm</description>
+	<value>2600</value>
+	<weight>14.2</weight>
+	<quantity>1</quantity>
+	<notes>15 мм · 18.5mmPC · снаряжение 2 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d+4 pi++</v></damage>
+		<strength>11†</strength>
+		<accuracy>3</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>6</rate_of_fire>
+		<shots>10+1(3)</shots>
+		<bulk>-5</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>SAFETY R-MSB-56 12mm</description>
+	<value>1600</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · 18.5mmPC · снаряжение 0.2 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d+4 pi++</v></damage>
+		<strength>12</strength>
+		<accuracy>3</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>5+1(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>VOLIA Bullhouse 12mm</description>
+	<value>2200</value>
+	<weight>6.6</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · 18.5mmPC · снаряжение 1.6 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d+4 pi++</v></damage>
+		<strength>10†</strength>
+		<accuracy>3</accuracy>
+		<range>100/500</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>16+1(2i)</shots>
+		<bulk>-4</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Дробовики</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Пистолеты-пулемёты</description>
+	<notes>15 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>AEC 10C  10mm</description>
+	<value>3150</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол short · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d-1 pi+</v></damage>
+		<strength>9+</strength>
+		<accuracy>4</accuracy>
+		<range>150/1650</range>
+		<rate_of_fire>10</rate_of_fire>
+		<shots>40+1 (3)</shots>
+		<bulk>-3</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>ПП/карабин, 5 фунтов</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Arisaka Tsuba 10mm</description>
+	<value>4000</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 0.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>8</strength>
+		<accuracy>2</accuracy>
+		<range>180/2000</range>
+		<rate_of_fire>8</rate_of_fire>
+		<shots>17+1(2)</shots>
+		<bulk>-2</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Commander 4mm</description>
+	<value>1700</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 0.5 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d (3) pi-</v></damage>
+		<strength>9</strength>
+		<accuracy>3</accuracy>
+		<range>500/2100</range>
+		<rate_of_fire>20</rate_of_fire>
+		<shots>40(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Cyclone SMG 10mm</description>
+	<value>1500</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол short · снаряжение 1.0 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d-1 pi+</v></damage>
+		<strength>10</strength>
+		<accuracy>2</accuracy>
+		<range>150/1650</range>
+		<rate_of_fire>8</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-3</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>ПП</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Mr.Smarty 10mm</description>
+	<value>3400</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 0.7 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>9</strength>
+		<accuracy>2</accuracy>
+		<range>180/2000</range>
+		<rate_of_fire>8</rate_of_fire>
+		<shots>20+1 (2)</shots>
+		<bulk>-2</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Ms.Smarty 10mm</description>
+	<value>3400</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 0.7 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>9</strength>
+		<accuracy>2</accuracy>
+		<range>180/2000</range>
+		<rate_of_fire>12</rate_of_fire>
+		<shots>35+1(2)</shots>
+		<bulk>-3</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>FN - CCG 9mm</description>
+	<value>3000</value>
+	<weight>4.8</weight>
+	<quantity>1</quantity>
+	<notes>9 мм · 9mmCLP · ствол short · снаряжение 0.73 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d-1 (2) pi-</v></damage>
+		<strength>8†</strength>
+		<accuracy>3</accuracy>
+		<range>140/1650</range>
+		<rate_of_fire>15</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>3</recoil>
+		<ammo>9mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>компактный ПП</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>FN - Quadra 4mm</description>
+	<value>6000</value>
+	<weight>4</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d(4) pi-</v></damage>
+		<strength>10</strength>
+		<accuracy>4</accuracy>
+		<range>700/3000</range>
+		<rate_of_fire>20</rate_of_fire>
+		<shots>40(3)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>H&amp;K VOLT 4mm</description>
+	<value>4200</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d (3) pi-</v></damage>
+		<strength>10</strength>
+		<accuracy>4</accuracy>
+		<range>800/2700</range>
+		<rate_of_fire>12</rate_of_fire>
+		<shots>36(2)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>HAWON KHAN 10mm</description>
+	<value>4200</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mmCLP · ствол full · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d pi+</v></damage>
+		<strength>10</strength>
+		<accuracy>2</accuracy>
+		<range>180/2000</range>
+		<rate_of_fire>15</rate_of_fire>
+		<shots>60(2)</shots>
+		<bulk>-3</bulk>
+		<recoil>3</recoil>
+		<ammo>10mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>MIAO 8мм</description>
+	<value>2700</value>
+	<weight>3.8</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCLP · ствол short · снаряжение 0.51 фн</notes>
+	<ranged_weapon>
+		<damage><v>2d+1 (2) pi-</v></damage>
+		<strength>7†</strength>
+		<accuracy>2</accuracy>
+		<range>120/1400</range>
+		<rate_of_fire>15</rate_of_fire>
+		<shots>30+1(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>ПП</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>TECSLER SQС 8мм</description>
+	<value>3200</value>
+	<weight>4.4</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCLP · ствол short · снаряжение 0.55 фн</notes>
+	<ranged_weapon>
+		<damage><v>2d+1 pi</v></damage>
+		<strength>8†</strength>
+		<accuracy>3</accuracy>
+		<range>120/1400</range>
+		<rate_of_fire>18</rate_of_fire>
+		<shots>32+1(3)</shots>
+		<bulk>-3</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>ПП</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>TEX Zion 2mm</description>
+	<value>2000</value>
+	<weight>1.5</weight>
+	<quantity>1</quantity>
+	<notes>2 мм · снаряжение 0.4 фн</notes>
+	<ranged_weapon>
+		<damage><v>2d (3) pi-</v></damage>
+		<strength>7†</strength>
+		<accuracy>3</accuracy>
+		<range>100/300</range>
+		<rate_of_fire>12</rate_of_fire>
+		<shots>100(3)</shots>
+		<bulk>-2</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Tetra PDW 4mm</description>
+	<value>3600</value>
+	<weight>4.6</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 0.4 фн</notes>
+	<ranged_weapon>
+		<damage><v>4d (3) pi-</v></damage>
+		<strength>7†</strength>
+		<accuracy>6+1</accuracy>
+		<range>700/2900</range>
+		<rate_of_fire>16</rate_of_fire>
+		<shots>80(3)</shots>
+		<bulk>-3</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Tetravalle G99 9мм</description>
+	<value>3300</value>
+	<weight>6.6</weight>
+	<quantity>1</quantity>
+	<notes>9 мм · 9mmCLP · ствол short · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d-1 (2) pi-</v></damage>
+		<strength>8†</strength>
+		<accuracy>4</accuracy>
+		<range>140/1650</range>
+		<rate_of_fire>16</rate_of_fire>
+		<shots>50+1(5)</shots>
+		<bulk>-3</bulk>
+		<recoil>3</recoil>
+		<ammo>9mmCLP</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Пистолеты-пулемёты</category>
+		<category>powder</category>
+	</categories>
+	<description-loc>ПП</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>lmg</description>
+	<notes>9 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>ARMAHAM M20 “CHAINSAW” 15мм</description>
+	<value>6400</value>
+	<weight>12</weight>
+	<quantity>1</quantity>
+	<notes>15 мм · снаряжение 3 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d pi++</v></damage>
+		<strength>10†</strength>
+		<accuracy>5</accuracy>
+		<range>1900</range>
+		<rate_of_fire>12</rate_of_fire>
+		<shots>60(4)</shots>
+		<bulk>-4</bulk>
+		<recoil>1</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>gyroc</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham Devotion M85 4mm</description>
+	<value>13000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 7 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+2 (3) pi-</v></damage>
+		<strength>12B†</strength>
+		<accuracy>7+2</accuracy>
+		<range>1200/4800</range>
+		<rate_of_fire>20</rate_of_fire>
+		<shots>300 (4)</shots>
+		<bulk>-5</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham GEAR M101 8мм</description>
+	<value>6000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол full · снаряжение 4 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+1 pi+</v></damage>
+		<strength>9B+</strength>
+		<accuracy>5</accuracy>
+		<range>660/4200</range>
+		<rate_of_fire>20</rate_of_fire>
+		<shots>200 (5)</shots>
+		<bulk>-5</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham MINIMI 5мм</description>
+	<value>4800</value>
+	<weight>10</weight>
+	<quantity>1</quantity>
+	<notes>5 мм · 5mmCL · ствол full · снаряжение 2 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+2 pi</v></damage>
+		<strength>15+</strength>
+		<accuracy>5</accuracy>
+		<range>375/2400</range>
+		<rate_of_fire>20!</rate_of_fire>
+		<shots>200 (5)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+		<ammo>5mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Armaham SUPERHORNET 12mm</description>
+	<value>28000</value>
+	<weight>33</weight>
+	<quantity>1</quantity>
+	<notes>12 мм · 12mmCL · ствол full · снаряжение 29.3 фн</notes>
+	<ranged_weapon>
+		<damage><v>10d+2 pi</v></damage>
+		<strength>19M</strength>
+		<accuracy>5</accuracy>
+		<range>1110/7050</range>
+		<rate_of_fire>20</rate_of_fire>
+		<shots>400(5)</shots>
+		<bulk>-7</bulk>
+		<recoil>3</recoil>
+		<ammo>12mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>H&amp;K MG 21 8мм</description>
+	<value>11600</value>
+	<weight>26.8</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол full · снаряжение 2.17 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+1 pi</v></damage>
+		<strength>11B†</strength>
+		<accuracy>5</accuracy>
+		<range>660/4200</range>
+		<rate_of_fire>9</rate_of_fire>
+		<shots>100(5)</shots>
+		<bulk>-6</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>QBZ DO-FANG 8мм</description>
+	<value>7500</value>
+	<weight>28.4</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол full · снаряжение 2.17 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+1 pi</v></damage>
+		<strength>11B†</strength>
+		<accuracy>5</accuracy>
+		<range>660/4200</range>
+		<rate_of_fire>11!</rate_of_fire>
+		<shots>100(5</shots>
+		<bulk>-7</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>RPK 2100 8мм</description>
+	<value>16000</value>
+	<weight>25.3</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол full · снаряжение 2.17 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+1 pi+</v></damage>
+		<strength>12B†</strength>
+		<accuracy>5</accuracy>
+		<range>660/4200</range>
+		<rate_of_fire>12!</rate_of_fire>
+		<shots>100(5)</shots>
+		<bulk>-6</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>VOLIA ESCADRON LSW 5мм</description>
+	<value>3600</value>
+	<weight>6</weight>
+	<quantity>1</quantity>
+	<notes>5 мм · 5mmCL · ствол full · снаряжение 1 фн</notes>
+	<ranged_weapon>
+		<damage><v>3d+2 pi-</v></damage>
+		<strength>9B†</strength>
+		<accuracy>5</accuracy>
+		<range>375/2400</range>
+		<rate_of_fire>10</rate_of_fire>
+		<shots>140+1(5)</shots>
+		<bulk>-4</bulk>
+		<recoil>2</recoil>
+		<ammo>5mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>lmg</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>gatling</description>
+	<notes>2 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Armaham ULTRASAW 8mm гатлинг</description>
+	<value>20000</value>
+	<weight>28</weight>
+	<quantity>1</quantity>
+	<notes>8 мм · 8mmCL · ствол full · снаряжение 10 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+1 pi</v></damage>
+		<strength>15M</strength>
+		<accuracy>4</accuracy>
+		<range>660/4200</range>
+		<rate_of_fire>40</rate_of_fire>
+		<shots>400(5)</shots>
+		<bulk>-7</bulk>
+		<recoil>2</recoil>
+		<ammo>8mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>gatling</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>TEX Za'am Ha'el 4mm</description>
+	<value>30000</value>
+	<weight>32</weight>
+	<quantity>1</quantity>
+	<notes>4 мм · снаряжение 8 фн</notes>
+	<ranged_weapon>
+		<damage><v>6d+3 (3) pi-</v></damage>
+		<strength>12†</strength>
+		<accuracy>7+3</accuracy>
+		<range>2200/8800</range>
+		<rate_of_fire>60</rate_of_fire>
+		<shots>600(5)</shots>
+		<bulk>-6</bulk>
+		<recoil>2</recoil>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>gatling</category>
+		<category>gauss</category>
+	</categories>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>autocannon</description>
+	<notes>1 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Armaham AUTOCANNON 25mm</description>
+	<value>35000</value>
+	<weight>75</weight>
+	<quantity>1</quantity>
+	<notes>25 мм · 25mmCL · ствол full · снаряжение 36.04 фн</notes>
+	<ranged_weapon>
+		<damage><v>27d-2 pi++</v></damage>
+		<strength>24M</strength>
+		<accuracy>4</accuracy>
+		<range>700/8500</range>
+		<rate_of_fire>8</rate_of_fire>
+		<shots>34(5)</shots>
+		<bulk>-8</bulk>
+		<recoil>4</recoil>
+		<ammo>25mmCL</ammo>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>autocannon</category>
+		<category>powder</category>
+	</categories>
+</equipment>
+</equipment_container>
+</equipment_list>

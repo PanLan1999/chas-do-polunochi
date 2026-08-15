@@ -1,0 +1,2907 @@
+<!--?xml version="1.0" encoding="UTF-8" ?-->
+<name>Час до Полуночи: броня</name>
+<notes>Броня кампании из данные/armor.yaml. 141 шт.</notes>
+<equipment_list>
+<equipment_container open="no">
+	<description>ballistic</description>
+	<notes>18 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Монокризовая куртка</description>
+	<value>450</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 8</notes>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Monocrys Jacket</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монокризовое трико</description>
+	<value>900</value>
+	<weight>6</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 8</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Monocrys Bodysuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монокризовые перчатки</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>hands</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Monocrys Gloves</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монокризовые штаны</description>
+	<value>280</value>
+	<weight>2.8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 8</notes>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Monocrys Trousers</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монокризовый жилет</description>
+	<value>300</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 8</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Monocrys Vest</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монокризовый комбинезон</description>
+	<value>1200</value>
+	<weight>8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 8</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Monocrys Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконная куртка</description>
+	<value>450</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Nanoweave Jacket</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконное трико</description>
+	<value>900</value>
+	<weight>6</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Nanoweave Bodysuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконные перчатки</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 3</notes>
+	<dr_bonus>
+		<location>hands</location>
+		<amount><v>9</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Nanoweave Gloves</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконные штаны</description>
+	<value>280</value>
+	<weight>2.8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Nanoweave Trousers</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконный жилет</description>
+	<value>300</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Nanoweave Vest</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконный комбинезон</description>
+	<value>1200</value>
+	<weight>8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Nanoweave Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексная куртка</description>
+	<value>450</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Reflex Jacket</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексное трико</description>
+	<value>900</value>
+	<weight>6</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Reflex Bodysuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексные перчатки</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 2</notes>
+	<dr_bonus>
+		<location>hands</location>
+		<amount><v>6</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Reflex Gloves</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексные штаны</description>
+	<value>280</value>
+	<weight>2.8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Reflex Trousers</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексный жилет</description>
+	<value>300</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Reflex Vest</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексный комбинезон</description>
+	<value>1200</value>
+	<weight>8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Reflex Suit</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>tactical_vest</description>
+	<notes>6 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Бронепластины</description>
+	<value>600</value>
+	<weight>9</weight>
+	<quantity>1</quantity>
+	<notes>надевается на Рефлексный тактический жилет</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>34</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tactical_vest</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>trauma plates</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронепластины</description>
+	<value>600</value>
+	<weight>9</weight>
+	<quantity>1</quantity>
+	<notes>надевается на Нановолоконный тактический жилет</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>46</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tactical_vest</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>trauma plates</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронепластины</description>
+	<value>600</value>
+	<weight>9</weight>
+	<quantity>1</quantity>
+	<notes>надевается на Монокризовый тактический жилет</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>69</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tactical_vest</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>trauma plates</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монокризовый тактический жилет</description>
+	<value>900</value>
+	<weight>9</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 15</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tactical_vest</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>Monocrys Tactical Vest</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконный тактический жилет</description>
+	<value>900</value>
+	<weight>9</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 10</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tactical_vest</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>Nanoweave Tactical Vest</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексный тактический жилет</description>
+	<value>900</value>
+	<weight>9</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 7</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tactical_vest</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>Reflex Tactical Vest</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>boots</description>
+	<notes>4 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Штурмовые боты</description>
+	<value>150</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>feet</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>boots</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>Assault Boots</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Штурмовые боты</description>
+	<value>150</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 9</notes>
+	<dr_bonus>
+		<location>feet</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>boots</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>Assault Boots</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Штурмовые боты</description>
+	<value>150</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 15</notes>
+	<dr_bonus>
+		<location>feet</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>boots</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>Assault Boots</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Штурмовые боты</description>
+	<value>150</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>feet</location>
+		<amount><v>50</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>boots</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>Assault Boots</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>laser_resistant</description>
+	<notes>12 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Абляционная куртка</description>
+	<value>450</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Ablative Jacket</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Абляционные штаны</description>
+	<value>280</value>
+	<weight>2.8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Ablative Trousers</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Абляционный комбинезон</description>
+	<value>1200</value>
+	<weight>8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 4</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Ablative Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Комбинезон из абляционного нанопласта</description>
+	<value>1200</value>
+	<weight>8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Ablative Nanoplas Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Куртка из абляционного нанопласта</description>
+	<value>450</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Ablative Nanoplas Jacket</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Ретроотражающая куртка</description>
+	<value>1500</value>
+	<weight>1</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 0 · суперсайенс — в кампании нет</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Retro-Reflective Jacket</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Ретроотражающий комбинезон</description>
+	<value>3000</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 0 · суперсайенс — в кампании нет</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Retro-Reflective Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Ретроотражающий шлем</description>
+	<value>250</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 0 · суперсайенс — в кампании нет</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Retro-Reflective Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлек-комбинезон</description>
+	<value>300</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 0</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Reflec Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлек-куртка</description>
+	<value>150</value>
+	<weight>1</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 0</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Reflec Jacket</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлек-шлем</description>
+	<value>25</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 0</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Reflec Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Штаны из абляционного нанопласта</description>
+	<value>280</value>
+	<weight>2.8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 6</notes>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>laser_resistant</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Ablative Nanoplas Trousers</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>bioplas</description>
+	<notes>3 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Биопластовое трико</description>
+	<value>1800</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 5</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>bioplas</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Bioplas Bodysuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Биопластовые перчатки</description>
+	<value>60</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 5</notes>
+	<dr_bonus>
+		<location>hands</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>bioplas</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Bioplas Gloves</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Биопластовый комбинезон</description>
+	<value>2400</value>
+	<weight>4</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 5</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>bioplas</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Bioplas Suit</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>energy_cloth</description>
+	<notes>6 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Энерготканевая куртка</description>
+	<value>1500</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>гибкая</notes>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>energy_cloth</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Energy Cloth Jacket</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Энерготканевое трико</description>
+	<value>2000</value>
+	<weight>6</weight>
+	<quantity>1</quantity>
+	<notes>гибкая</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>energy_cloth</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Energy Cloth Bodysuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Энерготканевые перчатки</description>
+	<value>50</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>гибкая</notes>
+	<dr_bonus>
+		<location>hands</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>energy_cloth</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Energy Cloth Gloves</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Энерготканевые штаны</description>
+	<value>1400</value>
+	<weight>2.8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая</notes>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>energy_cloth</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Energy Cloth Trousers</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Энерготканевый жилет</description>
+	<value>1000</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>гибкая</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>energy_cloth</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Energy Cloth Vest</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Энерготканевый комбинезон</description>
+	<value>4000</value>
+	<weight>8</weight>
+	<quantity>1</quantity>
+	<notes>гибкая</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>energy_cloth</category>
+	</categories>
+	<reference>UT174</reference>
+	<description-loc>Energy Cloth Suit</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>rigid</description>
+	<notes>12 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Бронеочки</description>
+	<value>100</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Armored Shades</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронеочки</description>
+	<value>100</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Armored Shades</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронеочки</description>
+	<value>100</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Armored Shades</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронеочки</description>
+	<value>100</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Armored Shades</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Визор</description>
+	<value>100</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>надевается на Лёгкий пехотный шлем</notes>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Visor</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Визор</description>
+	<value>100</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>надевается на Лёгкий пехотный шлем</notes>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Visor</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Визор</description>
+	<value>100</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>надевается на Лёгкий пехотный шлем</notes>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Visor</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Визор</description>
+	<value>100</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>надевается на Лёгкий пехотный шлем</notes>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Visor</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Лёгкий пехотный шлем</description>
+	<value>250</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Light Infantry Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Лёгкий пехотный шлем</description>
+	<value>250</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>24</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Light Infantry Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Лёгкий пехотный шлем</description>
+	<value>250</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Light Infantry Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Лёгкий пехотный шлем</description>
+	<value>250</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>48</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>rigid</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Light Infantry Helmet</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>clamshell</description>
+	<notes>6 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Лёгкая кираса</description>
+	<value>600</value>
+	<weight>12</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>clamshell</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Light Clamshell</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Лёгкая кираса</description>
+	<value>600</value>
+	<weight>12</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>45</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>clamshell</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Light Clamshell</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Лёгкая кираса</description>
+	<value>600</value>
+	<weight>12</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>60</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>clamshell</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Light Clamshell</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тяжёлая кираса</description>
+	<value>900</value>
+	<weight>18</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>45</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>clamshell</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Heavy Clamshell</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тяжёлая кираса</description>
+	<value>900</value>
+	<weight>18</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>60</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>clamshell</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Heavy Clamshell</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тяжёлая кираса</description>
+	<value>900</value>
+	<weight>18</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>90</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>clamshell</category>
+	</categories>
+	<reference>UT176</reference>
+	<description-loc>Heavy Clamshell</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>tacsuit</description>
+	<notes>4 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Монокризовый тактический костюм</description>
+	<value>3000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 20 · питание C/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tacsuit</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Monocrys Tacsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконный тактический костюм</description>
+	<value>3000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 15 · питание C/18 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tacsuit</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Nanoweave Tacsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексный тактический костюм</description>
+	<value>3000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 10 · питание C/12 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tacsuit</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Reflex Tacsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Энерготканевый тактический костюм</description>
+	<value>6000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание C/36 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>50</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>tacsuit</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Energy Tacsuit</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>sealed_combat</description>
+	<notes>8 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Боевой хардсьют</description>
+	<value>10000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 30</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>50</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>sealed_combat</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Combat Hardsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Боевой хардсьют</description>
+	<value>10000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 45</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>75</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>sealed_combat</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Combat Hardsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Боевой хардсьют</description>
+	<value>10000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 60</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>100</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>sealed_combat</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Combat Hardsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Боевой хардсьют</description>
+	<value>10000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 90</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>150</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>sealed_combat</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Combat Hardsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космическая броня</description>
+	<value>20000</value>
+	<weight>45</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 30</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>50</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>sealed_combat</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Space Armor</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космическая броня</description>
+	<value>20000</value>
+	<weight>45</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 45</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>75</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>sealed_combat</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Space Armor</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космическая броня</description>
+	<value>20000</value>
+	<weight>45</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 60</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>100</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>sealed_combat</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Space Armor</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космическая броня</description>
+	<value>20000</value>
+	<weight>45</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 90</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>150</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>sealed_combat</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Space Armor</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>helmets</description>
+	<notes>19 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Гибкий космический шлем</description>
+	<value>500</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание -</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>5</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Flexible Space Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Гибкий космический шлем</description>
+	<value>500</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание -</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>8</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Flexible Space Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Гибкий космический шлем</description>
+	<value>500</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание -</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Flexible Space Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический боевой шлем</description>
+	<value>3000</value>
+	<weight>7</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 30</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Space Combat Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический боевой шлем</description>
+	<value>3000</value>
+	<weight>7</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 45 · питание -</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>60</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Space Combat Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический боевой шлем</description>
+	<value>3000</value>
+	<weight>7</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 60 · питание -</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>80</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Space Combat Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический боевой шлем</description>
+	<value>3000</value>
+	<weight>7</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 60 · питание -</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>100</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Space Combat Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический шлем с визором</description>
+	<value>2000</value>
+	<weight>4</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 15 · питание B/24 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Visored Space Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический шлем с визором</description>
+	<value>2000</value>
+	<weight>4</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 22 · питание B/36 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Visored Space Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический шлем с визором</description>
+	<value>2000</value>
+	<weight>4</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 30 · питание B/48 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Visored Space Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический шлем с визором</description>
+	<value>2000</value>
+	<weight>4</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 45 · питание B/48 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>60</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Visored Space Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Пузырьковый шлем</description>
+	<value>2000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>питание B/24 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>6</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Bubble Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Пузырьковый шлем</description>
+	<value>2000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>питание B/36 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>9</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Bubble Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Пузырьковый шлем</description>
+	<value>3000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>питание B/36 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Bubble Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Пузырьковый шлем</description>
+	<value>3000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>питание B/36 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Bubble Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Шлем боевой пехоты</description>
+	<value>2000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 12 · питание B/12 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>18</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Combat Infantry Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Шлем боевой пехоты</description>
+	<value>2000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 18 · питание B/18 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>27</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Combat Infantry Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Шлем боевой пехоты</description>
+	<value>2000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 24 · питание B/24 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>36</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Combat Infantry Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Шлем боевой пехоты</description>
+	<value>2000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 36 · питание B/36 hr.</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>54</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>helmets</category>
+	</categories>
+	<reference>UT180</reference>
+	<description-loc>Combat Infantry Helmet</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>exoskeleton</description>
+	<notes>6 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Лёгкий экзоскелет</description>
+	<value>25000</value>
+	<weight>50</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 0 · питание D/12 hr.</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>exoskeleton</category>
+	</categories>
+	<reference>UT182</reference>
+	<description-loc>Light Exoskeleton</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Пояс экзополя</description>
+	<value>100000</value>
+	<weight>1</weight>
+	<quantity>1</quantity>
+	<notes>питание C/1 hr. · суперсайенс — в кампании нет</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>50</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>50</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>50</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>exoskeleton</category>
+	</categories>
+	<reference>UT182</reference>
+	<description-loc>Exofield Belt</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Стелс-экзоскелет</description>
+	<value>10000</value>
+	<weight>10</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 0 · питание 2C/8 hr.</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>12</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>exoskeleton</category>
+	</categories>
+	<reference>UT182</reference>
+	<description-loc>Stealth Exoskeleton</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тяжёлый экзоскелет</description>
+	<value>50000</value>
+	<weight>200</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 0 · питание E/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>exoskeleton</category>
+	</categories>
+	<reference>UT182</reference>
+	<description-loc>Heavy Exoskeleton</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экзоскелет нижней части тела</description>
+	<value>12000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 0 · питание 2D/24 hr.</notes>
+	<dr_bonus>
+		<location>groin</location>
+		<amount><v>8</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>8</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>exoskeleton</category>
+	</categories>
+	<reference>UT182</reference>
+	<description-loc>Lower Body Exoskeleton</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экзоскелет рейнджера</description>
+	<value>50000</value>
+	<weight>50</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 0 · питание D/12 hr.</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>exoskeleton</category>
+	</categories>
+	<reference>UT182</reference>
+	<description-loc>Ranger Exoskeleton</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>battlesuit</description>
+	<notes>17 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Боевой доспех «Дредноут»</description>
+	<value>200000</value>
+	<weight>500</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 150 · питание 10 yr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>200</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Dreadnought Battlesuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Боевой шагоход</description>
+	<value>300000</value>
+	<weight>800</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 120 · питание E/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>200</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Combat Walker</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Варсьют</description>
+	<value>500000</value>
+	<weight>500</weight>
+	<quantity>1</quantity>
+	<notes>питание 5 yr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>300</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Warsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Военный киберсьют</description>
+	<value>50000</value>
+	<weight>50</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание 10 yr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>80</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Military Cybersuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Киберсьют</description>
+	<value>35000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание D/1 wk.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Cybersuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический боевой шагоход</description>
+	<value>330000</value>
+	<weight>950</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 120 · питание 2E/48 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>200</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Space Combat Walker</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Костюм HEX</description>
+	<value>200000</value>
+	<weight>2000</weight>
+	<quantity>1</quantity>
+	<notes>питание 2E/1 wk.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>140</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>HEX Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Морской боевой шагоход</description>
+	<value>320000</value>
+	<weight>900</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 120 · питание E/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>200</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Marine Combat Walker</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Наносьют</description>
+	<value>70000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание D/4 wk.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>100</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Nanosuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рабочий костюм невесомости</description>
+	<value>60000</value>
+	<weight>150</weight>
+	<quantity>1</quantity>
+	<notes>питание E/48 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Zero-G Worksuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Силовая боевая броня</description>
+	<value>80000</value>
+	<weight>150</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 50 · питание E/18 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>70</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Powered Combat Armor</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тяжёлый боевой доспех</description>
+	<value>200000</value>
+	<weight>480</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 100 · питание 10 yr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>150</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Heavy Battlesuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Шлем доспеха</description>
+	<value>10000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 50 · питание C/18 hr. · надевается на Силовая боевая броня</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>70</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Шлем доспеха</description>
+	<value>10000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 75 · питание C/24 hr. · надевается на Штурмовой боевой доспех</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>105</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Шлем доспеха</description>
+	<value>10000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 100 · питание 10 yr. · надевается на Тяжёлый боевой доспех</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>150</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Шлем доспеха</description>
+	<value>10000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 150 · питание 10 yr. · надевается на Боевой доспех «Дредноут»</notes>
+	<dr_bonus>
+		<location>skull</location>
+		<amount><v>200</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Helmet</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Штурмовой боевой доспех</description>
+	<value>80000</value>
+	<weight>150</weight>
+	<quantity>1</quantity>
+	<notes>DR против дробящего 75 · питание E/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>105</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>battlesuit</category>
+	</categories>
+	<reference>UT186</reference>
+	<description-loc>Commando Battlesuit</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>vacc</description>
+	<notes>8 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Гражданский вакуумный костюм</description>
+	<value>10000</value>
+	<weight>25</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание 2C/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>6</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>vacc</category>
+	</categories>
+	<reference>UT179</reference>
+	<description-loc>Civilian Vacc Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Космический биокостюм</description>
+	<value>10000</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 3 · питание 2C/6 wk.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>15</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>vacc</category>
+	</categories>
+	<reference>UT179</reference>
+	<description-loc>Space Biosuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монокризовый вакуумный костюм</description>
+	<value>12000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 20 · питание 2C/48 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>40</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>vacc</category>
+	</categories>
+	<reference>UT179</reference>
+	<description-loc>Monocrys Vacc Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нановолоконный вакуумный костюм</description>
+	<value>12000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 15 · питание 2C/36 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>30</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>vacc</category>
+	</categories>
+	<reference>UT179</reference>
+	<description-loc>Nanoweave Vacc Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рефлексный вакуумный костюм</description>
+	<value>12000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR против дробящего 10 · питание 2C/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>20</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>vacc</category>
+	</categories>
+	<reference>UT179</reference>
+	<description-loc>Reflex Vacc Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Скинсьют</description>
+	<value>1500</value>
+	<weight>4</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание -</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>2</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>vacc</category>
+	</categories>
+	<reference>UT179</reference>
+	<description-loc>Skinsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Умный вакуумный костюм</description>
+	<value>5000</value>
+	<weight>15</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание 2C/36 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>6</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>vacc</category>
+	</categories>
+	<reference>UT179</reference>
+	<description-loc>Smart Vacc Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Энерготканевый вакуумный костюм</description>
+	<value>20000</value>
+	<weight>30</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание 2C/72 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>50</v></amount>
+	</dr_bonus>
+	<tech_level>12</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>vacc</category>
+	</categories>
+	<reference>UT179</reference>
+	<description-loc>Energy Vacc Suit</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>survival</description>
+	<notes>6 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Гидрокостюм</description>
+	<value>200</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание -</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>2</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>survival</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Drysuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Жаберный костюм</description>
+	<value>2000</value>
+	<weight>10</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание D/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>5</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>survival</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Gill Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Защитный костюм</description>
+	<value>50</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание -</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>2</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>survival</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Protective Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Пустынный костюм</description>
+	<value>1000</value>
+	<weight>10</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание C/1 wk.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>2</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>survival</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Desert Environment Suit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Теплозащитный костюм</description>
+	<value>500</value>
+	<weight>10</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание C/24 hr.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>2</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>survival</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Heatsuit</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспедиционный костюм</description>
+	<value>1500</value>
+	<weight>6</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · питание 2C/1 wk.</notes>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>5</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>survival</category>
+	</categories>
+	<reference>UT178</reference>
+	<description-loc>Expedition Suit</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>environmental</description>
+	<notes>6 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Дыхательная маска</description>
+	<value>100</value>
+	<weight>1</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>environmental</category>
+	</categories>
+	<reference>UT177</reference>
+	<description-loc>Air Mask</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Искусственная жабра</description>
+	<value>2000</value>
+	<weight>25</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>environmental</category>
+	</categories>
+	<reference>UT177</reference>
+	<description-loc>Artificial Gill</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Регенеративный респиратор</description>
+	<value>500</value>
+	<weight>5</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>environmental</category>
+	</categories>
+	<reference>UT177</reference>
+	<description-loc>Reducing Respirator</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Респиратор</description>
+	<value>300</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>environmental</category>
+	</categories>
+	<reference>UT177</reference>
+	<description-loc>Respirator</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фильтрующая кожа</description>
+	<value>20</value>
+	<weight>1</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>full body</location>
+		<amount><v>0</v></amount>
+	</dr_bonus>
+	<tech_level>11</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>environmental</category>
+	</categories>
+	<reference>UT177</reference>
+	<description-loc>Filter Skin</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фильтрующая маска</description>
+	<value>100</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount><v>10</v></amount>
+	</dr_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>environmental</category>
+	</categories>
+	<reference>UT177</reference>
+	<description-loc>Filter Mask</description-loc>
+</equipment>
+</equipment_container>
+</equipment_list>
