@@ -511,11 +511,20 @@ traits:
 
   metabolism_control:
     name: Metabolism Control
-    ru: ["Контроль метаболизма"]
-    ru: ["Контроль обмена веществ"]
-    flat: 5
-    source: {book: ultra-tech, page: 217}
-    derived_from: "Biological Operating System (BOS) Implant — [5] при +0%"
+    ru: ["Контроль метаболизма", "Контроль обмена веществ"]
+    per_level: 5
+    source: {book: basic-set, page: 68}
+    derived_from: "Biological Operating System (BOS) Implant, Ultra-Tech стр. 217 — [5] при +0%"
+    note: >
+      Правка решения 0035. Было: flat 5 и источник Ultra-Tech стр. 217,
+      выведенный из статблока BOS Implant. Basic Set стр. 68 даёт саму
+      черту напрямую: «5 points/level», то есть цена уровневая, а не
+      плоская. При одном уровне число то же, поэтому ни один статблок
+      каталога правкой не задет — черта в нём пока не используется.
+
+      Заодно убран дубликат: ключ `ru` стоял дважды подряд, и второй
+      молча затирал первый. Русское название «Контроль метаболизма»
+      из-за этого не искалось.
 
   missing_legs:
     name: Missing Legs
@@ -799,6 +808,46 @@ traits:
     source: {book: ultra-tech, page: 214}
     flat: 15
     derived_from: "MERCEL — [12] при -20%"
+
+  # --- Регенерация и восстановление. Заведены решением 0035 под биомоды:
+  #     Bio-Tech стр. 50 ставит их в таблицу «Lifespan and Self-Repair
+  #     Modifications» с указанием ТУ, то есть это штатный биотех, а не хром.
+  regeneration_slow:
+    name: "Regeneration (Slow)"
+    ru: ["Регенерация (медленная)"]
+    source: {book: basic-set, page: 80}
+    flat: 10
+    note: >
+      1 HP каждые 12 часов сверх обычного лечения. Basic Set стр. 80
+      прямым текстом: «Regeneration includes Rapid Healing (p. 79) at no
+      extra cost» — отдельной строкой Rapid Healing к ней НЕ покупается,
+      иначе +5 к броскам восстановления оплачивается дважды.
+
+      Там же: «You cannot have Regeneration if you have Slow Healing
+      (p. 155) or Unhealing (p. 160)». Это задевает Телесную дугу
+      правила/03-kiberpsihoz.md §6.4, которая выдаёт Slow Healing на
+      третьем месяце эпизода отторжения и Unhealing на четвёртом.
+
+      Bio-Tech стр. 50 относит медленную регенерацию к ТУ10/11,
+      обычную (25 очков) — к ТУ11/12.
+  regeneration_regular:
+    name: "Regeneration (Regular)"
+    ru: ["Регенерация (обычная)"]
+    source: {book: basic-set, page: 80}
+    flat: 25
+    note: >
+      1 HP в час. Bio-Tech стр. 50 — ТУ11/12, то есть верхняя граница
+      технологии сеттинга. Книжный статблок на эту черту: Cell Surgeons,
+      Bio-Tech стр. 166, $60 000 за постоянную колонию наносимбионтов.
+  recovery:
+    name: Recovery
+    ru: ["Быстрое пробуждение"]
+    source: {book: basic-set, page: 80}
+    flat: 10
+    note: >
+      Любое беспамятство делится на 60: часовой нокаут — минута,
+      месячная кома — двенадцать часов.
+
   visualization:
     name: Visualization
     ru: ["Визуализация"]
@@ -965,6 +1014,31 @@ modifiers:
       обслуживание раз в год слишком редко, чтобы стоить очков. Стоит
       в единственном месте — авторском импланте Hypersense Hands, который
       и сам помечен homebrew.
+
+  # --- Заведены решением 0035 под биомоды.
+
+  nuisance_effect_5:
+    name: "Nuisance Effect, −1 к реакции"
+    percent: -5
+    source: {book: basic-set, page: 112}
+    note: >
+      Минимальная ступень: способность работает, но носитель при этом
+      неприятен окружающим на −1 к реакции. Книжный прототип ровно для
+      биотеха — Cell Surgeons, Bio-Tech стр. 166: «Nuisance Effect, sweat
+      heavily while regenerating, −1 reaction, −5%».
+
+  mastery_40:
+    name: "Mastery, +40%"
+    percent: 40
+    source: {book: bio-tech, page: 166}
+    note: >
+      Усиление определено прямо в статблоке Metabolic Regulators,
+      Bio-Tech стр. 166, отдельного правила в Basic Set нет: «The Mastery
+      enhancement means the user can make precise adjustments to his
+      metabolism and body chemistry instantly… As long as he is conscious,
+      he may add the level of Metabolism Control to any HT roll.»
+      Применимо только к Metabolism Control — другого носителя у этого
+      усиления в книгах не встречается.
 
   mitigator_70:
     name: "Mitigator, −70%"
