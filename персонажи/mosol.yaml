@@ -1,7 +1,7 @@
-# Дэйл Кроу, «Ржавый» — машиночитаемый лист.
-# Проза, биография и снаряжение — персонажи/rzhavyy.md
+# Дэйл Кроу, «Мосол» — машиночитаемый лист.
+# Проза, биография и снаряжение — персонажи/mosol.md
 # Система хрома — Хром 2.0, решения 0008 и 0033.
-name: "Дэйл Кроу, «Ржавый»"
+name: "Дэйл Кроу, «Мосол»"
 player:
 points_total: 250
 template: "Action 1 «Shooter» стр. 14 + линза «Criminal» стр. 4"
@@ -86,20 +86,20 @@ skills:
 
 # ------------------------------------------------------------------ Хром 2.0
 chrome:
-  load: 105
+  load: 110
   body_threshold: 56    # HT 14 × 4
   mind_threshold: 44    # Воля 11 × 4
-  body_excess: 49
-  mind_excess: 61
-  tier: 2               # ⌈49 / 25⌉ — шкала отторжения
-  drift: 3              # ⌈61 / 25⌉ — шкала месячного дрейфа Диссонанса
-  dissonance_start: 13  # ⌈61 / 5⌉
-  by_category: {боевой: 49, телесный: 38, сенсорный: 11, нейро: 7}
+  body_excess: 54
+  mind_excess: 66
+  tier: 3               # ⌈54 / 25⌉ — шкала отторжения
+  drift: 3              # ⌈66 / 25⌉ — шкала месячного дрейфа Диссонанса
+  dissonance_start: 14  # ⌈66 / 5⌉
+  by_category: {боевой: 49, телесный: 43, сенсорный: 11, нейро: 7}
   dominant: боевой      # дуга ХИЩНИКА
-  secondary_arc: телесный   # 38 ≥ половины от 49 → дуга МЯСНИКА со стадии IV
-  susceptible_to_disease: 2 # min(Тир 2, 5, HT−3 = 11)
+  secondary_arc: телесный   # 43 ≥ половины от 49 → дуга МЯСНИКА со стадии IV
+  susceptible_to_disease: 3 # min(Тир 3, 5, HT−3 = 11)
   immik: "Имплантинекс, класс II, $250/нед"
-  rejection_target: 8       # 10 + Тир 2 − 4 = 8 → 26 %
+  rejection_target: 9       # 10 + Тир 3 − 4 = 9 → 38 %
   # Все импланты — ТУ9, уличного класса, поставлены в 2096–2104.
   # Boosted Reflexes переключаемый (Costs Fatigue 2 FP) → в Нагрузку вполовину.
   implants:
@@ -107,6 +107,7 @@ chrome:
     - {id: boosted-reflexes,   points: 9,  category: боевой, switchable: true, full: 18}
     - {id: cyber-claws,        points: 6,  category: боевой}
     - {id: podkozhnaya-bronya, points: 28, category: телесный}
+    - {id: one-bionic-arm,     points: 5,  category: телесный}   # левая, UT209
     - {id: gyrobalance,        points: 10, category: телесный}
     - {id: advanced-bionic-ears, points: 11, category: сенсорный}
     - {id: implant-radio,      points: 7,  category: нейро}
