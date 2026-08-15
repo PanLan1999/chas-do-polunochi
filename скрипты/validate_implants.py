@@ -117,11 +117,43 @@ not_decomposed = []
 # Плата хирургу — из книжной лесенки, чтобы копия таблицы была одна.
 BOOK_FILE = ROOT / "данные" / "book_implants.yaml"
 FEES = {}
+BOOK_BY_NAME = {}
+BOOK_PRICE_PER_POINT = {}
 if BOOK_FILE.exists():
     _b = yaml.safe_load(BOOK_FILE.read_text(encoding="utf-8")) or {}
     FEES = {k: v.get("fee") for k, v in
             (((_b.get("rules") or {}).get("procedures") or {}).get("table")
              or {}).items()}
+
+    # --- решение 0038: книга — эталон, авторское калибруется относительно неё.
+    # Книжные записи, сгруппированные по странице. Сопоставление идёт
+    # сначала по имени, и только потом по числу очков — на одной странице
+    # UT сплошь и рядом лежат разные вещи с одинаковой ценой в очках
+    # (UT209: Biomonitor Implant и Bionic Hand — обе на 1 очко).
+    for _x in (_b.get("implants") or []):
+        if _x.get("page") is not None:
+            BOOK_BY_NAME.setdefault(_x["page"], []).append(_x)
+
+    # Книжная медиана цены изделия за очко Нагрузки, по типу операции.
+    # Книга сама нелинейна (внутри major разброс $429–$8 000), поэтому
+    # эталон — медиана, а допуск широкий: втрое в обе стороны.
+    _by_lvl = {}
+    for _x in (_b.get("implants") or []):
+        _p, _c = _x.get("points"), _x.get("cost")
+        if not (isinstance(_p, (int, float)) and _p > 0
+                and isinstance(_c, (int, float)) and _c > 0):
+            continue
+        _lv = (_x.get("procedures") or [{}])[0].get("level")
+        if _lv:
+            _by_lvl.setdefault(_lv, []).append(_c / _p)
+    for _lv, _v in _by_lvl.items():
+        _v.sort()
+        _n = len(_v)
+        BOOK_PRICE_PER_POINT[_lv] = (_v[_n // 2] if _n % 2
+                                     else (_v[_n // 2 - 1] + _v[_n // 2]) / 2)
+
+CALIBRATION_TOLERANCE = 3.0   # во сколько раз авторской записи можно
+                              # отклоняться от книжной медианы своей категории
 
 for im in IMPLANTS:
     iid = im.get("id", "<без id>")
@@ -147,6 +179,61 @@ for im in IMPLANTS:
     cat = im.get("category")
     if cat is not None and CATEGORIES and cat not in CATEGORIES:
         bad("S0", iid, f"категория '{cat}' не из списка {sorted(CATEGORIES)}")
+
+    # --- решение 0038. Книжное не двигаем; авторское калибруем относительно
+    # книжного. Две проверки, по одной на каждую половину принципа.
+    src = im.get("source") or {}
+    if src.get("book") == "ultra-tech" and src.get("page") is not None:
+        # 1. Запись с book-source обязана совпадать с книгой. Сдвинутое
+        #    книжное число — S0: источник перестал быть источником.
+        page = BOOK_BY_NAME.get(src["page"], [])
+        nm = str(im.get("name", "")).strip().lower()
+        ref = next((x for x in page
+                    if str(x.get("name", "")).strip().lower() == nm), None)
+        if ref is None:
+            # Имя не совпало (у переносов оно русское) — сопоставляем по очкам,
+            # но только если на странице такая запись ровно одна. Иначе
+            # однозначного соответствия нет и проверять нечего.
+            same = [x for x in page if x.get("points") == im.get("points")]
+            ref = same[0] if len(same) == 1 else None
+            if not same and page and im.get("points") is not None:
+                bad("S1", iid, f"source UT{src['page']}, но на этой странице "
+                               f"нет книжной записи на {im['points']} очк — "
+                               f"есть {sorted(x['points'] for x in page if x.get('points') is not None)}")
+        if ref is not None:
+            # Намеренное отклонение объявляется явно и с причиной:
+            #   book_deviation: {lc: "в сеттинге броня вне закона, решение NNNN"}
+            # Тогда это S2 — видно в отчёте, но сборку не роняет. Без такого
+            # поля расхождение считается ошибкой переноса.
+            dev = im.get("book_deviation") or {}
+            for fld in ("cost", "lc", "tl"):
+                got, exp = im.get(fld), ref.get(fld)
+                if got is None or exp is None or got == exp:
+                    continue
+                if fld in dev:
+                    bad("S2", iid, f"{fld}={got} против книжного {exp} "
+                                   f"({ref.get('name')}, UT{src['page']}) — "
+                                   f"объявлено: {dev[fld]}")
+                else:
+                    bad("S0", iid, f"{fld}={got} расходится с книжным {exp} "
+                                   f"({ref.get('name')}, UT{src['page']}); "
+                                   f"книжное не двигаем — либо чинить, либо "
+                                   f"объявить в book_deviation с причиной")
+    else:
+        # 2. Авторская запись: держится в пределах ×3 от книжной медианы
+        #    цены за очко для своей категории операции. Дальше — S2:
+        #    не обязательно ошибка (ТУ11 и культовые вещи дороже намеренно),
+        #    но требует объяснения в решении.
+        lvl = (im.get("surgery") or {}).get("level")
+        pts, cost = im.get("points"), im.get("cost")
+        ratio_ref = BOOK_PRICE_PER_POINT.get(lvl)
+        if (ratio_ref and isinstance(pts, (int, float)) and pts > 0
+                and isinstance(cost, (int, float)) and cost > 0):
+            k = (cost / pts) / ratio_ref
+            if k > CALIBRATION_TOLERANCE or k < 1 / CALIBRATION_TOLERANCE:
+                bad("S2", iid, f"${cost / pts:,.0f} за очко — {k:.2f}× книжной "
+                               f"медианы для операции «{lvl}» "
+                               f"(${ratio_ref:,.0f}/очко)")
 
     lc = im.get("lc")
     if lc is not None and not 0 <= lc <= 4:

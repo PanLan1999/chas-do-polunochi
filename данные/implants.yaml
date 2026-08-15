@@ -281,11 +281,15 @@ implants:
     category: социальный
     tl: 10
     points: 20
-    cost: 1000
+    # Решение 0038. Было cost: 1000 — в поле полной цены оказалась цена
+    # ЗА ОЧКО: статблок ниже говорит дословно «Цена 1000$ за итоговое +- очко».
+    # 20 очков × $1 000 = $20 000. Совпадает с книжной нормой серьёзной
+    # операции (медиана $1 000 за очко по данные/book_implants.yaml).
+    cost: 20000
     lc: 4
     surgery: {level: major, count: 1}
     install: 10000
-    cost_total: 11000
+    cost_total: 30000
     stats_raw: "(Вы можете как угодно изменять свою внешность от Исключительная (Transcendent) красоты 20 очков, до Ужасающей -24 очка, вам доступно сделать себя настолько чуждым, что вы сможете вселять Ужас 30 очков (временный недостаток постоянное -20%) или наоборот стать на кого-то похожим -5 очков, Жалким-5 очков или иметь неестественные черты -1\\штука) Цена 1000$ за итоговое +- очко. Доступность Серьезная Операция КЛ4"
 
   - id: pheromone-sprayer
@@ -1117,7 +1121,11 @@ implants:
     part: legs
     category: телесный
     tl: 9
-    source: {book: ultra-tech, page: 210}   # книжный статблок Bionic Leg
+    # Решение 0038: было page: 210. На UT210 лежит ДРУГАЯ Bionic Leg —
+    # усиленная, 15 очков за $16 000. Наша запись (3 очка, $8 000, серьёзная
+    # операция) дословно совпадает со статблоком на UT209. Сдвинута была
+    # ссылка, не число.
+    source: {book: ultra-tech, page: 209}   # книжный статблок Bionic Leg
     points: 3
     brackets: [9, -6]
     cost: 8000
@@ -1957,6 +1965,7 @@ implants:
     part: skeleton
     category: телесный
     tl: 11
+    source: {book: ultra-tech, page: 214}   # книжный статблок Hyperdense Skeleton
     points: 90
     brackets: [10, 60, 20]
     cost: 100000
@@ -1983,10 +1992,15 @@ implants:
     part: skin
     category: телесный
     tl: 9
+    source: {book: ultra-tech, page: 211}   # книжный статблок Subdermal Armor
     points: 28
     brackets: [16, 12]
     cost: 2000
-    lc: 3
+    # Решение 0038: было lc: 3. UT211 дословно — «Radical procedure (major
+    # at TL10-12). $2,000. LC2». Тройка приехала из прозы каталога, где
+    # в той же строке и опечатка «mainor» вместо «major»: перепечатывали
+    # руками. Книжное не двигаем.
+    lc: 2
     surgery: {level: radical, count: 1}
     install: 100000
     cost_total: 102000
@@ -2009,6 +2023,7 @@ implants:
     part: skin
     category: телесный
     tl: 10
+    source: {book: ultra-tech, page: 212}   # книжный статблок Bioplastic Skin
     points: 35
     brackets: [20, 15]
     cost: 20000
@@ -2023,6 +2038,7 @@ implants:
     part: skin
     category: телесный
     tl: 10
+    source: {book: ultra-tech, page: 213}   # книжный статблок Variskin
     points: 7
     brackets: [1, 6]
     cost: 1000
@@ -2036,6 +2052,7 @@ implants:
     part: skin
     category: телесный
     tl: 10
+    source: {book: ultra-tech, page: 213}   # книжный статблок Nanoweave Subdermal Armor
     points: 42
     brackets: [24, 18]
     cost: 5000
@@ -2058,6 +2075,7 @@ implants:
     part: skin
     category: социальный
     tl: 10
+    source: {book: ultra-tech, page: 214}   # книжный статблок Polyskin Face
     points: 11
     brackets: [11]
     cost: 15000
@@ -2072,6 +2090,7 @@ implants:
     part: skin
     category: социальный
     tl: 10
+    source: {book: ultra-tech, page: 214}   # книжный статблок Polyskin Body
     points: 16
     brackets: [16]
     cost: 36000
@@ -2086,6 +2105,7 @@ implants:
     part: skin
     category: телесный
     tl: 10
+    source: {book: ultra-tech, page: 214}   # книжный статблок Slickskin
     points: 6
     brackets: [6]
     cost: 12000
@@ -2099,6 +2119,7 @@ implants:
     part: skin
     category: телесный
     tl: 11
+    source: {book: ultra-tech, page: 215}   # книжный статблок Monocrys Subdermal Armor
     points: 56
     brackets: [32, 24]
     cost: 10000
