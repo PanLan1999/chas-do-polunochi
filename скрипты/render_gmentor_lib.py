@@ -402,7 +402,25 @@ def render_bonus(entry, trait_id, levels, points):
     return out
 
 
-def render_trait(entry, load):
+# Черты, которые САМИ являются оружием: на них вешается <melee_weapon>.
+# Порядок важен — берём первую совпавшую, чтобы блок не задвоился.
+VARIANT_RU = {"one_arm": "одна рука", "both_arms": "обе руки",
+              "three_arms": "три руки", "one_leg": "одна нога",
+              "both_legs": "обе ноги"}
+
+WEAPON_TRAITS = ("striker_", "claws_", "impaling_striker", "innate_")
+
+
+def weapon_trait_id(imp):
+    """Какая из черт импланта несёт оружейный блок. Нет такой — None."""
+    for entry in (imp.get("traits") or []):
+        tid = entry.get("trait") or ""
+        if tid.startswith(WEAPON_TRAITS):
+            return tid
+    return None
+
+
+def render_trait(entry, load, imp=None):
     """Одна черта импланта -> настоящий <advantage> с ценой и модификаторами."""
     trait_id = entry.get("trait")
     trait = TRAITS.get(trait_id) or {}
@@ -450,11 +468,19 @@ def render_trait(entry, load):
 
     out += render_bonus(entry, trait_id, levels, points)
 
+    # Решение 0061. Оружейный блок лежит ВНУТРИ черты, которая и есть
+    # оружие, — так у эталона: <melee_weapon> стоит внутри <advantage>
+    # «Claws, Long Talons». Мы клали его прямо в контейнер импланта,
+    # и лист печатал его отдельной строкой посреди категорий:
+    # «Категории … thr:+1 cut(10) C,1,2 0 No», а навыки — столбиком.
+    if imp is not None and trait_id == weapon_trait_id(imp):
+        out += render_melee_weapon(imp)
+
     notes = []
     if levels and levels != 1:
         notes.append(f"уровней {levels}")
     if entry.get("variant"):
-        notes.append(f"вариант: {entry['variant']}")
+        notes.append("вариант: " + VARIANT_RU.get(entry["variant"], entry["variant"]))
     if load and points is not None:
         notes.append(f"Нагрузка {points}")
     if notes:
@@ -548,22 +574,22 @@ def render_melee_weapon(imp):
 
     out = []
     for mode in modes:
-        out.append(TAB + "<melee_weapon>")
-        out.append(TAB * 2 + f"<damage>{esc(_gcs_damage(mode))}</damage>")
+        out.append(TAB * 2 + "<melee_weapon>")
+        out.append(TAB * 3 + f"<damage>{esc(_gcs_damage(mode))}</damage>")
         if profile.get("reach"):
-            out.append(TAB * 2 + f"<reach>{esc(profile['reach'])}</reach>")
-        out.append(TAB * 2 + f"<parry>{parry}</parry>")
-        out.append(TAB * 2 + "<block>No</block>")
+            out.append(TAB * 3 + f"<reach>{esc(profile['reach'])}</reach>")
+        out.append(TAB * 3 + f"<parry>{parry}</parry>")
+        out.append(TAB * 3 + "<block>No</block>")
         for nm, md in ((skill, skill_mod), (alt, alt_mod)):
             if not nm:
                 continue
-            out.append(TAB * 2 + "<default>")
-            out.append(TAB * 3 + "<type>Skill</type>")
-            out.append(TAB * 3 + f"<name>{esc(nm)}</name>")
-            out.append(TAB * 3 + f"<modifier>{md}</modifier>")
-            out.append(TAB * 2 + "</default>")
-        out.append(TAB * 2 + f"<usage>{esc(USAGE_RU.get(mode.get('dtype'), 'Удар'))}</usage>")
-        out.append(TAB + "</melee_weapon>")
+            out.append(TAB * 3 + "<default>")
+            out.append(TAB * 4 + "<type>Skill</type>")
+            out.append(TAB * 4 + f"<name>{esc(nm)}</name>")
+            out.append(TAB * 4 + f"<modifier>{md}</modifier>")
+            out.append(TAB * 3 + "</default>")
+        out.append(TAB * 3 + f"<usage>{esc(USAGE_RU.get(mode.get('dtype'), 'Удар'))}</usage>")
+        out.append(TAB * 2 + "</melee_weapon>")
     return out
 
 
@@ -575,9 +601,10 @@ def render_implant(imp, load):
     out = ['<advantage_container open="yes" color="13" type="meta trait">']
     out.append(f"\t<name>{esc(name)}</name>")
 
-    # Английское имя не теряем — по нему ищут в книгах.
-    if imp.get("name_ru") and imp.get("name"):
-        out.append(f"\t<name-loc>{esc(imp['name'])}</name-loc>")
+    # Решение 0061. У мета-черты эталона <name-loc> НЕТ вовсе, и не зря:
+    # лист печатает её огромной подписью справа, где она налезает на имя
+    # и переносится. Английское имя не теряем — оно уходит первой строкой
+    # описания, по нему по-прежнему ищут в книгах.
 
     out.append(f"\t<notes>{esc(implant_notes_mentor(imp, load))}</notes>")
 
@@ -593,19 +620,18 @@ def render_implant(imp, load):
         out.append("\t</categories>")
 
     description = implant_description(imp)
+    if imp.get("name_ru") and imp.get("name"):
+        description = f"{imp['name']}\n\n{description}" if description else imp["name"]
     avail = availability_line(imp)
     if avail:
         description = (description + "\n\n" + avail) if description else avail
     if description:
         out.append(f"\t<description-loc>{esc(description)}</description-loc>")
 
-    # Когти, клинки и кулаки уезжают в таблицу рукопашного оружия листа.
-    out += render_melee_weapon(imp)
-
     entries = imp.get("traits") or []
     if entries:
         for entry in entries:
-            out.append(render_trait(entry, load))
+            out.append(render_trait(entry, load, imp))
     else:
         # Разбора на черты у записи ещё нет — см. аудит/otchet-biblioteka-gmentor.md.
         # Кладём одну черту-заглушку, чтобы имплант можно было перетащить на лист,

@@ -28,7 +28,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 2 · вариант: one_arm</notes>
+		<notes>уровней 2 · вариант: одна рука</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -82,7 +82,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Бионическая кисть</name>
-	<name-loc>Bionic Hand</name-loc>
 	<notes>ТУ9. 1 очк. $8 000. КЛ4.</notes>
 	<reference>UT209</reference>
 	<categories>
@@ -90,7 +89,9 @@
 		<category>телесный</category>
 		<category>Руки</category>
 	</categories>
-	<description-loc>Кибернетическая кисть с запястьем.
+	<description-loc>Bionic Hand
+
+Кибернетическая кисть с запястьем.
 
 Доступность: серьёзная операция.</description-loc>
 	<advantage version="2">
@@ -102,7 +103,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>вариант: one_arm</notes>
+		<notes>вариант: одна рука</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -150,7 +151,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Бионическая рука</name>
-	<name-loc>Bionic Arm</name-loc>
 	<notes>ТУ9. 5 очк. $12 000. КЛ4.</notes>
 	<reference>UT209</reference>
 	<categories>
@@ -158,7 +158,9 @@
 		<category>телесный</category>
 		<category>Руки</category>
 	</categories>
-	<description-loc>Немного сильнее исходной, но упирается в предел живого плеча, к которому прикручена.
+	<description-loc>Bionic Arm
+
+Немного сильнее исходной, но упирается в предел живого плеча, к которому прикручена.
 
 Доступность: серьёзная операция.</description-loc>
 	<advantage version="2">
@@ -171,7 +173,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 2 · вариант: one_arm</notes>
+		<notes>уровней 2 · вариант: одна рука</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -225,7 +227,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Гиперсенсорные ладони</name>
-	<name-loc>Hypersense Hands / Finger Pads</name-loc>
 	<notes>ТУ10. 8 очк. $8 000. КЛ4.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -233,7 +234,9 @@
 		<category>Руки</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Сверхчувствительное покрытие ладоней или подушечек пальцев, дающее чувство текстуры и объёма за человеческим пределом.
+	<description-loc>Hypersense Hands / Finger Pads
+
+Сверхчувствительное покрытие ладоней или подушечек пальцев, дающее чувство текстуры и объёма за человеческим пределом.
 
 Доступность: малая операция.</description-loc>
 	<advantage version="2">
@@ -260,7 +263,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Две бионические руки</name>
-	<name-loc>Two Bionic Arms</name-loc>
 	<notes>ТУ9. 7 очк. $24 000. КЛ4.</notes>
 	<reference>UT209</reference>
 	<categories>
@@ -268,7 +270,9 @@
 		<category>телесный</category>
 		<category>Руки</category>
 	</categories>
-	<description-loc>Пара бионических рук. Сильнее исходных, но упирается в живое плечо, к которому крепится.
+	<description-loc>Two Bionic Arms
+
+Пара бионических рук. Сильнее исходных, но упирается в живое плечо, к которому крепится.
 
 Доступность: серьёзная операция ×2.</description-loc>
 	<advantage version="2">
@@ -281,7 +285,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 2 · вариант: both_arms</notes>
+		<notes>уровней 2 · вариант: обе руки</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -335,7 +339,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Мультимикромоторные кисти</name>
-	<name-loc>Multimicromotoric Hands</name-loc>
 	<notes>ТУ10. 4 очк. $4 000. КЛ4.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -343,7 +346,9 @@
 		<category>Руки</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Высокоточные микромоторы и контроллеры в кистях, делающие руки необычайно ловкими.
+	<description-loc>Multimicromotoric Hands
+
+Высокоточные микромоторы и контроллеры в кистях, делающие руки необычайно ловкими.
 
 Требует: bionic-hand.
 
@@ -373,7 +378,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Обезьяньи кисти</name>
-	<name-loc>Monkey Hands</name-loc>
 	<notes>ТУ10. 19 очк. $10 000. КЛ4.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -381,7 +385,9 @@
 		<category>Руки</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Невероятно цепкие кисти и компенсирующие запястья: лазание городского хищника.
+	<description-loc>Monkey Hands
+
+Невероятно цепкие кисти и компенсирующие запястья: лазание городского хищника.
 
 Доступность: малая операция ×2.</description-loc>
 	<advantage version="2">
@@ -421,7 +427,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>вариант: both_arms</notes>
+		<notes>вариант: обе руки</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -460,7 +466,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Рука под тяжёлое оружие</name>
-	<name-loc>Heavy Weapon Arm</name-loc>
 	<notes>ТУ9. -18 очк. 100 * вес оружия в фунтах.</notes>
 	<reference>UT212</reference>
 	<categories>
@@ -468,7 +473,9 @@
 		<category>телесный</category>
 		<category>Руки</category>
 	</categories>
-	<description-loc>Замена руки шаровым узлом и твёрдой точкой под ствол, обычно винтовочного размера. Оружие должно весить не больше Basic Lift.
+	<description-loc>Heavy Weapon Arm
+
+Замена руки шаровым узлом и твёрдой точкой под ствол, обычно винтовочного размера. Оружие должно весить не больше Basic Lift.
 
 Доступность: малая операция.</description-loc>
 	<advantage version="2">
@@ -501,7 +508,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Руки Tsonda IKA</name>
-	<name-loc>Tsonda IKA Arms</name-loc>
 	<notes>ТУ10. 18 очк. $20 000. КЛ4.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -509,7 +515,9 @@
 		<category>Руки</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Высокоподвижные манипуляторы с подозрительно большим числом сочленений. По желанию вытягиваются в щупальца с запястьем на конце.
+	<description-loc>Tsonda IKA Arms
+
+Высокоподвижные манипуляторы с подозрительно большим числом сочленений. По желанию вытягиваются в щупальца с запястьем на конце.
 
 Доступность: серьёзная операция ×2.</description-loc>
 	<advantage version="2">
@@ -552,7 +560,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>вариант: both_arms</notes>
+		<notes>вариант: обе руки</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -634,7 +642,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Руки гориллы</name>
-	<name-loc>Gorilla Arms</name-loc>
 	<notes>ТУ10. 37 очк. $50 000. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -642,7 +649,9 @@
 		<category>Руки</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Очень крупные и сильные, но неудобные манипуляторы.
+	<description-loc>Gorilla Arms
+
+Очень крупные и сильные, но неудобные манипуляторы.
 
 Доступность: серьёзная операция ×2.</description-loc>
 	<advantage version="2">
@@ -655,7 +664,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 10 · вариант: both_arms</notes>
+		<notes>уровней 10 · вариант: обе руки</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -1243,23 +1252,6 @@
 Удар ногой считается от thrust, а не thrust−1, и получает +1 за кубик от голени-ударника (Martial Arts стр. 47, ограничение Limb, Shin). Ударная сила +3 работает только на ноги.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $71 700.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 cr</damage>
-		<reach>C</reach>
-		<parry>No</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>-2</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Karate</name>
-			<modifier>-2</modifier>
-		</default>
-		<usage>Дробящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (crushing or piercing)</name>
 		<name-loc>Ударник дробящий</name-loc>
@@ -1269,6 +1261,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 cr</damage>
+			<reach>C</reach>
+			<parry>No</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Karate</name>
+				<modifier>-2</modifier>
+			</default>
+			<usage>Дробящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Limb, Shin (ударник)</name>
 			<name-loc>Конечность, голень</name-loc>
@@ -3443,7 +3452,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Атлас</name>
-	<name-loc>ATLAS</name-loc>
 	<notes>ТУ11. 49 очк. $250 000. КЛ1.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -3451,7 +3459,9 @@
 		<category>Внутренние органы</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Распределённая перестройка костного мозга, печени и эндокринной системы, работающая как один механизм. Отдельного органа нет: вырезать нечего, найти на сканере нечего, выключить нечем. Даёт +4 к любому броску HT и +9 к броскам на заживление, боевой силы не даёт вовсе. Носитель ест шесть раз в сутки, а во время активного заживления держит под сорок, потеет и пахнет ацетоном.
+	<description-loc>ATLAS
+
+Распределённая перестройка костного мозга, печени и эндокринной системы, работающая как один механизм. Отдельного органа нет: вырезать нечего, найти на сканере нечего, выключить нечем. Даёт +4 к любому броску HT и +9 к броскам на заживление, боевой силы не даёт вовсе. Носитель ест шесть раз в сутки, а во время активного заживления держит под сорок, потеет и пахнет ацетоном.
 
 Доступность: операции не существует.</description-loc>
 	<advantage version="2">
@@ -5302,7 +5312,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Армахам «Вдоводел»</name>
-	<name-loc>ARMAHAM WINDOWMAKER</name-loc>
 	<notes>ТУ10. 38 очк. $30 900. КЛ2. Военный.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -5311,28 +5320,13 @@
 		<category>Хоумрул</category>
 		<category>Военный</category>
 	</categories>
-	<description-loc>Военная гордость «Армахам»: два длинных рычага с монокромкой, режущих сталь, плюс контур стабилизации, который держит клинок в защите. Достаёт на два ярда.
+	<description-loc>ARMAHAM WINDOWMAKER
+
+Военная гордость «Армахам»: два длинных рычага с монокромкой, режущих сталь, плюс контур стабилизации, который держит клинок в защите. Достаёт на два ярда.
 
 Ближний бой — тип урона cut, досягаемость C,1,2, навык: Меч, парирование: да, +1 от встроенного стабилизатора.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $40 900.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 cut(10)</damage>
-		<reach>C,1,2</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Broadsword</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Shortsword</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Рубящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (cutting)</name>
 		<name-loc>Ударник режущий</name-loc>
@@ -5342,6 +5336,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 cut(10)</damage>
+			<reach>C,1,2</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Broadsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Рубящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long, +2 SM (ударник)</name>
 			<name-loc>Длинный +2 SM</name-loc>
@@ -5403,7 +5414,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Армахам «Кулак судьбы»</name>
-	<name-loc>Armaham Doomfist</name-loc>
 	<notes>ТУ10. 58 очк. $47 100. КЛ2. Военный.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -5412,47 +5422,15 @@
 		<category>Хоумрул</category>
 		<category>Военный</category>
 	</categories>
-	<description-loc>Потомок рук-молотов. К удару, которому нет равных, добавлен штырь из вибро-суперфайна: в момент касания он выходит из промежутка между костяшками и вскрывает бронеплиту как консервную банку.
+	<description-loc>Armaham Doomfist
+
+Потомок рук-молотов. К удару, которому нет равных, добавлен штырь из вибро-суперфайна: в момент касания он выходит из промежутка между костяшками и вскрывает бронеплиту как консервную банку.
 
 Ближний бой — тип урона cr, досягаемость C, навык: Драка, парирование: рукой как оружием.
 
 Два режима. Кулак — дробящий, с удвоенным отбрасыванием. Штырь — пронзающий с делителем (5), выкидывается из-под костяшек за свободное действие (Switchable).
 
 Доступность: малая операция, счёт клиники $1 000, итого $48 100.</description-loc>
-	<melee_weapon>
-		<damage>thr-1:+1 cr</damage>
-		<reach>C</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Karate</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Дробящий</usage>
-	</melee_weapon>
-	<melee_weapon>
-		<damage>thr:+1 imp(5)</damage>
-		<reach>C</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Karate</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Колющий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Arm ST</name>
 		<name-loc>Arm ST 6</name-loc>
@@ -5463,7 +5441,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 6 · вариант: both_arms</notes>
+		<notes>уровней 6 · вариант: обе руки</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -5486,6 +5464,40 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr-1:+1 cr</damage>
+			<reach>C</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Karate</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Дробящий</usage>
+		</melee_weapon>
+		<melee_weapon>
+			<damage>thr:+1 imp(5)</damage>
+			<reach>C</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Karate</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Колющий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Limb, Arm (ударник)</name>
 			<name-loc>Конечность, рука</name-loc>
@@ -5603,7 +5615,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Встроенный монострунный хлыст</name>
-	<name-loc>Implanted Monowire Whip</name-loc>
 	<notes>ТУ10. 2 очк. $950. КЛ2.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -5611,7 +5622,9 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Катушка на четырнадцать ярдов моноструны в пазу запястья. Хлыст режет сталь, но кидается навыком «Монострунный хлыст» — DX−6, и это не опечатка. Половина владельцев режет себя.
+	<description-loc>Implanted Monowire Whip
+
+Катушка на четырнадцать ярдов моноструны в пазу запястья. Хлыст режет сталь, но кидается навыком «Монострунный хлыст» — DX−6, и это не опечатка. Половина владельцев режет себя.
 
 Ближний бой — тип урона cut, досягаемость 1-7, навык: Монострунный хлыст, парирование: -2U.
 
@@ -5655,7 +5668,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Выдвижные щупальца</name>
-	<name-loc>Retractable Tentacles</name-loc>
 	<notes>ТУ10. 12 очк. $9 700. КЛ2.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -5663,28 +5675,13 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Телескопические хлысты из нановолокна с хватательными зацепами. Оружие посредственное, зато достают туда, куда рука не лезет.
+	<description-loc>Retractable Tentacles
+
+Телескопические хлысты из нановолокна с хватательными зацепами. Оружие посредственное, зато достают туда, куда рука не лезет.
 
 Ближний бой — тип урона cr, досягаемость C,1, навык: Драка, парирование: нет.
 
 Доступность: простая операция, счёт клиники $100, итого $9 800.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 cr</damage>
-		<reach>C,1</reach>
-		<parry>No</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Whip</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Дробящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (crushing or piercing)</name>
 		<name-loc>Ударник дробящий</name-loc>
@@ -5694,6 +5691,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 cr</damage>
+			<reach>C,1</reach>
+			<parry>No</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Whip</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Дробящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long, +1 SM (ударник)</name>
 			<name-loc>Длинный +1 SM</name-loc>
@@ -5805,14 +5819,15 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Зап-кожа</name>
-	<name-loc>Zapskin</name-loc>
 	<notes>ТУ10. 20 очк. $16 200. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
 	</categories>
-	<description-loc>Линии тока пропущены сквозь кожу, плоть изолирована. Работает в обе стороны: бьёшь — разряд идёт с ударом; хватают тебя — разряд идёт в того, кто схватил.
+	<description-loc>Zapskin
+
+Линии тока пропущены сквозь кожу, плоть изолирована. Работает в обе стороны: бьёшь — разряд идёт с ударом; хватают тебя — разряд идёт в того, кто схватил.
 
 Ближний бой — досягаемость C, навык: броска на попадание нет, парирование: аура не парирует.
 
@@ -5902,14 +5917,15 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Зап-кулак</name>
-	<name-loc>Zapfist</name-loc>
 	<notes>ТУ9. 14 очк. $11 400. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
 	</categories>
-	<description-loc>Кисть под напряжением. Бьёшь как обычно — разряд идёт тем же движением. При рукопожатии бросок на попадание не нужен вовсе. Мощность регулируется: от «уронить» до «остановить сердце».
+	<description-loc>Zapfist
+
+Кисть под напряжением. Бьёшь как обычно — разряд идёт тем же движением. При рукопожатии бросок на попадание не нужен вовсе. Мощность регулируется: от «уронить» до «остановить сердце».
 
 Ближний бой — досягаемость C, навык: бросок несущей атаки — Драка, Бокс или Карате, парирование: как обычный удар.
 
@@ -6014,7 +6030,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Киберкогти</name>
-	<name-loc>Cyber Claws</name-loc>
 	<notes>ТУ9. 6 очк. $6 000. КЛ3.</notes>
 	<reference>UT211</reference>
 	<categories>
@@ -6022,23 +6037,13 @@
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
 	</categories>
-	<description-loc>Выдвижные когти в пальцах. Убираются под ноготь и не звенят на рамке.
+	<description-loc>Cyber Claws
+
+Выдвижные когти в пальцах. Убираются под ноготь и не звенят на рамке.
 
 Ближний бой — тип урона cut, досягаемость C, навык: Драка, парирование: нет.
 
 Доступность: малая операция, счёт клиники $1 000, итого $7 000.</description-loc>
-	<melee_weapon>
-		<damage>thr-1 cut</damage>
-		<reach>C</reach>
-		<parry>No</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Рубящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Sharp Claws</name>
 		<name-loc>Острые когти</name-loc>
@@ -6048,6 +6053,18 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr-1 cut</damage>
+			<reach>C</reach>
+			<parry>No</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Рубящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Switchable</name>
 			<name-loc>Переключение</name-loc>
@@ -6059,7 +6076,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Клинки богомола</name>
-	<name-loc>Mantis Blades</name-loc>
 	<notes>ТУ9. 17 очк. $13 800. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6067,28 +6083,13 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Складные клинки-рычаги в предплечьях: раскрываются наружу и удлиняют руку на ярд. Стильно и, что важнее, ими можно защищаться.
+	<description-loc>Mantis Blades
+
+Складные клинки-рычаги в предплечьях: раскрываются наружу и удлиняют руку на ярд. Стильно и, что важнее, ими можно защищаться.
 
 Ближний бой — тип урона cut, досягаемость C,1, навык: Короткий меч, парирование: да.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $23 800.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 cut(2)</damage>
-		<reach>C,1</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Shortsword</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Knife</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Рубящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (cutting)</name>
 		<name-loc>Ударник режущий</name-loc>
@@ -6098,6 +6099,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 cut(2)</damage>
+			<reach>C,1</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Рубящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long, +1 SM (ударник)</name>
 			<name-loc>Длинный +1 SM</name-loc>
@@ -6135,7 +6153,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Клинки богомола, улучшенные</name>
-	<name-loc>Advanced Mantis Blades</name-loc>
 	<notes>ТУ10. 27 очк. $21 900. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6143,28 +6160,13 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Те же складные рычаги, но с монокромкой: тот же замах, вчетверо злее против брони.
+	<description-loc>Advanced Mantis Blades
+
+Те же складные рычаги, но с монокромкой: тот же замах, вчетверо злее против брони.
 
 Ближний бой — тип урона cut, досягаемость C,1, навык: Короткий меч, парирование: да.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $31 900.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 cut(10)</damage>
-		<reach>C,1</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Shortsword</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Knife</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Рубящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (cutting)</name>
 		<name-loc>Ударник режущий</name-loc>
@@ -6174,6 +6176,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 cut(10)</damage>
+			<reach>C,1</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Рубящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long, +1 SM (ударник)</name>
 			<name-loc>Длинный +1 SM</name-loc>
@@ -6211,7 +6230,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Когти раптора</name>
-	<name-loc>Raptor Claws</name-loc>
 	<notes>ТУ10. 11 очк. $8 900. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6219,28 +6237,13 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Два суперфайновых шипа выходят из промежутков между костяшками каждой кисти. Коротко, тихо и точно в шов бронежилета.
+	<description-loc>Raptor Claws
+
+Два суперфайновых шипа выходят из промежутков между костяшками каждой кисти. Коротко, тихо и точно в шов бронежилета.
 
 Ближний бой — тип урона imp, досягаемость C, навык: Драка, парирование: да.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $18 900.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 imp(2)</damage>
-		<reach>C</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Knife</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Колющий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (impaling)</name>
 		<name-loc>Ударник пронзающий</name-loc>
@@ -6250,6 +6253,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 imp(2)</damage>
+			<reach>C</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Колющий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Armor Divisor (2)</name>
 			<name-loc>Делитель брони 2</name-loc>
@@ -6280,7 +6300,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Кулак-цеп</name>
-	<name-loc>Flail Fist</name-loc>
 	<notes>ТУ10. 6 очк. $4 900. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6288,30 +6307,15 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Кисть срывается с запястья на приводной цепи. Копам от этого головная боль с опознанием размазанных черепов, владельцу — минус к попаданию: цеп летит куда хочет.
+	<description-loc>Flail Fist
+
+Кисть срывается с запястья на приводной цепи. Копам от этого головная боль с опознанием размазанных черепов, владельцу — минус к попаданию: цеп летит куда хочет.
 
 Ближний бой — тип урона cr, досягаемость C,1, навык: Кистень, парирование: нет.
 
 Требует: bionic-hand.
 
 Доступность: малая операция, счёт клиники $1 000, итого $5 900.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 cr</damage>
-		<reach>C,1</reach>
-		<parry>No</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Flail</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Axe/Mace</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Дробящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (crushing or piercing)</name>
 		<name-loc>Ударник дробящий</name-loc>
@@ -6321,6 +6325,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 cr</damage>
+			<reach>C,1</reach>
+			<parry>No</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Flail</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Axe/Mace</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Дробящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long, +1 SM (ударник)</name>
 			<name-loc>Длинный +1 SM</name-loc>
@@ -6358,14 +6379,15 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Нейрокасание</name>
-	<name-loc>Neurotuch Hands</name-loc>
 	<notes>ТУ10. 36 очк. $29 200. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
 	</categories>
-	<description-loc>Хотите валить людей одним касанием, но нет времени учить кунг-фу? Ставится поверх любого импланта кисти: рука-молот бьёт, нейрокасание добивает.
+	<description-loc>Neurotuch Hands
+
+Хотите валить людей одним касанием, но нет времени учить кунг-фу? Ставится поверх любого импланта кисти: рука-молот бьёт, нейрокасание добивает.
 
 Ближний бой — досягаемость C, навык: бросок несущей атаки — Драка, Бокс или Карате, парирование: как несущая атака.
 
@@ -6425,7 +6447,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Неприкасаемая кожа</name>
-	<name-loc>Untouchable Skin</name-loc>
 	<notes>ТУ10. 33 очк. $26 800. Военный.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6433,7 +6454,9 @@
 		<category>Встроенное оружие</category>
 		<category>Военный</category>
 	</categories>
-	<description-loc>Мощные линии тока под кожей, изолированные магнитным полем и особым диэлектриком. Владелец становится электрическим скатом: всё, что его коснулось, горит.
+	<description-loc>Untouchable Skin
+
+Мощные линии тока под кожей, изолированные магнитным полем и особым диэлектриком. Владелец становится электрическим скатом: всё, что его коснулось, горит.
 
 ** **Электрическая кожа (Electrified Skin) (+5%/+25%): Воздействие 3 (ЗД-3; Аура, +80%; Контактный бой, дистанция C, -30%; Требует перезарядки, 5 сек, -10%; Электрический, -20%; Требует обслуживания 1ч 1\нед, -5%; Вызывает усталость, 2 ЕУ, -10%) [32] + Обжигающая атака 2к+2 (Аура, +80%; Контактный бой, -30%; Нет зажигательного эффекта, -10%; Замыкание, +20%;, Перезарядка 4 -10%, Электрический -20%, Требует обслуживание 1ч 1\нед -5%) [31]. 63 очка.$100,000 Доступность 2 серьезные операции. Примечания: Требуется имплант кожи. владелец становится похожим на электрического ската. Враги, коснувшиес
 
@@ -6523,7 +6546,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Рука-молот</name>
-	<name-loc>Hammer Hand</name-loc>
 	<notes>ТУ9. 12 очк. $9 700. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6531,28 +6553,13 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Кисть и предплечье превращены в молот: сложная механика ускорения добавляет силы самому удару. Бьётся как кулак, но кулак теперь чужой.
+	<description-loc>Hammer Hand
+
+Кисть и предплечье превращены в молот: сложная механика ускорения добавляет силы самому удару. Бьётся как кулак, но кулак теперь чужой.
 
 Ближний бой — тип урона cr, досягаемость C, навык: Драка, парирование: рукой как оружием.
 
 Доступность: малая операция, счёт клиники $1 000, итого $10 700.</description-loc>
-	<melee_weapon>
-		<damage>thr-1:+1 cr</damage>
-		<reach>C</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Karate</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Дробящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Arm ST</name>
 		<name-loc>Arm ST 2</name-loc>
@@ -6563,7 +6570,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 2 · вариант: both_arms</notes>
+		<notes>уровней 2 · вариант: обе руки</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -6586,6 +6593,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr-1:+1 cr</damage>
+			<reach>C</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Karate</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Дробящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Limb, Arm (ударник)</name>
 			<name-loc>Конечность, рука</name-loc>
@@ -6616,7 +6640,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Рука-молот, улучшенная</name>
-	<name-loc>Advanced hammer Hand</name-loc>
 	<notes>ТУ10. 27 очк. $21 900. КЛ3.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6624,28 +6647,13 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Второе поколение молотов: вдвое больше силы в самом ударе, броня на предплечьях и корпус, который уже не выпирает под рукавом.
+	<description-loc>Advanced hammer Hand
+
+Второе поколение молотов: вдвое больше силы в самом ударе, броня на предплечьях и корпус, который уже не выпирает под рукавом.
 
 Ближний бой — тип урона cr, досягаемость C, навык: Драка, парирование: рукой как оружием.
 
 Доступность: малая операция, счёт клиники $1 000, итого $22 900.</description-loc>
-	<melee_weapon>
-		<damage>thr-1:+1 cr</damage>
-		<reach>C</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Karate</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Дробящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Arm ST</name>
 		<name-loc>Arm ST 4</name-loc>
@@ -6656,7 +6664,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 4 · вариант: both_arms</notes>
+		<notes>уровней 4 · вариант: обе руки</notes>
 		<modifier version="1" enabled="yes">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost type="percentage">-20</cost>
@@ -6679,6 +6687,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr-1:+1 cr</damage>
+			<reach>C</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Karate</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Дробящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Limb, Arm (ударник)</name>
 			<name-loc>Конечность, рука</name-loc>
@@ -6731,7 +6756,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Ручная бензопила</name>
-	<name-loc>Chainsaw handblade</name-loc>
 	<notes>ТУ9. 14 очк. $11 400. КЛ4.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6739,28 +6763,13 @@
 		<category>Встроенное оружие</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Уличная поделка из спасательного или лесорубного комплекта: полотно с цепью выкидывается из предплечья. Парировать ей нельзя — цепь вяжет и бьёт отдачей.
+	<description-loc>Chainsaw handblade
+
+Уличная поделка из спасательного или лесорубного комплекта: полотно с цепью выкидывается из предплечья. Парировать ей нельзя — цепь вяжет и бьёт отдачей.
 
 Ближний бой — тип урона cut, досягаемость C,1, навык: Короткий меч, парирование: нет.
 
 Доступность: малая операция, счёт клиники $1 000, итого $12 400.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 cut(2)</damage>
-		<reach>C,1</reach>
-		<parry>No</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Shortsword</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Рубящий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (cutting)</name>
 		<name-loc>Ударник режущий</name-loc>
@@ -6770,6 +6779,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 cut(2)</damage>
+			<reach>C,1</reach>
+			<parry>No</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Рубящий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long, +1 SM (ударник)</name>
 			<name-loc>Длинный +1 SM</name-loc>
@@ -6814,7 +6840,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Эскадрон «Раптор»</name>
-	<name-loc>ESCADRON RAPTOR</name-loc>
 	<notes>ТУ10. 45 очк. $36 500. КЛ2. Военный.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6823,28 +6848,13 @@
 		<category>Хоумрул</category>
 		<category>Военный</category>
 	</categories>
-	<description-loc>Те же шипы, но они ещё и электроды. Разряд идёт по клинку: пробил броню — ток входит в тело напрямую, и никакая броня его уже не задерживает.
+	<description-loc>ESCADRON RAPTOR
+
+Те же шипы, но они ещё и электроды. Разряд идёт по клинку: пробил броню — ток входит в тело напрямую, и никакая броня его уже не задерживает.
 
 Ближний бой — тип урона imp, досягаемость C, навык: Драка, парирование: да.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $46 500.</description-loc>
-	<melee_weapon>
-		<damage>thr:+1 imp(5)</damage>
-		<reach>C</reach>
-		<parry>0</parry>
-		<block>No</block>
-		<default>
-			<type>Skill</type>
-			<name>Brawling</name>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Knife</name>
-			<modifier>0</modifier>
-		</default>
-		<usage>Колющий</usage>
-	</melee_weapon>
 	<advantage version="2">
 		<name>Striker (impaling)</name>
 		<name-loc>Ударник пронзающий</name-loc>
@@ -6854,6 +6864,23 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<melee_weapon>
+			<damage>thr:+1 imp(5)</damage>
+			<reach>C</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Колющий</usage>
+		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Armor Divisor (5)</name>
 			<name-loc>Делитель брони 5</name-loc>
@@ -7168,7 +7195,6 @@
 </advantage_container>
 <advantage_container open="yes" color="13" type="meta trait">
 	<name>Развилка</name>
-	<name-loc>TSONDA BIFURCA</name-loc>
 	<notes>ТУ10. 20 очк. $60 000. КЛ2.</notes>
 	<categories>
 		<category>Хром 3.0</category>
@@ -7176,7 +7202,9 @@
 		<category>Центральная нервная система</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Нейрозатвор, раздваивающий моторный тракт по отдельному намерению носителя. Выключен — обычный человек; включён — два хода вместо одного и горящие лёгкие. Тсонда продаёт не скорость, а выключатель.
+	<description-loc>TSONDA BIFURCA
+
+Нейрозатвор, раздваивающий моторный тракт по отдельному намерению носителя. Выключен — обычный человек; включён — два хода вместо одного и горящие лёгкие. Тсонда продаёт не скорость, а выключатель.
 
 Доступность: радикальная операция, счёт клиники $100 000, итого $160 000.</description-loc>
 	<advantage version="2">
