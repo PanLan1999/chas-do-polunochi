@@ -1,0 +1,4099 @@
+# Прайс боеприпасов: патрон x тип = товар.
+# СГЕНЕРИРОВАНО скриптом скрипты/derive_ammunition.py — руками не править.
+#
+# Механика типов живёт в данные/ammo.yaml, цена и вес выстрела —
+# в данные/cartridges.yaml (порох) и данные/weapon_form.yaml (гаусс).
+# Единица товара — коробка 20 выстрелов.
+
+meta:
+  generated: '2026-08-16'
+  generator: скрипты/derive_ammunition.py
+  box: 20
+  cartridges: 21
+  types: 22
+  items: 230
+  source: Ultra-Tech стр. 152-156 (типы), данные/cartridges.yaml и данные/weapon_form.yaml (цена и вес
+    выстрела)
+ammunition:
+- id: 10mm-gauss-solid
+  name: Обычный — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: solid
+  type_name: Обычный
+  family: gauss
+  caliber_mm: 10.0
+  tl: 9
+  lc: null
+  cost: 13.74
+  weight: 1.374
+  cps: 0.687
+  wps: 0.0687
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 10mm-gauss-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: gauss
+  caliber_mm: 10.0
+  tl: 9
+  lc: 1
+  cost: 68.7
+  weight: 1.374
+  cps: 3.435
+  wps: 0.0687
+  shots: 20
+  damage: null
+  note: ''
+- id: 10mm-gauss-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: gauss
+  caliber_mm: 10.0
+  tl: 11
+  lc: 1
+  cost: 137.4
+  weight: 1.374
+  cps: 6.87
+  wps: 0.0687
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 10mm-gauss-aphex
+  name: Бронебойный с зарядом — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: gauss
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 54.96
+  weight: 1.374
+  cps: 2.748
+  wps: 0.0687
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 10mm-gauss-he
+  name: Фугасный — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: HE
+  type_name: Фугасный
+  family: gauss
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 13.74
+  weight: 1.374
+  cps: 0.687
+  wps: 0.0687
+  shots: 20
+  damage: 1d cr ex [1d-2]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 10mm-gauss-hec
+  name: Фугасный ударной волны — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: gauss
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 13.74
+  weight: 1.374
+  cps: 0.687
+  wps: 0.0687
+  shots: 20
+  damage: 1d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 10mm-gauss-hemp
+  name: Фугасный многоцелевой (HEMP) — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: gauss
+  caliber_mm: 10.0
+  tl: 10
+  lc: 1
+  cost: 27.48
+  weight: 1.374
+  cps: 1.374
+  wps: 0.0687
+  shots: 20
+  damage: 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 10mm-gauss-hp
+  name: Экспансивный — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: HP
+  type_name: Экспансивный
+  family: gauss
+  caliber_mm: 10.0
+  tl: 9
+  lc: 4
+  cost: 13.74
+  weight: 1.374
+  cps: 0.687
+  wps: 0.0687
+  shots: 20
+  damage: null
+  note: ''
+- id: 10mm-gauss-biochem-aerosol
+  name: Химический аэрозольный — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: gauss
+  caliber_mm: 10.0
+  tl: 9
+  lc: по наполнителю
+  cost: 13.74
+  weight: 1.374
+  cps: 0.687
+  wps: 0.0687
+  shots: 20
+  damage: spec. (лицо)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 10mm-gauss-monochain
+  name: Моноцепь — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: gauss
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 68.7
+  weight: 1.374
+  cps: 3.435
+  wps: 0.0687
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 10mm-gauss-stingray
+  name: Электрошоковый (Stingray) — 10 мм (гаусс), 20 шт.
+  cartridge: 10mm-gauss
+  cartridge_title: 10 мм (гаусс)
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: gauss
+  caliber_mm: 10.0
+  tl: 10
+  lc: 2
+  cost: 68.7
+  weight: 1.374
+  cps: 3.435
+  wps: 0.0687
+  shots: 20
+  damage: 1d-3 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 10mmclp-solid
+  name: Обычный — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: null
+  cost: 5.6
+  weight: 0.28
+  cps: 0.28
+  wps: 0.014
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 10mmclp-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 1
+  cost: 28.0
+  weight: 0.28
+  cps: 1.4
+  wps: 0.014
+  shots: 20
+  damage: null
+  note: ''
+- id: 10mmclp-apep
+  name: Бронебойный с усиленным пенетратором — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 1
+  cost: 56.0
+  weight: 0.28
+  cps: 2.8
+  wps: 0.014
+  shots: 20
+  damage: null
+  note: ''
+- id: 10mmclp-aphc
+  name: Бронебойный с твёрдым сердечником — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 11.2
+  weight: 0.28
+  cps: 0.56
+  wps: 0.014
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 10mmclp-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 10.0
+  tl: 11
+  lc: 1
+  cost: 56.0
+  weight: 0.28
+  cps: 2.8
+  wps: 0.014
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 10mmclp-aphex
+  name: Бронебойный с зарядом — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 22.4
+  weight: 0.28
+  cps: 1.12
+  wps: 0.014
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 10mmclp-he
+  name: Фугасный — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: HE
+  type_name: Фугасный
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 5.6
+  weight: 0.28
+  cps: 0.28
+  wps: 0.014
+  shots: 20
+  damage: 1d cr ex [1d-2]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 10mmclp-hec
+  name: Фугасный ударной волны — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 5.6
+  weight: 0.28
+  cps: 0.28
+  wps: 0.014
+  shots: 20
+  damage: 1d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 10mmclp-hemp
+  name: Фугасный многоцелевой (HEMP) — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: powder
+  caliber_mm: 10.0
+  tl: 10
+  lc: 1
+  cost: 11.2
+  weight: 0.28
+  cps: 0.56
+  wps: 0.014
+  shots: 20
+  damage: 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 10mmclp-hp
+  name: Экспансивный — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 4
+  cost: 5.6
+  weight: 0.28
+  cps: 0.28
+  wps: 0.014
+  shots: 20
+  damage: null
+  note: ''
+- id: 10mmclp-biochem-aerosol
+  name: Химический аэрозольный — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: по наполнителю
+  cost: 5.6
+  weight: 0.28
+  cps: 0.28
+  wps: 0.014
+  shots: 20
+  damage: spec. (лицо)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 10mmclp-monochain
+  name: Моноцепь — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 28.0
+  weight: 0.28
+  cps: 1.4
+  wps: 0.014
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 10mmclp-stingray
+  name: Электрошоковый (Stingray) — 10mmCLP, 20 шт.
+  cartridge: 10mmCLP
+  cartridge_title: 10mmCLP
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: powder
+  caliber_mm: 10.0
+  tl: 10
+  lc: 2
+  cost: 28.0
+  weight: 0.28
+  cps: 1.4
+  wps: 0.014
+  shots: 20
+  damage: 1d-3 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 10mmclr-solid
+  name: Обычный — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: null
+  cost: 24.0
+  weight: 1.2
+  cps: 1.2
+  wps: 0.06
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 10mmclr-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 1
+  cost: 120.0
+  weight: 1.2
+  cps: 6.0
+  wps: 0.06
+  shots: 20
+  damage: null
+  note: ''
+- id: 10mmclr-apep
+  name: Бронебойный с усиленным пенетратором — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 1
+  cost: 240.0
+  weight: 1.2
+  cps: 12.0
+  wps: 0.06
+  shots: 20
+  damage: null
+  note: ''
+- id: 10mmclr-aphc
+  name: Бронебойный с твёрдым сердечником — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 48.0
+  weight: 1.2
+  cps: 2.4
+  wps: 0.06
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 10mmclr-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 10.0
+  tl: 11
+  lc: 1
+  cost: 240.0
+  weight: 1.2
+  cps: 12.0
+  wps: 0.06
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 10mmclr-aphex
+  name: Бронебойный с зарядом — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 96.0
+  weight: 1.2
+  cps: 4.8
+  wps: 0.06
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 10mmclr-he
+  name: Фугасный — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: HE
+  type_name: Фугасный
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 24.0
+  weight: 1.2
+  cps: 1.2
+  wps: 0.06
+  shots: 20
+  damage: 1d cr ex [1d-2]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 10mmclr-hec
+  name: Фугасный ударной волны — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 24.0
+  weight: 1.2
+  cps: 1.2
+  wps: 0.06
+  shots: 20
+  damage: 1d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 10mmclr-hemp
+  name: Фугасный многоцелевой (HEMP) — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: powder
+  caliber_mm: 10.0
+  tl: 10
+  lc: 1
+  cost: 48.0
+  weight: 1.2
+  cps: 2.4
+  wps: 0.06
+  shots: 20
+  damage: 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 10mmclr-hp
+  name: Экспансивный — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 4
+  cost: 24.0
+  weight: 1.2
+  cps: 1.2
+  wps: 0.06
+  shots: 20
+  damage: null
+  note: ''
+- id: 10mmclr-biochem-aerosol
+  name: Химический аэрозольный — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: по наполнителю
+  cost: 24.0
+  weight: 1.2
+  cps: 1.2
+  wps: 0.06
+  shots: 20
+  damage: spec. (лицо)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 10mmclr-monochain
+  name: Моноцепь — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 10.0
+  tl: 9
+  lc: 2
+  cost: 120.0
+  weight: 1.2
+  cps: 6.0
+  wps: 0.06
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 10mmclr-stingray
+  name: Электрошоковый (Stingray) — 10mmCLR, 20 шт.
+  cartridge: 10mmCLR
+  cartridge_title: 10mmCLR
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: powder
+  caliber_mm: 10.0
+  tl: 10
+  lc: 2
+  cost: 120.0
+  weight: 1.2
+  cps: 6.0
+  wps: 0.06
+  shots: 20
+  damage: 1d-3 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 11mmclp-solid
+  name: Обычный — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: null
+  cost: 7.44
+  weight: 0.372
+  cps: 0.372
+  wps: 0.0186
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 11mmclp-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: 1
+  cost: 37.2
+  weight: 0.372
+  cps: 1.86
+  wps: 0.0186
+  shots: 20
+  damage: null
+  note: ''
+- id: 11mmclp-apep
+  name: Бронебойный с усиленным пенетратором — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: 1
+  cost: 74.4
+  weight: 0.372
+  cps: 3.72
+  wps: 0.0186
+  shots: 20
+  damage: null
+  note: ''
+- id: 11mmclp-aphc
+  name: Бронебойный с твёрдым сердечником — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: 2
+  cost: 14.88
+  weight: 0.372
+  cps: 0.744
+  wps: 0.0186
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 11mmclp-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 11.0
+  tl: 11
+  lc: 1
+  cost: 74.4
+  weight: 0.372
+  cps: 3.72
+  wps: 0.0186
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 11mmclp-aphex
+  name: Бронебойный с зарядом — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: 2
+  cost: 29.76
+  weight: 0.372
+  cps: 1.488
+  wps: 0.0186
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 11mmclp-he
+  name: Фугасный — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: HE
+  type_name: Фугасный
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: 2
+  cost: 7.44
+  weight: 0.372
+  cps: 0.372
+  wps: 0.0186
+  shots: 20
+  damage: 1d cr ex [1d-2]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 11mmclp-hec
+  name: Фугасный ударной волны — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: 2
+  cost: 7.44
+  weight: 0.372
+  cps: 0.372
+  wps: 0.0186
+  shots: 20
+  damage: 1d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 11mmclp-hemp
+  name: Фугасный многоцелевой (HEMP) — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: powder
+  caliber_mm: 11.0
+  tl: 10
+  lc: 1
+  cost: 14.88
+  weight: 0.372
+  cps: 0.744
+  wps: 0.0186
+  shots: 20
+  damage: 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 11mmclp-hp
+  name: Экспансивный — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: 4
+  cost: 7.44
+  weight: 0.372
+  cps: 0.372
+  wps: 0.0186
+  shots: 20
+  damage: null
+  note: ''
+- id: 11mmclp-biochem-aerosol
+  name: Химический аэрозольный — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: по наполнителю
+  cost: 7.44
+  weight: 0.372
+  cps: 0.372
+  wps: 0.0186
+  shots: 20
+  damage: spec. (лицо)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 11mmclp-monochain
+  name: Моноцепь — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 11.0
+  tl: 9
+  lc: 2
+  cost: 37.2
+  weight: 0.372
+  cps: 1.86
+  wps: 0.0186
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 11mmclp-stingray
+  name: Электрошоковый (Stingray) — 11mmCLP, 20 шт.
+  cartridge: 11mmCLP
+  cartridge_title: 11mmCLP
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: powder
+  caliber_mm: 11.0
+  tl: 10
+  lc: 2
+  cost: 37.2
+  weight: 0.372
+  cps: 1.86
+  wps: 0.0186
+  shots: 20
+  damage: 1d-3 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 12-7mmclp-solid
+  name: Обычный — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: null
+  cost: 11.48
+  weight: 0.574
+  cps: 0.574
+  wps: 0.0287
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 12-7mmclp-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: 1
+  cost: 57.4
+  weight: 0.574
+  cps: 2.87
+  wps: 0.0287
+  shots: 20
+  damage: null
+  note: ''
+- id: 12-7mmclp-apep
+  name: Бронебойный с усиленным пенетратором — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: 1
+  cost: 114.8
+  weight: 0.574
+  cps: 5.74
+  wps: 0.0287
+  shots: 20
+  damage: null
+  note: ''
+- id: 12-7mmclp-aphc
+  name: Бронебойный с твёрдым сердечником — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: 2
+  cost: 22.96
+  weight: 0.574
+  cps: 1.148
+  wps: 0.0287
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 12-7mmclp-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 12.7
+  tl: 11
+  lc: 1
+  cost: 114.8
+  weight: 0.574
+  cps: 5.74
+  wps: 0.0287
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 12-7mmclp-aphex
+  name: Бронебойный с зарядом — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: 2
+  cost: 45.92
+  weight: 0.574
+  cps: 2.296
+  wps: 0.0287
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 12-7mmclp-he
+  name: Фугасный — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: HE
+  type_name: Фугасный
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: 2
+  cost: 11.48
+  weight: 0.574
+  cps: 0.574
+  wps: 0.0287
+  shots: 20
+  damage: 1d cr ex [1d-2]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 12-7mmclp-hec
+  name: Фугасный ударной волны — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: 2
+  cost: 11.48
+  weight: 0.574
+  cps: 0.574
+  wps: 0.0287
+  shots: 20
+  damage: 1d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 12-7mmclp-hemp
+  name: Фугасный многоцелевой (HEMP) — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: powder
+  caliber_mm: 12.7
+  tl: 10
+  lc: 1
+  cost: 22.96
+  weight: 0.574
+  cps: 1.148
+  wps: 0.0287
+  shots: 20
+  damage: 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 12-7mmclp-hp
+  name: Экспансивный — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: 4
+  cost: 11.48
+  weight: 0.574
+  cps: 0.574
+  wps: 0.0287
+  shots: 20
+  damage: null
+  note: ''
+- id: 12-7mmclp-biochem-aerosol
+  name: Химический аэрозольный — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: по наполнителю
+  cost: 11.48
+  weight: 0.574
+  cps: 0.574
+  wps: 0.0287
+  shots: 20
+  damage: spec. (лицо)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 12-7mmclp-monochain
+  name: Моноцепь — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 12.7
+  tl: 9
+  lc: 2
+  cost: 57.4
+  weight: 0.574
+  cps: 2.87
+  wps: 0.0287
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 12-7mmclp-stingray
+  name: Электрошоковый (Stingray) — 12.7mmCLP, 20 шт.
+  cartridge: 12.7mmCLP
+  cartridge_title: 12.7mmCLP
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: powder
+  caliber_mm: 12.7
+  tl: 10
+  lc: 2
+  cost: 57.4
+  weight: 0.574
+  cps: 2.87
+  wps: 0.0287
+  shots: 20
+  damage: 1d-3 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 12mm-gauss-solid
+  name: Обычный — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: solid
+  type_name: Обычный
+  family: gauss
+  caliber_mm: 12.0
+  tl: 9
+  lc: null
+  cost: 21.67
+  weight: 2.1668
+  cps: 1.0834
+  wps: 0.10834
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 12mm-gauss-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: gauss
+  caliber_mm: 12.0
+  tl: 9
+  lc: 1
+  cost: 108.34
+  weight: 2.1668
+  cps: 5.417
+  wps: 0.10834
+  shots: 20
+  damage: null
+  note: ''
+- id: 12mm-gauss-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: gauss
+  caliber_mm: 12.0
+  tl: 11
+  lc: 1
+  cost: 216.68
+  weight: 2.1668
+  cps: 10.834
+  wps: 0.10834
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 12mm-gauss-aphex
+  name: Бронебойный с зарядом — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: gauss
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 86.67
+  weight: 2.1668
+  cps: 4.3336
+  wps: 0.10834
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 12mm-gauss-he
+  name: Фугасный — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: HE
+  type_name: Фугасный
+  family: gauss
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 21.67
+  weight: 2.1668
+  cps: 1.0834
+  wps: 0.10834
+  shots: 20
+  damage: 1d cr ex [1d-2]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 12mm-gauss-hec
+  name: Фугасный ударной волны — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: gauss
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 21.67
+  weight: 2.1668
+  cps: 1.0834
+  wps: 0.10834
+  shots: 20
+  damage: 1d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 12mm-gauss-hemp
+  name: Фугасный многоцелевой (HEMP) — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: gauss
+  caliber_mm: 12.0
+  tl: 10
+  lc: 1
+  cost: 43.34
+  weight: 2.1668
+  cps: 2.1668
+  wps: 0.10834
+  shots: 20
+  damage: 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 12mm-gauss-hp
+  name: Экспансивный — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: HP
+  type_name: Экспансивный
+  family: gauss
+  caliber_mm: 12.0
+  tl: 9
+  lc: 4
+  cost: 21.67
+  weight: 2.1668
+  cps: 1.0834
+  wps: 0.10834
+  shots: 20
+  damage: null
+  note: ''
+- id: 12mm-gauss-biochem-aerosol
+  name: Химический аэрозольный — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: gauss
+  caliber_mm: 12.0
+  tl: 9
+  lc: по наполнителю
+  cost: 21.67
+  weight: 2.1668
+  cps: 1.0834
+  wps: 0.10834
+  shots: 20
+  damage: spec. (лицо)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 12mm-gauss-monochain
+  name: Моноцепь — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: gauss
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 108.34
+  weight: 2.1668
+  cps: 5.417
+  wps: 0.10834
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 12mm-gauss-stingray
+  name: Электрошоковый (Stingray) — 12 мм (гаусс), 20 шт.
+  cartridge: 12mm-gauss
+  cartridge_title: 12 мм (гаусс)
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: gauss
+  caliber_mm: 12.0
+  tl: 10
+  lc: 2
+  cost: 108.34
+  weight: 2.1668
+  cps: 5.417
+  wps: 0.10834
+  shots: 20
+  damage: 1d-3 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 12mmcl-solid
+  name: Обычный — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: null
+  cost: 27.64
+  weight: 1.382
+  cps: 1.382
+  wps: 0.0691
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 12mmcl-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: 1
+  cost: 138.2
+  weight: 1.382
+  cps: 6.91
+  wps: 0.0691
+  shots: 20
+  damage: null
+  note: ''
+- id: 12mmcl-apep
+  name: Бронебойный с усиленным пенетратором — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: 1
+  cost: 276.4
+  weight: 1.382
+  cps: 13.82
+  wps: 0.0691
+  shots: 20
+  damage: null
+  note: ''
+- id: 12mmcl-aphc
+  name: Бронебойный с твёрдым сердечником — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 55.28
+  weight: 1.382
+  cps: 2.764
+  wps: 0.0691
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 12mmcl-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 12.0
+  tl: 11
+  lc: 1
+  cost: 276.4
+  weight: 1.382
+  cps: 13.82
+  wps: 0.0691
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 12mmcl-aphex
+  name: Бронебойный с зарядом — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 110.56
+  weight: 1.382
+  cps: 5.528
+  wps: 0.0691
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 12mmcl-he
+  name: Фугасный — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: HE
+  type_name: Фугасный
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 27.64
+  weight: 1.382
+  cps: 1.382
+  wps: 0.0691
+  shots: 20
+  damage: 1d cr ex [1d-2]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 12mmcl-hec
+  name: Фугасный ударной волны — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 27.64
+  weight: 1.382
+  cps: 1.382
+  wps: 0.0691
+  shots: 20
+  damage: 1d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 12mmcl-hemp
+  name: Фугасный многоцелевой (HEMP) — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: powder
+  caliber_mm: 12.0
+  tl: 10
+  lc: 1
+  cost: 55.28
+  weight: 1.382
+  cps: 2.764
+  wps: 0.0691
+  shots: 20
+  damage: 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 12mmcl-hp
+  name: Экспансивный — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: 4
+  cost: 27.64
+  weight: 1.382
+  cps: 1.382
+  wps: 0.0691
+  shots: 20
+  damage: null
+  note: ''
+- id: 12mmcl-biochem-aerosol
+  name: Химический аэрозольный — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: по наполнителю
+  cost: 27.64
+  weight: 1.382
+  cps: 1.382
+  wps: 0.0691
+  shots: 20
+  damage: spec. (лицо)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 12mmcl-monochain
+  name: Моноцепь — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 12.0
+  tl: 9
+  lc: 2
+  cost: 138.2
+  weight: 1.382
+  cps: 6.91
+  wps: 0.0691
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 12mmcl-stingray
+  name: Электрошоковый (Stingray) — 12mmCL, 20 шт.
+  cartridge: 12mmCL
+  cartridge_title: 12mmCL
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: powder
+  caliber_mm: 12.0
+  tl: 10
+  lc: 2
+  cost: 138.2
+  weight: 1.382
+  cps: 6.91
+  wps: 0.0691
+  shots: 20
+  damage: 1d-3 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 15mm-gyroc-solid
+  name: Обычный — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: solid
+  type_name: Обычный
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: null
+  cost: 37.84
+  weight: 3.784
+  cps: 1.892
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 15mm-gyroc-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 1
+  cost: 189.2
+  weight: 3.784
+  cps: 9.46
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: ''
+- id: 15mm-gyroc-apep
+  name: Бронебойный с усиленным пенетратором — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 1
+  cost: 378.4
+  weight: 3.784
+  cps: 18.92
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: ''
+- id: 15mm-gyroc-aphc
+  name: Бронебойный с твёрдым сердечником — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 75.68
+  weight: 3.784
+  cps: 3.784
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 15mm-gyroc-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 11
+  lc: 1
+  cost: 378.4
+  weight: 3.784
+  cps: 18.92
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 15mm-gyroc-aphex
+  name: Бронебойный с зарядом — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 151.36
+  weight: 3.784
+  cps: 7.568
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 15mm-gyroc-he
+  name: Фугасный — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: HE
+  type_name: Фугасный
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 37.84
+  weight: 3.784
+  cps: 1.892
+  wps: 0.1892
+  shots: 20
+  damage: 2d cr ex [1d-1]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 15mm-gyroc-hec
+  name: Фугасный ударной волны — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 37.84
+  weight: 3.784
+  cps: 1.892
+  wps: 0.1892
+  shots: 20
+  damage: 2d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 15mm-gyroc-hemp
+  name: Фугасный многоцелевой (HEMP) — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 10
+  lc: 1
+  cost: 75.68
+  weight: 3.784
+  cps: 3.784
+  wps: 0.1892
+  shots: 20
+  damage: 5dx2(5) imp inc + связанный 1d cr ex [1d-1]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 15mm-gyroc-sefop
+  name: Самоприцеливающийся ударный (SEFOP) — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: SEFOP
+  type_name: Самоприцеливающийся ударный (SEFOP)
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 189.2
+  weight: 3.784
+  cps: 9.46
+  wps: 0.1892
+  shots: 20
+  damage: 4d (2) imp inc
+  note: Только для самонаводящихся снарядов. Подрывается над целью и бьёт сверху, игнорируя укрытие, не
+    защищающее с воздуха, и штрафы за позу. С ТУ10 переключается в режим APHEX — выбирается до выстрела.
+- id: 15mm-gyroc-biochem-aerosol
+  name: Химический аэрозольный — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: по наполнителю
+  cost: 37.84
+  weight: 3.784
+  cps: 1.892
+  wps: 0.1892
+  shots: 20
+  damage: spec. (1 ярд)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 15mm-gyroc-biochem-liquid
+  name: Химический жидкостный — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: biochem_liquid
+  type_name: Химический жидкостный
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: по наполнителю
+  cost: 37.84
+  weight: 3.784
+  cps: 1.892
+  wps: 0.1892
+  shots: 20
+  damage: spec. (1 ярд)
+  note: Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта.
+    Цена обычная плюс наполнитель за дозу (UT160-161).
+- id: 15mm-gyroc-flare
+  name: Осветительный — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: flare
+  type_name: Осветительный
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 4
+  cost: 75.68
+  weight: 3.784
+  cps: 3.784
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое
+    попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные
+    недобору; в темноте бросок идёт с −3.
+- id: 15mm-gyroc-memory-baton
+  name: Резиновая палка памяти — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: memory_baton
+  type_name: Резиновая палка памяти
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 4
+  cost: 189.2
+  weight: 3.784
+  cps: 9.46
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: ''
+- id: 15mm-gyroc-monochain
+  name: Моноцепь — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 189.2
+  weight: 3.784
+  cps: 9.46
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 15mm-gyroc-shotshell
+  name: Дробовой — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: shotshell
+  type_name: Дробовой
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 9
+  lc: 4
+  cost: 37.84
+  weight: 3.784
+  cps: 1.892
+  wps: 0.1892
+  shots: 20
+  damage: null
+  note: 'Это и есть тот профиль, который в «Часе до полуночи» стоял у всех дробовиков как основной: 4d+4
+    pi++ поделить на 4 даёт 1d+1 pi, RoF x9, Rcl 1. Автор записал дробовой режим вместо пулевого.'
+- id: 15mm-gyroc-stingray
+  name: Электрошоковый (Stingray) — 15 мм (гирган), 20 шт.
+  cartridge: 15mm-gyroc
+  cartridge_title: 15 мм (гирган)
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: gyroc
+  caliber_mm: 15.0
+  tl: 10
+  lc: 2
+  cost: 189.2
+  weight: 3.784
+  cps: 9.46
+  wps: 0.1892
+  shots: 20
+  damage: 1d-1 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 15mmcl-solid
+  name: Обычный — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: null
+  cost: 80
+  weight: 4.0
+  cps: 4
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 15mmcl-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 1
+  cost: 400
+  weight: 4.0
+  cps: 20
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: ''
+- id: 15mmcl-apep
+  name: Бронебойный с усиленным пенетратором — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 1
+  cost: 800
+  weight: 4.0
+  cps: 40
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: ''
+- id: 15mmcl-aphc
+  name: Бронебойный с твёрдым сердечником — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 160
+  weight: 4.0
+  cps: 8
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 15mmcl-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 15.0
+  tl: 11
+  lc: 1
+  cost: 800
+  weight: 4.0
+  cps: 40
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 15mmcl-aphex
+  name: Бронебойный с зарядом — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 320
+  weight: 4.0
+  cps: 16
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 15mmcl-he
+  name: Фугасный — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: HE
+  type_name: Фугасный
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 80
+  weight: 4.0
+  cps: 4
+  wps: 0.2
+  shots: 20
+  damage: 2d cr ex [1d-1]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 15mmcl-hec
+  name: Фугасный ударной волны — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 80
+  weight: 4.0
+  cps: 4
+  wps: 0.2
+  shots: 20
+  damage: 2d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 15mmcl-hemp
+  name: Фугасный многоцелевой (HEMP) — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: powder
+  caliber_mm: 15.0
+  tl: 10
+  lc: 1
+  cost: 160
+  weight: 4.0
+  cps: 8
+  wps: 0.2
+  shots: 20
+  damage: 5dx2(5) imp inc + связанный 1d cr ex [1d-1]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 15mmcl-biochem-aerosol
+  name: Химический аэрозольный — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: по наполнителю
+  cost: 80
+  weight: 4.0
+  cps: 4
+  wps: 0.2
+  shots: 20
+  damage: spec. (1 ярд)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 15mmcl-biochem-liquid
+  name: Химический жидкостный — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: biochem_liquid
+  type_name: Химический жидкостный
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: по наполнителю
+  cost: 80
+  weight: 4.0
+  cps: 4
+  wps: 0.2
+  shots: 20
+  damage: spec. (1 ярд)
+  note: Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта.
+    Цена обычная плюс наполнитель за дозу (UT160-161).
+- id: 15mmcl-flare
+  name: Осветительный — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: flare
+  type_name: Осветительный
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 4
+  cost: 160
+  weight: 4.0
+  cps: 8
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое
+    попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные
+    недобору; в темноте бросок идёт с −3.
+- id: 15mmcl-memory-baton
+  name: Резиновая палка памяти — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: memory_baton
+  type_name: Резиновая палка памяти
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 4
+  cost: 400
+  weight: 4.0
+  cps: 20
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: ''
+- id: 15mmcl-monochain
+  name: Моноцепь — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 15.0
+  tl: 9
+  lc: 2
+  cost: 400
+  weight: 4.0
+  cps: 20
+  wps: 0.2
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 15mmcl-stingray
+  name: Электрошоковый (Stingray) — 15mmCL, 20 шт.
+  cartridge: 15mmCL
+  cartridge_title: 15mmCL
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: powder
+  caliber_mm: 15.0
+  tl: 10
+  lc: 2
+  cost: 400
+  weight: 4.0
+  cps: 20
+  wps: 0.2
+  shots: 20
+  damage: 1d-1 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 18-5mmpc-solid
+  name: Обычный — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: null
+  cost: 36.0
+  weight: 1.84
+  cps: 1.8
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 18-5mmpc-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 1
+  cost: 180.0
+  weight: 1.84
+  cps: 9.0
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: ''
+- id: 18-5mmpc-apep
+  name: Бронебойный с усиленным пенетратором — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 1
+  cost: 360.0
+  weight: 1.84
+  cps: 18.0
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: ''
+- id: 18-5mmpc-aphc
+  name: Бронебойный с твёрдым сердечником — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 2
+  cost: 72.0
+  weight: 1.84
+  cps: 3.6
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 18-5mmpc-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 18.5
+  tl: 11
+  lc: 1
+  cost: 360.0
+  weight: 1.84
+  cps: 18.0
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 18-5mmpc-aphex
+  name: Бронебойный с зарядом — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 2
+  cost: 144.0
+  weight: 1.84
+  cps: 7.2
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 18-5mmpc-he
+  name: Фугасный — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: HE
+  type_name: Фугасный
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 2
+  cost: 36.0
+  weight: 1.84
+  cps: 1.8
+  wps: 0.092
+  shots: 20
+  damage: 2d+2 cr ex [1d]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 18-5mmpc-hec
+  name: Фугасный ударной волны — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 2
+  cost: 36.0
+  weight: 1.84
+  cps: 1.8
+  wps: 0.092
+  shots: 20
+  damage: 2d+2 cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 18-5mmpc-hemp
+  name: Фугасный многоцелевой (HEMP) — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: powder
+  caliber_mm: 18.5
+  tl: 10
+  lc: 1
+  cost: 72.0
+  weight: 1.84
+  cps: 3.6
+  wps: 0.092
+  shots: 20
+  damage: 6dx2(5) imp inc + связанный 1d+1 cr ex [1d]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 18-5mmpc-biochem-aerosol
+  name: Химический аэрозольный — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: по наполнителю
+  cost: 36.0
+  weight: 1.84
+  cps: 1.8
+  wps: 0.092
+  shots: 20
+  damage: spec. (1.5 ярда)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 18-5mmpc-biochem-liquid
+  name: Химический жидкостный — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: biochem_liquid
+  type_name: Химический жидкостный
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: по наполнителю
+  cost: 36.0
+  weight: 1.84
+  cps: 1.8
+  wps: 0.092
+  shots: 20
+  damage: spec. (1.5 ярда)
+  note: Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта.
+    Цена обычная плюс наполнитель за дозу (UT160-161).
+- id: 18-5mmpc-flare
+  name: Осветительный — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: flare
+  type_name: Осветительный
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 4
+  cost: 72.0
+  weight: 1.84
+  cps: 3.6
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое
+    попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные
+    недобору; в темноте бросок идёт с −3.
+- id: 18-5mmpc-memory-baton
+  name: Резиновая палка памяти — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: memory_baton
+  type_name: Резиновая палка памяти
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 4
+  cost: 180.0
+  weight: 1.84
+  cps: 9.0
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: ''
+- id: 18-5mmpc-monochain
+  name: Моноцепь — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 2
+  cost: 180.0
+  weight: 1.84
+  cps: 9.0
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 18-5mmpc-shotshell
+  name: Дробовой — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: shotshell
+  type_name: Дробовой
+  family: powder
+  caliber_mm: 18.5
+  tl: 9
+  lc: 4
+  cost: 36.0
+  weight: 1.84
+  cps: 1.8
+  wps: 0.092
+  shots: 20
+  damage: null
+  note: 'Это и есть тот профиль, который в «Часе до полуночи» стоял у всех дробовиков как основной: 4d+4
+    pi++ поделить на 4 даёт 1d+1 pi, RoF x9, Rcl 1. Автор записал дробовой режим вместо пулевого.'
+- id: 18-5mmpc-stingray
+  name: Электрошоковый (Stingray) — 18.5mmPC, 20 шт.
+  cartridge: 18.5mmPC
+  cartridge_title: 18.5mmPC
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: powder
+  caliber_mm: 18.5
+  tl: 10
+  lc: 2
+  cost: 180.0
+  weight: 1.84
+  cps: 9.0
+  wps: 0.092
+  shots: 20
+  damage: 1d burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 20mm-gauss-solid
+  name: Обычный — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: solid
+  type_name: Обычный
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: null
+  cost: 77.64
+  weight: 7.7644
+  cps: 3.8822
+  wps: 0.38822
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 20mm-gauss-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: 1
+  cost: 388.22
+  weight: 7.7644
+  cps: 19.411
+  wps: 0.38822
+  shots: 20
+  damage: null
+  note: ''
+- id: 20mm-gauss-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: gauss
+  caliber_mm: 20.0
+  tl: 11
+  lc: 1
+  cost: 776.44
+  weight: 7.7644
+  cps: 38.822
+  wps: 0.38822
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 20mm-gauss-aphex
+  name: Бронебойный с зарядом — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: 2
+  cost: 310.58
+  weight: 7.7644
+  cps: 15.5288
+  wps: 0.38822
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 20mm-gauss-he
+  name: Фугасный — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: HE
+  type_name: Фугасный
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: 2
+  cost: 77.64
+  weight: 7.7644
+  cps: 3.8822
+  wps: 0.38822
+  shots: 20
+  damage: 2d+2 cr ex [1d]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 20mm-gauss-hec
+  name: Фугасный ударной волны — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: 2
+  cost: 77.64
+  weight: 7.7644
+  cps: 3.8822
+  wps: 0.38822
+  shots: 20
+  damage: 2d+2 cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 20mm-gauss-hemp
+  name: Фугасный многоцелевой (HEMP) — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: gauss
+  caliber_mm: 20.0
+  tl: 10
+  lc: 1
+  cost: 155.29
+  weight: 7.7644
+  cps: 7.7644
+  wps: 0.38822
+  shots: 20
+  damage: 6dx2(5) imp inc + связанный 1d+1 cr ex [1d]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 20mm-gauss-biochem-aerosol
+  name: Химический аэрозольный — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: по наполнителю
+  cost: 77.64
+  weight: 7.7644
+  cps: 3.8822
+  wps: 0.38822
+  shots: 20
+  damage: spec. (1.5 ярда)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 20mm-gauss-biochem-liquid
+  name: Химический жидкостный — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: biochem_liquid
+  type_name: Химический жидкостный
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: по наполнителю
+  cost: 77.64
+  weight: 7.7644
+  cps: 3.8822
+  wps: 0.38822
+  shots: 20
+  damage: spec. (1.5 ярда)
+  note: Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта.
+    Цена обычная плюс наполнитель за дозу (UT160-161).
+- id: 20mm-gauss-flare
+  name: Осветительный — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: flare
+  type_name: Осветительный
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: 4
+  cost: 155.29
+  weight: 7.7644
+  cps: 7.7644
+  wps: 0.38822
+  shots: 20
+  damage: null
+  note: Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое
+    попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные
+    недобору; в темноте бросок идёт с −3.
+- id: 20mm-gauss-memory-baton
+  name: Резиновая палка памяти — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: memory_baton
+  type_name: Резиновая палка памяти
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: 4
+  cost: 388.22
+  weight: 7.7644
+  cps: 19.411
+  wps: 0.38822
+  shots: 20
+  damage: null
+  note: ''
+- id: 20mm-gauss-monochain
+  name: Моноцепь — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: gauss
+  caliber_mm: 20.0
+  tl: 9
+  lc: 2
+  cost: 388.22
+  weight: 7.7644
+  cps: 19.411
+  wps: 0.38822
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 20mm-gauss-stingray
+  name: Электрошоковый (Stingray) — 20 мм (гаусс), 20 шт.
+  cartridge: 20mm-gauss
+  cartridge_title: 20 мм (гаусс)
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: gauss
+  caliber_mm: 20.0
+  tl: 10
+  lc: 2
+  cost: 388.22
+  weight: 7.7644
+  cps: 19.411
+  wps: 0.38822
+  shots: 20
+  damage: 1d burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 25mmcl-solid
+  name: Обычный — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: null
+  cost: 400
+  weight: 20
+  cps: 20
+  wps: 1
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 25mmcl-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 1
+  cost: 2000
+  weight: 20
+  cps: 100
+  wps: 1
+  shots: 20
+  damage: null
+  note: ''
+- id: 25mmcl-apep
+  name: Бронебойный с усиленным пенетратором — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 1
+  cost: 4000
+  weight: 20
+  cps: 200
+  wps: 1
+  shots: 20
+  damage: null
+  note: ''
+- id: 25mmcl-aphc
+  name: Бронебойный с твёрдым сердечником — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 2
+  cost: 800
+  weight: 20
+  cps: 40
+  wps: 1
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 25mmcl-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 25.0
+  tl: 11
+  lc: 1
+  cost: 4000
+  weight: 20
+  cps: 200
+  wps: 1
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 25mmcl-aphex
+  name: Бронебойный с зарядом — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: APHEX
+  type_name: Бронебойный с зарядом
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 2
+  cost: 1600
+  weight: 20
+  cps: 80
+  wps: 1
+  shots: 20
+  damage: null
+  note: У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.
+- id: 25mmcl-he
+  name: Фугасный — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: HE
+  type_name: Фугасный
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 2
+  cost: 400
+  weight: 20
+  cps: 20
+  wps: 1
+  shots: 20
+  damage: 4d cr ex [1d+1]
+  note: 'На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный
+    подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только
+    осколочный.'
+- id: 25mmcl-hec
+  name: Фугасный ударной волны — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: HEC
+  type_name: Фугасный ударной волны
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 2
+  cost: 400
+  weight: 20
+  cps: 20
+  wps: 1
+  shots: 20
+  damage: 4d cr ex
+  note: Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.
+- id: 25mmcl-hemp
+  name: Фугасный многоцелевой (HEMP) — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: HEMP
+  type_name: Фугасный многоцелевой (HEMP)
+  family: powder
+  caliber_mm: 25.0
+  tl: 10
+  lc: 1
+  cost: 800
+  weight: 20
+  cps: 40
+  wps: 1
+  shots: 20
+  damage: 6dx3(10) cr inc + связанный 2d cr ex [1d+1]
+  note: Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой
+    начинкой не бросается, а ставится на цель.
+- id: 25mmcl-biochem-aerosol
+  name: Химический аэрозольный — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: biochem_aerosol
+  type_name: Химический аэрозольный
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: по наполнителю
+  cost: 400
+  weight: 20
+  cps: 20
+  wps: 1
+  shots: 20
+  damage: spec. (2 ярда)
+  note: Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа
+    слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).
+- id: 25mmcl-biochem-liquid
+  name: Химический жидкостный — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: biochem_liquid
+  type_name: Химический жидкостный
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: по наполнителю
+  cost: 400
+  weight: 20
+  cps: 20
+  wps: 1
+  shots: 20
+  damage: spec. (2 ярда)
+  note: Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта.
+    Цена обычная плюс наполнитель за дозу (UT160-161).
+- id: 25mmcl-flare
+  name: Осветительный — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: flare
+  type_name: Осветительный
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 4
+  cost: 800
+  weight: 20
+  cps: 40
+  wps: 1
+  shots: 20
+  damage: null
+  note: Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое
+    попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные
+    недобору; в темноте бросок идёт с −3.
+- id: 25mmcl-memory-baton
+  name: Резиновая палка памяти — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: memory_baton
+  type_name: Резиновая палка памяти
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 4
+  cost: 2000
+  weight: 20
+  cps: 100
+  wps: 1
+  shots: 20
+  damage: null
+  note: ''
+- id: 25mmcl-monochain
+  name: Моноцепь — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 2
+  cost: 2000
+  weight: 20
+  cps: 100
+  wps: 1
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 25mmcl-shaped-charge
+  name: Кумулятивный — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: shaped_charge
+  type_name: Кумулятивный
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 1
+  cost: 800
+  weight: 20
+  cps: 40
+  wps: 1
+  shots: 20
+  damage: 5dx3(10) cr inc + связанный 2d cr ex [1d+1]
+  note: ''
+- id: 25mmcl-stingray
+  name: Электрошоковый (Stingray) — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: stingray
+  type_name: Электрошоковый (Stingray)
+  family: powder
+  caliber_mm: 25.0
+  tl: 10
+  lc: 2
+  cost: 2000
+  weight: 20
+  cps: 100
+  wps: 1
+  shots: 20
+  damage: 1d+1 burn sur
+  note: Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем
+    (0.25), затем связанный электрический разряд — летальный электроурон по B432.
+- id: 25mmcl-tangler
+  name: Путанка — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: tangler
+  type_name: Путанка
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 4
+  cost: 800
+  weight: 20
+  cps: 40
+  wps: 1
+  shots: 20
+  damage: ST 15 (+1 за каждый слой)
+  note: Липкая полимерная паутина. Пойманный не может двигаться и менять позу, −4 к DX. Освобождение —
+    быстрое состязание ST или Escape против ST путанки; провал стоит 1 FP. У нитей DR = ST/3, каждое очко
+    урона снимает 1 ST.
+- id: 25mmcl-thermobaric
+  name: Термобарический — 25mmCL, 20 шт.
+  cartridge: 25mmCL
+  cartridge_title: 25mmCL
+  ammo_type: thermobaric
+  type_name: Термобарический
+  family: powder
+  caliber_mm: 25.0
+  tl: 9
+  lc: 1
+  cost: 2000
+  weight: 20
+  cps: 100
+  wps: 1
+  shots: 20
+  damage: 8d cr ex inc
+  note: 'Объёмный взрыв: облако горючего распыляется и поджигается. Заменяет обычное пробитие. В разрежённой
+    атмосфере урон вдвое меньше, в вакууме и следовой атмосфере — вчетверо. Именно из-за таких боеприпасов
+    носят герметичный боевой костюм.'
+- id: 2mm-gauss-solid
+  name: Обычный — 2 мм (гаусс), 20 шт.
+  cartridge: 2mm-gauss
+  cartridge_title: 2 мм (гаусс)
+  ammo_type: solid
+  type_name: Обычный
+  family: gauss
+  caliber_mm: 2.0
+  tl: 9
+  lc: null
+  cost: 0.25
+  weight: 0.0246
+  cps: 0.0123
+  wps: 0.00123
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 2mm-gauss-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 2 мм (гаусс), 20 шт.
+  cartridge: 2mm-gauss
+  cartridge_title: 2 мм (гаусс)
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: gauss
+  caliber_mm: 2.0
+  tl: 9
+  lc: 1
+  cost: 1.23
+  weight: 0.0246
+  cps: 0.0615
+  wps: 0.00123
+  shots: 20
+  damage: null
+  note: ''
+- id: 2mm-gauss-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 2 мм (гаусс), 20 шт.
+  cartridge: 2mm-gauss
+  cartridge_title: 2 мм (гаусс)
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: gauss
+  caliber_mm: 2.0
+  tl: 11
+  lc: 1
+  cost: 2.46
+  weight: 0.0246
+  cps: 0.123
+  wps: 0.00123
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 2mm-gauss-hp
+  name: Экспансивный — 2 мм (гаусс), 20 шт.
+  cartridge: 2mm-gauss
+  cartridge_title: 2 мм (гаусс)
+  ammo_type: HP
+  type_name: Экспансивный
+  family: gauss
+  caliber_mm: 2.0
+  tl: 9
+  lc: 4
+  cost: 0.25
+  weight: 0.0246
+  cps: 0.0123
+  wps: 0.00123
+  shots: 20
+  damage: null
+  note: ''
+- id: 2mm-gauss-burrow-darts
+  name: Вгрызающиеся дротики — 2 мм (гаусс), 20 шт.
+  cartridge: 2mm-gauss
+  cartridge_title: 2 мм (гаусс)
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: gauss
+  caliber_mm: 2.0
+  tl: 10
+  lc: 2
+  cost: 0.74
+  weight: 0.0246
+  cps: 0.0369
+  wps: 0.00123
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 2mm-gauss-monochain
+  name: Моноцепь — 2 мм (гаусс), 20 шт.
+  cartridge: 2mm-gauss
+  cartridge_title: 2 мм (гаусс)
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: gauss
+  caliber_mm: 2.0
+  tl: 9
+  lc: 2
+  cost: 1.23
+  weight: 0.0246
+  cps: 0.0615
+  wps: 0.00123
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 3mm-gauss-solid
+  name: Обычный — 3 мм (гаусс), 20 шт.
+  cartridge: 3mm-gauss
+  cartridge_title: 3 мм (гаусс)
+  ammo_type: solid
+  type_name: Обычный
+  family: gauss
+  caliber_mm: 3.0
+  tl: 9
+  lc: null
+  cost: 0.68
+  weight: 0.0678
+  cps: 0.0339
+  wps: 0.00339
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 3mm-gauss-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 3 мм (гаусс), 20 шт.
+  cartridge: 3mm-gauss
+  cartridge_title: 3 мм (гаусс)
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: gauss
+  caliber_mm: 3.0
+  tl: 9
+  lc: 1
+  cost: 3.39
+  weight: 0.0678
+  cps: 0.1695
+  wps: 0.00339
+  shots: 20
+  damage: null
+  note: ''
+- id: 3mm-gauss-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 3 мм (гаусс), 20 шт.
+  cartridge: 3mm-gauss
+  cartridge_title: 3 мм (гаусс)
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: gauss
+  caliber_mm: 3.0
+  tl: 11
+  lc: 1
+  cost: 6.78
+  weight: 0.0678
+  cps: 0.339
+  wps: 0.00339
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 3mm-gauss-hp
+  name: Экспансивный — 3 мм (гаусс), 20 шт.
+  cartridge: 3mm-gauss
+  cartridge_title: 3 мм (гаусс)
+  ammo_type: HP
+  type_name: Экспансивный
+  family: gauss
+  caliber_mm: 3.0
+  tl: 9
+  lc: 4
+  cost: 0.68
+  weight: 0.0678
+  cps: 0.0339
+  wps: 0.00339
+  shots: 20
+  damage: null
+  note: ''
+- id: 3mm-gauss-burrow-darts
+  name: Вгрызающиеся дротики — 3 мм (гаусс), 20 шт.
+  cartridge: 3mm-gauss
+  cartridge_title: 3 мм (гаусс)
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: gauss
+  caliber_mm: 3.0
+  tl: 10
+  lc: 2
+  cost: 2.03
+  weight: 0.0678
+  cps: 0.1017
+  wps: 0.00339
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 3mm-gauss-monochain
+  name: Моноцепь — 3 мм (гаусс), 20 шт.
+  cartridge: 3mm-gauss
+  cartridge_title: 3 мм (гаусс)
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: gauss
+  caliber_mm: 3.0
+  tl: 9
+  lc: 2
+  cost: 3.39
+  weight: 0.0678
+  cps: 0.1695
+  wps: 0.00339
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 4mm-gauss-solid
+  name: Обычный — 4 мм (гаусс), 20 шт.
+  cartridge: 4mm-gauss
+  cartridge_title: 4 мм (гаусс)
+  ammo_type: solid
+  type_name: Обычный
+  family: gauss
+  caliber_mm: 4.0
+  tl: 9
+  lc: null
+  cost: 1.39
+  weight: 0.1392
+  cps: 0.0696
+  wps: 0.00696
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 4mm-gauss-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 4 мм (гаусс), 20 шт.
+  cartridge: 4mm-gauss
+  cartridge_title: 4 мм (гаусс)
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: gauss
+  caliber_mm: 4.0
+  tl: 9
+  lc: 1
+  cost: 6.96
+  weight: 0.1392
+  cps: 0.348
+  wps: 0.00696
+  shots: 20
+  damage: null
+  note: ''
+- id: 4mm-gauss-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 4 мм (гаусс), 20 шт.
+  cartridge: 4mm-gauss
+  cartridge_title: 4 мм (гаусс)
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: gauss
+  caliber_mm: 4.0
+  tl: 11
+  lc: 1
+  cost: 13.92
+  weight: 0.1392
+  cps: 0.696
+  wps: 0.00696
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 4mm-gauss-hp
+  name: Экспансивный — 4 мм (гаусс), 20 шт.
+  cartridge: 4mm-gauss
+  cartridge_title: 4 мм (гаусс)
+  ammo_type: HP
+  type_name: Экспансивный
+  family: gauss
+  caliber_mm: 4.0
+  tl: 9
+  lc: 4
+  cost: 1.39
+  weight: 0.1392
+  cps: 0.0696
+  wps: 0.00696
+  shots: 20
+  damage: null
+  note: ''
+- id: 4mm-gauss-burrow-darts
+  name: Вгрызающиеся дротики — 4 мм (гаусс), 20 шт.
+  cartridge: 4mm-gauss
+  cartridge_title: 4 мм (гаусс)
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: gauss
+  caliber_mm: 4.0
+  tl: 10
+  lc: 2
+  cost: 4.18
+  weight: 0.1392
+  cps: 0.2088
+  wps: 0.00696
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 4mm-gauss-monochain
+  name: Моноцепь — 4 мм (гаусс), 20 шт.
+  cartridge: 4mm-gauss
+  cartridge_title: 4 мм (гаусс)
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: gauss
+  caliber_mm: 4.0
+  tl: 9
+  lc: 2
+  cost: 6.96
+  weight: 0.1392
+  cps: 0.348
+  wps: 0.00696
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 5mmcl-solid
+  name: Обычный — 5mmCL, 20 шт.
+  cartridge: 5mmCL
+  cartridge_title: 5mmCL
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 5.0
+  tl: 9
+  lc: null
+  cost: 2.0
+  weight: 0.1
+  cps: 0.1
+  wps: 0.005
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 5mmcl-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 5mmCL, 20 шт.
+  cartridge: 5mmCL
+  cartridge_title: 5mmCL
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 5.0
+  tl: 9
+  lc: 1
+  cost: 10.0
+  weight: 0.1
+  cps: 0.5
+  wps: 0.005
+  shots: 20
+  damage: null
+  note: ''
+- id: 5mmcl-apep
+  name: Бронебойный с усиленным пенетратором — 5mmCL, 20 шт.
+  cartridge: 5mmCL
+  cartridge_title: 5mmCL
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 5.0
+  tl: 9
+  lc: 1
+  cost: 20.0
+  weight: 0.1
+  cps: 1.0
+  wps: 0.005
+  shots: 20
+  damage: null
+  note: ''
+- id: 5mmcl-aphc
+  name: Бронебойный с твёрдым сердечником — 5mmCL, 20 шт.
+  cartridge: 5mmCL
+  cartridge_title: 5mmCL
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 5.0
+  tl: 9
+  lc: 2
+  cost: 4.0
+  weight: 0.1
+  cps: 0.2
+  wps: 0.005
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 5mmcl-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 5mmCL, 20 шт.
+  cartridge: 5mmCL
+  cartridge_title: 5mmCL
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 5.0
+  tl: 11
+  lc: 1
+  cost: 20.0
+  weight: 0.1
+  cps: 1.0
+  wps: 0.005
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 5mmcl-hp
+  name: Экспансивный — 5mmCL, 20 шт.
+  cartridge: 5mmCL
+  cartridge_title: 5mmCL
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 5.0
+  tl: 9
+  lc: 4
+  cost: 2.0
+  weight: 0.1
+  cps: 0.1
+  wps: 0.005
+  shots: 20
+  damage: null
+  note: ''
+- id: 5mmcl-burrow-darts
+  name: Вгрызающиеся дротики — 5mmCL, 20 шт.
+  cartridge: 5mmCL
+  cartridge_title: 5mmCL
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: powder
+  caliber_mm: 5.0
+  tl: 10
+  lc: 2
+  cost: 6.0
+  weight: 0.1
+  cps: 0.3
+  wps: 0.005
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 5mmcl-monochain
+  name: Моноцепь — 5mmCL, 20 шт.
+  cartridge: 5mmCL
+  cartridge_title: 5mmCL
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 5.0
+  tl: 9
+  lc: 2
+  cost: 10.0
+  weight: 0.1
+  cps: 0.5
+  wps: 0.005
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 7mm-gauss-solid
+  name: Обычный — 7 мм (гаусс), 20 шт.
+  cartridge: 7mm-gauss
+  cartridge_title: 7 мм (гаусс)
+  ammo_type: solid
+  type_name: Обычный
+  family: gauss
+  caliber_mm: 7.0
+  tl: 9
+  lc: null
+  cost: 5.64
+  weight: 0.5636
+  cps: 0.2818
+  wps: 0.02818
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 7mm-gauss-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 7 мм (гаусс), 20 шт.
+  cartridge: 7mm-gauss
+  cartridge_title: 7 мм (гаусс)
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: gauss
+  caliber_mm: 7.0
+  tl: 9
+  lc: 1
+  cost: 28.18
+  weight: 0.5636
+  cps: 1.409
+  wps: 0.02818
+  shots: 20
+  damage: null
+  note: ''
+- id: 7mm-gauss-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 7 мм (гаусс), 20 шт.
+  cartridge: 7mm-gauss
+  cartridge_title: 7 мм (гаусс)
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: gauss
+  caliber_mm: 7.0
+  tl: 11
+  lc: 1
+  cost: 56.36
+  weight: 0.5636
+  cps: 2.818
+  wps: 0.02818
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 7mm-gauss-hp
+  name: Экспансивный — 7 мм (гаусс), 20 шт.
+  cartridge: 7mm-gauss
+  cartridge_title: 7 мм (гаусс)
+  ammo_type: HP
+  type_name: Экспансивный
+  family: gauss
+  caliber_mm: 7.0
+  tl: 9
+  lc: 4
+  cost: 5.64
+  weight: 0.5636
+  cps: 0.2818
+  wps: 0.02818
+  shots: 20
+  damage: null
+  note: ''
+- id: 7mm-gauss-burrow-darts
+  name: Вгрызающиеся дротики — 7 мм (гаусс), 20 шт.
+  cartridge: 7mm-gauss
+  cartridge_title: 7 мм (гаусс)
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: gauss
+  caliber_mm: 7.0
+  tl: 10
+  lc: 2
+  cost: 16.91
+  weight: 0.5636
+  cps: 0.8454
+  wps: 0.02818
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 7mm-gauss-monochain
+  name: Моноцепь — 7 мм (гаусс), 20 шт.
+  cartridge: 7mm-gauss
+  cartridge_title: 7 мм (гаусс)
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: gauss
+  caliber_mm: 7.0
+  tl: 9
+  lc: 2
+  cost: 28.18
+  weight: 0.5636
+  cps: 1.409
+  wps: 0.02818
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 7mmclp-solid
+  name: Обычный — 7mmCLP, 20 шт.
+  cartridge: 7mmCLP
+  cartridge_title: 7mmCLP
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 7.0
+  tl: 9
+  lc: null
+  cost: 1.92
+  weight: 0.096
+  cps: 0.096
+  wps: 0.0048
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 7mmclp-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 7mmCLP, 20 шт.
+  cartridge: 7mmCLP
+  cartridge_title: 7mmCLP
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 7.0
+  tl: 9
+  lc: 1
+  cost: 9.6
+  weight: 0.096
+  cps: 0.48
+  wps: 0.0048
+  shots: 20
+  damage: null
+  note: ''
+- id: 7mmclp-apep
+  name: Бронебойный с усиленным пенетратором — 7mmCLP, 20 шт.
+  cartridge: 7mmCLP
+  cartridge_title: 7mmCLP
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 7.0
+  tl: 9
+  lc: 1
+  cost: 19.2
+  weight: 0.096
+  cps: 0.96
+  wps: 0.0048
+  shots: 20
+  damage: null
+  note: ''
+- id: 7mmclp-aphc
+  name: Бронебойный с твёрдым сердечником — 7mmCLP, 20 шт.
+  cartridge: 7mmCLP
+  cartridge_title: 7mmCLP
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 7.0
+  tl: 9
+  lc: 2
+  cost: 3.84
+  weight: 0.096
+  cps: 0.192
+  wps: 0.0048
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 7mmclp-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 7mmCLP, 20 шт.
+  cartridge: 7mmCLP
+  cartridge_title: 7mmCLP
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 7.0
+  tl: 11
+  lc: 1
+  cost: 19.2
+  weight: 0.096
+  cps: 0.96
+  wps: 0.0048
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 7mmclp-hp
+  name: Экспансивный — 7mmCLP, 20 шт.
+  cartridge: 7mmCLP
+  cartridge_title: 7mmCLP
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 7.0
+  tl: 9
+  lc: 4
+  cost: 1.92
+  weight: 0.096
+  cps: 0.096
+  wps: 0.0048
+  shots: 20
+  damage: null
+  note: ''
+- id: 7mmclp-burrow-darts
+  name: Вгрызающиеся дротики — 7mmCLP, 20 шт.
+  cartridge: 7mmCLP
+  cartridge_title: 7mmCLP
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: powder
+  caliber_mm: 7.0
+  tl: 10
+  lc: 2
+  cost: 5.76
+  weight: 0.096
+  cps: 0.288
+  wps: 0.0048
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 7mmclp-monochain
+  name: Моноцепь — 7mmCLP, 20 шт.
+  cartridge: 7mmCLP
+  cartridge_title: 7mmCLP
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 7.0
+  tl: 9
+  lc: 2
+  cost: 9.6
+  weight: 0.096
+  cps: 0.48
+  wps: 0.0048
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 8mmcl-solid
+  name: Обычный — 8mmCL, 20 шт.
+  cartridge: 8mmCL
+  cartridge_title: 8mmCL
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: null
+  cost: 8.2
+  weight: 0.41
+  cps: 0.41
+  wps: 0.0205
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 8mmcl-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 8mmCL, 20 шт.
+  cartridge: 8mmCL
+  cartridge_title: 8mmCL
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 1
+  cost: 41.0
+  weight: 0.41
+  cps: 2.05
+  wps: 0.0205
+  shots: 20
+  damage: null
+  note: ''
+- id: 8mmcl-apep
+  name: Бронебойный с усиленным пенетратором — 8mmCL, 20 шт.
+  cartridge: 8mmCL
+  cartridge_title: 8mmCL
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 1
+  cost: 82.0
+  weight: 0.41
+  cps: 4.1
+  wps: 0.0205
+  shots: 20
+  damage: null
+  note: ''
+- id: 8mmcl-aphc
+  name: Бронебойный с твёрдым сердечником — 8mmCL, 20 шт.
+  cartridge: 8mmCL
+  cartridge_title: 8mmCL
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 2
+  cost: 16.4
+  weight: 0.41
+  cps: 0.82
+  wps: 0.0205
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 8mmcl-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 8mmCL, 20 шт.
+  cartridge: 8mmCL
+  cartridge_title: 8mmCL
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 8.0
+  tl: 11
+  lc: 1
+  cost: 82.0
+  weight: 0.41
+  cps: 4.1
+  wps: 0.0205
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 8mmcl-hp
+  name: Экспансивный — 8mmCL, 20 шт.
+  cartridge: 8mmCL
+  cartridge_title: 8mmCL
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 4
+  cost: 8.2
+  weight: 0.41
+  cps: 0.41
+  wps: 0.0205
+  shots: 20
+  damage: null
+  note: ''
+- id: 8mmcl-burrow-darts
+  name: Вгрызающиеся дротики — 8mmCL, 20 шт.
+  cartridge: 8mmCL
+  cartridge_title: 8mmCL
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: powder
+  caliber_mm: 8.0
+  tl: 10
+  lc: 2
+  cost: 24.6
+  weight: 0.41
+  cps: 1.23
+  wps: 0.0205
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 8mmcl-monochain
+  name: Моноцепь — 8mmCL, 20 шт.
+  cartridge: 8mmCL
+  cartridge_title: 8mmCL
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 2
+  cost: 41.0
+  weight: 0.41
+  cps: 2.05
+  wps: 0.0205
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 8mmclp-solid
+  name: Обычный — 8mmCLP, 20 шт.
+  cartridge: 8mmCLP
+  cartridge_title: 8mmCLP
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: null
+  cost: 2.88
+  weight: 0.144
+  cps: 0.144
+  wps: 0.0072
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 8mmclp-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 8mmCLP, 20 шт.
+  cartridge: 8mmCLP
+  cartridge_title: 8mmCLP
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 1
+  cost: 14.4
+  weight: 0.144
+  cps: 0.72
+  wps: 0.0072
+  shots: 20
+  damage: null
+  note: ''
+- id: 8mmclp-apep
+  name: Бронебойный с усиленным пенетратором — 8mmCLP, 20 шт.
+  cartridge: 8mmCLP
+  cartridge_title: 8mmCLP
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 1
+  cost: 28.8
+  weight: 0.144
+  cps: 1.44
+  wps: 0.0072
+  shots: 20
+  damage: null
+  note: ''
+- id: 8mmclp-aphc
+  name: Бронебойный с твёрдым сердечником — 8mmCLP, 20 шт.
+  cartridge: 8mmCLP
+  cartridge_title: 8mmCLP
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 2
+  cost: 5.76
+  weight: 0.144
+  cps: 0.288
+  wps: 0.0072
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 8mmclp-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 8mmCLP, 20 шт.
+  cartridge: 8mmCLP
+  cartridge_title: 8mmCLP
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 8.0
+  tl: 11
+  lc: 1
+  cost: 28.8
+  weight: 0.144
+  cps: 1.44
+  wps: 0.0072
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 8mmclp-hp
+  name: Экспансивный — 8mmCLP, 20 шт.
+  cartridge: 8mmCLP
+  cartridge_title: 8mmCLP
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 4
+  cost: 2.88
+  weight: 0.144
+  cps: 0.144
+  wps: 0.0072
+  shots: 20
+  damage: null
+  note: ''
+- id: 8mmclp-burrow-darts
+  name: Вгрызающиеся дротики — 8mmCLP, 20 шт.
+  cartridge: 8mmCLP
+  cartridge_title: 8mmCLP
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: powder
+  caliber_mm: 8.0
+  tl: 10
+  lc: 2
+  cost: 8.64
+  weight: 0.144
+  cps: 0.432
+  wps: 0.0072
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 8mmclp-monochain
+  name: Моноцепь — 8mmCLP, 20 шт.
+  cartridge: 8mmCLP
+  cartridge_title: 8mmCLP
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 8.0
+  tl: 9
+  lc: 2
+  cost: 14.4
+  weight: 0.144
+  cps: 0.72
+  wps: 0.0072
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).
+- id: 9mmclp-solid
+  name: Обычный — 9mmCLP, 20 шт.
+  cartridge: 9mmCLP
+  cartridge_title: 9mmCLP
+  ammo_type: solid
+  type_name: Обычный
+  family: powder
+  caliber_mm: 9.0
+  tl: 9
+  lc: null
+  cost: 4.08
+  weight: 0.204
+  cps: 0.204
+  wps: 0.0102
+  shots: 20
+  damage: null
+  note: 'Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола,
+    класс легальности тоже.'
+- id: 9mmclp-apds
+  name: Бронебойный подкалиберный с отделяемым поддоном — 9mmCLP, 20 шт.
+  cartridge: 9mmCLP
+  cartridge_title: 9mmCLP
+  ammo_type: APDS
+  type_name: Бронебойный подкалиберный с отделяемым поддоном
+  family: powder
+  caliber_mm: 9.0
+  tl: 9
+  lc: 1
+  cost: 20.4
+  weight: 0.204
+  cps: 1.02
+  wps: 0.0102
+  shots: 20
+  damage: null
+  note: ''
+- id: 9mmclp-apep
+  name: Бронебойный с усиленным пенетратором — 9mmCLP, 20 шт.
+  cartridge: 9mmCLP
+  cartridge_title: 9mmCLP
+  ammo_type: APEP
+  type_name: Бронебойный с усиленным пенетратором
+  family: powder
+  caliber_mm: 9.0
+  tl: 9
+  lc: 1
+  cost: 40.8
+  weight: 0.204
+  cps: 2.04
+  wps: 0.0102
+  shots: 20
+  damage: null
+  note: ''
+- id: 9mmclp-aphc
+  name: Бронебойный с твёрдым сердечником — 9mmCLP, 20 шт.
+  cartridge: 9mmCLP
+  cartridge_title: 9mmCLP
+  ammo_type: APHC
+  type_name: Бронебойный с твёрдым сердечником
+  family: powder
+  caliber_mm: 9.0
+  tl: 9
+  lc: 2
+  cost: 8.16
+  weight: 0.204
+  cps: 0.408
+  wps: 0.0102
+  shots: 20
+  damage: null
+  note: 'Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.'
+- id: 9mmclp-aphd
+  name: Бронебойный гиперплотный дротик (APHD) — 9mmCLP, 20 шт.
+  cartridge: 9mmCLP
+  cartridge_title: 9mmCLP
+  ammo_type: APHD
+  type_name: Бронебойный гиперплотный дротик (APHD)
+  family: powder
+  caliber_mm: 9.0
+  tl: 11
+  lc: 1
+  cost: 40.8
+  weight: 0.204
+  cps: 2.04
+  wps: 0.0102
+  shots: 20
+  damage: null
+  note: '«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный
+    ТУ11: в свободной продаже не бывает.'
+- id: 9mmclp-hp
+  name: Экспансивный — 9mmCLP, 20 шт.
+  cartridge: 9mmCLP
+  cartridge_title: 9mmCLP
+  ammo_type: HP
+  type_name: Экспансивный
+  family: powder
+  caliber_mm: 9.0
+  tl: 9
+  lc: 4
+  cost: 4.08
+  weight: 0.204
+  cps: 0.204
+  wps: 0.0102
+  shots: 20
+  damage: null
+  note: ''
+- id: 9mmclp-burrow-darts
+  name: Вгрызающиеся дротики — 9mmCLP, 20 шт.
+  cartridge: 9mmCLP
+  cartridge_title: 9mmCLP
+  ammo_type: burrow_darts
+  type_name: Вгрызающиеся дротики
+  family: powder
+  caliber_mm: 9.0
+  tl: 10
+  lc: 2
+  cost: 12.24
+  weight: 0.204
+  cps: 0.612
+  wps: 0.0102
+  shots: 20
+  damage: null
+  note: Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP
+    каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение
+    — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят
+    1 HP.
+- id: 9mmclp-monochain
+  name: Моноцепь — 9mmCLP, 20 шт.
+  cartridge: 9mmCLP
+  cartridge_title: 9mmCLP
+  ammo_type: monochain
+  type_name: Моноцепь
+  family: powder
+  caliber_mm: 9.0
+  tl: 9
+  lc: 2
+  cost: 20.4
+  weight: 0.204
+  cps: 1.02
+  wps: 0.0102
+  shots: 20
+  damage: null
+  note: При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий
+    урон с делителем брони (10).

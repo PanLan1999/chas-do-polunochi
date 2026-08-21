@@ -541,6 +541,14 @@ cartridges:
   "18.5mmPC":
     dmg: "4d+4 pi++"
     avg: 18
+    caliber_mm: 18.5
+    propellant: "PC"
+    # цена и вес выстрела — книжные, из таблицы боеприпасов Ultra-Tech
+    # Weapon Tables; прежде их тут не было, и девять дробовиков кампании
+    # оставались без прайса на патрон
+    wps: 0.092
+    cps: 1.8
+    cps_source: "Ultra-Tech Weapon Tables"
     source: "Ultra-Tech стр. 138, дробовик"
   ".357 Magnum":
     dmg: "3d pi"
