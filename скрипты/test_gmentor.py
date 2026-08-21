@@ -90,7 +90,15 @@ for name in EXPECTED:
 def count_yaml(filename, key):
     data = yaml.safe_load((DATA / filename).read_text(encoding="utf-8"))
     value = data.get(key)
-    return len(value) if value else 0
+    if not value:
+        return 0
+    # Решение 0057: рубрики в библиотеку не идут. «Ears», «Cyberhair»,
+    # «Braintap» — вводные абзацы семейства (решение 0047), у них нет ни
+    # очков, ни цены, и купить там нечего. Сравнивать библиотеку с полным
+    # числом записей значит требовать, чтобы заголовки разделов лежали
+    # на полке товаром.
+    return len([x for x in value if not (isinstance(x, dict)
+                                         and x.get("kind") == "rubric")])
 
 
 pairs = [

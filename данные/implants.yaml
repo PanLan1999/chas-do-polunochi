@@ -255,7 +255,6 @@ implants:
     lc: 4
     surgery: {level: major, count: 1}
     install: 10000
-    cost_total: 11000
     stats_raw: "(вы можете изменить свою внешность на 3 категории вверх или вниз. От Отвратительная (Hideous) -16 очков Уродливая (Ugly) -8 очков и Непривлекательной(Unattractive) -4 очка до Привлекательная (Attractive) 4, Красивая (Handsome or Beautiful) 12 очков и Очень красивая (или Очень прекрасная) (Very Handsome or Very Beautiful) 16 очков. В том числе вы можете взять себе противоестественно черту внешности. (Ограничение типовая красота -50% очков)) Со скидкой за то, что это результат имплантации хирургии, в 20%. Цена 1000$ за очко +-оп. Доступность Серьезная Операция КЛ4"
     cost_formula: "$1 000 за каждое итоговое очко Внешности, плюс счёт клиники"
     variable: true
@@ -530,6 +529,11 @@ implants:
       '
 
   # разобран на черты вручную — решение 0006
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Пара бионических рук. Сильнее исходных, но упирается в живое плечо, к которому крепится."
+    desc_drafted: true
+
   - id: hypersense-hands
     name: Hypersense Hands / Finger Pads
     name_ru: Гиперсенсорные ладони
@@ -722,8 +726,6 @@ implants:
     brackets: [7]
     cost: 3000
     lc: 4
-    needs_review: true
-    review_reason: "не прочитаны очки"
     stats_raw: "Cable Jack (Send Only, -50%; Sensie, +80%) [7]. Availability: Major procedure (minor at TL10-12). $3,000. LC4."
     points: 7   # из книжного статблока
     traits:
@@ -746,8 +748,6 @@ implants:
     brackets: [12]
     cost: 12000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитаны очки"
     stats_raw: "Radio (Secure, +20%; Reduced Range,x1/10, -30%; Send Only, -50%; Sensie, +80%) [12]. Availability: Major procedure (minor at TL10-12). $12,000. LC3."
     points: 12   # из книжного статблока
     traits:
@@ -770,8 +770,6 @@ implants:
     brackets: [17]
     cost: 5000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Радио (Уменьшенная дальность действия, х1/10, -30%; Защищенность, +20%; Sensie, +80%) [17]. 17 очков. Доступность: Крупная операция (Прсотая на ТУ 10-12). 5000 $. LC3."
     traits:
     - trait: radio
@@ -849,8 +847,6 @@ implants:
     brackets: [9]
     cost: 4000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Разъем для подключения кабеля (Sensie, +80%) [9]. 9 очков. Доступность: Крупная операция (Малая на ТЛ 10-12). 4000$. LC3."
     traits:
     - trait: cable_jack
@@ -930,8 +926,6 @@ implants:
     brackets: [14]
     cost: 17000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитан тип операции"
     stats_raw: "Количество слотов для микросхем 1 (4) (Временный недостаток, из-за электричества, -20%) [14]. Доступность: Основная Операция (второстепенная в TL10-12). $17,000. LC3."
     points: 14   # из разбора статблока
     traits:
@@ -1128,8 +1122,6 @@ implants:
     brackets: [8]
     cost: 5000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "(Высокий болевой порог (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [8]) Итого 8 очков. Цена $5,000 КЛ3 Доступность 1 операция."
     traits:
     - trait: high_pain_threshold
@@ -1212,8 +1204,6 @@ implants:
     brackets: [4]
     cost: 3000
     lc: 4
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "(Обоюдорукость (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [4]) Итого 4 очка. Цена $3,000 КЛ4 Доступность 1 операция."
     traits:
     - trait: ambidexterity
@@ -1404,6 +1394,10 @@ implants:
     surgery_basis: "книжный Boosted Reflexes (UT210), единственный эндокринный статблок книги — «Major procedure»"
     surgery: {level: major, count: 1}
     install: 10000
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Железа, перехватывающая радионуклиды прежде, чем те осядут в костях. Ставят тем, кто работает там, где счётчик не выключают."
+    desc_drafted: true
 
   - id: melatonin-controller-system
     name: "Melatonin controller system"
@@ -1421,6 +1415,10 @@ implants:
     surgery_basis: "тот же Boosted Reflexes"
     surgery: {level: major, count: 1}
     install: 10000
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Управляемая мелатониновая железа: спишь меньше, встаёшь без разбитости. Любимая покупка тех, кто торгует своим временем."
+    desc_drafted: true
 
   - id: cyberhair
     name: "Cyberhair"
@@ -1568,8 +1566,6 @@ implants:
     lc: 3
     points: 22
     brackets: [8, 15, 8, -9]
-    needs_review: true
-    review_reason: "в прозе нет типа операции; книжный аналог Bionic Leg (UT210) — две серьёзные"
     stats_raw: "Амфибия (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [8]; Увеличенное движение (Вода) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [15]; DR 2 (Ноги, -20%) [8]; Безногий (Смягчение, -70%) [-9]. 22 очка. $25.000 КЛ 3"
     traits:
     - trait: amphibious
@@ -1602,8 +1598,6 @@ implants:
     brackets: [3, 4, 8, -9]
     cost: 17000
     lc: 4
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "((Увеличенное движение х3 (земля) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%, Магистральный -50%, Колесный-20%) [3]), ((Базовая движение +1 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [4]), DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] Итого: 6 очков. Цена $ 17,000 КЛ 4 Примечания: За 50% цены Пары Кибер-ног вы можете приобрести сменные ноги ниже колена, лишающие вас скорости, но позволяющие обходится без колеса."
     traits:
     - trait: enhanced_move
@@ -1746,6 +1740,10 @@ implants:
     - trait: legless
       mods: [mitigator_70]
       points: -9
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Ноги, гасящие и шаг, и падение. Ходишь бесшумно, приземляешься на четыре точки, прыгаешь выше собственного роста."
+    desc_drafted: true
 
   - id: nogi-kuznechika
     name: "Ноги Кузнечика"
@@ -1805,6 +1803,10 @@ implants:
     was_ru: "79 очков, $60 000, врождённая тупая атака 4к+1 «Толкание»"
     # stats_raw убран: он описывал старую сборку и после решения 0030 врал бы
     # против разобранных черт. Прежний текст сохранён в каталоге через was_ru.
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Прыжковые ноги с ударным приводом: обгоняют машину в пробке и выбивают дверь с одного удара."
+    desc_drafted: true
 
   - id: nogi-obezyany
     name: "Ноги обезьяны"
@@ -1989,6 +1991,10 @@ implants:
     - trait: cannot_speak
       mods: [mitigator_70]
       points: -3
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Голосовой синтезатор с памятью на всё услышанное. Повторит чужой голос, звук выстрела или тишину в переулке — в точности как слышал."
+    desc_drafted: true
 
   - id: taste-boost
     name: "Taste Boost"
@@ -2037,8 +2043,6 @@ implants:
     surgery: {level: minor, count: 1}
     install: 1000
     cost_total: 3500
-    needs_review: true
-    review_reason: "не прочитаны очки"
     stats_raw: "Filter Lungs [5]. Availability: Minor procedure (simple at TL11-12). $2,500. LC4."
     points: 5   # из книжного статблока
     traits:
@@ -2076,6 +2080,10 @@ implants:
       points: 1
     - trait: no_hangover
       points: 1
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Старейший из уличных имплантов: почка-фильтр, вычищающая кровь. Ставилась по медицинским показаниям, прижилась у любителей погулять."
+    desc_drafted: true
 
   - id: boosted-heart
     name: "Boosted Heart"
@@ -2231,8 +2239,6 @@ implants:
     brackets: [5, 1, 1]
     cost: 10000
     lc: 4
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "(Устойчивость к токсинам, +8 (Basic Set стр. 80) [5]); Толерантность к алкоголю [1]; Отсутствие похмелья [1]. 7 очков 10,000$ КЛ 4"
     traits:
     - trait: resistant
@@ -2583,8 +2589,6 @@ implants:
     brackets: [1, 1, 2, 4, -4]
     cost: 5000
     lc: 4
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Accessory (Video Display) [1]; Nictitating Membrane 2 (One eye, -50%) [1]; Night Vision 2 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [2]; Telescopic Vision 1 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [4]; One Eye (Mitigator, -70%) [-4]. 4 points. Availability: Major eye procedure. $5,000. LC4."
     traits:
     - trait: accessory
@@ -2657,8 +2661,6 @@ implants:
     brackets: [1, 2, 2, 5, 4, -15]
     cost: 10000
     lc: 4
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. -1 points. Availability: Two major eye procedures. $10,000. LC4"
     traits:
     - trait: accessory
@@ -2694,8 +2696,6 @@ implants:
     brackets: [9, 1, 2, 2, 5, 4, -15]
     cost: 12000
     lc: 4
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Peripheral Vision 15 (Temporary Disadvantage, Electrical, -20%; Easy to hit, -20%) [9] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 8 points. Availability: Two major eye procedures. $12,000. LC4"
     traits:
     - trait: peripheral_vision
@@ -2805,8 +2805,6 @@ implants:
     brackets: [19, 1, 2, 2, 5, 4, -15]
     cost: 12000
     lc: 4
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "360 Vision (Temporary Disadvantage, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [19] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 18 points. Availability: Two major eye procedures. $12,000. LC4"
     traits:
     - trait: vision_360
@@ -2928,8 +2926,6 @@ implants:
     brackets: [7, 11]
     cost: 10000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -5%)[7]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -10%)[11]) 18 Очков 10,000$ КЛ3 Примечания: **Armaham Combatant M21 **дает +5 подемной и +5 ударной силы и стоит 28 очков. Цена 50,000$ КЛ 2. **Это военный имплант!**"
     traits:
     - trait: lifting_st
@@ -3096,8 +3092,6 @@ implants:
     brackets: [3, 12]
     cost: 7000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "(Подъемная сила +1 (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\\нед -5%)[3]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -5%)[12]) 15 Очков Цена: 7.000$ КЛ 3"
     traits:
     - trait: lifting_st
@@ -3207,8 +3201,6 @@ implants:
     brackets: [5]
     cost: 20000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитан тип операции"
     stats_raw: "Альтернативная форма (косметическая -50%, Временный недостаток, электрическая -20%) [5]. 5 баллов. Доступность: Радикальная процедура (основная при TL10-12). $20,000. LC3. Если у пациента уже есть биопластическая кожа (стр. 212), это незначительная процедура."
     points: 5   # из разбора статблока
     traits:
@@ -3266,8 +3258,6 @@ implants:
     points: 1
     brackets: [1]
     cost: 4000
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Шипы [1] Итого 1 очко. Цена: $4,000 Доступность: Небольшая процедура."
     traits:
     - trait: spines
@@ -3312,8 +3302,6 @@ implants:
     brackets: [1, 6]
     cost: 1000
     lc: 2
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Аксессуар (видеотерминал) [1]; Хамелеон 1 (управляемый), +20%) [6]. 7 очки. Доступность: Небольшая процедура (простая при TL11+). 1000$. LC2. Если у пациента биопластическая кожа (стр. 212), процедура становится простой."
     traits:
     - trait: accessory
@@ -3410,8 +3398,6 @@ implants:
     brackets: [6]
     cost: 12000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Скользкий 3 [6]. 6 очков. Доступность: Основная процедура (второстепенная в 11-12 TL). 12 000 $ Lc 3"
     traits:
     - trait: slippery
@@ -3433,8 +3419,6 @@ implants:
     brackets: [32, 24]
     cost: 10000
     lc: 2
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "DR 16 (Ограниченный, колющий и режущий, -20%; Жесткая кожа, -40%) [32]; DR8 (Жесткая кожа, -40%) [24]. 56 очков. Доступность: Основная процедура. $10,000. LC2."
 
   # перестроен на шасси «Клинок» — решение 0030
@@ -3523,6 +3507,11 @@ implants:
       бионическую руку — цена вдвое меньше, операция простая.
 
   # перестроен на шасси «Кулак» — решение 0030
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Выдвижные когти в пальцах. Убираются под ноготь и не звенят на рамке."
+    desc_drafted: true
+
   - id: hammer-hand
     name: "Hammer Hand"
     name_ru: "Рука-молот"
@@ -4184,8 +4173,6 @@ implants:
     points: 38
     brackets: [38]
     cost: 15000
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Оглушение (Sonic Stun): Воздействие 1 (ЗД; Основан на чувстве (слух) +150%; Зависит от окружения, Вода/Воздух -5%; Потеря сознания, +200%; Уменьшение дистанции х5 -20%, Электрический -20%, Требует обслуживания 1ч\\нед -5%, Перезарядка 4 -20%) [38]. Итого: 38 очков. Цена 15.000$ Примечания: Похож на нейронный станнер. Эта выводящая из строя атака полезна для героев, не любящих убивать. Пертурбатор питается от А-ячеек. Перезарядка занимает 3 секунды."
     traits:
     # скобка автора верна: 10 x 3,80 = 38 ровно
@@ -4336,8 +4323,6 @@ implants:
     brackets: [20]
     cost: 10000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Грохот (Thunderclap) (+195%): Воздействие 1 (ЗД; Область действия, 8 ярдов, +100%; Недостаток, Глухота, +20%; Зависит от окружения, Воздух/Вода, -5%; Действует на слух, +150%; Оглушение, +10%; Рассеивание -50%; Перезарядка -25%; Требуется обслуживание 1ч 1\\нед -5%) [20]. Итого 20 очков. Цена $10.000 КЛ3 Доступность 1 операция. Примечания: Громкий звук взрыва, вызывающий глухоту и оглушение тех, кто находится в области. Может расколоть очень хрупкие предметы."
     traits:
     # ИСПРАВЛЕНИЕ: автор написал [20], книжный метод даёт другое
@@ -4434,6 +4419,10 @@ implants:
              temp_disadv_electrical, maintenance_1p_weekly,
              nuisance_effect_10, nuisance_reaction_2]
       points: 26
+    # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
+    # уходил голый статблок. Описание сочинено нами.
+    desc_ru: "Динамики под кожей головы и шеи, заливающие всё вокруг белым шумом. Подойти незаметно проще, разговаривать — нет."
+    desc_drafted: true
 
   - id: zero-field
     name: "ZERO-FIELD"

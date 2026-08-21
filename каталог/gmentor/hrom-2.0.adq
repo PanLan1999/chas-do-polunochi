@@ -4,21 +4,7 @@
 <advantage_list>
 <advantage_container open="no">
 	<name>Руки</name>
-	<notes>12 шт.</notes>
-<advantage_container open="no" type="meta trait">
-	<name>Bionic Arm or Hand</name>
-	<notes>ТУ9</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>телесный</category>
-		<category>Руки</category>
-	</categories>
-	<advantage version="2">
-		<name>Bionic Arm or Hand</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
-	</advantage>
-</advantage_container>
+	<notes>11 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>One Bionic Arm</name>
 	<notes>ТУ9 · $12 000 · операция серьёзная · установка $10 000 · итого $22 000 · КЛ4 · Нагрузка 5</notes>
@@ -31,9 +17,10 @@
 	<description-loc>Arm ST+2 (One arm; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [5]; DR 2 (One arm, -40%) [6]; One Arm (Mitigator, -70%) [-6]. 5 points. Availability: Major procedure. $12,000. LC4.</description-loc>
 	<advantage version="2">
 		<name>Arm ST</name>
+		<name-loc>Arm ST 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B40</reference>
-		<notes>вариант: one_arm · Нагрузка 5</notes>
+		<notes>уровней 2 · вариант: one_arm · Нагрузка 5</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -51,10 +38,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 6</notes>
+		<notes>уровней 2 · Нагрузка 6</notes>
 		<modifier version="2">
 			<name>Partial: одна рука</name>
 			<cost_type>percentage</cost_type>
@@ -103,10 +90,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 		<modifier version="2">
 			<name>Partial: одна кисть</name>
 			<cost_type>percentage</cost_type>
@@ -142,9 +129,10 @@
 	<description-loc>Немного сильнее исходной, но упирается в предел живого плеча, к которому прикручена.</description-loc>
 	<advantage version="2">
 		<name>Arm ST</name>
+		<name-loc>Arm ST 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B40</reference>
-		<notes>вариант: one_arm · Нагрузка 5</notes>
+		<notes>уровней 2 · вариант: one_arm · Нагрузка 5</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -162,10 +150,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 6</notes>
+		<notes>уровней 2 · Нагрузка 6</notes>
 		<modifier version="2">
 			<name>Partial: одна рука</name>
 			<cost_type>percentage</cost_type>
@@ -230,11 +218,13 @@
 		<category>телесный</category>
 		<category>Руки</category>
 	</categories>
+	<description-loc>Пара бионических рук. Сильнее исходных, но упирается в живое плечо, к которому крепится.</description-loc>
 	<advantage version="2">
 		<name>Arm ST</name>
+		<name-loc>Arm ST 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B40</reference>
-		<notes>вариант: both_arms · Нагрузка 8</notes>
+		<notes>уровней 2 · вариант: both_arms · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -252,10 +242,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе руки</name>
 			<cost_type>percentage</cost_type>
@@ -438,9 +428,10 @@
 	<description-loc>Высокоподвижные манипуляторы с подозрительно большим числом сочленений. По желанию вытягиваются в щупальца с запястьем на конце.</description-loc>
 	<advantage version="2">
 		<name>Stretching</name>
+		<name-loc>Stretching 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B88</reference>
-		<notes>Нагрузка 7</notes>
+		<notes>уровней 2 · Нагрузка 7</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -486,10 +477,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе руки</name>
 			<cost_type>percentage</cost_type>
@@ -553,9 +544,10 @@
 	<description-loc>Очень крупные и сильные, но неудобные манипуляторы.</description-loc>
 	<advantage version="2">
 		<name>Arm ST</name>
+		<name-loc>Arm ST 10</name-loc>
 		<base_points>0</base_points>
 		<reference>B40</reference>
-		<notes>вариант: both_arms · Нагрузка 38</notes>
+		<notes>уровней 10 · вариант: both_arms · Нагрузка 38</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -573,10 +565,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе руки</name>
 			<cost_type>percentage</cost_type>
@@ -630,10 +622,10 @@
 	<description-loc>DR 3 (One leg, -40%) [9]; Missing Legs (Mitigator, -70%) [-6]. 3 points. Availability: Major procedure. $8,000.</description-loc>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 9</notes>
+		<notes>уровней 3 · Нагрузка 9</notes>
 		<modifier version="2">
 			<name>Partial: одна нога</name>
 			<cost_type>percentage</cost_type>
@@ -668,10 +660,10 @@
 	<description-loc>* *(2 дополнительные руки 20 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\нед -5%, Ноги-манипуляторы -30%, Очень гибкие +50%) [19] , (Растягивание 2 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\нед -5%, Только ноги -20%) [7], DR 2 (Ноги, -20%) [8], (Феноменальна гибкость (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\нед -5%, Только ноги -20%) [8]), Безногий (Смягчение, -70%) [-9] 33 очка. Цена 40 000$ КЛ 4 Доступность 2 серьезные операции.</description-loc>
 	<advantage version="2">
 		<name>Extra Arms</name>
-		<name-loc>Дополнительная Рука</name-loc>
+		<name-loc>Дополнительная Рука 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B53</reference>
-		<notes>Нагрузка 19</notes>
+		<notes>уровней 2 · Нагрузка 19</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -705,9 +697,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Stretching</name>
+		<name-loc>Stretching 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B88</reference>
-		<notes>Нагрузка 7</notes>
+		<notes>уровней 2 · Нагрузка 7</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -733,10 +726,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе ноги</name>
 			<cost_type>percentage</cost_type>
@@ -820,10 +813,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Enhanced Move</name>
-		<name-loc>Увеличенное движение</name-loc>
+		<name-loc>Увеличенное движение 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B52</reference>
-		<notes>Нагрузка 30</notes>
+		<notes>уровней 2 · Нагрузка 30</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -841,10 +834,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Basic Move</name>
-		<name-loc>Базовая движение</name-loc>
+		<name-loc>Базовая движение 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B17</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -862,10 +855,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Super Jump</name>
-		<name-loc>Супер-прыжки</name-loc>
+		<name-loc>Супер-прыжки 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B89</reference>
-		<notes>Нагрузка 15</notes>
+		<notes>уровней 2 · Нагрузка 15</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -883,10 +876,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе ноги</name>
 			<cost_type>percentage</cost_type>
@@ -918,12 +911,13 @@
 		<category>телесный</category>
 		<category>Ноги</category>
 	</categories>
+	<description-loc>Ноги, гасящие и шаг, и падение. Ходишь бесшумно, приземляешься на четыре точки, прыгаешь выше собственного роста.</description-loc>
 	<advantage version="2">
 		<name>Silence</name>
-		<name-loc>Бесшумность</name-loc>
+		<name-loc>Бесшумность 4</name-loc>
 		<base_points>0</base_points>
 		<reference>B85</reference>
-		<notes>Нагрузка 9</notes>
+		<notes>уровней 4 · Нагрузка 9</notes>
 		<modifier version="2">
 			<name>Accessibility: только в движении</name>
 			<name-loc>Только передвижение</name-loc>
@@ -1012,10 +1006,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе ноги</name>
 			<cost_type>percentage</cost_type>
@@ -1048,7 +1042,9 @@
 		<category>Ноги</category>
 		<category>Хоумрул</category>
 	</categories>
-	<description-loc>Ближний бой — тип урона cr, досягаемость C, навык: Драка −2, парирование: нет — ногой не парируют.
+	<description-loc>Прыжковые ноги с ударным приводом: обгоняют машину в пробке и выбивают дверь с одного удара.
+
+Ближний бой — тип урона cr, досягаемость C, навык: Драка −2, парирование: нет — ногой не парируют.
 
 Удар ногой считается от thrust, а не thrust−1, и получает +1 за кубик от голени-ударника (Martial Arts стр. 47, ограничение Limb, Shin). Ударная сила +3 работает только на ноги.</description-loc>
 	<melee_weapon>
@@ -1096,10 +1092,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Striking ST</name>
-		<name-loc>Ударная сила</name-loc>
+		<name-loc>Ударная сила 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B88</reference>
-		<notes>Нагрузка 9</notes>
+		<notes>уровней 3 · Нагрузка 9</notes>
 		<modifier version="2">
 			<name>Accessibility: только ноги</name>
 			<name-loc>Только ноги</name-loc>
@@ -1125,10 +1121,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Super Jump</name>
-		<name-loc>Супер-прыжки</name-loc>
+		<name-loc>Супер-прыжки 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B89</reference>
-		<notes>Нагрузка 15</notes>
+		<notes>уровней 2 · Нагрузка 15</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -1146,10 +1142,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Enhanced Move</name>
-		<name-loc>Увеличенное движение</name-loc>
+		<name-loc>Увеличенное движение 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B52</reference>
-		<notes>Нагрузка 30</notes>
+		<notes>уровней 2 · Нагрузка 30</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -1167,10 +1163,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Basic Move</name>
-		<name-loc>Базовая движение</name-loc>
+		<name-loc>Базовая движение 4</name-loc>
 		<base_points>0</base_points>
 		<reference>B17</reference>
-		<notes>Нагрузка 15</notes>
+		<notes>уровней 4 · Нагрузка 15</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -1188,10 +1184,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 12</notes>
+		<notes>уровней 3 · Нагрузка 12</notes>
 		<modifier version="2">
 			<name>Partial: обе ноги</name>
 			<cost_type>percentage</cost_type>
@@ -1222,11 +1218,8 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Ноги</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Амфибия (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [8]; Увеличенное движение (Вода) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [15]; DR 2 (Ноги, -20%) [8]; Безногий (Смягчение, -70%) [-9]. 22 очка. $25.000 КЛ 3
-
-[проверить] в прозе нет типа операции; книжный аналог Bionic Leg (UT210) — две серьёзные</description-loc>
+	<description-loc>Амфибия (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [8]; Увеличенное движение (Вода) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [15]; DR 2 (Ноги, -20%) [8]; Безногий (Смягчение, -70%) [-9]. 22 очка. $25.000 КЛ 3</description-loc>
 	<advantage version="2">
 		<name>Amphibious</name>
 		<name-loc>Амфибия</name-loc>
@@ -1271,10 +1264,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе ноги</name>
 			<cost_type>percentage</cost_type>
@@ -1309,10 +1302,10 @@
 	<description-loc>* *(2 дополнительные руки (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\нед -5%, Ноги-манипуляторы -30%) [9]). Базовое Движение +1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\нед -5%) [4]; Супер-прыжки 1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\нед -5%) [8], Супер-Лазание 1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\нед -5%) [2], DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] итого 22 очка. Цена $20.000 КЛ 4 Доступность 2 серьезные операции.</description-loc>
 	<advantage version="2">
 		<name>Extra Arms</name>
-		<name-loc>Дополнительная Рука</name-loc>
+		<name-loc>Дополнительная Рука 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B53</reference>
-		<notes>Нагрузка 9</notes>
+		<notes>уровней 2 · Нагрузка 9</notes>
 		<modifier version="2">
 			<name>Foot Manipulators</name>
 			<name-loc>Ноги-манипуляторы</name-loc>
@@ -1401,10 +1394,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе ноги</name>
 			<cost_type>percentage</cost_type>
@@ -1435,17 +1428,14 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Ноги</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>((Увеличенное движение х3 (земля) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%, Магистральный -50%, Колесный-20%) [3]), ((Базовая движение +1 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [4]), DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] Итого: 6 очков. Цена $ 17,000 КЛ 4 Примечания: За 50% цены Пары Кибер-ног вы можете приобрести сменные ноги ниже колена, лишающие вас скорости, но позволяющие обходится без колеса.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>((Увеличенное движение х3 (земля) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%, Магистральный -50%, Колесный-20%) [3]), ((Базовая движение +1 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [4]), DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] Итого: 6 очков. Цена $ 17,000 КЛ 4 Примечания: За 50% цены Пары Кибер-ног вы можете приобрести сменные ноги ниже колена, лишающие вас скорости, но позволяющие обходится без колеса.</description-loc>
 	<advantage version="2">
 		<name>Enhanced Move</name>
-		<name-loc>Увеличенное движение</name-loc>
+		<name-loc>Увеличенное движение 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B52</reference>
-		<notes>Нагрузка 12</notes>
+		<notes>уровней 3 · Нагрузка 12</notes>
 		<modifier version="2">
 			<name>Accessibility: только магистраль</name>
 			<name-loc>Магистральный</name-loc>
@@ -1500,10 +1490,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе ноги</name>
 			<cost_type>percentage</cost_type>
@@ -1530,7 +1520,7 @@
 </advantage_container>
 <advantage_container open="no">
 	<name>Органы чувств</name>
-	<notes>17 шт.</notes>
+	<notes>15 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Advanced Bionic Ears</name>
 	<notes>ТУ9 · $5 000 · операция малая ×2 · установка $2 000 · итого $7 000 · КЛ4 · Нагрузка 11</notes>
@@ -1588,10 +1578,10 @@
 	<description-loc>(Обостренное чувство 4 (Обоняние) (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\год -1%) [6]) 6 очков. КЛ4. Доступность 1 небольшая операция.</description-loc>
 	<advantage version="2">
 		<name>Acute Senses</name>
-		<name-loc>Обостренное чувство</name-loc>
+		<name-loc>Обостренное чувство 4</name-loc>
 		<base_points>0</base_points>
 		<reference>B35</reference>
-		<notes>Нагрузка 6</notes>
+		<notes>уровней 4 · Нагрузка 6</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -1666,20 +1656,6 @@
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
-	<name>Bionic Eyes</name>
-	<notes>ТУ9</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>сенсорный</category>
-		<category>Органы чувств</category>
-	</categories>
-	<advantage version="2">
-		<name>Bionic Eyes</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
 	<name>Dog Nose</name>
 	<notes>ТУ10 · $8 000 · операция серьёзная · установка $10 000 · итого $18 000 · КЛ4 · Нагрузка 12</notes>
 	<categories>
@@ -1708,20 +1684,6 @@
 			<affects>total</affects>
 			<reference>B143</reference>
 		</modifier>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
-	<name>Ears</name>
-	<notes>ТУ9</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>сенсорный</category>
-		<category>Органы чувств</category>
-	</categories>
-	<advantage version="2">
-		<name>Ears</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -1796,10 +1758,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Nictitating Membrane</name>
-		<name-loc>Мигательная перепонка</name-loc>
+		<name-loc>Мигательная перепонка 3</name-loc>
 		<base_points>0</base_points>
 		<reference>UT209</reference>
-		<notes>Нагрузка 3</notes>
+		<notes>уровней 3 · Нагрузка 3</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Telescopic Vision</name>
@@ -1878,11 +1840,8 @@
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
 		<category>Органы чувств</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Accessory (Video Display) [1]; Nictitating Membrane 2 (One eye, -50%) [1]; Night Vision 2 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [2]; Telescopic Vision 1 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [4]; One Eye (Mitigator, -70%) [-4]. 4 points. Availability: Major eye procedure. $5,000. LC4.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Accessory (Video Display) [1]; Nictitating Membrane 2 (One eye, -50%) [1]; Night Vision 2 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [2]; Telescopic Vision 1 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [4]; One Eye (Mitigator, -70%) [-4]. 4 points. Availability: Major eye procedure. $5,000. LC4.</description-loc>
 	<advantage version="2">
 		<name>Accessory</name>
 		<name-loc>Аксессуар</name-loc>
@@ -1892,10 +1851,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Nictitating Membrane</name>
-		<name-loc>Мигательная перепонка</name-loc>
+		<name-loc>Мигательная перепонка 2</name-loc>
 		<base_points>0</base_points>
 		<reference>UT209</reference>
-		<notes>Нагрузка 1</notes>
+		<notes>уровней 2 · Нагрузка 1</notes>
 		<modifier version="2">
 			<name>One eye</name>
 			<name-loc>Один глаз</name-loc>
@@ -1907,10 +1866,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Night Vision</name>
-		<name-loc>Ночное зрение</name-loc>
+		<name-loc>Ночное зрение 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B71</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -2003,10 +1962,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Acute Senses</name>
-		<name-loc>Обостренное чувство</name-loc>
+		<name-loc>Обостренное чувство 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B35</reference>
-		<notes>Нагрузка 5</notes>
+		<notes>уровней 3 · Нагрузка 5</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -2023,11 +1982,8 @@
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
 		<category>Органы чувств</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>360 Vision (Temporary Disadvantage, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [19] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 18 points. Availability: Two major eye procedures. $12,000. LC4
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>360 Vision (Temporary Disadvantage, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [19] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 18 points. Availability: Two major eye procedures. $12,000. LC4</description-loc>
 	<advantage version="2">
 		<name>360 Vision</name>
 		<name-loc>Круговое зрение</name-loc>
@@ -2058,17 +2014,17 @@
 	</advantage>
 	<advantage version="2">
 		<name>Nictitating Membrane</name>
-		<name-loc>Мигательная перепонка</name-loc>
+		<name-loc>Мигательная перепонка 2</name-loc>
 		<base_points>0</base_points>
 		<reference>UT209</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Night Vision</name>
-		<name-loc>Ночное зрение</name-loc>
+		<name-loc>Ночное зрение 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B71</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -2146,10 +2102,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Nictitating Membrane</name>
-		<name-loc>Мигательная перепонка</name-loc>
+		<name-loc>Мигательная перепонка 2</name-loc>
 		<base_points>0</base_points>
 		<reference>UT209</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Telescopic Vision</name>
@@ -2188,11 +2144,8 @@
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
 		<category>Органы чувств</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. -1 points. Availability: Two major eye procedures. $10,000. LC4
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. -1 points. Availability: Two major eye procedures. $10,000. LC4</description-loc>
 	<advantage version="2">
 		<name>Accessory</name>
 		<name-loc>Аксессуар</name-loc>
@@ -2202,17 +2155,17 @@
 	</advantage>
 	<advantage version="2">
 		<name>Nictitating Membrane</name>
-		<name-loc>Мигательная перепонка</name-loc>
+		<name-loc>Мигательная перепонка 2</name-loc>
 		<base_points>0</base_points>
 		<reference>UT209</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Night Vision</name>
-		<name-loc>Ночное зрение</name-loc>
+		<name-loc>Ночное зрение 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B71</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -2303,11 +2256,8 @@
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
 		<category>Органы чувств</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Peripheral Vision 15 (Temporary Disadvantage, Electrical, -20%; Easy to hit, -20%) [9] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 8 points. Availability: Two major eye procedures. $12,000. LC4
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Peripheral Vision 15 (Temporary Disadvantage, Electrical, -20%; Easy to hit, -20%) [9] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 8 points. Availability: Two major eye procedures. $12,000. LC4</description-loc>
 	<advantage version="2">
 		<name>Peripheral Vision</name>
 		<name-loc>Периферийное зрение</name-loc>
@@ -2339,17 +2289,17 @@
 	</advantage>
 	<advantage version="2">
 		<name>Nictitating Membrane</name>
-		<name-loc>Мигательная перепонка</name-loc>
+		<name-loc>Мигательная перепонка 2</name-loc>
 		<base_points>0</base_points>
 		<reference>UT209</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Night Vision</name>
-		<name-loc>Ночное зрение</name-loc>
+		<name-loc>Ночное зрение 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B71</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>уровней 2 · Нагрузка 2</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -2563,10 +2513,10 @@
 	<description-loc>** (Задержка дыхания 5 (Временные недостатки: электрический, -20%) [8]), (Фильтрация воздуха (Временные недостатки: электрический, -20%) [4]) 12 очков. $12,000. КЛ 4 Доступность 1 радикальная операция.</description-loc>
 	<advantage version="2">
 		<name>Breath-Holding</name>
-		<name-loc>Задержка дыхания</name-loc>
+		<name-loc>Задержка дыхания 5</name-loc>
 		<base_points>0</base_points>
 		<reference>B41</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 5 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -2598,11 +2548,8 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Внутренние органы</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Filter Lungs [5]. Availability: Minor procedure (simple at TL11-12). $2,500. LC4.
-
-[проверить] не прочитаны очки</description-loc>
+	<description-loc>Filter Lungs [5]. Availability: Minor procedure (simple at TL11-12). $2,500. LC4.</description-loc>
 	<advantage version="2">
 		<name>Filter Lungs</name>
 		<name-loc>Фильтрующие лёгкие</name-loc>
@@ -2683,10 +2630,10 @@
 	<description-loc>Reduced Consumption 2 [4]. 4 points. Availability: Major procedure (minor at TL11-12). $4,000. LC4.</description-loc>
 	<advantage version="2">
 		<name>Reduced Consumption</name>
-		<name-loc>Пониженное потребление</name-loc>
+		<name-loc>Пониженное потребление 2</name-loc>
 		<base_points>0</base_points>
 		<reference>UT213</reference>
-		<notes>Нагрузка 4</notes>
+		<notes>уровней 2 · Нагрузка 4</notes>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -2697,6 +2644,7 @@
 		<category>телесный</category>
 		<category>Внутренние органы</category>
 	</categories>
+	<description-loc>Старейший из уличных имплантов: почка-фильтр, вычищающая кровь. Ставилась по медицинским показаниям, прижилась у любителей погулять.</description-loc>
 	<advantage version="2">
 		<name>Resistant to Ingested Poison (+8)</name>
 		<name-loc>Устойчивость к проглоченным ядам</name-loc>
@@ -2740,11 +2688,8 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Внутренние органы</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>(Устойчивость к токсинам, +8 (Basic Set стр. 80) [5]); Толерантность к алкоголю [1]; Отсутствие похмелья [1]. 7 очков 10,000$ КЛ 4
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>(Устойчивость к токсинам, +8 (Basic Set стр. 80) [5]); Толерантность к алкоголю [1]; Отсутствие похмелья [1]. 7 очков 10,000$ КЛ 4</description-loc>
 	<advantage version="2">
 		<name>Resistant</name>
 		<name-loc>Устойчивость к токсинам</name-loc>
@@ -2837,10 +2782,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Reduced Consumption</name>
-		<name-loc>Пониженное потребление</name-loc>
+		<name-loc>Пониженное потребление 2</name-loc>
 		<base_points>0</base_points>
 		<reference>UT213</reference>
-		<notes>Нагрузка 4</notes>
+		<notes>уровней 2 · Нагрузка 4</notes>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -2875,10 +2820,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Silence</name>
-		<name-loc>Бесшумность</name-loc>
+		<name-loc>Бесшумность 5</name-loc>
 		<base_points>0</base_points>
 		<reference>B85</reference>
-		<notes>Нагрузка 7</notes>
+		<notes>уровней 5 · Нагрузка 7</notes>
 		<modifier version="2">
 			<name>Accessibility: только дыхание</name>
 			<name-loc>Только дыхание</name-loc>
@@ -2989,10 +2934,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Metabolism Control</name>
-		<name-loc>Контроль метаболизма</name-loc>
+		<name-loc>Контроль метаболизма 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B68</reference>
-		<notes>Нагрузка 14</notes>
+		<notes>уровней 2 · Нагрузка 14</notes>
 		<modifier version="2">
 			<name>Mastery, +40%</name>
 			<cost_type>percentage</cost_type>
@@ -3043,7 +2988,7 @@
 </advantage_container>
 <advantage_container open="no">
 	<name>Рот и голос</name>
-	<notes>7 шт.</notes>
+	<notes>6 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Advanced Scramble</name>
 	<notes>ТУ10 · $15 000 · операция малая · установка $1 000 · итого $16 000 · КЛ3 · Нагрузка 30</notes>
@@ -3129,20 +3074,6 @@
 			<affects>total</affects>
 			<reference>B112</reference>
 		</modifier>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
-	<name>Bionic Voicebox</name>
-	<notes>ТУ9</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>социальный</category>
-		<category>Рот и голос</category>
-	</categories>
-	<advantage version="2">
-		<name>Bionic Voicebox</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -3276,6 +3207,7 @@
 		<category>социальный</category>
 		<category>Рот и голос</category>
 	</categories>
+	<description-loc>Голосовой синтезатор с памятью на всё услышанное. Повторит чужой голос, звук выстрела или тишину в переулке — в точности как слышал.</description-loc>
 	<advantage version="2">
 		<name>Mimicry</name>
 		<name-loc>Мимикрия</name-loc>
@@ -3599,7 +3531,7 @@
 </advantage_container>
 <advantage_container open="no">
 	<name>Броня и кожа</name>
-	<notes>11 шт.</notes>
+	<notes>10 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Defense Skin Liquid Spines</name>
 	<notes>ТУ10 · $4 000 · операция малая · установка $1 000 · итого $5 000 · Нагрузка 1</notes>
@@ -3607,11 +3539,8 @@
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Броня и кожа</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Шипы [1] Итого 1 очко. Цена: $4,000 Доступность: Небольшая процедура.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Шипы [1] Итого 1 очко. Цена: $4,000 Доступность: Небольшая процедура.</description-loc>
 	<advantage version="2">
 		<name>Spines</name>
 		<name-loc>Шипы</name-loc>
@@ -3632,10 +3561,10 @@
 	<description-loc>DR 10 (Limited, Burning and Piercing damage, -20%; Tough Skin, -40%) [20]; DR 5 (Tough Skin, -40%) [15]. 35 points. Доступность: Major procedure. $20,000. LC3.</description-loc>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 10</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 20</notes>
+		<notes>уровней 10 · Нагрузка 20</notes>
 		<modifier version="2">
 			<name>Limited, Very Common</name>
 			<name-loc>Ограничено, очень частый урон</name-loc>
@@ -3655,10 +3584,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 5</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 15</notes>
+		<notes>уровней 5 · Нагрузка 15</notes>
 		<modifier version="2">
 			<name>Tough Skin</name>
 			<name-loc>Прочная кожа</name-loc>
@@ -3677,11 +3606,8 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Броня и кожа</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Аксессуар (видеотерминал) [1]; Хамелеон 1 (управляемый), +20%) [6]. 7 очки. Доступность: Небольшая процедура (простая при TL11+). 1000$. LC2. Если у пациента биопластическая кожа (стр. 212), процедура становится простой.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Аксессуар (видеотерминал) [1]; Хамелеон 1 (управляемый), +20%) [6]. 7 очки. Доступность: Небольшая процедура (простая при TL11+). 1000$. LC2. Если у пациента биопластическая кожа (стр. 212), процедура становится простой.</description-loc>
 	<advantage version="2">
 		<name>Accessory</name>
 		<name-loc>Аксессуар</name-loc>
@@ -3712,11 +3638,8 @@
 		<category>Хром 3.0</category>
 		<category>социальный</category>
 		<category>Броня и кожа</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Альтернативная форма (косметическая -50%, Временный недостаток, электрическая -20%) [5]. 5 баллов. Доступность: Радикальная процедура (основная при TL10-12). $20,000. LC3. Если у пациента уже есть биопластическая кожа (стр. 212), это незначительная процедура.
-
-[проверить] не прочитаны очки; не прочитан тип операции</description-loc>
+	<description-loc>Альтернативная форма (косметическая -50%, Временный недостаток, электрическая -20%) [5]. 5 баллов. Доступность: Радикальная процедура (основная при TL10-12). $20,000. LC3. Если у пациента уже есть биопластическая кожа (стр. 212), это незначительная процедура.</description-loc>
 	<advantage version="2">
 		<name>Alternate Form</name>
 		<name-loc>Альтернативная форма</name-loc>
@@ -3748,17 +3671,14 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Броня и кожа</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>DR 16 (Ограниченный, колющий и режущий, -20%; Жесткая кожа, -40%) [32]; DR8 (Жесткая кожа, -40%) [24]. 56 очков. Доступность: Основная процедура. $10,000. LC2.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>DR 16 (Ограниченный, колющий и режущий, -20%; Жесткая кожа, -40%) [32]; DR8 (Жесткая кожа, -40%) [24]. 56 очков. Доступность: Основная процедура. $10,000. LC2.</description-loc>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 16</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 32</notes>
+		<notes>уровней 16 · Нагрузка 32</notes>
 		<modifier version="2">
 			<name>Limited, Very Common</name>
 			<name-loc>Ограничено, очень частый урон</name-loc>
@@ -3778,10 +3698,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 8</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 24</notes>
+		<notes>уровней 8 · Нагрузка 24</notes>
 		<modifier version="2">
 			<name>Tough Skin</name>
 			<name-loc>Прочная кожа</name-loc>
@@ -3804,10 +3724,10 @@
 	<description-loc>DR 12 (Limited, Piercing and Cutting, -20%; Tough Skin, -40%) [24]; DR 6 (Tough Skin, -40%) [18]. 42 points. Availability: Major procedure (minor at TL11-12). $5,000. LC2</description-loc>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 12</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 24</notes>
+		<notes>уровней 12 · Нагрузка 24</notes>
 		<modifier version="2">
 			<name>Limited, Very Common</name>
 			<name-loc>Ограничено, очень частый урон</name-loc>
@@ -3827,10 +3747,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 6</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 18</notes>
+		<notes>уровней 6 · Нагрузка 18</notes>
 		<modifier version="2">
 			<name>Tough Skin</name>
 			<name-loc>Прочная кожа</name-loc>
@@ -3853,10 +3773,10 @@
 	<description-loc>DR 8 (Limited, Piercing and Cutting, -20%; Tough Skin, -40%) [16]; DR 4 (Tough Skin, -40%) [12]. 28 points. Availability: Radical procedure (mainor at TL10-12). $2,000. LC3.</description-loc>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 8</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 16</notes>
+		<notes>уровней 8 · Нагрузка 16</notes>
 		<modifier version="2">
 			<name>Limited, Very Common</name>
 			<name-loc>Ограничено, очень частый урон</name-loc>
@@ -3876,10 +3796,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 4</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 12</notes>
+		<notes>уровней 4 · Нагрузка 12</notes>
 		<modifier version="2">
 			<name>Tough Skin</name>
 			<name-loc>Прочная кожа</name-loc>
@@ -3888,20 +3808,6 @@
 			<affects>total</affects>
 			<reference>B47</reference>
 		</modifier>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
-	<name>Полискин</name>
-	<notes>ТУ10</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>социальный</category>
-		<category>Броня и кожа</category>
-	</categories>
-	<advantage version="2">
-		<name>Полискин</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -3970,23 +3876,20 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Броня и кожа</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Скользкий 3 [6]. 6 очков. Доступность: Основная процедура (второстепенная в 11-12 TL). 12 000 $ Lc 3
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Скользкий 3 [6]. 6 очков. Доступность: Основная процедура (второстепенная в 11-12 TL). 12 000 $ Lc 3</description-loc>
 	<advantage version="2">
 		<name>Slippery</name>
-		<name-loc>Скользкий</name-loc>
+		<name-loc>Скользкий 3</name-loc>
 		<base_points>0</base_points>
 		<reference>UT214</reference>
-		<notes>Нагрузка 6</notes>
+		<notes>уровней 3 · Нагрузка 6</notes>
 	</advantage>
 </advantage_container>
 </advantage_container>
 <advantage_container open="no">
 	<name>Встроенное оружие</name>
-	<notes>29 шт.</notes>
+	<notes>28 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Nanodart launcher</name>
 	<notes>ТУ10 · $12 000 · операция малая · установка $1 000 · итого $13 000 · КЛ2 · Нагрузка 2</notes>
@@ -4058,11 +3961,8 @@
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Оглушение (Sonic Stun): Воздействие 1 (ЗД; Основан на чувстве (слух) +150%; Зависит от окружения, Вода/Воздух -5%; Потеря сознания, +200%; Уменьшение дистанции х5 -20%, Электрический -20%, Требует обслуживания 1ч\нед -5%, Перезарядка 4 -20%) [38]. Итого: 38 очков. Цена 15.000$ Примечания: Похож на нейронный станнер. Эта выводящая из строя атака полезна для героев, не любящих убивать. Пертурбатор питается от А-ячеек. Перезарядка занимает 3 секунды.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Оглушение (Sonic Stun): Воздействие 1 (ЗД; Основан на чувстве (слух) +150%; Зависит от окружения, Вода/Воздух -5%; Потеря сознания, +200%; Уменьшение дистанции х5 -20%, Электрический -20%, Требует обслуживания 1ч\нед -5%, Перезарядка 4 -20%) [38]. Итого: 38 очков. Цена 15.000$ Примечания: Похож на нейронный станнер. Эта выводящая из строя атака полезна для героев, не любящих убивать. Пертурбатор питается от А-ячеек. Перезарядка занимает 3 секунды.</description-loc>
 	<advantage version="2">
 		<name>Affliction</name>
 		<name-loc>Воздействие</name-loc>
@@ -4269,10 +4169,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Obscure</name>
-		<name-loc>Глушение</name-loc>
+		<name-loc>Глушение 5</name-loc>
 		<base_points>0</base_points>
 		<reference>B72</reference>
-		<notes>Нагрузка 14</notes>
+		<notes>уровней 5 · Нагрузка 14</notes>
 		<modifier version="2">
 			<name>Drifting</name>
 			<name-loc>Дрейф</name-loc>
@@ -4441,11 +4341,8 @@
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Грохот (Thunderclap) (+195%): Воздействие 1 (ЗД; Область действия, 8 ярдов, +100%; Недостаток, Глухота, +20%; Зависит от окружения, Воздух/Вода, -5%; Действует на слух, +150%; Оглушение, +10%; Рассеивание -50%; Перезарядка -25%; Требуется обслуживание 1ч 1\нед -5%) [20]. Итого 20 очков. Цена $10.000 КЛ3 Доступность 1 операция. Примечания: Громкий звук взрыва, вызывающий глухоту и оглушение тех, кто находится в области. Может расколоть очень хрупкие предметы.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Грохот (Thunderclap) (+195%): Воздействие 1 (ЗД; Область действия, 8 ярдов, +100%; Недостаток, Глухота, +20%; Зависит от окружения, Воздух/Вода, -5%; Действует на слух, +150%; Оглушение, +10%; Рассеивание -50%; Перезарядка -25%; Требуется обслуживание 1ч 1\нед -5%) [20]. Итого 20 очков. Цена $10.000 КЛ3 Доступность 1 операция. Примечания: Громкий звук взрыва, вызывающий глухоту и оглушение тех, кто находится в области. Может расколоть очень хрупкие предметы.</description-loc>
 	<advantage version="2">
 		<name>Affliction</name>
 		<name-loc>Воздействие</name-loc>
@@ -4525,12 +4422,13 @@
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
 	</categories>
+	<description-loc>Динамики под кожей головы и шеи, заливающие всё вокруг белым шумом. Подойти незаметно проще, разговаривать — нет.</description-loc>
 	<advantage version="2">
 		<name>Obscure</name>
-		<name-loc>Глушение</name-loc>
+		<name-loc>Глушение 7</name-loc>
 		<base_points>0</base_points>
 		<reference>B72</reference>
-		<notes>Нагрузка 26</notes>
+		<notes>уровней 7 · Нагрузка 26</notes>
 		<modifier version="2">
 			<name>Area Effect, 8 ярдов</name>
 			<name-loc>Область действия, 8 ярдов</name-loc>
@@ -4598,10 +4496,10 @@
 	<description-loc>*: ЭМП (Electromagnetic field) (+90%): Глушение 10 (Радар; Область действия, 8 ярдов, +100%; Расширенный,радио, сотовый, нейросвязь, тв сигнал, +80%;, Рассеивание -50%,Электрический -20%, Требует обслуживания 1ч 1\нед -5%, Неудобства -10%) [39]. Итого: 39 очков Цена $ 50,000 КЛ 2 Доступность 1 серьезная операция. Примечание: **Это военный имплант! **Гражданская версия имеет глушение 5 и стоит 20 очков, ценой в 25.000$ КЛ3</description-loc>
 	<advantage version="2">
 		<name>Obscure</name>
-		<name-loc>Глушение</name-loc>
+		<name-loc>Глушение 10</name-loc>
 		<base_points>0</base_points>
 		<reference>B72</reference>
-		<notes>Нагрузка 39</notes>
+		<notes>уровней 10 · Нагрузка 39</notes>
 		<modifier version="2">
 			<name>Area Effect, 8 ярдов</name>
 			<name-loc>Область действия, 8 ярдов</name-loc>
@@ -4761,9 +4659,10 @@
 	</melee_weapon>
 	<advantage version="2">
 		<name>Arm ST</name>
+		<name-loc>Arm ST 6</name-loc>
 		<base_points>0</base_points>
 		<reference>B40</reference>
-		<notes>вариант: both_arms · Нагрузка 23</notes>
+		<notes>уровней 6 · вариант: both_arms · Нагрузка 23</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -4855,10 +4754,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 12</notes>
+		<notes>уровней 3 · Нагрузка 12</notes>
 		<modifier version="2">
 			<name>Partial: обе руки</name>
 			<cost_type>percentage</cost_type>
@@ -4891,20 +4790,6 @@
 			<affects>total</affects>
 			<reference>B53</reference>
 		</modifier>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
-	<name>Встроенное оружие</name>
-	<notes>ТУ9</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>боевой</category>
-		<category>Встроенное оружие</category>
-	</categories>
-	<advantage version="2">
-		<name>Встроенное оружие</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -5030,9 +4915,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Stretching</name>
+		<name-loc>Stretching 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B88</reference>
-		<notes>Нагрузка 7</notes>
+		<notes>уровней 2 · Нагрузка 7</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -5114,10 +5000,10 @@
 Требует: zapfist.</description-loc>
 	<advantage version="2">
 		<name>Burning Attack</name>
-		<name-loc>Жгучая атака</name-loc>
+		<name-loc>Жгучая атака 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B61</reference>
-		<notes>Нагрузка 20</notes>
+		<notes>уровней 2 · Нагрузка 20</notes>
 		<modifier version="2">
 			<name>Aura</name>
 			<name-loc>Аура</name-loc>
@@ -5212,10 +5098,10 @@
 Ближний бой — досягаемость C, навык: бросок несущей атаки — Драка, Бокс или Карате, парирование: как обычный удар.</description-loc>
 	<advantage version="2">
 		<name>Burning Attack</name>
-		<name-loc>Жгучая атака</name-loc>
+		<name-loc>Жгучая атака 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B61</reference>
-		<notes>Нагрузка 14</notes>
+		<notes>уровней 2 · Нагрузка 14</notes>
 		<modifier version="2">
 			<name>Armor Divisor (2)</name>
 			<name-loc>Делитель брони 2</name-loc>
@@ -5321,7 +5207,9 @@
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
 	</categories>
-	<description-loc>Ближний бой — тип урона cut, досягаемость C, навык: Драка, парирование: нет.</description-loc>
+	<description-loc>Выдвижные когти в пальцах. Убираются под ноготь и не звенят на рамке.
+
+Ближний бой — тип урона cut, досягаемость C, навык: Драка, парирование: нет.</description-loc>
 	<melee_weapon>
 		<damage><v>thr-1 реж.</v></damage>
 		<reach>C</reach>
@@ -5612,10 +5500,10 @@
 Ближний бой — досягаемость C, навык: бросок несущей атаки — Драка, Бокс или Карате, парирование: как несущая атака.</description-loc>
 	<advantage version="2">
 		<name>Affliction</name>
-		<name-loc>Воздействие</name-loc>
+		<name-loc>Воздействие 6</name-loc>
 		<base_points>0</base_points>
 		<reference>B35</reference>
-		<notes>Нагрузка 36</notes>
+		<notes>уровней 6 · Нагрузка 36</notes>
 		<modifier version="2">
 			<name>Armor Divisor (2)</name>
 			<name-loc>Делитель брони 2</name-loc>
@@ -5681,10 +5569,10 @@
 Ближний бой — досягаемость C, навык: броска на попадание нет, парирование: аура не парирует.</description-loc>
 	<advantage version="2">
 		<name>Burning Attack</name>
-		<name-loc>Жгучая атака</name-loc>
+		<name-loc>Жгучая атака 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B61</reference>
-		<notes>Нагрузка 33</notes>
+		<notes>уровней 3 · Нагрузка 33</notes>
 		<modifier version="2">
 			<name>Aura</name>
 			<name-loc>Аура</name-loc>
@@ -5786,9 +5674,10 @@
 	</melee_weapon>
 	<advantage version="2">
 		<name>Arm ST</name>
+		<name-loc>Arm ST 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B40</reference>
-		<notes>вариант: both_arms · Нагрузка 8</notes>
+		<notes>уровней 2 · вариант: both_arms · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -5863,9 +5752,10 @@
 	</melee_weapon>
 	<advantage version="2">
 		<name>Arm ST</name>
+		<name-loc>Arm ST 4</name-loc>
 		<base_points>0</base_points>
 		<reference>B40</reference>
-		<notes>вариант: both_arms · Нагрузка 15</notes>
+		<notes>уровней 4 · вариант: both_arms · Нагрузка 15</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -5920,10 +5810,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>уровней 2 · Нагрузка 8</notes>
 		<modifier version="2">
 			<name>Partial: обе руки</name>
 			<cost_type>percentage</cost_type>
@@ -6065,10 +5955,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Affliction</name>
-		<name-loc>Воздействие</name-loc>
+		<name-loc>Воздействие 4</name-loc>
 		<base_points>0</base_points>
 		<reference>B35</reference>
-		<notes>Нагрузка 26</notes>
+		<notes>уровней 4 · Нагрузка 26</notes>
 		<modifier version="2">
 			<name>Follow-Up на природном оружии</name>
 			<name-loc>Носитель — природное оружие</name-loc>
@@ -6137,11 +6027,8 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Центральная нервная система</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>(Обоюдорукость (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\нед -5%) [4]) Итого 4 очка. Цена $3,000 КЛ4 Доступность 1 операция.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>(Обоюдорукость (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\нед -5%) [4]) Итого 4 очка. Цена $3,000 КЛ4 Доступность 1 операция.</description-loc>
 	<advantage version="2">
 		<name>Ambidexterity</name>
 		<name-loc>Обоюдорукость</name-loc>
@@ -6241,11 +6128,8 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Центральная нервная система</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>(Высокий болевой порог (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\нед -5%) [8]) Итого 8 очков. Цена $5,000 КЛ3 Доступность 1 операция.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>(Высокий болевой порог (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\нед -5%) [8]) Итого 8 очков. Цена $5,000 КЛ3 Доступность 1 операция.</description-loc>
 	<advantage version="2">
 		<name>High Pain Threshold</name>
 		<name-loc>Высокий болевой порог</name-loc>
@@ -6409,6 +6293,7 @@
 		<category>телесный</category>
 		<category>Эндокринная система</category>
 	</categories>
+	<description-loc>Управляемая мелатониновая железа: спишь меньше, встаёшь без разбитости. Любимая покупка тех, кто торгует своим временем.</description-loc>
 	<advantage version="2">
 		<name>Melatonin controller system</name>
 		<base_points>0</base_points>
@@ -6423,6 +6308,7 @@
 		<category>телесный</category>
 		<category>Эндокринная система</category>
 	</categories>
+	<description-loc>Железа, перехватывающая радионуклиды прежде, чем те осядут в костях. Ставят тем, кто работает там, где счётчик не выключают.</description-loc>
 	<advantage version="2">
 		<name>Radiation absorber</name>
 		<base_points>0</base_points>
@@ -6432,21 +6318,7 @@
 </advantage_container>
 <advantage_container open="no">
 	<name>Волосы</name>
-	<notes>5 шт.</notes>
-<advantage_container open="no" type="meta trait">
-	<name>Cyberhair</name>
-	<notes>ТУ10</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>социальный</category>
-		<category>Волосы</category>
-	</categories>
-	<advantage version="2">
-		<name>Cyberhair</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
-	</advantage>
-</advantage_container>
+	<notes>4 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Gorgona Crown</name>
 	<notes>ТУ10 · $18 000 · операция серьёзная · установка $10 000 · итого $28 000 · КЛ3 · Нагрузка 15</notes>
@@ -6458,10 +6330,10 @@
 	<description-loc>Extra Arms 6 (Extra-Flexible, +50%; No Physical Attack, -50%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/4 body ST, -50%) [15]. 15 points. Availability: Major procedure (minor at TL11-12). $18,000. LC3. Примечания, каждый дополнительный дред поверх 6 стоит 3 очка и 3000$. *И да, с этой штукой на башке вы реальный киберпанк.*</description-loc>
 	<advantage version="2">
 		<name>Extra Arms</name>
-		<name-loc>Дополнительная Рука</name-loc>
+		<name-loc>Дополнительная Рука 6</name-loc>
 		<base_points>0</base_points>
 		<reference>B53</reference>
-		<notes>Нагрузка 15</notes>
+		<notes>уровней 6 · Нагрузка 15</notes>
 		<modifier version="2">
 			<name>Extra-Flexible</name>
 			<name-loc>Сверхгибкая</name-loc>
@@ -6665,7 +6537,7 @@
 </advantage_container>
 <advantage_container open="no">
 	<name>Скелет</name>
-	<notes>10 шт.</notes>
+	<notes>9 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Armaham Combatant</name>
 	<notes>ТУ9 · $10 000 · операция серьёзная · установка $10 000 · итого $20 000 · КЛ3 · Нагрузка 18</notes>
@@ -6673,17 +6545,14 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Скелет</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -5%)[7]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -10%)[11]) 18 Очков 10,000$ КЛ3 Примечания: **Armaham Combatant M21 **дает +5 подемной и +5 ударной силы и стоит 28 очков. Цена 50,000$ КЛ 2. **Это военный имплант!**
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -5%)[7]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -10%)[11]) 18 Очков 10,000$ КЛ3 Примечания: **Armaham Combatant M21 **дает +5 подемной и +5 ударной силы и стоит 28 очков. Цена 50,000$ КЛ 2. **Это военный имплант!**</description-loc>
 	<advantage version="2">
 		<name>Lifting ST</name>
-		<name-loc>Подъемная сила</name-loc>
+		<name-loc>Подъемная сила 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B65</reference>
-		<notes>Нагрузка 7</notes>
+		<notes>уровней 3 · Нагрузка 7</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -6701,10 +6570,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Striking ST</name>
-		<name-loc>Ударная сила</name-loc>
+		<name-loc>Ударная сила 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B88</reference>
-		<notes>Нагрузка 11</notes>
+		<notes>уровней 3 · Нагрузка 11</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -6732,17 +6601,17 @@
 	<description-loc>HP+8 [16]; DR 22 (Skull only, -70%) [33]; DR 12 (Limited, Crushing, -40%; Tough Skin, -40%) [12]; HT+2 [20]; Very Rapid Healing (Electronic, -20%) [12]. Total: 93 points. Availability: Radical procedure (major at TL11-12). $94,000. LC2 *Это военный имплант!*</description-loc>
 	<advantage version="2">
 		<name>Hit Points</name>
-		<name-loc>HP</name-loc>
+		<name-loc>HP 8</name-loc>
 		<base_points>0</base_points>
 		<reference>B16</reference>
-		<notes>Нагрузка 16</notes>
+		<notes>уровней 8 · Нагрузка 16</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 22</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 33</notes>
+		<notes>уровней 22 · Нагрузка 33</notes>
 		<modifier version="2">
 			<name>Partial: только череп</name>
 			<name-loc>Skull only</name-loc>
@@ -6754,10 +6623,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 12</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 12</notes>
+		<notes>уровней 12 · Нагрузка 12</notes>
 		<modifier version="2">
 			<name>Limited, Common</name>
 			<name-loc>Ограничено, частый урон</name-loc>
@@ -6777,10 +6646,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>HT</name>
-		<name-loc>Здоровье</name-loc>
+		<name-loc>Здоровье 2</name-loc>
 		<base_points>0</base_points>
 		<reference>B15</reference>
-		<notes>Нагрузка 20</notes>
+		<notes>уровней 2 · Нагрузка 20</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Rapid Healing, Very</name>
@@ -6808,17 +6677,17 @@
 	<description-loc>HP+6 [12]; DR 20 (Skull only, -70%) [30]; DR 10 (Limited, Crushing, -40%; Tough Skin, -40%) [10]; Improved G-Tolerance 10 [25]; Rapid Healing (Electronic -20%) [4] 81 points. Availability: 2 Radical procedure (major at TL11-12). $85,000. LC2 *Это военный имплант!*</description-loc>
 	<advantage version="2">
 		<name>Hit Points</name>
-		<name-loc>HP</name-loc>
+		<name-loc>HP 6</name-loc>
 		<base_points>0</base_points>
 		<reference>B16</reference>
-		<notes>Нагрузка 12</notes>
+		<notes>уровней 6 · Нагрузка 12</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 20</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 30</notes>
+		<notes>уровней 20 · Нагрузка 30</notes>
 		<modifier version="2">
 			<name>Partial: только череп</name>
 			<name-loc>Skull only</name-loc>
@@ -6830,10 +6699,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 10</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 10</notes>
+		<notes>уровней 10 · Нагрузка 10</notes>
 		<modifier version="2">
 			<name>Limited, Common</name>
 			<name-loc>Ограничено, частый урон</name-loc>
@@ -6884,17 +6753,17 @@
 	<description-loc>HP+5 [10]; DR 40 (Skull only, -70%) [60]; DR 22 (Limited, Crushing, -40%; Tough Skin, -40%) [22]; Very Rapid Healing (Electronic, -20%) [12]; Increased Dexterity +1 [20]. Total: 124 points. Availability: Radical procedure (major at TL12). $200,000. LC2</description-loc>
 	<advantage version="2">
 		<name>Hit Points</name>
-		<name-loc>HP</name-loc>
+		<name-loc>HP 5</name-loc>
 		<base_points>0</base_points>
 		<reference>B16</reference>
-		<notes>Нагрузка 10</notes>
+		<notes>уровней 5 · Нагрузка 10</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 40</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 60</notes>
+		<notes>уровней 40 · Нагрузка 60</notes>
 		<modifier version="2">
 			<name>Partial: только череп</name>
 			<name-loc>Skull only</name-loc>
@@ -6906,10 +6775,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 22</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 22</notes>
+		<notes>уровней 22 · Нагрузка 22</notes>
 		<modifier version="2">
 			<name>Limited, Common</name>
 			<name-loc>Ограничено, частый урон</name-loc>
@@ -6960,10 +6829,10 @@
 	<description-loc>( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -5%)[5]) 5 Очков 5,000$ КЛ 4 Примечания: **Bob Max **дает +5 подъемной силы и стоит 9 очков, цена 9,000$. **Bob Max Pro **дает +10 подъемной силы и стоит 18 очков, цена 25,000$ КЛ 3.</description-loc>
 	<advantage version="2">
 		<name>Lifting ST</name>
-		<name-loc>Подъемная сила</name-loc>
+		<name-loc>Подъемная сила 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B65</reference>
-		<notes>Нагрузка 7</notes>
+		<notes>уровней 3 · Нагрузка 7</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -6991,10 +6860,10 @@
 	<description-loc>** (**Подъемная сила +25** (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\нед -5%; Ограниченный рацион -10% (электричество); Парализованный -40%) (электричество)[19]). ( **Ударная сила +25** (Временные недостатки: электрический, -20%; ; Ограниченный рацион -10% (электричество); Парализованный -40%; Нуждается в обслуживании 1 чел. 1\нед -5%)[31]). (**Сопротивление Повреждениям : **(**DR 70** Только руки, ноги и спина -20%, Только Фронт и Тыл -40%; Распространенный тип повреждений -20%)[70]) Итого: 120 Очков Цена: 175.000$ КЛ 2 **Это военный имплант!**</description-loc>
 	<advantage version="2">
 		<name>Lifting ST</name>
-		<name-loc>Подъемная сила</name-loc>
+		<name-loc>Подъемная сила 25</name-loc>
 		<base_points>0</base_points>
 		<reference>B65</reference>
-		<notes>Нагрузка 27</notes>
+		<notes>уровней 25 · Нагрузка 27</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -7028,10 +6897,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Striking ST</name>
-		<name-loc>Ударная сила</name-loc>
+		<name-loc>Ударная сила 25</name-loc>
 		<base_points>0</base_points>
 		<reference>B88</reference>
-		<notes>Нагрузка 44</notes>
+		<notes>уровней 25 · Нагрузка 44</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -7065,10 +6934,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 70</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 70</notes>
+		<notes>уровней 70 · Нагрузка 70</notes>
 		<modifier version="2">
 			<name>Partial: руки, ноги и спина</name>
 			<name-loc>Только руки, ноги и спина</name-loc>
@@ -7102,11 +6971,8 @@
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Скелет</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>(Подъемная сила +1 (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\нед -5%)[3]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -5%)[12]) 15 Очков Цена: 7.000$ КЛ 3
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>(Подъемная сила +1 (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\нед -5%)[3]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -5%)[12]) 15 Очков Цена: 7.000$ КЛ 3</description-loc>
 	<advantage version="2">
 		<name>Lifting ST</name>
 		<name-loc>Подъемная сила</name-loc>
@@ -7130,10 +6996,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Striking ST</name>
-		<name-loc>Ударная сила</name-loc>
+		<name-loc>Ударная сила 3</name-loc>
 		<base_points>0</base_points>
 		<reference>B88</reference>
-		<notes>Нагрузка 12</notes>
+		<notes>уровней 3 · Нагрузка 12</notes>
 		<modifier version="2">
 			<name>Temporary Disadvantage, Electrical</name>
 			<cost_type>percentage</cost_type>
@@ -7151,20 +7017,6 @@
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
-	<name>Имплантируемый Экзоскелет</name>
-	<notes>ТУ9</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>телесный</category>
-		<category>Скелет</category>
-	</categories>
-	<advantage version="2">
-		<name>Имплантируемый Экзоскелет</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
 	<name>Сверхплотный скелет</name>
 	<notes>ТУ11 · $100 000 · операция радикальная · установка $100 000 · итого $200 000 · КЛ2 · Нагрузка 90</notes>
 	<reference>UT214</reference>
@@ -7176,17 +7028,17 @@
 	<description-loc>HP+5 [10]; DR 40 (Skull only, -70%) [60]; DR 20 (Limited, Crushing, -40%; Tough Skin, -40%) [20]. 90 points. Availability: Radical procedure (major at TL12). $100,000. LC2</description-loc>
 	<advantage version="2">
 		<name>Hit Points</name>
-		<name-loc>HP</name-loc>
+		<name-loc>HP 5</name-loc>
 		<base_points>0</base_points>
 		<reference>B16</reference>
-		<notes>Нагрузка 10</notes>
+		<notes>уровней 5 · Нагрузка 10</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 40</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 60</notes>
+		<notes>уровней 40 · Нагрузка 60</notes>
 		<modifier version="2">
 			<name>Partial: только череп</name>
 			<name-loc>Skull only</name-loc>
@@ -7198,10 +7050,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 20</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 20</notes>
+		<notes>уровней 20 · Нагрузка 20</notes>
 		<modifier version="2">
 			<name>Limited, Common</name>
 			<name-loc>Ограничено, частый урон</name-loc>
@@ -7231,17 +7083,17 @@
 	<description-loc>HP+5 [10]; DR 20 (Skull only, -70%) [30]; DR 10 (Limited, Crushing, -40%; Tough Skin, -40%) [10]. 50 points. Availability: Radical procedure (major at TL11-12). $50,000. LC3</description-loc>
 	<advantage version="2">
 		<name>Hit Points</name>
-		<name-loc>HP</name-loc>
+		<name-loc>HP 5</name-loc>
 		<base_points>0</base_points>
 		<reference>B16</reference>
-		<notes>Нагрузка 10</notes>
+		<notes>уровней 5 · Нагрузка 10</notes>
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 20</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 30</notes>
+		<notes>уровней 20 · Нагрузка 30</notes>
 		<modifier version="2">
 			<name>Partial: только череп</name>
 			<name-loc>Skull only</name-loc>
@@ -7253,10 +7105,10 @@
 	</advantage>
 	<advantage version="2">
 		<name>Damage Resistance</name>
-		<name-loc>DR</name-loc>
+		<name-loc>DR 10</name-loc>
 		<base_points>0</base_points>
 		<reference>B46</reference>
-		<notes>Нагрузка 10</notes>
+		<notes>уровней 10 · Нагрузка 10</notes>
 		<modifier version="2">
 			<name>Limited, Common</name>
 			<name-loc>Ограничено, частый урон</name-loc>
@@ -7281,7 +7133,7 @@
 	<notes>6 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Bio-Sculpting</name>
-	<notes>ТУ9 · $1 000 за каждое итоговое очко Внешности, плюс счёт клиники · операция серьёзная · установка $10 000 · итого $11 000 · КЛ4</notes>
+	<notes>ТУ9 · $1 000 за каждое итоговое очко Внешности, плюс счёт клиники · операция серьёзная · установка $10 000 · КЛ4</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
@@ -7386,10 +7238,10 @@
 	<description-loc>Харизма x8 (Временные недостатки: только обоняние -20% -Респираторное действие -50%, Электрический -20%, Требует обслуживания 1ч\нед -5%) 2 очка. 10,000$ КЛ4 Доступность Простая операция</description-loc>
 	<advantage version="2">
 		<name>Charisma</name>
-		<name-loc>Харизма</name-loc>
+		<name-loc>Харизма 8</name-loc>
 		<base_points>0</base_points>
 		<reference>B41</reference>
-		<notes>Нагрузка 14</notes>
+		<notes>уровней 8 · Нагрузка 14</notes>
 		<modifier version="2">
 			<name>Accessibility: только обоняние</name>
 			<name-loc>Только обоняние</name-loc>
@@ -7475,7 +7327,7 @@
 </advantage_container>
 <advantage_container open="no">
 	<name>Мозг</name>
-	<notes>17 шт.</notes>
+	<notes>14 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Biological Operating System (BOS) Implant</name>
 	<notes>ТУ10 · $10 000 · операция серьёзная · установка $10 000 · итого $20 000 · КЛ3 · Нагрузка 8</notes>
@@ -7516,20 +7368,6 @@
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
-	<name>Braintap</name>
-	<notes>ТУ9</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>нейро</category>
-		<category>Мозг</category>
-	</categories>
-	<advantage version="2">
-		<name>Braintap</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
 	<name>Braintap Jack</name>
 	<notes>ТУ9 · $3 000 · операция малая · установка $1 000 · итого $4 000 · КЛ4 · Нагрузка 7</notes>
 	<reference>UT215</reference>
@@ -7537,11 +7375,8 @@
 		<category>Хром 3.0</category>
 		<category>нейро</category>
 		<category>Мозг</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Cable Jack (Send Only, -50%; Sensie, +80%) [7]. Availability: Major procedure (minor at TL10-12). $3,000. LC4.
-
-[проверить] не прочитаны очки</description-loc>
+	<description-loc>Cable Jack (Send Only, -50%; Sensie, +80%) [7]. Availability: Major procedure (minor at TL10-12). $3,000. LC4.</description-loc>
 	<advantage version="2">
 		<name>Cable Jack</name>
 		<name-loc>Разъем для подключения кабеля</name-loc>
@@ -7630,11 +7465,8 @@
 		<category>Хром 3.0</category>
 		<category>нейро</category>
 		<category>Мозг</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Radio (Secure, +20%; Reduced Range,x1/10, -30%; Send Only, -50%; Sensie, +80%) [12]. Availability: Major procedure (minor at TL10-12). $12,000. LC3.
-
-[проверить] не прочитаны очки</description-loc>
+	<description-loc>Radio (Secure, +20%; Reduced Range,x1/10, -30%; Send Only, -50%; Sensie, +80%) [12]. Availability: Major procedure (minor at TL10-12). $12,000. LC3.</description-loc>
 	<advantage version="2">
 		<name>Telecommunication (Radio)</name>
 		<name-loc>Радио</name-loc>
@@ -7682,11 +7514,8 @@
 		<category>Хром 3.0</category>
 		<category>нейро</category>
 		<category>Мозг</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Радио (Уменьшенная дальность действия, х1/10, -30%; Защищенность, +20%; Sensie, +80%) [17]. 17 очков. Доступность: Крупная операция (Прсотая на ТУ 10-12). 5000 $. LC3.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Радио (Уменьшенная дальность действия, х1/10, -30%; Защищенность, +20%; Sensie, +80%) [17]. 17 очков. Доступность: Крупная операция (Прсотая на ТУ 10-12). 5000 $. LC3.</description-loc>
 	<advantage version="2">
 		<name>Telecommunication (Radio)</name>
 		<name-loc>Радио</name-loc>
@@ -7821,11 +7650,8 @@
 		<category>Хром 3.0</category>
 		<category>нейро</category>
 		<category>Мозг</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Разъем для подключения кабеля (Sensie, +80%) [9]. 9 очков. Доступность: Крупная операция (Малая на ТЛ 10-12). 4000$. LC3.
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>Разъем для подключения кабеля (Sensie, +80%) [9]. 9 очков. Доступность: Крупная операция (Малая на ТЛ 10-12). 4000$. LC3.</description-loc>
 	<advantage version="2">
 		<name>Cable Jack</name>
 		<name-loc>Разъем для подключения кабеля</name-loc>
@@ -7840,20 +7666,6 @@
 			<affects>total</affects>
 			<reference>UT31</reference>
 		</modifier>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
-	<name>Нейроинтерфейсный имплантат</name>
-	<notes>ТУ9</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>нейро</category>
-		<category>Мозг</category>
-	</categories>
-	<advantage version="2">
-		<name>Нейроинтерфейсный имплантат</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -7893,11 +7705,8 @@
 		<category>Хром 3.0</category>
 		<category>нейро</category>
 		<category>Мозг</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Количество слотов для микросхем 1 (4) (Временный недостаток, из-за электричества, -20%) [14]. Доступность: Основная Операция (второстепенная в TL10-12). $17,000. LC3.
-
-[проверить] не прочитаны очки; не прочитан тип операции</description-loc>
+	<description-loc>Количество слотов для микросхем 1 (4) (Временный недостаток, из-за электричества, -20%) [14]. Доступность: Основная Операция (второстепенная в TL10-12). $17,000. LC3.</description-loc>
 	<advantage version="2">
 		<name>Chip Slots</name>
 		<name-loc>Количество слотов для микросхем</name-loc>
@@ -7911,20 +7720,6 @@
 			<affects>total</affects>
 			<reference>B115</reference>
 		</modifier>
-	</advantage>
-</advantage_container>
-<advantage_container open="no" type="meta trait">
-	<name>Сэнси Трансивер</name>
-	<notes>ТУ10</notes>
-	<categories>
-		<category>Хром 3.0</category>
-		<category>нейро</category>
-		<category>Мозг</category>
-	</categories>
-	<advantage version="2">
-		<name>Сэнси Трансивер</name>
-		<base_points>0</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">

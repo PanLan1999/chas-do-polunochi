@@ -227,6 +227,7 @@ VARIABLES = []
 DRAFTED = []
 SIGNED = []
 TRUNCATED = []
+DESC_DRAFTED = []
 by_family = []
 
 for im in IMPLANTS:
@@ -274,6 +275,11 @@ for im in IMPLANTS:
     # каталога и чинить тут нечего — но и молчать нельзя: запись обязана
     # нести сам обрывок дословно, чтобы было с чем сверить, если автор
     # вспомнит окончание. Решение 0053.
+    # desc_drafted: описание сочинено нами, а не автором (решение 0057).
+    # Проза черновая и ждёт ручной правки голоса — как велит CLAUDE.md.
+    if im.get("desc_drafted"):
+        DESC_DRAFTED.append(iid)
+
     if im.get("prose_truncated"):
         TRUNCATED.append(iid)
         if not im.get("prose_fragment"):
@@ -551,6 +557,10 @@ if by_family:
     for iid, msg, basis in by_family:
         print(f"    {iid}: {msg}")
         print(f"        основание: {basis}")
+
+if DESC_DRAFTED:
+    print("\n[инфо] описание сочинено нами, ждёт правки голоса "
+          f"({len(DESC_DRAFTED)}): " + ", ".join(DESC_DRAFTED))
 
 if TRUNCATED:
     print("\n[инфо] проза автора оборвана на полуслове "

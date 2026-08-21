@@ -268,12 +268,20 @@ def render_trait(entry, load):
     out = ['\t<advantage version="2">']
     out.append(f"\t\t<name>{esc(name)}</name>")
 
-    russian = trait.get("ru") or []
-    if russian:
-        out.append(f"\t\t<name-loc>{esc(russian[0])}</name-loc>")
-
     per = per_level_cost(trait, entry)
     levels = entry.get("levels")
+
+    # Решение 0057: уровень пишем в подпись ВСЕГДА. В режиме Нагрузки
+    # очки на лист не идут, и вместе с ними терялся <levels> — строка
+    # читалась как «Damage Resistance · Нагрузка 32», хотя это DR 16.
+    # За столом DR боевое число, его надо видеть на строке, а не
+    # выкапывать из описания.
+    russian = trait.get("ru") or []
+    label = russian[0] if russian else None
+    if levels and levels != 1:
+        label = f"{label or name} {levels}"
+    if label:
+        out.append(f"\t\t<name-loc>{esc(label)}</name-loc>")
     if load:
         # Режим Нагрузки: очки на лист не идут, честная цифра — в заметке.
         out.append("\t\t<base_points>0</base_points>")
@@ -289,6 +297,8 @@ def render_trait(entry, load):
         out.append(f"\t\t<reference>{reference}</reference>")
 
     notes = []
+    if levels and levels != 1:
+        notes.append(f"уровней {levels}")
     if entry.get("variant"):
         notes.append(f"вариант: {entry['variant']}")
     if load and points is not None:
@@ -408,7 +418,15 @@ def build(load):
     out.append(f"<notes>Импланты кампании. Сгенерировано из данные/implants.yaml. Режим: {mode}.</notes>")
     out.append("<advantage_list>")
 
-    shown = [i for i in IMPLANTS if not a.part or i.get("part") == a.part]
+    # Решение 0057: рубрики в библиотеку не идут. «Ears», «Cyberhair»,
+    # «Braintap» — это вводные абзацы семейства (решение 0047), у них нет
+    # ни очков, ни цены, и покупать там нечего. В таблице цен их убрали
+    # сразу, а в библиотеке они до сих пор стояли покупаемыми мета-чертами
+    # с заметкой из одного «ТУ9»: игрок ткнёт в заголовок раздела и «купит»
+    # его. Их проза живёт в каталоге, а не на листе.
+    shown = [i for i in IMPLANTS
+             if (not a.part or i.get("part") == a.part)
+             and i.get("kind") != "rubric"]
 
     # По частям тела — тем же порядком, что в meta.parts, чтобы библиотека
     # совпадала с оглавлением каталога.
@@ -438,7 +456,9 @@ else:
     target = Path(a.out) if a.out else ROOT / "каталог" / "gmentor" / "hrom-2.0.adq"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(text, encoding="utf-8")
-    count = len([i for i in IMPLANTS if not a.part or i.get("part") == a.part])
+    count = len([i for i in IMPLANTS
+                 if (not a.part or i.get("part") == a.part)
+                 and i.get("kind") != "rubric"])
     try:
         shown = target.relative_to(ROOT)
     except ValueError:
