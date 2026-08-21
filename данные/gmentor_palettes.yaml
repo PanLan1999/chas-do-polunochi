@@ -1,0 +1,923 @@
+meta:
+  source: справка/gmentor/obrazcy/biblioteka-cybernetics-69.xml
+  note: 'Палитры модификаторов, ВЫНУТЫЕ из общинной библиотеки Ментора,
+
+    а не составленные нами: там их уже переписали с книги.
+
+    У каждой черты лежит весь набор её книжных улучшений
+
+    и ограничений, выключенными; включается нужное.
+
+
+    СГЕНЕРИРОВАНО скриптом скрипты/derive_gmentor_palettes.py.
+
+    Руками не править — правится источник и пересобирается.
+
+    '
+  traits: 57
+  modifiers: 164
+palettes:
+  Cannot Speak:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -75
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Extra Arm:
+  - name: Очень гибкий (Extra-Flexible)
+    cost_type: percentage
+    cost: 50
+    affects: total
+    reference: B53
+  - name: Длинный (Long)
+    cost_type: percentage
+    cost: 100
+    affects: total
+    reference: B53
+    levels: '1'
+  - name: Ноги-манипуляторы (Foot Manipulators)
+    cost_type: percentage
+    cost: -30
+    affects: total
+    reference: B53
+  - name: Нет физической атаки (No Physical Attack)
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B53
+  - name: Короткая (Short)
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B53
+  - name: Слабая (Weak)
+    cost_type: percentage
+    cost: -25
+    notes: Половина ST тела
+    affects: total
+    reference: B53
+  - name: Слабая (Weak)
+    cost_type: percentage
+    cost: -50
+    notes: четверть ST тела
+    affects: total
+    reference: B53
+  - name: Встроенное оружие (Weapon Mount)
+    cost_type: percentage
+    cost: -80
+    affects: total
+    reference: B53
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  - name: Требует обслуживания, 1 чел, еженедельно
+    cost_type: percentage
+    cost: -5
+    affects: total
+    reference: B115
+  No Fine Manipulators:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Increased Intelligence:
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Stress Atavism:
+  - name: Спокойное (Mild)
+    cost_type: points
+    cost: -10
+    affects: total
+    reference: B156
+  - name: Среднее (Moderate)
+    cost_type: points
+    cost: -15
+    affects: total
+    reference: B156
+  - name: Серьезное (Severe)
+    cost_type: points
+    cost: -20
+    affects: total
+    reference: B156
+  Telecommunication:
+  - name: Radio
+    cost_type: points
+    cost: 10
+    affects: total
+    reference: B91
+  - name: Шифрованное
+    cost_type: percentage
+    cost: 20
+    affects: total
+    reference: B91
+  - name: Уменьшеное расстояние x1/10
+    cost_type: percentage
+    cost: -30
+    affects: total
+    reference: B91
+  - name: Только передача (Send Only)
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B91
+  - name: Только сенсорика
+    cost_type: percentage
+    cost: 0
+    affects: total
+    reference: P82
+  Eidetic Memory:
+  - name: Фотографическая (Photographic)
+    cost_type: points
+    cost: 5
+    affects: total
+    reference: B51
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  - name: Только записанные данные
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Modular Abilities (Chip Slots):
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Metabolism Control:
+  - name: Спячка (Hybernation)
+    cost_type: percentage
+    cost: -60
+    affects: total
+    reference: B68
+  - name: Maestry
+    cost_type: percentage
+    cost: 40
+    affects: total
+    reference: P60
+  Absolute Direction:
+  - name: Требуется сигнал (Requires Signal)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B34
+  - name: Чувство пространства (3D Spatial Sense)
+    cost_type: points
+    cost: 5
+    affects: total
+    reference: B34
+  Intuition:
+  - name: Inspired
+    cost_type: percentage
+    cost: 100
+    affects: total
+    reference: P56
+  Lightning Calculator:
+  - name: Интуитивная математика(Intuitive Mathematician)
+    cost_type: points
+    cost: 3
+    affects: total
+    reference: B66
+  Oracle:
+  - name: Inspired
+    cost_type: percentage
+    cost: 100
+    affects: total
+    reference: P65
+  Talent (Mathematical Ability):
+  - name: Бонус реакции (Reaction Bonus)
+    cost_type: percentage
+    cost: 0
+    notes: Ученные и инженеры
+    affects: total
+  - name: Другие преимущества (Alternate Benefit)
+    cost_type: percentage
+    cost: 0
+    notes: Бонус на поиск мошенничеств в цифрах
+    affects: total
+  - name: Другая цена (Alternative Cost)
+    cost_type: points
+    cost: -2
+    affects: levels only
+  Talent (Musical Ability):
+  - name: Бонус реакции (Reaction Bonus)
+    cost_type: percentage
+    cost: 0
+    notes: Зрители и критики
+    affects: total
+  - name: Другие преимущества (Alternate Benefit)
+    cost_type: percentage
+    cost: 0
+    notes: Бонус на бросок восприятия от людей прослушавшим исполнение
+    affects: total
+  Visualization:
+  - name: Blessing
+    cost_type: percentage
+    cost: 100
+    affects: total
+    reference: P87
+  - name: Blessing
+    cost_type: percentage
+    cost: 0
+    notes: Только не на себя
+    affects: total
+    reference: P87
+  - name: Cursing
+    cost_type: percentage
+    cost: 100
+    affects: total
+    reference: P87
+  Duty (@Duty@):
+  - name: 'Весьма редко: бросок 6'
+    cost_type: points
+    cost: -2
+    affects: total
+  - name: 'Относительно часто: бросок 9'
+    cost_type: points
+    cost: -5
+    affects: total
+  - name: 'Весьма часто: бросок 12'
+    cost_type: points
+    cost: -10
+    affects: total
+  - name: 'Почти всегда: бросок 15'
+    cost_type: points
+    cost: -15
+    affects: total
+  - name: Особо опасная (Extremely Hazardous)
+    cost_type: points
+    cost: -5
+    affects: total
+  - name: Невольная (Involuntary)
+    cost_type: points
+    cost: -5
+    affects: total
+  - name: Неопасная (Nonhazardous)
+    cost_type: points
+    cost: 5
+    affects: total
+  Extra Life:
+  - name: Copy
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B55
+  - name: Требует тела (Requires Body)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B55
+  - name: Требует тела (Requires Body)
+    cost_type: percentage
+    cost: -40
+    notes: '@незаконно, редкое или дорогое@'
+    affects: total
+    reference: B55
+  Arm ST:
+  - name: Нет хороших манипуляторов (No fine manipulators)
+    cost_type: percentage
+    cost: -40
+    affects: total
+    reference: B145
+  - name: Только одна рука
+    cost_type: points
+    cost: -2
+    notes: '@какая рука?@'
+    affects: levels only
+    reference: B40
+  - name: Три руки
+    cost_type: points
+    cost: 3
+    affects: levels only
+    reference: B40
+  - name: Размер
+    cost_type: percentage
+    cost: -10
+    affects: total
+    levels: '1'
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  - name: Требует обслуживания, 1 чел, еженедельно
+    cost_type: percentage
+    cost: -5
+    affects: total
+    reference: B115
+  Damage Resistance:
+  - name: Силовое поле (Force Field)
+    cost_type: percentage
+    cost: 20
+    affects: total
+    reference: B47
+  - name: Укрепленный (Hardened)
+    cost_type: percentage
+    cost: 20
+    affects: total
+    reference: B47
+    levels: '1'
+  - name: Поглощение (Absorption)
+    cost_type: percentage
+    cost: 80
+    notes: Улучшает @черта@
+    affects: total
+    reference: B46
+  - name: Поглощение (Absorption)
+    cost_type: percentage
+    cost: 80
+    notes: Только лечение
+    affects: total
+    reference: B46
+  - name: Поглощение (Absorption)
+    cost_type: percentage
+    cost: 100
+    notes: Улучшить любую черту
+    affects: total
+    reference: B46
+  - name: Отражение (Reflection)
+    cost_type: percentage
+    cost: 100
+    affects: total
+    reference: B47
+  - name: Bane
+    cost_type: points
+    cost: -1
+    notes: '@Rare@'
+    affects: total
+    reference: H14
+  - name: Bane
+    cost_type: percentage
+    cost: -5
+    notes: '@Occasional@'
+    affects: total
+    reference: H14
+  - name: Bane
+    cost_type: percentage
+    cost: -10
+    notes: '@Common@'
+    affects: total
+    reference: H14
+  - name: Bane
+    cost_type: percentage
+    cost: -15
+    notes: '@Very Common@'
+    affects: total
+    reference: H14
+  - name: Направленое (Directional)
+    cost_type: percentage
+    cost: -20
+    notes: Спереди
+    affects: total
+    reference: B47
+  - name: Направленое (Directional)
+    cost_type: percentage
+    cost: -40
+    notes: '@Направление: сзади, справа, слева, сверху или снизу@'
+    affects: total
+    reference: B47
+  - name: Гибкая (Flexible)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B47
+  - name: Полуразрушающаяся (SemiAblative)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B47
+  - name: Невозможность одевать броню (Can’t Wear Armor)
+    cost_type: percentage
+    cost: -40
+    affects: total
+    reference: B47
+  - name: Прочная кожа (Tough Skin)
+    cost_type: percentage
+    cost: -40
+    notes: Эффекты требующие контакта с кожей или царапины игнорируют этот DR
+    affects: total
+  - name: Разрушающаяся (Ablative)
+    cost_type: percentage
+    cost: -80
+    affects: total
+    reference: B47
+  - name: Ограниченная (Limited)
+    cost_type: percentage
+    cost: -20
+    notes: cut &amp; pi
+    affects: total
+    reference: B46
+  - name: Ограниченная (Limited)
+    cost_type: percentage
+    cost: -40
+    notes: '@Распространенный тип атаки@'
+    affects: total
+    reference: B46
+  - name: Ограниченная (Limited)
+    cost_type: percentage
+    cost: -60
+    notes: '@Частый тип атаки@'
+    affects: total
+    reference: B46
+  - name: Ограниченная (Limited)
+    cost_type: percentage
+    cost: -80
+    notes: '@Редкий тип атаки@'
+    affects: total
+    reference: B46
+  One Arm:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  One Hand:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Hard of Hearing:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Deafness:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Discriminatory Hearing:
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Nictitating Membrane:
+  - name: Один глаз
+    cost_type: percentage
+    cost: -50
+    affects: total
+  Night Vision:
+  - name: Временный недостаток (Электрический + нет глубины зрения)
+    cost_type: percentage
+    cost: -35
+    affects: total
+    reference: B115
+  Telescopic Vision:
+  - name: Нет прицеливания (No Targeting)
+    cost_type: percentage
+    cost: -60
+    affects: total
+    reference: B92
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  One Eye:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Blindness:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Lame (Missing Legs):
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Increased Basic Move:
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  - name: Требует обслуживания, 1 чел, еженедельно
+    cost_type: percentage
+    cost: -5
+    affects: total
+    reference: B115
+  Super Jump:
+  - name: Bouncing
+    cost_type: percentage
+    cost: 50
+    affects: total
+    reference: P80
+  - name: Maneuverable
+    cost_type: percentage
+    cost: 50
+    affects: total
+    reference: P80
+  - name: Full Power Only
+    cost_type: percentage
+    cost: -10
+    affects: total
+    reference: P80
+  - name: Horizontal Only
+    cost_type: percentage
+    cost: -25
+    affects: total
+    reference: P80
+  - name: Lighter Than Air
+    cost_type: percentage
+    cost: -10
+    affects: total
+    reference: P80
+  - name: Planetary
+    cost_type: percentage
+    cost: -5
+    affects: total
+    reference: P80
+  - name: Projectile
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: P80
+  - name: Vertical Only
+    cost_type: percentage
+    cost: -25
+    affects: total
+    reference: P80
+  - name: Bouncing Only
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: Sup28
+  Lame (Legless):
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Terminally Ill:
+  - name: 2 года
+    cost_type: points
+    cost: -50
+    affects: total
+    reference: B158
+  - name: 1года
+    cost_type: points
+    cost: -75
+    affects: total
+    reference: B158
+  - name: 1 месяц
+    cost_type: points
+    cost: -100
+    affects: total
+    reference: B158
+  - name: Смягчение
+    cost_type: percentage
+    cost: -70
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Hard to Kill:
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Resistant:
+  - name: '@Повсеместные : метаболические опасности@'
+    cost_type: points
+    cost: 30
+    affects: total
+    reference: B80
+  - name: '@Распространенные : Яды / болезни.@'
+    cost_type: points
+    cost: 15
+    affects: total
+    reference: B81
+  - name: '@Частые: Инфекции или Внутренние яды, и т.п.@'
+    cost_type: points
+    cost: 10
+    affects: total
+    reference: B81
+  - name: Остановка сердца
+    cost_type: points
+    cost: 5
+    affects: total
+    reference: B81
+  - name: Иммунитет (Immunity)
+    cost_type: multiplier
+    cost: 1
+    reference: B81
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Increased Basic Speed:
+  - name: Стоит усталости
+    cost_type: percentage
+    cost: -5
+    notes: 1fp активация, 0 под. в мин.
+    affects: total
+    reference: B111
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Voice:
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Claws, Sharp (Hands):
+  - name: Выключаемое
+    cost_type: percentage
+    cost: 10
+    affects: total
+  Payload (@Load@):
+  - name: Незащищенный (Exposed)
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B74
+  Klutz:
+  - name: Смягчение
+    cost_type: percentage
+    cost: -60
+    notes: Заменена кибернетикой, не лечится
+    affects: total
+    reference: B112
+  Perfect Balance:
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Shapeshifting:
+  - name: Косметическое
+    cost_type: percentage
+    cost: -50
+    affects: total
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Distinctive Features:
+  - name: Отключаемая
+    cost_type: percentage
+    cost: -10
+    affects: total
+  Extra Attack:
+  - name: Multi-Strike
+    cost_type: percentage
+    cost: 20
+    affects: total
+    reference: P49
+  - name: Single Skill
+    cost_type: percentage
+    cost: -20
+    notes: '@Умение@'
+    affects: total
+    reference: P49
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Chameleon:
+  - name: Расширенное (Extended)
+    cost_type: percentage
+    cost: 20
+    notes: '@Чувство@'
+    affects: total
+    reference: B41
+  - name: Действует постоянно (Always On)
+    cost_type: percentage
+    cost: -10
+    affects: total
+    reference: B41
+  - name: Controllable
+    cost_type: percentage
+    cost: 20
+    affects: total
+    reference: P43
+  - name: Dynamic
+    cost_type: percentage
+    cost: 40
+    affects: total
+    reference: P43
+  Doesn't Breathe:
+  - name: Жабры (Gills)
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B49
+  - name: Жабры (Gills)
+    cost_type: points
+    cost: -20
+    notes: Задыхается на воздухе
+    affects: total
+    reference: B49
+  - name: Поглощение кислорода (Oxygen Absorption)
+    cost_type: percentage
+    cost: -25
+    affects: total
+    reference: B49
+  - name: Запас воздуха (Oxygen Storage)
+    cost_type: percentage
+    cost: -50
+    notes: Может задерживать дыхание на время в 25 раз дольше обычного
+    affects: total
+    reference: B49
+  - name: Запас воздуха (Oxygen Storage)
+    cost_type: percentage
+    cost: -40
+    notes: Может задерживать дыхание на время в 50 раз дольше обычного
+    affects: total
+    reference: B49
+  - name: Запас воздуха (Oxygen Storage)
+    cost_type: percentage
+    cost: -30
+    notes: Может задерживать дыхание на время в 100 раз дольше обычного
+    affects: total
+    reference: B49
+  - name: Запас воздуха (Oxygen Storage)
+    cost_type: percentage
+    cost: -20
+    notes: Может задерживать дыхание на время в 200 раз дольше обычного
+    affects: total
+    reference: B49
+  - name: Запас воздуха (Oxygen Storage)
+    cost_type: percentage
+    cost: -10
+    notes: Может задерживать дыхание на время в 300 раз дольше обычного
+    affects: total
+    reference: B49
+  - name: 'Сжигание кислорода (Oxygen Combustion):'
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B49
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  - name: Требует обслуживания, 1 час, ежедневно.
+    cost_type: percentage
+    cost: -10
+    affects: total
+    reference: B115
+  Reduced Consumption:
+  - name: Луженый желудок (Cast-iron Stomach)
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B80
+  - name: Только еда (Food Only)
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B80
+  - name: Только вода (Water Only)
+    cost_type: percentage
+    cost: -50
+    affects: total
+    reference: B80
+  Elastic Skin:
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  - name: Только лицо
+    cost_type: percentage
+    cost: -25
+    affects: total
+    reference: B115
+  Extra Hit Points:
+  - name: Размер (Size)
+    cost_type: percentage
+    cost: -10
+    affects: total
+    levels: '1'
+  Striker, Impaling (Ripsnake):
+  - name: Не может парировать
+    cost_type: percentage
+    cost: -40
+    affects: total
+  - name: Длинное +1
+    cost_type: percentage
+    cost: 100
+    affects: total
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Hermaphromorph:
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  - name: + Транссексуальная форма
+    cost_type: percentage
+    cost: 20
+    affects: total
+  Infravision:
+  - name: Нет нормального зрения (No normal vision)
+    cost_type: points
+    cost: -10
+    affects: total
+    reference: B60
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Hyperspectral Vision:
+  - name: Расширенный нижний диапазон (Extended Low-Band)
+    cost_type: percentage
+    cost: 30
+    affects: total
+    reference: B60
+  - name: Расширенный верхний диапазон (Extended High-Band)
+    cost_type: percentage
+    cost: 30
+    affects: total
+    reference: B60
+  - name: Extended
+    cost_type: percentage
+    cost: 30
+    notes: '@Special@'
+    affects: total
+    reference: P52
+  - name: Временный недостаток (Электрический)
+    cost_type: percentage
+    cost: -20
+    affects: total
+    reference: B115
+  Lifting ST:
+  - name: Нет хороших манипуляторов (No fine manipulators)
+    cost_type: percentage
+    cost: -40
+    affects: total
+    reference: B15
+  - name: Размер (Size)
+    cost_type: percentage
+    cost: -10
+    affects: total
+    reference: B15
+    levels: '1'
+  - name: Super-Effort
+    cost_type: percentage
+    cost: 400
+    affects: total
+    reference: P58
+  Striking ST:
+  - name: Нет хороших манипуляторов (No fine manipulators)
+    cost_type: percentage
+    cost: -40
+    affects: total
+  - name: Размер (Size)
+    cost_type: percentage
+    cost: -10
+    affects: total
+    levels: '1'
+  - name: Super Effort
+    cost_type: percentage
+    cost: 400
+    affects: total
+    reference: Sup24
+  - name: One Attack Only
+    cost_type: percentage
+    cost: -60
+    notes: '@Атака@'
+    affects: total
+    reference: P79

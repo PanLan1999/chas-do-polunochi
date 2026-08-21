@@ -64,7 +64,7 @@ body part».
 Не пересчитывает очки. Цифры берутся из implants.yaml как есть — он
 единственный источник истины; скрипт только раскладывает их по тегам.
 """
-import sys, argparse, html, yaml
+import sys, argparse, html, yaml, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -284,14 +284,13 @@ def per_level_cost(trait, entry):
     return per
 
 
-def render_modifier(mod_id):
-    """Модификатор черты -> активный <modifier>, а не строчка в заметке."""
-    m = MODIFIERS.get(mod_id) or {}
+def render_modifier_dict(m):
+    """Наш модификатор, которому в палитре Ментора пары не нашлось."""
     # Решение 0058, сверено с живым листом gmentor.ru: Ментор пишет
     # version="1" и ОБЯЗАТЕЛЬНЫЙ enabled. Без enabled="yes" модификатор
     # лежит выключенным и в цену не идёт — наши проценты просто не считались.
     out = ['\t\t<modifier version="1" enabled="yes">']
-    out.append(f"\t\t\t<name>{esc(m.get('name') or mod_id)}</name>")
+    out.append(f"\t\t\t<name>{esc(m.get('name') or '?')}</name>")
     russian = m.get("ru") or []
     if russian:
         out.append(f"\t\t\t<name-loc>{esc(russian[0])}</name-loc>")
@@ -341,6 +340,84 @@ def trait_category(trait, points):
 # Без этого блока Ментор показывает строку с ценой, но Движение и Силу
 # не меняет: черта висит украшением.
 TAB = chr(9)   # табуляция отступа, как во всех файлах Ментора
+
+# Палитры модификаторов, вынутые из общинной библиотеки Ментора
+# (скрипты/derive_gmentor_palettes.py). Решение 0062.
+_PAL_FILE = ROOT / "данные" / "gmentor_palettes.yaml"
+PALETTES = {}
+if _PAL_FILE.exists():
+    PALETTES = (yaml.safe_load(_PAL_FILE.read_text(encoding="utf-8"))
+                or {}).get("palettes") or {}
+
+
+def _en(text):
+    """Английская часть подписи: «Прочная кожа (Tough Skin)» -> «tough skin».
+
+    Ментор подписывает модификаторы по-русски со скобкой, мы — по-книжному
+    английским. Сводим к общему знаменателю, чтобы узнать один и тот же
+    модификатор в двух записях.
+    """
+    m = re.search(r"\(([^)]*[A-Za-z][^)]*)\)", text or "")
+    core = m.group(1) if m else (text or "")
+    return re.sub(r"[^a-z ]", " ", core.lower()).strip()
+
+
+def render_palette_modifier(item, enabled):
+    """Модификатор из палитры Ментора — как он там и записан."""
+    out = [TAB * 2 + '<modifier version="1" enabled="%s">' % ("yes" if enabled else "no")]
+    out.append(TAB * 3 + f"<name>{esc(item.get('name', ''))}</name>")
+    if item.get("notes"):
+        out.append(TAB * 3 + f"<notes>{esc(item['notes'])}</notes>")
+    out.append(TAB * 3 + f"<cost type=\"{item.get('cost_type', 'percentage')}\">"
+                          f"{item.get('cost', 0)}</cost>")
+    out.append(TAB * 3 + f"<affects>{esc(item.get('affects', 'total'))}</affects>")
+    if item.get("levels"):
+        out.append(TAB * 3 + f"<levels>{esc(str(item['levels']))}</levels>")
+    if item.get("reference"):
+        out.append(TAB * 3 + f"<reference>{esc(item['reference'])}</reference>")
+    out.append(TAB * 2 + "</modifier>")
+    return out
+
+
+def render_modifiers(entry, trait):
+    """Все модификаторы черты: палитра книги плюс наши сверх неё.
+
+    Решение 0062. Раньше мы клали только применённые — считалось верно,
+    но переключить в интерфейсе было нечего, и рядом с эталоном запись
+    выглядела обрезанной. Теперь кладём весь книжный набор выключенным,
+    а применённые в нём включаем.
+
+    Наш модификатор, которому в палитре пары нет (локации Partial,
+    Смягчение, Временные недостатки), дописывается следом включённым —
+    иначе он бы просто пропал.
+    """
+    palette = PALETTES.get(trait.get("name")) or []
+    used = [MODIFIERS.get(mid) or {} for mid in (entry.get("mods") or [])]
+
+    enabled_idx, extra = set(), []
+    for m in used:
+        ours, pct = _en(m.get("name")), m.get("percent")
+        found = None
+        for i, item in enumerate(palette):
+            if i in enabled_idx or item.get("cost_type") != "percentage":
+                continue
+            if item.get("cost") != pct:
+                continue
+            theirs = _en(item.get("name"))
+            if theirs and ours and (theirs == ours or ours in theirs or theirs in ours):
+                found = i
+                break
+        if found is None:
+            extra.append(m)
+        else:
+            enabled_idx.add(found)
+
+    out = []
+    for i, item in enumerate(palette):
+        out += render_palette_modifier(item, i in enabled_idx)
+    for m in extra:
+        out += render_modifier_dict(m)
+    return out
 
 ATTR_OF = {
     "st": "st", "dx": "dx", "iq": "iq", "ht": "ht", "hp": "hp",
@@ -486,9 +563,8 @@ def render_trait(entry, load, imp=None):
     if notes:
         out.append(f"\t\t<notes>{esc(' · '.join(notes))}</notes>")
 
-    # Модификаторы — активные, чтобы Ментор считал ту же цену, что и книга.
-    for mod_id in entry.get("mods") or []:
-        out += render_modifier(mod_id)
+    # Модификаторы: книжная палитра плюс наши сверх неё (решение 0062).
+    out += render_modifiers(entry, trait)
 
     out.append("\t</advantage>")
     return "\n".join(out)
