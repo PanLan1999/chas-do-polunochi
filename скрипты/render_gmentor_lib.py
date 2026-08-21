@@ -34,12 +34,35 @@ GMentor держит библиотеки в формате GCS (GURPS Character
 `--points real` выставляет настоящие очки. Это нужно, если лист ведётся
 по книжным правилам, без Хрома 2.0.
 
+## Формат черт: как в «Народный перевод / Ultra-Tech / Cybernetics»
+
+Прежняя редакция клала внутрь мета-черты одну пустышку с `base_points 0`,
+а состав держала прозой в описании. Ментор считал такой имплант в ноль,
+компоненты нельзя было ни увидеть, ни настроить, а Нагрузку приходилось
+выскребать из текста заметки скриптом.
+
+Теперь внутрь кладутся **настоящие черты**: `points_per_level` + `levels`
+у уровневых, `base_points` у плоских, и активные `<modifier>` с процентами.
+Ментор считает сам, и его сумма — это ХРОМ персонажа.
+
+## Общие черты импланта — это ОГРАНИЧЕНИЯ, а не отдельные черты
+
+UT207 дословно: «Cybernetic advantages often have the limitation Temporary
+Disadvantage (Electrical, -20%)» и «Cybernetic replacement parts ... are
+bought as a crippling disadvantage with the Mitigator (-70%) limitation.
+This limitation is assumed to include the effects of the Electrical,
+Maintenance (1 person, monthly), and Unhealing disadvantages for that
+body part».
+
+То есть Electrical и Maintenance вешаются модификаторами на преимущество,
+а у заменяющих частей уже включены в Mitigator −70%. Отдельной чертой
+в списке они считались бы дважды. Проверяет это
+`скрипты/validate_book_priority.py`.
+
 ## Чего этот скрипт не делает
 
 Не пересчитывает очки. Цифры берутся из implants.yaml как есть — он
-единственный источник истины. Модификаторы черт выводятся текстом
-в `<notes>`, а не активными `<modifier>`, чтобы Ментор не пересчитал
-стоимость по-своему и не разошёлся с нашей.
+единственный источник истины; скрипт только раскладывает их по тегам.
 """
 import sys, argparse, html, yaml
 from pathlib import Path
@@ -167,7 +190,7 @@ def implant_notes(imp, load):
 
 def implant_categories(imp):
     """Категории — то, чем фильтруют библиотеку в панели Ментора."""
-    cats = ["Хром 2.0", imp.get("category", ""), PARTS.get(imp.get("part"), "")]
+    cats = ["Хром 3.0", imp.get("category", ""), PARTS.get(imp.get("part"), "")]
     if imp.get("homebrew"):
         cats.append("Хоумрул")
     if imp.get("military"):
@@ -209,8 +232,34 @@ def implant_description(imp):
     return "\n\n".join(c for c in chunks if c)
 
 
+def per_level_cost(trait, entry):
+    """Цена за уровень. У части черт она зависит от варианта (одна рука / обе)."""
+    per = trait.get("per_level")
+    if isinstance(per, dict):
+        return per.get(entry.get("variant")) or next(iter(per.values()))
+    return per
+
+
+def render_modifier(mod_id):
+    """Модификатор черты -> активный <modifier>, а не строчка в заметке."""
+    m = MODIFIERS.get(mod_id) or {}
+    out = ['\t\t<modifier version="2">']
+    out.append(f"\t\t\t<name>{esc(m.get('name') or mod_id)}</name>")
+    russian = m.get("ru") or []
+    if russian:
+        out.append(f"\t\t\t<name-loc>{esc(russian[0])}</name-loc>")
+    out.append("\t\t\t<cost_type>percentage</cost_type>")
+    out.append(f"\t\t\t<cost>{m.get('percent', 0)}</cost>")
+    out.append("\t\t\t<affects>total</affects>")
+    reference = ref(m.get("source"))
+    if reference:
+        out.append(f"\t\t\t<reference>{reference}</reference>")
+    out.append("\t\t</modifier>")
+    return out
+
+
 def render_trait(entry, load):
-    """Одна черта импланта -> <advantage>."""
+    """Одна черта импланта -> настоящий <advantage> с ценой и модификаторами."""
     trait_id = entry.get("trait")
     trait = TRAITS.get(trait_id) or {}
     name = trait.get("name") or trait_id
@@ -223,24 +272,33 @@ def render_trait(entry, load):
     if russian:
         out.append(f"\t\t<name-loc>{esc(russian[0])}</name-loc>")
 
-    out.append(f"\t\t<base_points>{0 if load else (points or 0)}</base_points>")
+    per = per_level_cost(trait, entry)
+    levels = entry.get("levels")
+    if load:
+        # Режим Нагрузки: очки на лист не идут, честная цифра — в заметке.
+        out.append("\t\t<base_points>0</base_points>")
+    elif per is not None and levels:
+        out.append("\t\t<base_points>0</base_points>")
+        out.append(f"\t\t<points_per_level>{per}</points_per_level>")
+        out.append(f"\t\t<levels>{levels}</levels>")
+    else:
+        out.append(f"\t\t<base_points>{trait.get('flat', points or 0)}</base_points>")
+
+    reference = ref(trait.get("source"))
+    if reference:
+        out.append(f"\t\t<reference>{reference}</reference>")
 
     notes = []
-    if entry.get("levels"):
-        notes.append(f"уровней: {entry['levels']}")
     if entry.get("variant"):
         notes.append(f"вариант: {entry['variant']}")
-    mods = modifier_note(entry.get("mods"))
-    if mods:
-        notes.append(mods)
     if load and points is not None:
         notes.append(f"Нагрузка {points}")
     if notes:
         out.append(f"\t\t<notes>{esc(' · '.join(notes))}</notes>")
 
-    reference = ref(trait.get("source"))
-    if reference:
-        out.append(f"\t\t<reference>{reference}</reference>")
+    # Модификаторы — активные, чтобы Ментор считал ту же цену, что и книга.
+    for mod_id in entry.get("mods") or []:
+        out += render_modifier(mod_id)
 
     out.append("\t</advantage>")
     return "\n".join(out)
@@ -326,15 +384,15 @@ def render_implant(imp, load):
         for entry in entries:
             out.append(render_trait(entry, load))
     else:
-        # Большая часть каталога описана прозой, без разложения на черты.
-        # Такому импланту всё равно нужен перетаскиваемый объект, иначе его
-        # нельзя положить на лист.
+        # Разбора на черты у записи ещё нет — см. аудит/otchet-biblioteka-gmentor.md.
+        # Кладём одну черту-заглушку, чтобы имплант можно было перетащить на лист,
+        # и честно называем её заглушкой: иначе её примут за разбор.
         points = imp.get("points")
         out.append('\t<advantage version="2">')
         out.append(f"\t\t<name>{esc(name)}</name>")
         out.append(f"\t\t<base_points>{0 if load else (points or 0)}</base_points>")
-        if load and points is not None:
-            out.append(f"\t\t<notes>Нагрузка {points}</notes>")
+        stub = "[нет разбора на черты — состав в описании]"
+        out.append(f"\t\t<notes>{esc(stub + (f' · Нагрузка {points}' if load and points is not None else ''))}</notes>")
         if reference:
             out.append(f"\t\t<reference>{reference}</reference>")
         out.append("\t</advantage>")
@@ -346,7 +404,7 @@ def render_implant(imp, load):
 def build(load):
     mode = "Нагрузка вместо очков" if load else "очки GURPS"
     out = ['<!--?xml version="1.0" encoding="UTF-8" ?-->']
-    out.append("<name>Час до Полуночи: Хром 2.0</name>")
+    out.append("<name>Час до Полуночи: Хром 3.0</name>")
     out.append(f"<notes>Импланты кампании. Сгенерировано из данные/implants.yaml. Режим: {mode}.</notes>")
     out.append("<advantage_list>")
 
