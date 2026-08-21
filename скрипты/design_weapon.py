@@ -57,6 +57,17 @@ AMMO = {}
 if AMMO_FILE.exists():
     AMMO = (yaml.safe_load(AMMO_FILE.read_text(encoding="utf-8")) or {}).get("ammo", {})
 
+# ETC — стандарт рынка (решение 0040): каталог хранит ETC-версии пороховых
+# стволов, значит и конструктор собирает ETC. Патрон в cartridges.yaml
+# остаётся книжным конвенционным — множитель применяется поверх него.
+_WMETA = (yaml.safe_load((ROOT / "данные" / "weapons.yaml").read_text(
+    encoding="utf-8")) or {}).get("meta", {})
+_ETC = _WMETA.get("etc_standard") or {}
+_ETC_ON = _ETC.get("applies_to") == "powder"
+ETC_DMG = _ETC.get("damage_multiplier", 1.0) if _ETC_ON else 1.0
+ETC_RANGE = _ETC.get("range_multiplier", 1.0) if _ETC_ON else 1.0
+ETC_COST = _ETC.get("cost_multiplier", 1.0) if _ETC_ON else 1.0
+
 PROP_BY_CLASS = {"pistol": "CLP", "smg": "CLP", "hand_cannon": "CLP",
                  "rifle": "CL", "lmg": "CL", "gatling": "CL", "autocannon": "CL"}
 GAUSS_MAP = {"pistol": "gauss", "smg": "gauss", "rifle": "gauss", "lmg": "gauss"}
@@ -182,7 +193,8 @@ if a.family == "powder":
         sys.exit(f"патрона '{cart}' нет. Список: --list")
 
     f = BARREL[a.barrel]
-    target = spec["avg"] * f
+    base = spec["avg"] * f                 # книжный конвенционный ствол
+    target = base * ETC_DMG                # то, что стоит в каталоге
     note, real = dice_for(target)
     cls_name = a.cls if a.cls else "класс не указан"
 
@@ -191,27 +203,34 @@ if a.family == "powder":
     print(f"патрон задаёт:    {spec['dmg']}   ({spec['avg']:g} среднего)")
     print(f"источник:         {spec.get('source', '—')}")
     if f != 1.0:
-        print(f"ствол {a.barrel:9} x{f:g}  ->  {target:.1f}")
+        print(f"ствол {a.barrel:9} x{f:g}  ->  {base:.1f}")
+    if ETC_DMG != 1.0:
+        print(f"ETC-стандарт    x{ETC_DMG:g}  ->  {target:.1f}   (решение 0040)")
     print(f"ближайшая запись: {note}   ({real:.1f})")
     print()
     print("длина ствола двигает так и не больше:")
     for k in ("holdout", "short", "full", "long"):
-        dn, dv = dice_for(spec["avg"] * BARREL[k])
+        dn, dv = dice_for(spec["avg"] * BARREL[k] * ETC_DMG)
         print(f"   {k:9} x{BARREL[k]:<5g} {dn:>7}   ({dv:.1f})")
 
-    # Единственный книжный способ поднять урон выше патрона — исполнение
-    # ствола, а не сам ствол. Ultra-Tech стр. 139.
+    # Рынок ТУ10 продаёт ETC (решение 0040). Обратная опция — простой ствол:
+    # назад к книжному числу Ultra-Tech стр. 135, вдвое дешевле.
+    plain = AMMO.get("conventional")
     etc = AMMO.get("etc")
+    if plain and ETC_DMG != 1.0:
+        pn, pv = dice_for(base)
+        print()
+        print(f"простое исполнение (не-ETC): урон и дальность /{ETC_DMG:g}, "
+              f"цена x{plain['cost_multiplier']:g}")
+        print(f"   {pn}   ({pv:.1f})  — это ровно книжное число патрона")
+        print("   зато не глохнет от EMP и чинится в любом гараже")
     if etc:
-        en, ev = dice_for(target * etc["damage_multiplier"])
         cell = etc.get("power_cell", {}).get(
             "pistol" if a.cls in ("pistol", "hand_cannon") else
             "heavy" if a.cls in ("lmg", "gatling", "autocannon") else "rifle", "B")
         print()
-        print(f"ETC-исполнение (Ultra-Tech стр. 139): урон и дальность x"
-              f"{etc['damage_multiplier']}, цена x{etc['cost_multiplier']}")
-        print(f"   {en}   ({ev:.1f}), дальность x{etc['range_multiplier']}, "
-              f"ячейка {cell} на {etc['shots_per_cell']}")
+        print(f"питание ETC: ячейка {cell} — уже стоит в стволе как батарея "
+              f"смартгана (решение 0002), отдельно не считается")
         print("   отдача НЕ растёт: сгорание полнее, импульс тот же")
 
     if a.dmg:
@@ -252,11 +271,12 @@ if a.family == "powder":
         # электромагнита свои числа. Здесь ветка пороха.
         cm = cost["powder"]
         price = ((cm["base"] + cm["per_lb"] * wt)
-                 * cm["tl_factor"] ** (tl - 10))
+                 * cm["tl_factor"] ** (tl - 10)) * ETC_COST
         print()
         print(f"--- ПОЛНЫЙ СТАТБЛОК при весе {wt:g} фунтов, ТУ{tl} ---")
         print(f"  Урон       {note}")
-        print(f"  Дальность  {spec['half'] * rf:.0f}/{spec['max'] * rf:.0f}")
+        print(f"  Дальность  {spec['half'] * rf * ETC_RANGE:.0f}/"
+              f"{spec['max'] * rf * ETC_RANGE:.0f}")
         print(f"  Rcl        {rcl}")
         if acc:
             print(f"  Acc        {acc['base']}")

@@ -27,6 +27,17 @@ meta:
   # Модель дробовика: ultratech — один снаряд 4d+4 pi++, дальность 100/500;
   # basic — картечь 1d+1 pi с RoF x9. Принято решением 0009.
   shotgun_model: ultratech
+  # Стандарт рынка ТУ10 — ETC. Каталог хранит ETC-версии: урон и дальность
+  # в 1.5 раза выше книжного конвенционного ствола, цена вдвое (Ultra-Tech
+  # стр. 139). Простая, не-ETC версия покупается по обратным множителям —
+  # см. `conventional` в данные/ammo.yaml. Принято решением 0040.
+  # Гаусс и гирган к ETC отношения не имеют: у них другое метание.
+  etc_standard:
+    applies_to: powder
+    damage_multiplier: 1.5
+    range_multiplier: 1.5
+    cost_multiplier: 2
+    source: {book: ultra-tech, page: 139}
   notes: >
     Всё оружие ТУ9+ несёт бесплатную смартган-электронику (лазерный целеуказатель,
     HUD, распознающая рукоять, диагностический компьютер, крошечный компьютер),
@@ -48,16 +59,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [180, 2000]
+    range: [270, 3000]
     weight: [2.5, 0.7]
     rof: "3"
     shots: "20+1"
     st: "10"
     bulk: "-3"
     rcl: "3"
-    cost: 1080
+    cost: 2160
     lc: 3
 
   - id: chiparm-solovev
@@ -68,16 +79,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [180, 2000]
+    range: [270, 3000]
     weight: [2.5, 0.8]
     rof: "3"
     shots: "18(3)"
     st: "10"
     bulk: "-4"
     rcl: "3"
-    cost: 599
+    cost: 1198
     lc: 3
 
   - id: volia-pdw-9mm
@@ -88,16 +99,16 @@ weapons:
     caliber_mm: 9
     cartridge: "9mmCLP"
     barrel: "short"
-    dmg: "3d-1 pi+"
+    dmg: "4d pi+"
     acc: "2"
-    range: [140, 1650]
+    range: [210, 2500]
     weight: [1.9, 0.13]
     rof: "3"
     shots: "6+1(3)"
     st: "8"
     bulk: "-1"
     rcl: "3"
-    cost: 950
+    cost: 1900
     lc: 3
     note: "укороченный PDW-пистолет, 1.9 фунта, 6 патронов"
 
@@ -109,16 +120,16 @@ weapons:
     caliber_mm: 9.1
     cartridge: ".357 Magnum"
     barrel: "full"
-    dmg: "3d pi"
+    dmg: "4d+2 pi"
     acc: "2"
-    range: [235, 2600]
+    range: [350, 3900]
     weight: [3, 1]
     rof: "3"
     shots: "5(3)"
     st: "12"
     bulk: "-2"
     rcl: "4"
-    cost: 2000
+    cost: 4000
     lc: 3
     note: "ретро-ствол на реальном боеприпасе"
 
@@ -130,16 +141,16 @@ weapons:
     caliber_mm: 9
     cartridge: "9mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [170, 2000]
+    range: [260, 3000]
     weight: [2.3, 0.29]
     rof: "3"
     shots: "13+1(3)"
     st: "9"
     bulk: "-2"
     rcl: "3"
-    cost: 1540
+    cost: 3080
     lc: 3
 
   - id: fn-valag-10mm
@@ -150,16 +161,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d (2) pi"
+    dmg: "4d+2 (2) pi"
     acc: "2"
-    range: [170, 2700]
+    range: [260, 4050]
     weight: [1.7, 0.4]
     rof: "3"
     shots: "20+1(3)"
     st: "8"
     bulk: "-2"
     rcl: "3"
-    cost: 1800
+    cost: 3600
     lc: 3
 
   - id: sig-millenium-9mm
@@ -170,16 +181,16 @@ weapons:
     caliber_mm: 9
     cartridge: "9mmCLP"
     barrel: "full"
-    dmg: "3d pi"
+    dmg: "4d+2 pi"
     acc: "2"
-    range: [170, 2000]
+    range: [260, 3000]
     weight: [2.4, 0.6]
     rof: "3"
     shots: "15+1"
     st: "9"
     bulk: "-2"
     rcl: "3"
-    cost: 1680
+    cost: 3360
     lc: 3
 
   - id: glock-m2121-9mm
@@ -190,16 +201,16 @@ weapons:
     caliber_mm: 9
     cartridge: "9mmCLP"
     barrel: "short"
-    dmg: "3d-1 pi"
+    dmg: "4d pi"
     acc: "2"
-    range: [140, 1650]
+    range: [210, 2500]
     weight: [1.9, 0.6]
     rof: "3"
     shots: "17+1"
     st: "8"
     bulk: "-2"
     rcl: "3"
-    cost: 1200
+    cost: 2400
     lc: 3
     note: "компактная рамка, 1.9 фунта"
 
@@ -211,16 +222,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [180, 2000]
+    range: [270, 3000]
     weight: [4.6, 0.31]
     rof: "3"
     shots: "10+1"
     st: "12"
     bulk: "-4"
     rcl: "3"
-    cost: 2500
+    cost: 5000
     lc: 3
 
   - id: phoenix-arm-nomad-10mm
@@ -231,16 +242,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [180, 2000]
+    range: [270, 3000]
     weight: [4.6, 0.21]
     rof: "3"
     shots: "7+1"
     st: "12"
     bulk: "-4"
     rcl: "3"
-    cost: 2600
+    cost: 5200
     lc: 3
 
   - id: r-sh-22-vityas-12-7mm
@@ -251,16 +262,16 @@ weapons:
     caliber_mm: 12.7
     cartridge: "12.7mmCLP"
     barrel: "full"
-    dmg: "4d-1 pi+"
+    dmg: "5d+2 pi+"
     acc: "2"
-    range: [210, 2450]
+    range: [320, 3700]
     weight: [4.6, 0.6]
     rof: "3"
     shots: "5"
     st: "13"
     bulk: "-4"
     rcl: "4"
-    cost: 3600
+    cost: 7200
     lc: 3
     note: "ручная пушка: крупнейший пистолетный заряд, решение 0005"
 
@@ -272,16 +283,16 @@ weapons:
     caliber_mm: 5
     cartridge: "5mmCL"
     barrel: "full"
-    dmg: "3d+2 pi+"
+    dmg: "5d+1 pi+"
     acc: "2"
-    range: [375, 2400]
+    range: [560, 3600]
     weight: [2.5, 0.05]
     rof: "3"
     shots: "10+1"
     st: "10"
     bulk: "-3"
     rcl: "2"
-    cost: 3200
+    cost: 6400
     lc: 2
 
   - id: cobra-dvi-7-mm
@@ -292,16 +303,16 @@ weapons:
     caliber_mm: 7
     cartridge: "7mmCLP"
     barrel: "short"
-    dmg: "2d+1 pi"
+    dmg: "4d-2 pi"
     acc: "2"
-    range: [115, 1350]
+    range: [170, 2000]
     weight: [1.9, 0.07]
     rof: "3"
     shots: "7+1"
     st: "8"
     bulk: "-1"
     rcl: "2"
-    cost: 1680
+    cost: 3360
     lc: 3
     note: "разборный компакт, 1.9 фунта"
 
@@ -313,16 +324,16 @@ weapons:
     caliber_mm: 9
     cartridge: "9mmCLP"
     barrel: "holdout"
-    dmg: "2d+1 pi+"
+    dmg: "4d-2 pi+"
     acc: "1"
-    range: [110, 1200]
+    range: [160, 1800]
     weight: [1.4, 0.11]
     rof: "3"
     shots: "5+1"
     st: "8"
     bulk: "-1"
     rcl: "3"
-    cost: 2000
+    cost: 4000
     lc: 3
     note: "компакт для скрытого ношения, 1.4 фунта, Acc 1"
 
@@ -334,16 +345,16 @@ weapons:
     caliber_mm: 6.35
     cartridge: ".25 ACP"
     barrel: "holdout"
-    dmg: "1d-1 pi-"
+    dmg: "1d pi-"
     acc: "0"
-    range: [135, 1425]
+    range: [200, 2150]
     weight: [0.9, 0.2]
     rof: "3"
     shots: "6+1"
     st: "5"
     bulk: "-1"
     rcl: "2"
-    cost: 300
+    cost: 600
     lc: 3
     note: "ретро-ствол на реальном боеприпасе; карманный дешёвый, ST 5, 0.9 фунта"
 
@@ -355,16 +366,16 @@ weapons:
     caliber_mm: 11
     cartridge: "11mmCLP"
     barrel: "long"
-    dmg: "3d+2 pi"
+    dmg: "5d+1 pi"
     acc: "3"
-    range: [220, 2600]
+    range: [330, 3900]
     weight: [3.5, 0.026]
     rof: "1"
     shots: "1(3)"
     st: "11"
     bulk: "-3"
     rcl: "3"
-    cost: 1560
+    cost: 3120
     lc: 3
     note: "однозарядный спортивный, ствол 420 ярдов 1/2D, Acc 3"
 
@@ -376,16 +387,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "long"
-    dmg: "3d+1 pi+"
+    dmg: "5d pi+"
     acc: "3"
-    range: [210, 2350]
+    range: [320, 3500]
     weight: [2.8, 0.18]
     rof: "2"
     shots: "6+1"
     st: "10"
     bulk: "-4"
     rcl: "3"
-    cost: 3870
+    cost: 7740
     lc: 3
     note: "матчевый пистолет, Acc 3"
 
@@ -396,16 +407,16 @@ weapons:
     tl: 10
     caliber_mm: 12
     cartridge: "18.5mmPC"
-    dmg: "4d pi++"
+    dmg: "6d pi++"
     acc: "2"
-    range: [100, 500]
+    range: [150, 750]
     weight: [4.6, 0.6]
     rof: "2"
     shots: "4+1(2)"
     st: "13"
     bulk: "-4"
     rcl: "5"
-    cost: 1000
+    cost: 2000
     lc: 3
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -417,16 +428,16 @@ weapons:
     tl: 10
     caliber_mm: 12
     cartridge: "18.5mmPC"
-    dmg: "4d+4 pi++"
+    dmg: "8d-1 pi++"
     acc: "3"
-    range: [100, 500]
+    range: [150, 750]
     weight: [5, 0.2]
     rof: "3"
     shots: "5+1(3)"
     st: "12"
     bulk: "-4"
     rcl: "4"
-    cost: 1600
+    cost: 3200
     lc: 2
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -439,16 +450,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "short"
-    dmg: "3d-1 pi+"
+    dmg: "4d pi+"
     acc: "2"
-    range: [150, 1650]
+    range: [220, 2500]
     weight: [3, 1.0]
     rof: "8"
     shots: "30+1(3)"
     st: "10"
     bulk: "-3"
     rcl: "3"
-    cost: 1500
+    cost: 3000
     lc: 3
     note: "ПП"
 
@@ -460,16 +471,16 @@ weapons:
     caliber_mm: 5
     cartridge: "5mmCL"
     barrel: "short"
-    dmg: "3d+1 pi-"
+    dmg: "5d pi-"
     acc: "4"
-    range: [315, 2000]
+    range: [470, 3000]
     weight: [4.5, 1]
     rof: "10"
     shots: "100+1(5)"
     st: "9+"
     bulk: "-4"
     rcl: "2"
-    cost: 2000
+    cost: 4000
     lc: 3
     note: "PDW винтовочного патрона: Max 4500, есть пулемётная версия; PDW, укороченный"
 
@@ -481,16 +492,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "short"
-    dmg: "3d-1 pi+"
+    dmg: "4d pi+"
     acc: "4"
-    range: [150, 1650]
+    range: [220, 2500]
     weight: [5, 1]
     rof: "10"
     shots: "40+1 (3)"
     st: "9+"
     bulk: "-3"
     rcl: "3"
-    cost: 3150
+    cost: 6300
     lc: 3
     note: "ПП/карабин, 5 фунтов"
 
@@ -502,16 +513,16 @@ weapons:
     caliber_mm: 9
     cartridge: "9mmCLP"
     barrel: "short"
-    dmg: "3d-1 (2) pi-"
+    dmg: "4d (2) pi-"
     acc: "3"
-    range: [140, 1650]
+    range: [210, 2500]
     weight: [4.8, 0.73]
     rof: "15"
     shots: "30+1(3)"
     st: "8†"
     bulk: "-4"
     rcl: "3"
-    cost: 3000
+    cost: 6000
     lc: 3
     note: "компактный ПП"
 
@@ -523,16 +534,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCLP"
     barrel: "short"
-    dmg: "2d+1 pi"
+    dmg: "4d-2 pi"
     acc: "3"
-    range: [120, 1400]
+    range: [180, 2100]
     weight: [4.4, 0.55]
     rof: "18"
     shots: "32+1(3)"
     st: "8†"
     bulk: "-3"
     rcl: "2"
-    cost: 3200
+    cost: 6400
     lc: 3
     note: "ПП"
 
@@ -544,16 +555,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCLP"
     barrel: "short"
-    dmg: "2d+1 (2) pi-"
+    dmg: "4d-2 (2) pi-"
     acc: "2"
-    range: [120, 1400]
+    range: [180, 2100]
     weight: [3.8, 0.51]
     rof: "15"
     shots: "30+1(3)"
     st: "7†"
     bulk: "-2"
     rcl: "2"
-    cost: 2700
+    cost: 5400
     lc: 2
     note: "ПП"
 
@@ -565,16 +576,16 @@ weapons:
     caliber_mm: 9
     cartridge: "9mmCLP"
     barrel: "short"
-    dmg: "3d-1 (2) pi-"
+    dmg: "4d (2) pi-"
     acc: "4"
-    range: [140, 1650]
+    range: [210, 2500]
     weight: [6.6, 1]
     rof: "16"
     shots: "50+1(5)"
     st: "8†"
     bulk: "-3"
     rcl: "3"
-    cost: 3300
+    cost: 6600
     lc: 3
     note: "ПП"
 
@@ -586,16 +597,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "full"
-    dmg: "6d+1 pi+"
+    dmg: "10d-2 pi+"
     acc: "3"
-    range: [660, 4200]
+    range: [990, 6300]
     weight: [8, 0.65]
     rof: "10"
     shots: "30+1(3)"
     st: "10†"
     bulk: "-4"
     rcl: "2"
-    cost: 3600
+    cost: 7200
     lc: 3
 
   - id: rg-62-2100-svo-5mm
@@ -606,16 +617,16 @@ weapons:
     caliber_mm: 5
     cartridge: "5mmCL"
     barrel: "full"
-    dmg: "3d+2 pi+"
+    dmg: "5d+1 pi+"
     acc: "4"
-    range: [375, 2400]
+    range: [560, 3600]
     weight: [7, 0.16]
     rof: "11"
     shots: "30+1(3)"
     st: "9†"
     bulk: "-4"
     rcl: "2"
-    cost: 3200
+    cost: 6400
     lc: 3
 
   - id: armaham-patriot-5mm
@@ -626,16 +637,16 @@ weapons:
     caliber_mm: 5
     cartridge: "5mmCL"
     barrel: "short"
-    dmg: "3d+1 pi+"
+    dmg: "5d pi+"
     acc: "4"
-    range: [315, 2000]
+    range: [470, 3000]
     weight: [8, 0.16]
     rof: "15"
     shots: "30+1(3)"
     st: "9†"
     bulk: "-4"
     rcl: "2"
-    cost: 1900
+    cost: 3800
     lc: 3
     note: "укороченная штурмовая, дальность 750"
 
@@ -647,16 +658,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "full"
-    dmg: "6d+1 pi++"
+    dmg: "10d-2 pi++"
     acc: "4"
-    range: [660, 4200]
+    range: [990, 6300]
     weight: [8.8, 0.43]
     rof: "9"
     shots: "20+1(3)"
     st: "10†"
     bulk: "-5*"
     rcl: "2"
-    cost: 3800
+    cost: 7600
     lc: 3
 
   - id: tex-zayin-8mm
@@ -667,16 +678,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "full"
-    dmg: "6d+1 pi+"
+    dmg: "10d-2 pi+"
     acc: "5+2"
-    range: [660, 4200]
+    range: [990, 6300]
     weight: [11.2, 1]
     rof: "13"
     shots: "30+1(3)"
     st: "9†"
     bulk: "-5"
     rcl: "2"
-    cost: 3000
+    cost: 6000
     lc: 3
 
   - id: h-k-g301-5mm
@@ -687,16 +698,16 @@ weapons:
     caliber_mm: 5
     cartridge: "5mmCL"
     barrel: "full"
-    dmg: "3d+2 pi+"
+    dmg: "5d+1 pi+"
     acc: "5+1"
-    range: [375, 2400]
+    range: [560, 3600]
     weight: [9, 0.16]
     rof: "12"
     shots: "30+1(3)"
     st: "9†"
     bulk: "-5*"
     rcl: "2"
-    cost: 2200
+    cost: 4400
     lc: 3
 
   - id: qbz-tactic-5mm
@@ -707,16 +718,16 @@ weapons:
     caliber_mm: 5
     cartridge: "5mmCL"
     barrel: "full"
-    dmg: "3d+2 pi+"
+    dmg: "5d+1 pi+"
     acc: "5"
-    range: [375, 2400]
+    range: [560, 3600]
     weight: [9.2, 0.16]
     rof: "11"
     shots: "30+1(3)"
     st: "9†"
     bulk: "-4"
     rcl: "2"
-    cost: 1500
+    cost: 3000
     lc: 3
 
   - id: armaham-m1-fundator-8mm
@@ -727,16 +738,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "long"
-    dmg: "7d pi+"
+    dmg: "10d+2 pi+"
     acc: "4"
-    range: [775, 4950]
+    range: [1150, 7400]
     weight: [10, 0.43]
     rof: "3"
     shots: "20+1 (3)"
     st: "15+"
     bulk: "-4"
     rcl: "2"
-    cost: 6400
+    cost: 12800
     lc: 3
     note: "самозарядная винтовка ТУ9, дальность 2000"
 
@@ -748,16 +759,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLR"
     barrel: "long"
-    dmg: "10d pi+"
+    dmg: "15d pi+"
     acc: "4"
-    range: [1500, 12700]
+    range: [2250, 19050]
     weight: [12, 0.76]
     rof: "3"
     shots: "12+1 (3)"
     st: "15+"
     bulk: "-4"
     rcl: "3"
-    cost: 10000
+    cost: 20000
     lc: 3
     note: "тяжёлая самозарядная под магнум-заряд, книжный Storm Rifle; тяжёлая самозарядная, 12 фунтов"
 
@@ -765,20 +776,21 @@ weapons:
     name: "Taiga Export 12мм"
     family: "powder"
     class: "rifle"
+    role: "sniper"
     tl: 10
     caliber_mm: 12
     cartridge: "12mmCL"
     barrel: "long"
-    dmg: "11d+2 pi+"
+    dmg: "17d+1 pi+"
     acc: "6"
-    range: [1305, 8300]
+    range: [1950, 12450]
     weight: [18, 0.59]
     rof: "1"
     shots: "8+1(3)"
     st: "18+"
     bulk: "-6"
     rcl: "3"
-    cost: 16000
+    cost: 32000
     lc: 3
     note: "тяжёлая снайперская 12мм, Acc 6"
 
@@ -789,16 +801,16 @@ weapons:
     tl: 10
     caliber_mm: 12
     cartridge: "18.5mmPC"
-    dmg: "4d+4 pi++"
+    dmg: "8d-1 pi++"
     acc: "3"
-    range: [100, 500]
+    range: [150, 750]
     weight: [7.6, 0.6]
     rof: "3"
     shots: "5+1(2i)"
     st: "10†"
     bulk: "-6"
     rcl: "4"
-    cost: 1200
+    cost: 2400
     lc: 3
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -810,16 +822,16 @@ weapons:
     tl: 9
     caliber_mm: 12
     cartridge: "18.5mmPC"
-    dmg: "4d+4 pi++"
+    dmg: "8d-1 pi++"
     acc: "3"
-    range: [100, 500]
+    range: [150, 750]
     weight: [8.2, 0.8]
     rof: "3"
     shots: "10+1(2i)"
     st: "10†"
     bulk: "-5"
     rcl: "4"
-    cost: 2000
+    cost: 4000
     lc: 3
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -831,16 +843,16 @@ weapons:
     tl: 10
     caliber_mm: 15
     cartridge: "18.5mmPC"
-    dmg: "4d+4 pi++"
+    dmg: "8d-1 pi++"
     acc: "3"
-    range: [100, 500]
+    range: [150, 750]
     weight: [13, 2]
     rof: "5"
     shots: "20+1(2i)"
     st: "11†"
     bulk: "-6"
     rcl: "4"
-    cost: 1900
+    cost: 3800
     lc: 3
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -852,16 +864,16 @@ weapons:
     tl: 10
     caliber_mm: 12
     cartridge: "18.5mmPC"
-    dmg: "4d+4 pi++"
+    dmg: "8d-1 pi++"
     acc: "3"
-    range: [100, 500]
+    range: [150, 750]
     weight: [6.6, 1.6]
     rof: "3"
     shots: "16+1(2i)"
     st: "10†"
     bulk: "-4"
     rcl: "4"
-    cost: 2200
+    cost: 4400
     lc: 3
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -873,16 +885,16 @@ weapons:
     tl: 10
     caliber_mm: 15
     cartridge: "18.5mmPC"
-    dmg: "4d+4 pi++"
+    dmg: "8d-1 pi++"
     acc: "3"
-    range: [100, 500]
+    range: [150, 750]
     weight: [14.2, 2]
     rof: "6"
     shots: "10+1(3)"
     st: "11†"
     bulk: "-5"
     rcl: "4"
-    cost: 2600
+    cost: 5200
     lc: 3
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -894,16 +906,16 @@ weapons:
     tl: 9
     caliber_mm: 12
     cartridge: "18.5mmPC"
-    dmg: "4d+4 pi++"
+    dmg: "8d-1 pi++"
     acc: "3"
-    range: [100, 500]
+    range: [150, 750]
     weight: [12.2, 2]
     rof: "5"
     shots: "30+1(3)"
     st: "11†"
     bulk: "-5"
     rcl: "4"
-    cost: 3500
+    cost: 7000
     lc: 3
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -915,16 +927,16 @@ weapons:
     tl: 10
     caliber_mm: 20
     cartridge: "18.5mmPC"
-    dmg: "4d+4 pi++"
+    dmg: "8d-1 pi++"
     acc: "3"
-    range: [100, 500]
+    range: [150, 750]
     weight: [14.2, 2]
     rof: "8"
     shots: "30+1(3)"
     st: "12†"
     bulk: "-5"
     rcl: "4"
-    cost: 4600
+    cost: 9200
     lc: 3
     ammo_options: ["shotshell", "APHC", "HP"]
     note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
@@ -933,20 +945,21 @@ weapons:
     name: "Armaham TAC 505 8мм"
     family: "powder"
     class: "rifle"
+    role: "sniper"
     tl: 9
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "long"
-    dmg: "7d pi"
+    dmg: "10d+2 pi"
     acc: "6+3"
-    range: [775, 4950]
+    range: [1150, 7400]
     weight: [20.1, 0.11]
     rof: "3"
     shots: "5+1(3)"
     st: "10B†"
     bulk: "-7"
     rcl: "2"
-    cost: 11600
+    cost: 23200
     lc: 3
     note: "снайперская, Acc 6+3, сошки"
 
@@ -954,20 +967,21 @@ weapons:
     name: "Armaham Carber 15мм"
     family: "powder"
     class: "rifle"
+    role: "sniper"
     tl: 9
     caliber_mm: 15
     cartridge: "15mmCL"
     barrel: "long"
-    dmg: "16d+2 pi+"
+    dmg: "24d+3 pi+"
     acc: "6+3"
-    range: [2350, 10600]
+    range: [3500, 15900]
     weight: [30, 1.06]
     rof: "3"
     shots: "5+1(3)"
     st: "12B†"
     bulk: "-6"
     rcl: "4"
-    cost: 20000
+    cost: 40000
     lc: 2
     note: "противоматериальная, 30 фунтов"
 
@@ -975,20 +989,21 @@ weapons:
     name: "Arisaka Genesis 8мм"
     family: "powder"
     class: "rifle"
+    role: "sniper"
     tl: 10
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "long"
-    dmg: "7d pi"
+    dmg: "10d+2 pi"
     acc: "5+2"
-    range: [775, 4950]
+    range: [1150, 7400]
     weight: [15.6, 0.43]
     rof: "3"
     shots: "20+1(3)"
     st: "11B†"
     bulk: "-6*"
     rcl: "2"
-    cost: 10200
+    cost: 20400
     lc: 2
     note: "снайперская самозарядная"
 
@@ -996,20 +1011,21 @@ weapons:
     name: "Tetra AWM 21 8мм"
     family: "powder"
     class: "rifle"
+    role: "sniper"
     tl: 10
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "long"
-    dmg: "7d pi+"
+    dmg: "10d+2 pi+"
     acc: "6+3"
-    range: [775, 4950]
+    range: [1150, 7400]
     weight: [15, 0.22]
     rof: "1"
     shots: "10+1(3)"
     st: "11B†"
     bulk: "-6"
     rcl: "2"
-    cost: 9400
+    cost: 18800
     lc: 3
     note: "снайперская болтовая, RoF 1"
 
@@ -1017,20 +1033,21 @@ weapons:
     name: "H&K TSU"
     family: "powder"
     class: "rifle"
+    role: "sniper"
     tl: 11
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "long"
-    dmg: "7d pi"
+    dmg: "10d+2 pi"
     acc: "6+3"
-    range: [775, 4950]
+    range: [1150, 7400]
     weight: [18.5, 0.11]
     rof: "4"
     shots: "5+1(3)"
     st: "10†"
     bulk: "-6"
     rcl: "2"
-    cost: 18200
+    cost: 36400
     lc: 2
     note: "снайперская ТУ11"
 
@@ -1038,20 +1055,21 @@ weapons:
     name: "Lobanov AKULA 500"
     family: "powder"
     class: "rifle"
+    role: "sniper"
     tl: 10
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "long"
-    dmg: "7d pi+"
+    dmg: "10d+2 pi+"
     acc: "5+2"
-    range: [775, 4950]
+    range: [1150, 7400]
     weight: [10.1, 0.22]
     rof: "3"
     shots: "10+1(3)"
     st: "10B†"
     bulk: "-5"
     rcl: "2"
-    cost: 9000
+    cost: 18000
     lc: 3
     note: "снайперская"
 
@@ -1063,16 +1081,16 @@ weapons:
     caliber_mm: 5
     cartridge: "5mmCL"
     barrel: "full"
-    dmg: "3d+2 pi-"
+    dmg: "5d+1 pi-"
     acc: "5"
-    range: [375, 2400]
+    range: [560, 3600]
     weight: [6, 1]
     rof: "10"
     shots: "140+1(5)"
     st: "9B†"
     bulk: "-4"
     rcl: "2"
-    cost: 3600
+    cost: 7200
     lc: 2
 
   - id: armaham-minimi-5mm
@@ -1083,16 +1101,16 @@ weapons:
     caliber_mm: 5
     cartridge: "5mmCL"
     barrel: "full"
-    dmg: "3d+2 pi"
+    dmg: "5d+1 pi"
     acc: "5"
-    range: [375, 2400]
+    range: [560, 3600]
     weight: [10, 2]
     rof: "20!"
     shots: "200 (5)"
     st: "15+"
     bulk: "-4"
     rcl: "2"
-    cost: 4800
+    cost: 9600
     lc: 2
 
   - id: armaham-gear-m101-8mm
@@ -1103,16 +1121,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "full"
-    dmg: "6d+1 pi+"
+    dmg: "10d-2 pi+"
     acc: "5"
-    range: [660, 4200]
+    range: [990, 6300]
     weight: [15, 4]
     rof: "20"
     shots: "200 (5)"
     st: "9B+"
     bulk: "-5"
     rcl: "2"
-    cost: 6000
+    cost: 12000
     lc: 2
 
   - id: qbz-do-fang-8mm
@@ -1123,16 +1141,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "full"
-    dmg: "6d+1 pi"
+    dmg: "10d-2 pi"
     acc: "5"
-    range: [660, 4200]
+    range: [990, 6300]
     weight: [28.4, 2.17]
     rof: "11!"
     shots: "100(5"
     st: "11B†"
     bulk: "-7"
     rcl: "2"
-    cost: 7500
+    cost: 15000
     lc: 2
 
   - id: rpk-2100-8mm
@@ -1143,16 +1161,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "full"
-    dmg: "6d+1 pi+"
+    dmg: "10d-2 pi+"
     acc: "5"
-    range: [660, 4200]
+    range: [990, 6300]
     weight: [25.3, 2.17]
     rof: "12!"
     shots: "100(5)"
     st: "12B†"
     bulk: "-6"
     rcl: "2"
-    cost: 16000
+    cost: 32000
     lc: 2
 
   - id: h-k-mg-21-8mm
@@ -1163,16 +1181,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "full"
-    dmg: "6d+1 pi"
+    dmg: "10d-2 pi"
     acc: "5"
-    range: [660, 4200]
+    range: [990, 6300]
     weight: [26.8, 2.17]
     rof: "9"
     shots: "100(5)"
     st: "11B†"
     bulk: "-6"
     rcl: "2"
-    cost: 11600
+    cost: 23200
     lc: 2
 
   - id: armaham-ultrasaw-8mm
@@ -1183,16 +1201,16 @@ weapons:
     caliber_mm: 8
     cartridge: "8mmCL"
     barrel: "full"
-    dmg: "6d+1 pi"
+    dmg: "10d-2 pi"
     acc: "4"
-    range: [660, 4200]
+    range: [990, 6300]
     weight: [28, 10]
     rof: "40"
     shots: "400(5)"
     st: "15M"
     bulk: "-7"
     rcl: "2"
-    cost: 20000
+    cost: 40000
     lc: 1
 
   - id: armaham-superhornet-12mm
@@ -1203,16 +1221,16 @@ weapons:
     caliber_mm: 12
     cartridge: "12mmCL"
     barrel: "full"
-    dmg: "10d+2 pi"
+    dmg: "15d+3 pi"
     acc: "5"
-    range: [1110, 7050]
+    range: [1650, 10600]
     weight: [33, 29.3]
     rof: "20"
     shots: "400(5)"
     st: "19M"
     bulk: "-7"
     rcl: "3"
-    cost: 28000
+    cost: 56000
     lc: 1
 
   - id: armaham-autocannon-25mm
@@ -1223,16 +1241,16 @@ weapons:
     caliber_mm: 25
     cartridge: "25mmCL"
     barrel: "full"
-    dmg: "27d-2 pi++"
+    dmg: "40d-1 pi++"
     acc: "4"
-    range: [700, 8500]
+    range: [1050, 12750]
     weight: [75, 36.04]
     rof: "8"
     shots: "34(5)"
     st: "24M"
     bulk: "-8"
     rcl: "4"
-    cost: 35000
+    cost: 70000
     lc: 1
 
   - id: armaham-defender-4mm
@@ -1509,6 +1527,7 @@ weapons:
     name: "Armaham R85 7mm"
     family: "gauss"
     class: "rifle"
+    role: "sniper"
     tl: 9
     caliber_mm: 7
     dmg: "6d x2 (3) pi"
@@ -1527,6 +1546,7 @@ weapons:
     name: "Armaham Take-2 10mm"
     family: "gauss"
     class: "rifle"
+    role: "sniper"
     tl: 10
     caliber_mm: 10
     dmg: "5d x3 (3) pi+"
@@ -1545,6 +1565,7 @@ weapons:
     name: "Tetravalle Linear particle accelerator 20мм"
     family: "gauss"
     class: "rifle"
+    role: "sniper"
     tl: 10
     caliber_mm: 20
     dmg: "6d x5 (3) pi-"
@@ -1675,16 +1696,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [180, 2000]
+    range: [270, 3000]
     weight: [2, 0.7]
     rof: "8"
     shots: "20+1 (2)"
     st: "9"
     bulk: "-2"
     rcl: "3"
-    cost: 3400
+    cost: 6800
     lc: 3
 
   - id: arisaka-tsuba-10mm
@@ -1695,16 +1716,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [180, 2000]
+    range: [270, 3000]
     weight: [2, 0.5]
     rof: "8"
     shots: "17+1(2)"
     st: "8"
     bulk: "-2"
     rcl: "3"
-    cost: 4000
+    cost: 8000
     lc: 3
 
   - id: armaham-ms-smarty-10mm
@@ -1715,16 +1736,16 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [180, 2000]
+    range: [270, 3000]
     weight: [2, 0.7]
     rof: "12"
     shots: "35+1(2)"
     st: "9"
     bulk: "-3"
     rcl: "3"
-    cost: 3400
+    cost: 6800
     lc: 3
 
   - id: hawon-khan-10mm
@@ -1735,14 +1756,14 @@ weapons:
     caliber_mm: 10
     cartridge: "10mmCLP"
     barrel: "full"
-    dmg: "3d pi+"
+    dmg: "4d+2 pi+"
     acc: "2"
-    range: [180, 2000]
+    range: [270, 3000]
     weight: [2, 1]
     rof: "15"
     shots: "60(2)"
     st: "10"
     bulk: "-3"
     rcl: "3"
-    cost: 4200
+    cost: 8400
     lc: 3

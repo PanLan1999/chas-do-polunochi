@@ -127,6 +127,17 @@ SHOTGUN_UT = {"dmg": "4d+4 pi++", "dmg_pistol": "4d pi++",
 # Какая модель дробовика принята в кампании. Решение 0009 — ultratech.
 SHOTGUN_MODEL = DATA.get("meta", {}).get("shotgun_model", "ultratech")
 
+# ETC-стандарт рынка (решение 0040). Каталог хранит ETC-версии пороховых
+# стволов, а книжные патроны и книжный профиль дробовика описывают
+# конвенционные. Поэтому сверка идёт не с книжным числом, а с книжным
+# числом, умноженным на множитель ETC. Гаусс и гирган не затрагиваются:
+# applies_to проверяется явно.
+_etc = DATA.get("meta", {}).get("etc_standard") or {}
+ETC_APPLIES = _etc.get("applies_to")
+ETC_DMG = _etc.get("damage_multiplier", 1.0) if ETC_APPLIES == "powder" else 1.0
+ETC_RANGE = _etc.get("range_multiplier", 1.0) if ETC_APPLIES == "powder" else 1.0
+ETC_COST = _etc.get("cost_multiplier", 1.0) if ETC_APPLIES == "powder" else 1.0
+
 problems = []
 PENDING = {}          # id ствола -> номер записи в решения/
 
@@ -164,6 +175,37 @@ def dmg_parse(d):
     return {"avg": (dice * 3.5 + mod) * mult,
             "div": float(m.group("div")) if m.group("div") else 1.0,
             "type": m.group("type"), "mult": mult}
+
+
+def dmg_scale(text, factor):
+    """Книжная запись урона, умноженная на factor и приведённая обратно к NdM.
+
+    Нужна для сверки с фиксированными книжными профилями, когда каталог
+    хранит ETC-версию: 4d+4 pi++ при x1.5 это 8d-1 pi++. Из всех записей
+    берётся ближайшая по среднему, при равной точности — с меньшим
+    модификатором. Множитель и делитель сохраняются."""
+    if factor == 1.0:
+        return text
+    m = DMG_RE.match((text or "").strip())
+    if not m:
+        return text
+    target = (int(m.group("dice")) * 3.5 + int(m.group("mod") or 0)) * factor
+    best = None
+    for dice in range(1, 60):
+        for mod in range(-2, 5):
+            val = dice * 3.5 + mod
+            if val <= 0:
+                continue
+            key = (round(abs(val - target), 4), abs(mod), dice)
+            if best is None or key < best[0]:
+                best = (key, dice, mod)
+    _, dice, mod = best
+    out = f"{dice}d" + (f"{mod:+d}" if mod else "")
+    if m.group("mult"):
+        out += f" x{m.group('mult')}"
+    if m.group("div"):
+        out += f" ({m.group('div')})"
+    return f"{out} {m.group('type')}"
 
 
 REQUIRED = ["id", "name", "family", "class", "tl", "dmg", "range", "weight", "cost"]
@@ -216,16 +258,20 @@ for w in W:
         # Решение 0009: кампания идёт по Ultra-Tech, один снаряд вместо картечи.
         if SHOTGUN_MODEL == "ultratech":
             heavy = (w.get("weight") or [0])[0] >= 5
-            want = SHOTGUN_UT["dmg"] if heavy else SHOTGUN_UT["dmg_pistol"]
+            book = SHOTGUN_UT["dmg"] if heavy else SHOTGUN_UT["dmg_pistol"]
+            # каталог хранит ETC-версию, книга — конвенционную
+            want = dmg_scale(book, ETC_DMG)
             if (w.get("dmg") or "").strip() != want:
+                etc = f" (ETC x{ETC_DMG:g} от {book})" if ETC_DMG != 1.0 else ""
                 bad("S1", wid, f"урон '{w.get('dmg')}' — по модели Ultra-Tech "
-                               f"({SHOTGUN_UT['src']}) ожидается {want}")
+                               f"({SHOTGUN_UT['src']}) ожидается {want}{etc}")
             if re.search(r"[xх]\s*\d+$", str(w.get("rof", ""))):
                 bad("S1", wid, f"RoF '{w.get('rof')}' несёт множитель картечи — "
                                f"в модели Ultra-Tech снаряд один")
-            if isinstance(r, list) and len(r) == 2 and tuple(r) != SHOTGUN_UT["range"]:
-                bad("S2", wid, f"дальность {r[0]:g}/{r[1]:g}, книжная "
-                               f"{SHOTGUN_UT['range'][0]}/{SHOTGUN_UT['range'][1]}")
+            want_r = tuple(round(x * ETC_RANGE) for x in SHOTGUN_UT["range"])
+            if isinstance(r, list) and len(r) == 2 and tuple(r) != want_r:
+                bad("S2", wid, f"дальность {r[0]:g}/{r[1]:g}, ожидается "
+                               f"{want_r[0]}/{want_r[1]}")
         else:
             rof = str(w.get("rof", ""))
             m = re.match(r"^(\d+)\s*[xх]\s*(\d+)$", rof)
@@ -267,15 +313,22 @@ for w in W:
             # Если ствол объявил свою длину — считаем от неё, а не от полосы.
             # Округление до легальной записи NdM даёт до двух единиц люфта:
             # 10.5 * 0.78 = 8.19, а ближайшее «2d+1» это ровно 8.0.
+            # cartridges.yaml описывает конвенционный патрон, каталог хранит
+            # ETC-версию ствола: сверяем с книжным числом, поднятым множителем.
+            base = spec["avg"] * ETC_DMG
             bf = BARRELS.get(w.get("barrel"))
             if bf:
-                want = spec["avg"] * bf
-                if abs(d["avg"] - want) > 2.0:
+                want = base * bf
+                # допуск растёт вместе с уроном: округление до легальной
+                # записи NdM даёт тем больший люфт, чем крупнее ствол
+                tol = 2.0 * ETC_DMG
+                if abs(d["avg"] - want) > tol:
+                    etc = f" x{ETC_DMG:g} ETC" if ETC_DMG != 1.0 else ""
                     bad("S1", wid,
-                        f"урон {d['avg']:.1f} при патроне {cart} ({spec['dmg']}) "
+                        f"урон {d['avg']:.1f} при патроне {cart} ({spec['dmg']}{etc}) "
                         f"и стволе '{w['barrel']}' (x{bf:g}) — ожидается {want:.1f}")
                 continue
-            ratio = d["avg"] / spec["avg"]
+            ratio = d["avg"] / base
             # Допуск несимметричен намеренно. Короткий ствол реально теряет
             # до 22% (Ultra-Tech: 7.5mmCLP даёт 7.0 из холдаута против 9.0
             # из полноразмерного), а длинный столько не добавляет.
@@ -440,6 +493,10 @@ if FORM:
         if mc and isinstance(gc, (int, float)) and gc > 0:
             pred = ((mc["base"] + mc["per_lb"] * wt)
                     * mc["tl_factor"] ** (w.get("tl", 10) - 10))
+            # книжный ориентир описывает конвенционный ствол; пороховой
+            # каталог хранит ETC-версию, которая по UT139 вдвое дороже
+            if fam == "powder":
+                pred *= ETC_COST
             if gc / pred > 5 or pred / gc > 5:
                 bad("S3", wid, f"цена ${gc:g} при весе {wt:g} и ТУ{w.get('tl')} — "
                                f"книжный ориентир ${pred:.0f} ({gc/pred:.1f}x). "
@@ -551,6 +608,34 @@ for (fam, cls, cal), items in sorted(by_cal.items()):
         bad("S1", f"{fam}/{cls} {cal:g}мм",
             f"разброс урона {lo[1]:.1f} ({lo[0]}) … {hi[1]:.1f} ({hi[0]}) — "
             f"в {hi[1]/lo[1]:.1f} раза, нужно обоснование в тексте")
+
+# ---------- арты: один арт — один ствол (решение 0044)
+# Повторно привязанная картинка выглядит в библиотеке как ошибка данных:
+# два разных ствола с одинаковым рендером читаются как дубль записи.
+ART_FILE = ROOT / "данные" / "art_map.yaml"
+if ART_FILE.exists() and not a.file:
+    ART = (yaml.safe_load(ART_FILE.read_text(encoding="utf-8")) or {}).get("weapons", {})
+    ids = {w.get("id") for w in W}
+
+    seen_art = {}
+    for wid, path in ART.items():
+        seen_art.setdefault(path, []).append(wid)
+    for path, users in sorted(seen_art.items()):
+        if len(users) > 1:
+            bad("S1", ", ".join(sorted(users)),
+                f"один и тот же арт на {len(users)} стволах: {path}")
+
+    for wid, path in sorted(ART.items()):
+        if wid not in ids:
+            bad("S2", wid, "арт привязан к id, которого нет в каталоге")
+        elif not (ROOT / path).exists():
+            bad("S1", wid, f"файла арта нет на диске: {path}")
+
+    without = sorted(ids - set(ART))
+    if without:
+        bad("S2", "арты", f"без арта остались {len(without)} стволов: "
+                          f"{', '.join(without[:5])}"
+                          f"{' …' if len(without) > 5 else ''}")
 
 order = {"S0": 0, "S1": 1, "S2": 2, "S3": 3}
 problems.sort(key=lambda p: (order.get(p[0], 9), p[1]))
