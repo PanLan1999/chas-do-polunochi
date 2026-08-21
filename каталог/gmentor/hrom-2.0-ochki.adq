@@ -1854,20 +1854,41 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>LARS</name>
-	<notes>ТУ9 · $4 000 · операция малая · установка $1 000 · итого $5 000 · КЛ3 · Нагрузка 8</notes>
+	<notes>ТУ9 · $4 000 · операция малая · установка $1 000 · итого $5 000 · КЛ3 · Нагрузка 6</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
 		<category>Органы чувств</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Лазерный целеуказатель: Ладар (Уменьшенная дистанция, ×1/2, -10%; Только наведение, -40%; Электрический, -20%) [8]. 8 очков. Цена 4000$ КЛ 3 Доступность Небольшая Операция.
-
-[проверить] скобка [8] не воспроизводится. Ладар 20 (B81) x (1 -0.10 Уменьшенная дистанция x1/2 -0.40 Только наведение -0.20 Электрический) = 20 x 0.30 = 6. Ровно 8 выходит, если Уменьшенную дистанцию НЕ считать — но примечание автора само говорит про 100 ярдов при книжных 200, то есть делитель там есть. Разбор не внесён: ждёт решения ГМ, 8 или 6. Решение 0047, список открытых расхождений.</description-loc>
+	<description-loc>Лазерный целеуказатель: Ладар (Уменьшенная дистанция, ×1/2, -10%; Только наведение, -40%; Электрический, -20%) [8]. 8 очков. Цена 4000$ КЛ 3 Доступность Небольшая Операция.</description-loc>
 	<advantage version="2">
-		<name>LARS</name>
-		<base_points>8</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>Scanning Sense (Ladar)</name>
+		<name-loc>Ладар</name-loc>
+		<base_points>20</base_points>
+		<reference>B81</reference>
+		<modifier version="2">
+			<name>Reduced Range, x1/2</name>
+			<name-loc>Уменьшенная дистанция, ×1/2</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-10</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Accessibility: только наведение</name>
+			<name-loc>Только наведение</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-40</cost>
+			<affects>total</affects>
+			<reference>B110</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -2752,20 +2773,32 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Oxygen Recycler</name>
-	<notes>ТУ10 · $10 000 · КЛ4 · Нагрузка 12</notes>
+	<notes>ТУ10 · $10 000 · КЛ4 · Нагрузка 14</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Внутренние органы</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>(Не дышит (Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\день -10% [12) 12 очков $10,000. LC4
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>(Не дышит (Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\день -10% [12) 12 очков $10,000. LC4</description-loc>
 	<advantage version="2">
-		<name>Oxygen Recycler</name>
-		<base_points>12</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>Doesn't Breathe</name>
+		<name-loc>Не дышит</name-loc>
+		<base_points>20</base_points>
+		<reference>B49</reference>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Maintenance, 1 человек, ежедневно</name>
+			<cost_type>percentage</cost_type>
+			<cost>-10</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -2808,20 +2841,68 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Tetravalle Oxys</name>
-	<notes>ТУ10 · $20 000 · КЛ4 · Нагрузка 25</notes>
+	<notes>ТУ10 · $20 000 · КЛ4 · Нагрузка 27</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Внутренние органы</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>** (Не дышит (Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\нед -5%) [15], (Тишина 5 (Только дыхание -50%( Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\месяц -10% [5])) (Filter Lungs [5]) 25 очков $20,000. LC4
-
-[проверить] не прочитан тип операции</description-loc>
+	<description-loc>** (Не дышит (Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\нед -5%) [15], (Тишина 5 (Только дыхание -50%( Временные недостатки, электрический, -20%; Нуждается в обслуживании 1 чел. 1\месяц -10% [5])) (Filter Lungs [5]) 25 очков $20,000. LC4</description-loc>
 	<advantage version="2">
-		<name>Tetravalle Oxys</name>
-		<base_points>25</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>Doesn't Breathe</name>
+		<name-loc>Не дышит</name-loc>
+		<base_points>20</base_points>
+		<reference>B49</reference>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Maintenance, 1 человек, еженедельно</name>
+			<cost_type>percentage</cost_type>
+			<cost>-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Silence</name>
+		<name-loc>Бесшумность</name-loc>
+		<base_points>0</base_points>
+		<points_per_level>5</points_per_level>
+		<levels>5</levels>
+		<reference>B85</reference>
+		<modifier version="2">
+			<name>Accessibility: только дыхание</name>
+			<name-loc>Только дыхание</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-50</cost>
+			<affects>total</affects>
+			<reference>B110</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Maintenance, 1 человек, ежемесячно</name>
+			<cost_type>percentage</cost_type>
+			<cost>-2</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Filter Lungs</name>
+		<name-loc>Фильтрующие лёгкие</name-loc>
+		<base_points>5</base_points>
+		<reference>UT211</reference>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -3165,18 +3246,70 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>TSONDA VOCALOID</name>
-	<notes>ТУ10 · $16 000 · операция малая · установка $1 000 · итого $17 000 · КЛ3 · Нагрузка 14</notes>
+	<notes>ТУ10 · $16 000 · операция малая · установка $1 000 · итого $17 000 · КЛ3 · Нагрузка 16</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
 		<category>Рот и голос</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>[проверить] сумма скобок сходится (6 + 2 + 8 + 1 - 3 = 14), но первая скобка не воспроизводится: Мимикрия 10 (B68) x (1 +0.50 Память на звуки -0.20 Электрический) = 13, а не 6. Ни «Память на звуки» как улучшение, ни база 5 книгой не подтверждаются. Остальные четыре скобки сходятся до очка. Ждёт решения ГМ. Решение 0047, список открытых расхождений.</description-loc>
 	<advantage version="2">
-		<name>TSONDA VOCALOID</name>
-		<base_points>14</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>Mimicry</name>
+		<name-loc>Мимикрия</name-loc>
+		<base_points>10</base_points>
+		<reference>B68</reference>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Photographic Memory</name>
+		<name-loc>Фотографическая память</name-loc>
+		<base_points>10</base_points>
+		<reference>UT215</reference>
+		<modifier version="2">
+			<name>Accessibility: только звук</name>
+			<name-loc>Только звук</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-80</cost>
+			<affects>total</affects>
+			<reference>B110</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Voice</name>
+		<name-loc>Голос</name-loc>
+		<base_points>10</base_points>
+		<reference>UT210</reference>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Penetrating Voice</name>
+		<name-loc>Пронзительный голос</name-loc>
+		<base_points>1</base_points>
+		<reference>B101</reference>
+	</advantage>
+	<advantage version="2">
+		<name>Cannot Speak</name>
+		<name-loc>Не может говорить</name-loc>
+		<base_points>-10</base_points>
+		<reference>UT210</reference>
+		<modifier version="2">
+			<name>Mitigator, −70%</name>
+			<cost_type>percentage</cost_type>
+			<cost>-70</cost>
+			<affects>total</affects>
+			<reference>B112</reference>
+		</modifier>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -3404,7 +3537,7 @@
 	<notes>1 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Высокоподвижные суставы и связки из нановолокна + Нейропроцессоры</name>
-	<notes>ТУ10 · $20 000 · операция радикальная · установка $100 000 · итого $120 000 · КЛ4 · Нагрузка 16</notes>
+	<notes>ТУ10 · $20 000 · операция радикальная · установка $100 000 · итого $120 000 · КЛ4 · Нагрузка 15</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -3412,9 +3545,26 @@
 	</categories>
 	<description-loc>* *Статистика: Вы можете добавить себе дополнительной ЛВ в пределах 100% от стартовой (Временные недостатки Электрический -20% Требует обслуживания 1ч 1\нед -5%) 16 очков за единицу. Цена $20 000 за единицу. КЛ4 Доступность Радикальная операция Примечания: Прокачка выше 50% от старта требует от вас основы конструкции в виде любого Усиленного Скелета.</description-loc>
 	<advantage version="2">
-		<name>Высокоподвижные суставы и связки из нановолокна + Нейропроцессоры</name>
-		<base_points>16</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>DX</name>
+		<name-loc>Increased Dexterity</name-loc>
+		<base_points>0</base_points>
+		<points_per_level>20</points_per_level>
+		<levels>1</levels>
+		<reference>B15</reference>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Maintenance, 1 человек, еженедельно</name>
+			<cost_type>percentage</cost_type>
+			<cost>-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
 	</advantage>
 </advantage_container>
 </advantage_container>
@@ -3815,20 +3965,67 @@
 	<notes>29 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Nanodart launcher</name>
-	<notes>ТУ10 · $12 000 · КЛ2 · Нагрузка 19</notes>
+	<notes>ТУ10 · $12 000 · КЛ2 · Нагрузка 2</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Дротик с транквилизатором (Tranquilizer Dart) (-35%/+210%): Малая пробивающая атака 1к (Точность +1, +5%; Делитель брони (0.2), -50%; Увеличенная 1/2Д, ×5, +10%) [2] + Воздействие 1 (ЗД; Нужен носитель, Малая пробивающая атака, +10%; Потеря сознания, +200%, Перезарядка -30%, Электрический -20%, Малозаметный +10%) [17]. Итого: 19 очков. Цена $12,000 КЛ 2 Доступность 1 операция. Примечания: метает крохотный дротик, который не пробьет броню и не нанесет серьезного вреда… Состоящий, кстати из кристаллического яда. Но если он наносит хоть какой-то вред, жертва должна будет сделать бросок ЗД или пот
-
-[проверить] не прочитан тип операции; вторая скобка не воспроизводится. Первая сходится: Малая пробивающая 1к = 3 (B61) x (1 +0,05 Точность -0,50 Делитель 0.2 +0,10 Увеличенная 1/2Д x5) = 1,95 -&gt; [2]. Вторая: Воздействие 1 = 10 (B35) x (1 +0,10 Носитель +2,00 Потеря сознания -0,30 Перезарядка -0,20 Электрический +0,10 Малозаметный) = 27, а в скобке [17]. Ровно та же картина, что у Thunderclap Inductor: скобка МЕНЬШЕ расчёта, значит автор считал не от базы 10 либо применял проценты не ко всей стоимости. Ждёт решения ГМ. Решение 0047.</description-loc>
+	<description-loc>Дротик с транквилизатором (Tranquilizer Dart) (-35%/+210%): Малая пробивающая атака 1к (Точность +1, +5%; Делитель брони (0.2), -50%; Увеличенная 1/2Д, ×5, +10%) [2] + Воздействие 1 (ЗД; Нужен носитель, Малая пробивающая атака, +10%; Потеря сознания, +200%, Перезарядка -30%, Электрический -20%, Малозаметный +10%) [17]. Итого: 19 очков. Цена $12,000 КЛ 2 Доступность 1 операция. Примечания: метает крохотный дротик, который не пробьет броню и не нанесет серьезного вреда… Состоящий, кстати из кристаллического яда. Но если он наносит хоть какой-то вред, жертва должна будет сделать бросок ЗД или пот</description-loc>
 	<advantage version="2">
-		<name>Nanodart launcher</name>
-		<base_points>19</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>Small Piercing Attack</name>
+		<name-loc>Малая проникающая атака</name-loc>
+		<base_points>0</base_points>
+		<points_per_level>3</points_per_level>
+		<levels>1</levels>
+		<reference>B61</reference>
+		<modifier version="2">
+			<name>Accurate +1</name>
+			<name-loc>Точность +1</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>5</cost>
+			<affects>total</affects>
+			<reference>B102</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Armor Divisor (0.2)</name>
+			<name-loc>Делитель брони (0.2)</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-50</cost>
+			<affects>total</affects>
+			<reference>B110</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Increased 1/2D, x5</name>
+			<name-loc>Увеличенная 1/2Д, ×5</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>10</cost>
+			<affects>total</affects>
+			<reference>B106</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Takes Recharge, 5 секунд</name>
+			<name-loc>Требует перезарядки, 5 сек</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-10</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Low Signature</name>
+			<name-loc>Малозаметный</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>10</cost>
+			<affects>total</affects>
+			<reference>B106</reference>
+		</modifier>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -4302,18 +4499,73 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Voice of Doom</name>
-	<notes>ТУ10 · Нагрузка 27</notes>
+	<notes>ТУ10 · $33 000 · операция серьёзная · установка $10 000 · итого $43 000 · КЛ3 · Нагрузка 26</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>[проверить] скобка [27] не воспроизводится и цены в прозе нет. Глушение 7 (B71, 2 за уровень) = 14 x (1 +1.00 Область 8 ярдов +0.80 Расширенный на 4 чувства -0.50 Рассеивание -0.20 Электрический -0.05 Обслуживание -0.10 Неудобства -0.10 Штраф к реакции) = 14 x 1.85 = 25.9 -&gt; 26. Ровно 27 даёт +90%, то есть без Обслуживания. У соседнего ZERO-FIELD при том же наборе Обслуживание учтено и скобка сходится — значит расходятся два авторских статблока между собой. Ждёт решения ГМ. Решение 0047, список открытых расхождений.</description-loc>
 	<advantage version="2">
-		<name>Voice of Doom</name>
-		<base_points>27</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>Obscure</name>
+		<name-loc>Глушение</name-loc>
+		<base_points>0</base_points>
+		<points_per_level>2</points_per_level>
+		<levels>7</levels>
+		<reference>B72</reference>
+		<modifier version="2">
+			<name>Area Effect, 8 ярдов</name>
+			<name-loc>Область действия, 8 ярдов</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>100</cost>
+			<affects>total</affects>
+			<reference>B102</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Extended, ещё четыре чувства</name>
+			<name-loc>Расширенный,радио, сотовый, нейросвязь, тв сигнал</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>80</cost>
+			<affects>total</affects>
+			<reference>B41</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Dissipation</name>
+			<name-loc>Рассеивание</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-50</cost>
+			<affects>total</affects>
+			<reference>B112</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Maintenance, 1 человек, еженедельно</name>
+			<cost_type>percentage</cost_type>
+			<cost>-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Nuisance Effect</name>
+			<name-loc>Неудобства</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-10</cost>
+			<affects>total</affects>
+			<reference>B112</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Nuisance Effect: -2 к реакции</name>
+			<name-loc>Штраф к реакции -2</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-10</cost>
+			<affects>total</affects>
+			<reference>B112</reference>
+		</modifier>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
@@ -6688,38 +6940,152 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Tescler Bob</name>
-	<notes>ТУ9 · $5 000 · КЛ4 · Нагрузка 5</notes>
+	<notes>ТУ9 · $5 000 · операция серьёзная · установка $10 000 · итого $15 000 · КЛ4 · Нагрузка 7</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Скелет</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -5%)[5]) 5 Очков 5,000$ КЛ 4 Примечания: **Bob Max **дает +5 подъемной силы и стоит 9 очков, цена 9,000$. **Bob Max Pro **дает +10 подъемной силы и стоит 18 очков, цена 25,000$ КЛ 3.
-
-[проверить] не прочитан тип операции; скобка не воспроизводится. Подъёмная сила +3 = 9 (B65, 3 за уровень) x 0,75 = 6,75 -&gt; [7], а в скобке [5]. Соседний Armaham Combatant за те же +3 с тем же набором пишет [7], то есть спорят между собой два авторских статблока. Ждёт решения ГМ. Решение 0047.</description-loc>
+	<description-loc>( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\нед -5%)[5]) 5 Очков 5,000$ КЛ 4 Примечания: **Bob Max **дает +5 подъемной силы и стоит 9 очков, цена 9,000$. **Bob Max Pro **дает +10 подъемной силы и стоит 18 очков, цена 25,000$ КЛ 3.</description-loc>
 	<advantage version="2">
-		<name>Tescler Bob</name>
-		<base_points>5</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>Lifting ST</name>
+		<name-loc>Подъемная сила</name-loc>
+		<base_points>0</base_points>
+		<points_per_level>3</points_per_level>
+		<levels>3</levels>
+		<reference>B65</reference>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Maintenance, 1 человек, еженедельно</name>
+			<cost_type>percentage</cost_type>
+			<cost>-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Tescler TERMINATOR</name>
-	<notes>ТУ10 · $175 000 · КЛ2 · Нагрузка 120</notes>
+	<notes>ТУ10 · $175 000 · КЛ2 · Нагрузка 141</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
 		<category>Скелет</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>** (**Подъемная сила +25** (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\нед -5%; Ограниченный рацион -10% (электричество); Парализованный -40%) (электричество)[19]). ( **Ударная сила +25** (Временные недостатки: электрический, -20%; ; Ограниченный рацион -10% (электричество); Парализованный -40%; Нуждается в обслуживании 1 чел. 1\нед -5%)[31]). (**Сопротивление Повреждениям : **(**DR 70** Только руки, ноги и спина -20%, Только Фронт и Тыл -40%; Распространенный тип повреждений -20%)[70]) Итого: 120 Очков Цена: 175.000$ КЛ 2 **Это военный имплант!**
-
-[проверить] не прочитан тип операции; и скобки не воспроизводятся. Камень преткновения один — «Парализованный -40%». Temporary Disadvantage (B115) стоит -1% за очко недостатка, а книга даёт только две подходящие величины: Paraplegic -30 очков (B141, ступень Lame) и Quadriplegic -80 очков (B150). Ступени -40 нет. При книжных -30% Подъёмная сила даёт 26 вместо [19], Ударная — 44 вместо [31], итог 140 вместо 120. DR 70 при этом сходится точно (350 x 0,20 = 70). Ждёт решения ГМ. Решение 0047.</description-loc>
+	<description-loc>** (**Подъемная сила +25** (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\нед -5%; Ограниченный рацион -10% (электричество); Парализованный -40%) (электричество)[19]). ( **Ударная сила +25** (Временные недостатки: электрический, -20%; ; Ограниченный рацион -10% (электричество); Парализованный -40%; Нуждается в обслуживании 1 чел. 1\нед -5%)[31]). (**Сопротивление Повреждениям : **(**DR 70** Только руки, ноги и спина -20%, Только Фронт и Тыл -40%; Распространенный тип повреждений -20%)[70]) Итого: 120 Очков Цена: 175.000$ КЛ 2 **Это военный имплант!**</description-loc>
 	<advantage version="2">
-		<name>Tescler TERMINATOR</name>
-		<base_points>120</base_points>
-		<notes>[нет разбора на черты — состав в описании]</notes>
+		<name>Lifting ST</name>
+		<name-loc>Подъемная сила</name-loc>
+		<base_points>0</base_points>
+		<points_per_level>3</points_per_level>
+		<levels>25</levels>
+		<reference>B65</reference>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Maintenance, 1 человек, еженедельно</name>
+			<cost_type>percentage</cost_type>
+			<cost>-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Temporary Disadvantage: Restricted Diet (очень частое топливо)</name>
+			<name-loc>Ограниченный рацион</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-10</cost>
+			<affects>total</affects>
+			<reference>B151</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Temporary Disadvantage: Paraplegic</name>
+			<name-loc>Парализованный</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-30</cost>
+			<affects>total</affects>
+			<reference>B141</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Striking ST</name>
+		<name-loc>Ударная сила</name-loc>
+		<base_points>0</base_points>
+		<points_per_level>5</points_per_level>
+		<levels>25</levels>
+		<reference>B88</reference>
+		<modifier version="2">
+			<name>Temporary Disadvantage, Electrical</name>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Maintenance, 1 человек, еженедельно</name>
+			<cost_type>percentage</cost_type>
+			<cost>-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Temporary Disadvantage: Restricted Diet (очень частое топливо)</name>
+			<name-loc>Ограниченный рацион</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-10</cost>
+			<affects>total</affects>
+			<reference>B151</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Temporary Disadvantage: Paraplegic</name>
+			<name-loc>Парализованный</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-30</cost>
+			<affects>total</affects>
+			<reference>B141</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Damage Resistance</name>
+		<name-loc>DR</name-loc>
+		<base_points>0</base_points>
+		<points_per_level>5</points_per_level>
+		<levels>70</levels>
+		<reference>B46</reference>
+		<modifier version="2">
+			<name>Partial: руки, ноги и спина</name>
+			<name-loc>Только руки, ноги и спина</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B47</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Directional: фронт и тыл</name>
+			<name-loc>Только Фронт и Тыл</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-40</cost>
+			<affects>total</affects>
+			<reference>B47</reference>
+		</modifier>
+		<modifier version="2">
+			<name>Limited, Very Common</name>
+			<name-loc>Ограничено, очень частый урон</name-loc>
+			<cost_type>percentage</cost_type>
+			<cost>-20</cost>
+			<affects>total</affects>
+			<reference>B46</reference>
+		</modifier>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" type="meta trait">

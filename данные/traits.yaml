@@ -1856,6 +1856,23 @@ modifiers:
       Делитель брони с Follow-Up несовместим — оба «модификаторы пробития»
       (Basic Set стр. 102).
 
+      ГРАНИЦА ЭТОГО МОДИФИКАТОРА (решение 0047): +0% верны, только пока
+      носитель — ПРИРОДНОЕ оружие (когти, зубы, Striker). Если носитель —
+      Врождённая атака, B105 велит считать иначе: «the cost of Follow-Up
+      equals the sum of the costs of whichever of the following modifiers
+      apply to the carrier attack» — Always On, Aura, Cone, Drifting,
+      Emanation, Emergencies Only, Extra Recoil, Guided, Homing, Increased
+      Range, Jet, Limited Use, Malediction, Melee Attack, Preparation
+      Required, Rapid Fire, Reduced Range, Takes Extra Time, Takes Recharge,
+      Unconscious Only, Uncontrollable, Unreliable. И оттуда же: «the
+      Follow-Up attack itself cannot take any of these modifiers» —
+      Перезарядку носит НОСИТЕЛЬ, а не эффект. У пассивного носителя
+      (Spines) Follow-Up вообще ограничение, -50%.
+
+      В каталоге запись стоит у escadron-raptor, где носитель Striker,
+      то есть природное оружие: +0% верны. У nanodart-launcher носитель
+      врождённый, и там нужен свой процент — запись открыта.
+
   link_10:
     name: "Link, только вместе"
     ru: ["Связь"]
@@ -2283,3 +2300,68 @@ modifiers:
       здесь же оборот стоит с минусом и работает как ограничение охвата.
       Берём catchall Accessibility (B110); ступень -50% взята из
       авторского статблока, книгой она НЕ подтверждена.
+
+  # ── решение 0048: модификаторы Терминатора ──────────────────────────────
+  restricted_diet_very_common:
+    name: "Temporary Disadvantage: Restricted Diet (очень частое топливо)"
+    ru: ["Ограниченный рацион"]
+    percent: -10
+    source: {book: basic-set, page: 151}
+    note: >
+      B151: «Very Common: Fresh meat, any hydrocarbon fuel (gasoline, diesel,
+      etc.), electric batteries, fresh blood. -10 points.» Электричество —
+      прямо книжный пример этой ступени. B115 переводит очки недостатка
+      в проценты один к одному: -10 очков = -10%.
+  temp_disadv_paraplegic:
+    name: "Temporary Disadvantage: Paraplegic"
+    ru: ["Парализованный", "Парализован"]
+    percent: -30
+    source: {book: basic-set, page: 141}
+    note: >
+      B141, ступень Lame: «Paraplegic: You have all of your legs, but they
+      are paralyzed. The effects and point value are identical to Legless...
+      -30 points.» B115 переводит очки в проценты один к одному.
+      Решение 0048: авторские -40% книгой не подтверждаются — ступени -40
+      нет ни в Lame (там -10/-20/-30), ни у Quadriplegic (B150, -80).
+      Выбран Paraplegic: экзоскелет несёт ноги и спину, а не руки.
+  dr_partial_limbs:
+    name: "Partial: руки, ноги и спина"
+    ru: ["Только руки, ноги и спина"]
+    percent: -20
+    source: {book: basic-set, page: 47}
+    note: >
+      B47, Partial: «-10% per -1 penalty to hit that body part... When you
+      take this limitation for arms, legs, hands, or feet, the DR protects
+      all limbs of that type... If you have arms, legs, etc. with different
+      penalties, use the least severe penalty to calculate limitation value.»
+      И руки, и ноги идут по -2 к попаданию, значит -20%.
+  dr_directional_front_back:
+    name: "Directional: фронт и тыл"
+    ru: ["Только Фронт и Тыл", "Только фронт и тыл"]
+    percent: -40
+    source: {book: basic-set, page: 47}
+    confirmed: false
+    note: >
+      B47, Directional: «-20% for the front (F); -40% for the back (B),
+      right (R), left (L), top (T), or underside (U). Humanoids may only
+      take this limitation for front and back.» Книга оценивает ОДНО
+      направление; «фронт И тыл» вместе она не определяет вовсе, а по
+      смыслу такая броня закрывает больше, то есть ограничение должно
+      стоить меньше -40%. Оставлено авторское -40% (решение 0048), потому
+      что при нём скобка DR 70 у Терминатора сходится точно, а книжного
+      значения для этого случая не существует. Кандидат на пересмотр.
+
+  nuisance_reaction_2:
+    name: "Nuisance Effect: -2 к реакции"
+    ru: ["Штраф к реакции -2", "Штраф к реакции"]
+    percent: -10
+    source: {book: basic-set, page: 112}
+    note: >
+      B112 оставляет величину на ГМ: «The GM must approve this limitation
+      and determine its value in each case». Заведено отдельным ключом
+      от nuisance_effect_10, потому что у Voice of Doom автор выписал ДВА
+      разных неудобства: штраф к реакции за то, что вокруг тебя стена
+      белого шума, и общее неудобство самой способности. У соседнего
+      ZERO-FIELD второго нет — глушилка радио не делает тебя неприятным
+      собеседником. Решение 0048.
+
