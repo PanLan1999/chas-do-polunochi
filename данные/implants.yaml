@@ -2036,7 +2036,17 @@ implants:
     points: 5
     brackets: [5]
     needs_review: true
-    review_reason: "в прозе нет ни цены, ни типа операции; модификаторы не выписаны"
+    review_reason: "в прозе нет ни цены, ни типа операции"
+    prose_truncated: true
+    prose_fragment: "Universal Digestion 1"
+    prose_truncation_note: >
+      Второй обрыв в том же разделе и того же вида: строка статистики
+      кончается названием черты без модификаторов, итога и цены.
+      Решение 0053 закрывает и его. Очки оставлены на том, что автор
+      успел написать: Универсальное пищеварение (B95) без модификаторов,
+      5 очков. Дописывать за автора «закрытую систему с хранением
+      отходов» из описания мы не стали — это было бы уже сочинение,
+      а у соседнего конвектора такое сочинение уже есть и помечено.
     stats_raw: "Universal Digestion 1"
     traits:
     - trait: universal_digestion
@@ -2135,17 +2145,25 @@ implants:
     drafted: true
     decision: "0050"   # подписан ГМ 2026-08-21
     draft_reason: >
-      достроено нами, но меньше, чем казалось. Решение 0051 опознало
-      «Стерильный метаболизм» автора: это книжный перк Sanitized Metabolism
-      (B101, 1 очко). Искали его как «Sterile Metabolism» и не находили.
-      Универсальное пищеварение автор назвал сам.
-      Нашим остаётся третья черта и цена. Оборванное «...Нет » так и не
-      восстановлено; вместо него стоит Reduced Consumption 2, и теперь
-      у этого есть прямая книжная опора: Bio-Tech стр. 46 — «General
-      improvements to the digestive and urinary system can give the
-      advantage Reduced Consumption; digestive improvements provide
-      Reduced Consumption (Food)». Цена $1 000 за очко по книжной медиане
-      серьёзной операции.
+      Собрано нами из двух авторских черт и одной нашей.
+      «Универсальное пищеварение» и «Стерильный метаболизм» автор назвал
+      сам; второе — книжный перк Sanitized Metabolism (B101), опознан
+      решением 0051.
+      Третья черта наша: Reduced Consumption 2, и у неё есть прямая
+      книжная опора — Bio-Tech стр. 46, «General improvements to the
+      digestive and urinary system can give the advantage Reduced
+      Consumption; digestive improvements provide Reduced Consumption
+      (Food)». Цена $1 000 за очко по книжной медиане серьёзной операции.
+    prose_truncated: true
+    prose_fragment: "Стерильный метаболизм 1, Нет "
+    prose_truncation_note: >
+      Строка статистики в прозе автора обрывается на полуслове, ровно
+      на этих словах: дальше в документе пусто. Решение 0053 ЗАКРЫВАЕТ
+      этот хвост: ГМ не помнит окончания, восстановить его нечем, и любая
+      догадка была бы выдумкой, выданной за реконструкцию.
+      Третья черта выбрана нами сознательно и подписана, а не поставлена
+      временно вместо утраченной. Фрагмент сохранён здесь дословно:
+      если автор когда-нибудь вспомнит окончание, будет с чем сверить.
     traits:
     - trait: universal_digestion
       mods: [temp_disadv_electrical, maintenance_1p_monthly]

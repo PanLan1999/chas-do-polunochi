@@ -196,6 +196,7 @@ RUBRICS = []
 VARIABLES = []
 DRAFTED = []
 SIGNED = []
+TRUNCATED = []
 
 for im in IMPLANTS:
     iid = im.get("id", "<без id>")
@@ -238,6 +239,23 @@ for im in IMPLANTS:
     # (решение 0047). Такие записи обязаны нести причину и обязаны быть
     # видны в каждом прогоне: это единственное место в каталоге, где числа
     # не авторские и не книжные.
+    # prose_truncated: проза автора обрывается на полуслове. Это не дефект
+    # каталога и чинить тут нечего — но и молчать нельзя: запись обязана
+    # нести сам обрывок дословно, чтобы было с чем сверить, если автор
+    # вспомнит окончание. Решение 0053.
+    if im.get("prose_truncated"):
+        TRUNCATED.append(iid)
+        if not im.get("prose_fragment"):
+            bad("S1", iid, "prose_truncated без prose_fragment — обрывок "
+                           "не сохранён, сверять будет не с чем")
+
+    # Имплант с очками, но без цены купить нельзя: он есть в счётчике
+    # киберпсихоза и отсутствует в прайсе.
+    if (isinstance(im.get("points"), int) and im["points"] > 0
+            and im.get("cost") is None and not im.get("cost_formula")):
+        bad("S2", iid, f"{im['points']} очков Нагрузки, но цены нет — "
+                       f"имплант нельзя купить")
+
     if im.get("drafted"):
         DRAFTED.append(iid)
         if not im.get("draft_reason"):
@@ -469,6 +487,10 @@ if capped:
     for who, pct in capped:
         print(f"    {who}: написано {pct}%, считается как -80%")
 
+if TRUNCATED:
+    print("\n[инфо] проза автора оборвана на полуслове "
+          f"({len(TRUNCATED)}): " + ", ".join(TRUNCATED))
+
 if unconfirmed_used:
     print(f"\n[S2] используются модификаторы, не подтверждённые книгой: "
           f"{', '.join(sorted(unconfirmed_used))} — см. примечания в traits.yaml")
@@ -476,7 +498,7 @@ if unconfirmed_used:
 print(f"\nпроверено имплантов: {len(IMPLANTS)}, замечаний: {len(problems)}")
 print(f"из них рубрик: {len(RUBRICS)}, с переменной статистикой: "
       f"{len(VARIABLES)}, собранных нами: {len(DRAFTED)} "
-      f"(из них подписано: {len(SIGNED)})")
+      f"(из них подписано: {len(SIGNED)}), с оборванной прозой: {len(TRUNCATED)}")
 print(f"сумма положительных очков по всем: {positive} "
       f"(это ХРОМ персонажа с полным набором, до вычета Порога)")
 

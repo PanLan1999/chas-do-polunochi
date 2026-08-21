@@ -7,8 +7,8 @@
 </profile>
 
 	<spend_points>0</spend_points>
-	<created_date>21.08.2026 17:47</created_date>
-	<modified_date>21.08.2026 17:47</modified_date>
+	<created_date>21.08.2026 18:14</created_date>
+	<modified_date>21.08.2026 18:14</modified_date>
 	<advantage_list>
 <advantage_container open="no">
 	<name>Руки</name>
@@ -2639,7 +2639,7 @@
 	</categories>
 	<description-loc>Universal Digestion 1
 
-[проверить] в прозе нет ни цены, ни типа операции; модификаторы не выписаны</description-loc>
+[проверить] в прозе нет ни цены, ни типа операции</description-loc>
 	<advantage version="2">
 		<name>Universal Digestion</name>
 		<name-loc>Универсальное Пищеварение</name-loc>
