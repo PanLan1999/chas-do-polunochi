@@ -82,10 +82,13 @@ def table(rows):
         name = im.get("name_ru") or im.get("name") or im.get("id")
         if im.get("needs_review"):
             name += " ⚠"
+        if im.get("drafted"):
+            name += " ✎"
         out.append("| " + " | ".join([
             str(im.get("tl") or "—"),
             str(name),
-            "—" if im.get("points") is None else str(im["points"]),
+            ("перем." if im.get("variable")
+             else "—" if im.get("points") is None else str(im["points"])),
             money(im.get("cost")),
             money(install(im)),
             money(total(im)),
@@ -110,11 +113,23 @@ def main():
          f"радикальная {money(FEES.get('radical'))}. Платится и то, и другое.", "",
          "Значок ⚠ — запись перенесена из прозы машинально и не сверена: "
          "в ней",
-         "не хватает поля либо не сходится арифметика. См. `решения/0022`.", ""]
+         "не хватает поля либо не сходится арифметика. См. `решения/0022`.", "",
+         "Значок ✎ — статблок собран нами, а не автором: в прозе его нет "
+         "и не было.",
+         "Числа проверены по книге, но выбор уровней и цены наш. "
+         "См. `решения/0047`.", "",
+         "В графе очков «перем.» — статистика переменная, книга сама не даёт "
+         "числа:",
+         "оно считается на листе персонажа по правилу из `variable_rule`. "
+         "См. `решения/0047`.", ""]
 
     shown = 0
     for p in parts:
-        rows = [im for im in IMPLANTS if im.get("part") == p]
+        # Рубрики (решение 0047) в таблицу цен не идут: это вводные абзацы
+        # семейства, у них нет ни очков, ни ценника, и строка из одних
+        # прочерков только мешает читать.
+        rows = [im for im in IMPLANTS
+                if im.get("part") == p and im.get("kind") != "rubric"]
         if not rows:
             continue
         rows.sort(key=lambda im: (im.get("tl") or 0,

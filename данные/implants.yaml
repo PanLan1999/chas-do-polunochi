@@ -44,10 +44,12 @@ meta:
     brain: "Мозг"
 
   # ------------------------------------------------------- категория хрома
-  # Решение 0033. Часть тела говорит, КУДА поставлено железо; категория —
-  # ЧТО оно с тобой делает. По категории с наибольшей Нагрузкой Хром 2.0
-  # определяет доминанту и, значит, дугу распада (§2 правила/03-kiberpsihoz.md).
-  # Без этого поля §2 не запускается вообще.
+  # Решения 0033 и 0045. Часть тела говорит, КУДА поставлено железо;
+  # категория — ЧТО оно с тобой делает. По категории с наибольшей суммой
+  # ОЧКОВ определяется доминанта и, значит, дуга распада
+  # (§2 правила/03-kiberpsihoz.md). Без этого поля §2 не запускается вообще.
+  # Никакой арифметики за категорией больше не стоит: с решения 0045 она
+  # только выбирает дугу, сравнением пяти сумм.
   #
   # Категория НЕ выводится из части тела механически: боевой ускоритель
   # лежит в cns, кожа-маска — в skin, сенсорные подушечки — в arms.
@@ -59,18 +61,15 @@ meta:
     нейро:      "Нейроинтерфейсы, кибермозг, компьютер-импланты, чип-слоты, сетевой хром"
     социальный: "Внешность, голос, феромоны, персона-чипы, биоскульпт, сэнси"
 
-  # -------------------------------------------------- вес категории в Разумную
-  # Решение 0037. Нагрузка расщеплена на две. ТЕЛЕСНАЯ считает всё железо
-  # с весом 1,0: телу безразлично, зачем в нём деталь. РАЗУМНАЯ взвешивает
-  # по категории — с ума сводит то, что лезет в голову, а не то, что держит
-  # вес. Веса нормированы: сумма пяти = 5,0, среднее = 1,0, поэтому у
-  # персонажа со «средним» набором обе Нагрузки совпадают.
-  category_mind_weight:
-    нейро:      1.5    # чип-слоты и кибермозг — прямое вмешательство
-    сенсорный:  1.25   # чужие глаза и уши перекраивают картину мира
-    социальный: 1.0    # маска прирастает к лицу
-    боевой:     0.75   # рефлекс быстрее решения, но решает ещё ты
-    телесный:   0.5    # железная нога не спорит с тобой
+  # ------------------------------------------------- ОТМЕНЁННЫЙ БЛОК: веса
+  # Решение 0045 отменило category_mind_weight целиком. Это был множитель
+  # НА КАЖДЫЙ имплант, и ни одно из полученных чисел не печаталось в
+  # каталоге — из-за этого лист персонажа нельзя было посчитать за столом.
+  #
+  # Теперь рассудок считает сырую сумму очков (ХРОМ), а категория нужна
+  # только для выбора дуги распада: сравнить пять сумм и взять большую.
+  # Разница между нейро-киборгом и киборгом-конечностями сведена к разнице
+  # в ХРОМе; нюанс потерян сознательно, см. решения/0045.
 
   # ------------------------------------------------------------ класс хрома
   # Решение 0037. Класс задаётся при ПОКУПКЕ и потому живёт на листе
@@ -253,13 +252,22 @@ implants:
     part: appearance
     category: социальный
     tl: 9
-    points: -16
-    cost: 1000
     lc: 4
     surgery: {level: major, count: 1}
     install: 10000
     cost_total: 11000
     stats_raw: "(вы можете изменить свою внешность на 3 категории вверх или вниз. От Отвратительная (Hideous) -16 очков Уродливая (Ugly) -8 очков и Непривлекательной(Unattractive) -4 очка до Привлекательная (Attractive) 4, Красивая (Handsome or Beautiful) 12 очков и Очень красивая (или Очень прекрасная) (Very Handsome or Very Beautiful) 16 очков. В том числе вы можете взять себе противоестественно черту внешности. (Ограничение типовая красота -50% очков)) Со скидкой за то, что это результат имплантации хирургии, в 20%. Цена 1000$ за очко +-оп. Доступность Серьезная Операция КЛ4"
+    cost_formula: "$1 000 за каждое итоговое очко Внешности, плюс счёт клиники"
+    variable: true
+    variable_rule: >
+      Basic Set стр. 21, Внешность: заказчик выбирает ступень в пределах
+      трёх категорий вверх или вниз от своей — от Отвратительной (-16)
+      до Очень красивой (+16), с Неестественными чертами по желанию.
+      К выбранному прикладываются авторские ограничения: Типовая красота
+      -50% и хирургическая скидка -20%.
+      Прежде здесь стояло points: -16. Это не выбор автора, а НИЖНИЙ
+      КОНЕЦ диапазона, который перенос принял за итог: имплант красоты
+      уменьшал Нагрузку на 16 очков. Решение 0047.
 
   - id: bioplast-module-mr-studd-ms-studd
     name: "Bioplast module “MR STUDD” & “MS STUDD”"
@@ -274,6 +282,14 @@ implants:
     install: 10000
     cost_total: 15000
     stats_raw: "(Феноменальная гибкость (Временные недостатки, Электрический -20% Только Имплант, -20% Требует обслуживания 1ч\\нед -5%) [8] Растягивание (Временные недостатки, Электрический -20% Только Имплант, -20% Требует обслуживания 1ч\\нед -5%) [3] 11 очков. Цена 5.000$ КЛ 4 Доступность: Одна серьезная операция. Примечание: Этот имплант дает бонус в +10 на Эротическое Искусство, но снижает вашу собственную чувствительность +0,5 от ЗД на проверки умения."
+    traits:
+    - trait: double_jointed
+      mods: [temp_disadv_electrical, access_only_implant, maintenance_1p_weekly]
+      points: 8
+    - trait: stretching
+      levels: 1
+      mods: [temp_disadv_electrical, access_only_implant, maintenance_1p_weekly]
+      points: 3
 
   - id: fully-art-designed-body
     name: "Fully art-designed body"
@@ -291,6 +307,15 @@ implants:
     install: 10000
     cost_total: 30000
     stats_raw: "(Вы можете как угодно изменять свою внешность от Исключительная (Transcendent) красоты 20 очков, до Ужасающей -24 очка, вам доступно сделать себя настолько чуждым, что вы сможете вселять Ужас 30 очков (временный недостаток постоянное -20%) или наоборот стать на кого-то похожим -5 очков, Жалким-5 очков или иметь неестественные черты -1\\штука) Цена 1000$ за итоговое +- очко. Доступность Серьезная Операция КЛ4"
+    needs_review: true
+    review_reason: >
+      по смыслу это переменная статистика, как Bio-Sculpting: проза даёт
+      ДИАПАЗОН (от Исключительной красоты +20 до Ужасающей -24, плюс Ужас
+      30 с постоянным -20%, Подражание -5, Жалкий -5, Неестественные черты
+      по -1). Но решение 0038 уже зафиксировало здесь points: 20 и вывело
+      из них цену $20 000. Переводить запись в variable значит отменять
+      это решение, а тихо отменять решения нельзя. Ждёт подписи ГМ.
+      Решение 0047.
 
   - id: pheromone-sprayer
     name: "Pheromone sprayer"
@@ -304,6 +329,13 @@ implants:
     install: 100
     cost_total: 10100
     stats_raw: "Харизма x8 (Временные недостатки: только обоняние -20% -Респираторное действие -50%, Электрический -20%, Требует обслуживания 1ч\\нед -5%) 2 очка. 10,000$ КЛ4 Доступность Простая операция"
+    brackets: [2]
+    traits:
+    - trait: charisma
+      levels: 8
+      mods: [access_only_smell, access_respiratory_only, temp_disadv_electrical,
+             maintenance_1p_weekly]
+      points: 2
 
   - id: reproduction-cycle-controller
     name: "Reproduction cycle controller"
@@ -315,8 +347,12 @@ implants:
     surgery: {level: simple, count: 1}
     install: 100
     cost_total: 700
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки"
+    points: 1
+    brackets: [1]
+    stats_raw: "1 очко. Цена 600$. Доступность Простая Операция КЛ4"
+    traits:
+    - trait: perk
+      points: 1
 
   - id: sexmorph
     name: "Sexmorph"
@@ -332,16 +368,23 @@ implants:
     install: 10000
     cost_total: 20000
     stats_raw: "Hermaphromorph (Temporary Disadvantage, Electrical, -20%; transsexual form also, +20%) [5]. 5 points. Availability: Major procedure (minor at TL12). $10,000, LC3"
+    traits:
+    - trait: hermaphromorph
+      mods: [temp_disadv_electrical, transsexual_form]
+      points: 5
 
   - id: bionic-arm-or-hand
     name: "Bionic Arm or Hand"
     part: arms
     category: телесный
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
 
   # разобран на черты вручную — решение 0006
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [one-bionic-arm, two-bionic-arms, bionic-hand, bionic-arm]
+
   - id: bionic-hand
     name: Bionic Hand
     name_ru: Бионическая кисть
@@ -418,6 +461,19 @@ implants:
     install: 10000
     cost_total: 22000
     stats_raw: "Arm ST+2 (One arm; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [5]; DR 2 (One arm, -40%) [6]; One Arm (Mitigator, -70%) [-6]. 5 points. Availability: Major procedure. $12,000. LC4."
+    traits:
+    - trait: arm_st
+      levels: 2
+      variant: one_arm          # 3 очка за +1 ST на одну руку (B40)
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 5
+    - trait: dr
+      levels: 2
+      mods: [dr_one_arm]
+      points: 6
+    - trait: one_arm
+      mods: [mitigator_70]
+      points: -6
 
   # разобран на черты вручную — решение 0006
   - id: two-bionic-arms
@@ -465,11 +521,12 @@ implants:
     category: сенсорный
     tl: 10
     homebrew: true
+    decision: "0023"   # авторский имплант, проверен по скобкам решением 0023
     traits:
     - trait: sensitive_touch
       mods:
       - temp_disadv_electrical
-      - maintenance_1p_yearly
+      - maintenance_1p_monthly
       points: 8
     points: 8
     cost: 8000
@@ -490,6 +547,7 @@ implants:
     category: телесный
     tl: 10
     homebrew: true
+    decision: "0023"   # авторский имплант, проверен по скобкам решением 0023
     traits:
     - trait: clinging
       mods:
@@ -530,6 +588,7 @@ implants:
     category: телесный
     tl: 10
     homebrew: true
+    decision: "0023"   # авторский имплант, проверен по скобкам решением 0023
     per_level: true
     levels_max: 4
     traits:
@@ -564,6 +623,7 @@ implants:
     category: телесный
     tl: 10
     homebrew: true
+    decision: "0023"   # авторский имплант, проверен по скобкам решением 0023
     traits:
     - trait: stretching
       levels: 2
@@ -615,16 +675,23 @@ implants:
     surgery: {level: radical, count: 1}
     install: 100000
     cost_total: 106000
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки"
+    points: 0
+    # Решение 0047. Сбруя — это КРЕПЛЕНИЕ: она ничего не умеет сама,
+    # а даёт разъём под механодендрит. Очки платятся за то, что в неё
+    # воткнуто (любая кибернетическая рука из этого же каталога),
+    # деньги — за саму сбрую. Ровно та же логика, что у книжного
+    # Bionic Arm or Hand Mount (Ultra-Tech стр. 212).
+    stats_raw: "Цена $6,000 КЛ4 Доступность 1 радикальная операция." 
 
   - id: braintap
     name: "Braintap"
     part: brain
     category: нейро
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [braintap-jack, wireless-braintap]
 
   - id: braintap-jack
     name: "Braintap Jack"
@@ -641,6 +708,11 @@ implants:
     needs_review: true
     review_reason: "не прочитаны очки"
     stats_raw: "Cable Jack (Send Only, -50%; Sensie, +80%) [7]. Availability: Major procedure (minor at TL10-12). $3,000. LC4."
+    points: 7   # из книжного статблока
+    traits:
+    - trait: cable_jack
+      mods: [send_only, sensie]
+      points: 7
 
   - id: wireless-braintap
     name: "Wireless Braintap"
@@ -657,6 +729,11 @@ implants:
     needs_review: true
     review_reason: "не прочитаны очки"
     stats_raw: "Radio (Secure, +20%; Reduced Range,x1/10, -30%; Send Only, -50%; Sensie, +80%) [12]. Availability: Major procedure (minor at TL10-12). $12,000. LC3."
+    points: 12   # из книжного статблока
+    traits:
+    - trait: radio
+      mods: [send_only, sensie, secure_comm, reduced_range_10]
+      points: 12
 
   - id: besprovodnoy-neyrodzhek
     name: "Беспроводной Нейроджек"
@@ -670,6 +747,10 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Радио (Уменьшенная дальность действия, х1/10, -30%; Защищенность, +20%; Sensie, +80%) [17]. 17 очков. Доступность: Крупная операция (Прсотая на ТУ 10-12). 5000 $. LC3."
+    traits:
+    - trait: radio
+      mods: [reduced_range_10, secure_comm, sensie]
+      points: 17
 
   - id: besprovodnoy-sensi-dzhek
     name: "Беспроводной Сэнси-Джек"
@@ -679,14 +760,17 @@ implants:
     brackets: [9]
     cost: 4500
     lc: 3
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитан тип операции"
     stats_raw: "Радио (Защищено, +20%; Уменьшенная дальность действия, x1/10, -30%; Только Сэнси, +0%) [9]. Доступность: Основная процедура (Малая на ТУ 10-12). 4500 $. LC3 ### **Как заебенится Хромом?**"
 
   # Решение 0039: здесь лежала пустая запись-двойник `kompyuternyy-implantat`
   # — то же название, тот же ТУ, та же часть тела, но без очков, цены и
   # операции. Машинный перенос (решение 0022) споткнулся на заголовке и
   # завёл вторую запись из той же строки каталога. Полная версия — ниже.
+    points: 9
+    traits:
+    - trait: radio
+      mods: [secure_comm, reduced_range_10, sensie_only]
+      points: 9
 
   - id: kompyuternyy-implantat-2
     name: "Компьютерный имплантат"
@@ -701,6 +785,12 @@ implants:
     install: 10000
     cost_total: 14000
     stats_raw: "Аксессуар (крошечный компьютер) [1]; Фотографическая память (Временный недостаток, электрическая, -20%; Только записанные данные, -20%) [6]. 7 очков. **Доступность: **Большая операция (малая в TL10-12). 4000 $ + стоимость крошечного компьютера (стр. 22) с опцией compact. LC4. Считайте, что в него заранее встроен аналог **Marquee Interface **как вид нейроинтерфейса**.**"
+    traits:
+    - trait: accessory
+      points: 1
+    - trait: photographic_memory
+      mods: [temp_disadv_electrical, access_recorded_only]
+      points: 6
 
   - id: neyrodzhek
     name: "Нейроджек"
@@ -714,38 +804,59 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Разъем для подключения кабеля (Sensie, +80%) [9]. 9 очков. Доступность: Крупная операция (Малая на ТЛ 10-12). 4000$. LC3."
+    traits:
+    - trait: cable_jack
+      mods: [sensie]
+      points: 9
 
   - id: neyrointerfeysnyy-implantat
     name: "Нейроинтерфейсный имплантат"
     part: brain
     category: нейро
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [neyrodzhek, besprovodnoy-neyrodzhek]
 
   - id: neyroterapevticheskiy-implantat
     name: "Нейротерапевтический имплантат"
     part: brain
     category: нейро
     tl: 9
-    points: -1
-    cost: 500
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Добавьте ограничение на снижение риска (-70%). Доступность: Перед установкой нейротерапевтического имплантата требуется личная карта пациента; см. Brainscanner (стр. 203). Эти данные используются для программирования имплантата. Основная процедура (второстепенная на уровне 10-12 дней). 500 $ за -1 очко стоимости недостатка. LC 3."
+    # Решение 0047: книга пишет статистику словами, а не числом.
+    variable: true
+    variable_rule: >
+      Ultra-Tech стр. 217: «Статистика: Добавьте ограничение Смягчение
+      (Mitigator, -70%)» к тому недостатку, который лечат. Своих очков
+      у импланта нет — он меняет цену чужого недостатка.
+      Деньги: $500 за каждое -1 очко смягчаемого недостатка.
+      Прежде здесь стояло points: -1 — это перенос прочитал ЦЕНУ
+      («$500 за -1 очко») как очки. Артефакт, а не число автора.
+    cost_formula: "$500 за каждое -1 очко смягчаемого недостатка (Ultra-Tech стр. 217)"
+    surgery: {level: major, count: 1}
+    install: 10000
 
   - id: psiho-implant
     name: "Психо-Имплант"
     part: brain
     category: нейро
     tl: 9
-    points: -1
-    cost: 1000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Недостаток полученный Психо-Имплантом будет иметь смягчение: (Temporary Disadvantage, Electrical, -20%). Недостаток подавленный Психо-Имплантом будет иметь: (Mitigator, -70%) Смягчение. Доступность: Доступность: Требуется карта личности пациента; см. Brainscanner (стр. 203). Эти данные используются для программирования имплантата. Крупная операция (Малая на ТЛ 10-12). $1,000 за -1 очко недостатка полученного или смягченного. LC 3 для клиник и психиатрических больниц закрытого типа. На улице LC 2. *Этот имплант часто используют для лечения кибер-психоза и его последствий, уже после удаления осн"
+    # Решение 0047: книга пишет статистику словами, а не числом.
+    variable: true
+    variable_rule: >
+      Ultra-Tech стр. 217: полученный имплантом недостаток идёт со скидкой
+      (Temporary Disadvantage, Electrical, -20%), подавленный —
+      со Смягчением (Mitigator, -70%). Своих очков нет.
+      Деньги: $1 000 за каждое -1 очко полученного или снятого.
+      Прежнее points: -1 — тот же артефакт переноса, что выше.
+    cost_formula: "$1 000 за каждое -1 очко полученного или подавленного недостатка (Ultra-Tech стр. 217)"
+    surgery: {level: major, count: 1}
+    install: 10000
 
   - id: skip-slot
     name: "СКИП-СЛОТ"
@@ -758,6 +869,12 @@ implants:
     needs_review: true
     review_reason: "не прочитаны очки; не прочитан тип операции"
     stats_raw: "Количество слотов для микросхем 1 (4) (Временный недостаток, из-за электричества, -20%) [14]. Доступность: Основная Операция (второстепенная в TL10-12). $17,000. LC3."
+    points: 14   # из разбора статблока
+    traits:
+    - trait: chip_slots
+      levels: 1
+      mods: [temp_disadv_electrical]
+      points: 14
 
   - id: sensi-dzhek
     name: "Сэнси-Джек"
@@ -767,20 +884,32 @@ implants:
     brackets: [5]
     cost: 2500
     lc: 4
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитан тип операции"
     stats_raw: "Разъем для подключения кабеля (только для Сэнси устройств, +0%) [5]. Доступность: Крупная операция (незначительная на TL10-12). 2500 $. LC4."
+    points: 5
+    traits:
+    - trait: cable_jack
+      mods: [sensie_only]
+      points: 5
 
   - id: chip-slot
     name: "Чип-Слот"
     part: brain
     category: нейро
     tl: 9
-    cost: 5000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитан тип операции"
     stats_raw: "переменная. Приобретите чип-слот преимущество (стр. 71) с ограничением (Временный недостаток, электричество, -20%). Рекомендуемое максимальное количество слотов составляет (TL-7). Рекомендуемое максимальное количество очков за чип составляет (TL-7) х 5. Доступность: Крупная операция (Малая - TL10-12). Стоимость составляет 5000$ за слот плюс 3000$ за каждое очко способностей, которое может содержать чип. LC3."
+    # Решение 0047: книга пишет статистику словами, а не числом.
+    variable: true
+    variable_rule: >
+      Ultra-Tech стр. 216: «Статистика: переменная. Приобретите чип-слот
+      преимущество (B71) с ограничением (Временный недостаток,
+      электричество, -20%).» Очки зависят от числа слотов и от ёмкости
+      чипа; максимум по книге — (ТУ-7) слотов и (ТУ-7)x5 очков на чип.
+      Деньги: $5 000 за слот плюс $3 000 за каждое очко ёмкости.
+      В Нагрузку идёт то, что реально куплено на листе, а не запись.
+    cost_formula: "$5 000 за слот + $3 000 за каждое очко ёмкости чипа (Ultra-Tech стр. 216)"
+    surgery: {level: major, count: 1}
+    install: 10000
 
   - id: biological-operating-system-bos-implant
     name: "Biological Operating System (BOS) Implant"
@@ -789,40 +918,72 @@ implants:
     tl: 10
     source: {book: ultra-tech, page: 217}   # книжный статблок Biological Operating System (BOS) Implant
     points: 8
-    brackets: [1, 1, 1, 1]   # сумма 4 != итог 8
+    brackets: [1, 1, 5, 1]   # UT217: Metabolism Control 1 стоит [5], сумма = 8
     cost: 10000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитан тип операции; сумма скобок не сходится с итогом"
-    stats_raw: "Толерантность к алкоголю [1], Крепкий сон [1], Контроль обмена веществ [1], Отсутствие похмелья [1]. 8 очков. Доступность: Крупная операция (Малая при TL11-12). $10,000. LC3"
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
+    stats_raw: "Толерантность к алкоголю [1], Крепкий сон [1], Контроль обмена веществ 1 [5], Отсутствие похмелья [1]. 8 очков. Доступность: Крупная операция (Малая при TL11-12). $10,000. LC3"
+    traits:
+    - trait: alcohol_tolerance
+      points: 1
+    - trait: deep_sleeper
+      points: 1
+    - trait: metabolism_control
+      levels: 1
+      points: 5
+    - trait: no_hangover
+      points: 1
 
   - id: si-universal-translator
     name: "SI Universal Translator"
     part: brain
     category: нейро
     tl: 10
+    points: 78
+    brackets: [33, 45]
     needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    review_reason: "в прозе нет ни цены, ни типа операции"
+    stats_raw: "Чтение разума (Основано на слухе, -20%; Телекоммуникация, Телесвязь, -20%; Универсальная, +50%) [33] + Телесвязь (Универсальная, +50%) [45]. 78 очков."
+    traits:
+    - trait: mind_reading
+      mods: [sense_based_limit_1, telecom_contact, universal_telecom]
+      points: 33
+    - trait: telesend
+      mods: [universal_telecom]
+      points: 45
 
   - id: kognitivnoe-uluchshenie
     name: "Когнитивное улучшение"
     part: brain
     category: нейро
     tl: 10
-    brackets: [10, 5, 45, 15, 10, 15, 5, 10]
-    cost: 5000
     lc: 3
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитан тип операции"
     stats_raw: "Выберите от ИН+1 до ИН+3 [20/Уровень], 3D Spatial Sense [10], Eidetic Memory [5], Enhanced Time Sense [45], Intuition [15], Language Talent [10], Lightning Calculator [2 or 5], Oracle [15], Mathematical Ability [10/level], Musical Ability [10/level], Single-Minded [5],Visualization [10]. Максимальное количество очков за операцию 15 на TL10, 45 на TL11, и 60 на TL12. Добавьте в подсчет недостатки (Electrical, -20%). Availability:Крупная операция. $5,000 x За очко цены (До добавления недостатков в очковую стоимость). LC3."
+    # Решение 0047: книга пишет статистику словами, а не числом.
+    variable: true
+    variable_rule: >
+      Ultra-Tech стр. 218: имплант не имеет одного статблока, а даёт ВЫБОР
+      из списка (ИН+1..+3, 3D Spatial Sense, Eidetic Memory, Enhanced
+      Time Sense, Intuition, Language Talent, Lightning Calculator,
+      Oracle, Mathematical/Musical Ability, Single-Minded, Visualization)
+      с потолком 15 очков за операцию на ТУ10, 45 на ТУ11, 60 на ТУ12.
+      Ко всему выбранному добавляется Electrical -20%.
+      Деньги: $5 000 за очко ДО применения ограничений.
+    cost_formula: "$5 000 за очко ДО применения ограничений (Ultra-Tech стр. 218)"
+    surgery: {level: major, count: 1}
+    install: 10000
 
   - id: sensi-transiver
     name: "Сэнси Трансивер"
     part: brain
     category: нейро
     tl: 10
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [sensi-dzhek, besprovodnoy-sensi-dzhek]
 
   - id: combine-battlefield-controller
     name: "Combine Battlefield Controller"
@@ -831,6 +992,12 @@ implants:
     tl: 9
     points: 34
     brackets: [34]
+    traits:
+    # «Ускоренное мышление» = Enhanced Time Sense, 45 очков (B52, страница
+    # и цена подтверждены ГМ по книге). 45 x 0,75 = 33,75 -> [34].
+    - trait: enhanced_time_sense
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 34
     cost: 34000
     lc: 2
     surgery: {level: major, count: 1}
@@ -852,6 +1019,13 @@ implants:
     install: 1000
     cost_total: 8000
     stats_raw: "Klutz (Mitigator, -70%) [-2]; Perfect Balance (Temporary Disadvantage, Electrical, -20%) [12]. 10 points. Availability: Minor procedure. $7,000. LC4"
+    traits:
+    - trait: klutz
+      mods: [mitigator_70]
+      points: -2
+    - trait: perfect_balance
+      mods: [temp_disadv_electrical]
+      points: 12
 
   - id: painwall
     name: "Painwall"
@@ -865,6 +1039,10 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "(Высокий болевой порог (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [8]) Итого 8 очков. Цена $5,000 КЛ3 Доступность 1 операция."
+    traits:
+    - trait: high_pain_threshold
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 8
 
   - id: accelerated-reflexes
     name: "Accelerated Reflexes"
@@ -880,6 +1058,11 @@ implants:
     install: 100000
     cost_total: 150000
     stats_raw: "Extra Attack 1 (Temporary Disadvantage, Electrical, -20%) [20]. 20 points. Availability: Radical procedure (major at TL12). $50,000. LC2"
+    traits:
+    - trait: extra_attack
+      levels: 1
+      mods: [temp_disadv_electrical]
+      points: 20
 
   # Авторский конкурент книжному Accelerated Reflexes (Ultra-Tech стр. 212):
   # те же 20 очков, но переключаемый, а значит по §1.1 «Хрома 2.0» идёт
@@ -893,6 +1076,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0023"   # авторский имплант, проверен по скобкам решением 0023
     switchable: true
     traits:
     - trait: extra_attack
@@ -934,14 +1118,49 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "(Обоюдорукость (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [4]) Итого 4 очка. Цена $3,000 КЛ4 Доступность 1 операция."
+    traits:
+    - trait: ambidexterity
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
 
   - id: sandy
     name: "Sandy"
     part: cns
     category: боевой
     tl: 10
-    points: 16
-    brackets: [21, -5]
+    points: 40   # было 16; см. fixed_ru — авторская скобка считала не ту черту
+    brackets: [45, -5]
+    traits:
+    # Altered Time Rate 1 = 100 очков за уровень (B38). Модификаторы:
+    # Limited Use 3-4/день -20% (B112), Electrical -20%, Maintenance -5%,
+    # Costs Fatigue 1 FP посекундно -10% (B111). Итого -55%.
+    # 100 x 0,45 = 45.
+    - trait: altered_time_rate
+      levels: 1
+      mods: [limited_use_3_4, temp_disadv_electrical, maintenance_1p_weekly,
+             costs_fatigue_1_per_second]
+      points: 45
+    # Draining, редкое вещество: -15 (B132). Mitigator -70% -> -15 x 0,30 = -4,5.
+    - trait: draining
+      mods: [mitigator_70]
+      points: -5
+    fixed_ru: >
+      Стоимость исправлена с 16 очков на 40. Авторская скобка [21] получалась
+      из базы 45 — это Enhanced Time Sense. Но ГМ подтвердил, что Sandy обязана
+      давать ЛИШНЕЕ ДЕЙСТВИЕ в ход, а это Altered Time Rate, 100 очков за
+      уровень (B38). ETS лишнего действия не даёт вовсе: она даёт инициативу
+      и Combat Reflexes (B52).
+
+      При базе 100 и тех же модификаторах (-20 Limited Use, -20 Electrical,
+      -5 Maintenance, -10 Costs Fatigue посекундно = -55%) выходит
+      100 x 0,45 = 45, а не 21. С Draining -5 итог 40.
+
+      Корень ошибки — в словаре: подпись «Ускоренный ход времени» висела на
+      Enhanced Time Sense вместе с «Ускоренное мышление». Подпись снята,
+      Altered Time Rate заведена отдельной записью.
+
+      ВНИМАНИЕ: имплант подорожал по Нагрузке в два с половиной раза. Цена
+      в долларах не менялась.
     cost: 100000
     lc: 2
     surgery: {level: major, count: 1}
@@ -963,6 +1182,10 @@ implants:
     install: 100
     cost_total: 200
     stats_raw: "Radio (Reduced Range, 1/10, -30%; Secure, +20%; Temporary Disadvantage, Electrical, -20%) [7]. 7 points. Availability: Simple procedure. $100. LC4"
+    traits:
+    - trait: radio
+      mods: [temp_disadv_electrical, secure_comm, reduced_range_10]
+      points: 7
 
   - id: implant-video-comm
     name: "Implant Video Comm"
@@ -978,6 +1201,10 @@ implants:
     install: 1000
     cost_total: 1200
     stats_raw: "Radio (Reduced Range,x1/10, -30%; Temporary Disadvantage, Electrical, -20%; Video, +40%) [9]. 9 points. Availability: Minor procedure (simple at TL10-12). $200. LC4."
+    traits:
+    - trait: radio
+      mods: [temp_disadv_electrical, reduced_range_10, video_comm]
+      points: 9
 
   - id: memory-flesh
     name: "Memory Flesh"
@@ -993,14 +1220,26 @@ implants:
     install: 100000
     cost_total: 120000
     stats_raw: "Alternate Form (Cosmetic, -50%, Temporary Disadvantage, Electrical, -20%) [5]. 5 points. Availability: Radical procedure (major at TL10-12). $20,000. LC3. If the subject already has bioplastic skin (p. 212), this is a minor procedure."
+    traits:
+    - trait: alternate_form
+      mods: [temp_disadv_electrical, cosmetic_alt_form]
+      points: 5
 
   - id: tactical-network-controller
     name: "Tactical Network Controller"
     part: comms
     category: нейро
     tl: 9
+    points: 25
+    brackets: [25]
     needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    review_reason: "в прозе нет ни цены, ни типа операции"
+    stats_raw: "Тактическая рация: Радио (Ускоренная передача, 1,000x, +90%; Увеличенная дистанция, ×20, +40%; Шифрование, +20%) [25]. 25 очков. ВОЕННЫЙ ИМПЛАНТ!"
+    military: true
+    traits:
+    - trait: radio
+      mods: [burst_1000, increased_range_20, secure_comm]
+      points: 25
 
   - id: boosted-reflexes
     name: "Boosted Reflexes"
@@ -1016,30 +1255,52 @@ implants:
     install: 10000
     cost_total: 19000
     stats_raw: "Basic Speed +2 (Costs Fatigue, 2 FP, -10%) [18]. 18 points. Availability: Major procedure (minor at TL10-12). $9,000. LC3"
+    traits:
+    # Эрратта книги, см. book_errata в данные/book_implants.yaml: статблок
+    # пишет «Basic Speed +2», но 18 очков даёт только +1,00 (четыре уровня
+    # по 5) с ограничением -10%. Берём очки книги и единственный разбор,
+    # который их воспроизводит.
+    - trait: basic_speed
+      levels: 1
+      mods: [costs_fatigue_2]
+      points: 18
 
   - id: radiation-absorber
     name: "Radiation absorber"
     part: endocrine
     category: телесный
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    cost_formula: "цена не указана в прозе; по книжной медиане серьёзной операции — около $1 000 за очко"
+    variable: true
+    variable_rule: >
+      Basic Set стр. 79, Radiation Tolerance — цена «Variable» по делителю
+      дозы: делитель 2 стоит 5 очков, 5 — 10, 10 — 15, 20 — 20, 50 — 25,
+      100 — 30, 200 — 35, 500 — 40. Заказчик выбирает делитель; к нему
+      прикладывается Electrical -20%. Проза каталога даёт только имя
+      черты и страницу, поэтому уровень — покупка, а не запись.
 
   - id: melatonin-controller-system
     name: "Melatonin controller system"
     part: endocrine
     category: телесный
     tl: 10
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    cost_formula: "цена не указана в прозе; по книжной медиане малой операции — около $455 за очко"
+    variable: true
+    variable_rule: >
+      Basic Set стр. 65, Less Sleep — 2 очка за уровень, максимум четыре:
+      каждый уровень снимает час сна из восьми. С Electrical -20% выходит
+      2 / 4 / 5 / 7 очков за один-четыре часа. Проза каталога уровня
+      не называет, поэтому его выбирает заказчик.
 
   - id: cyberhair
     name: "Cyberhair"
     part: hair
     category: социальный
     tl: 10
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [shoulder-length-cyberhair, waist-length-cyberhair, knee-length-cyberhair, gorgona-crown]
 
   - id: gorgona-crown
     name: "Gorgona Crown"
@@ -1054,6 +1315,12 @@ implants:
     install: 10000
     cost_total: 28000
     stats_raw: "Extra Arms 6 (Extra-Flexible, +50%; No Physical Attack, -50%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/4 body ST, -50%) [15]. 15 points. Availability: Major procedure (minor at TL11-12). $18,000. LC3. Примечания, каждый дополнительный дред поверх 6 стоит 3 очка и 3000$. *И да, с этой штукой на башке вы реальный киберпанк.*"
+    traits:
+    - trait: extra_arm
+      levels: 6
+      mods: [extra_flexible, no_physical_attack, temp_disadv_electrical,
+             maintenance_1p_weekly, arm_weak_quarter]
+      points: 15
 
   - id: knee-length-cyberhair
     name: "Knee-Length Cyberhair"
@@ -1069,6 +1336,11 @@ implants:
     install: 10000
     cost_total: 20000
     stats_raw: "Extra Arm 1 (Extra-Flexible, +50%; Long, +100%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/2 body ST, -25%) [20]. 20 points. Availability: Major procedure (minor at TL11-12). $10,000. LC3."
+    traits:
+    - trait: extra_arm
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly, extra_flexible, arm_long, arm_weak_half]
+      points: 20
 
   - id: shoulder-length-cyberhair
     name: "Shoulder-Length Cyberhair"
@@ -1084,6 +1356,11 @@ implants:
     install: 10000
     cost_total: 13000
     stats_raw: "Extra Arm 1 (Extra-Flexible, +50%; Short, -50%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/4 body ST, -50%) [3]. 3 points. Availability: Major procedure (minor at TL11-12). $3,000. LC4."
+    traits:
+    - trait: extra_arm
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly, extra_flexible, arm_short, arm_weak_quarter]
+      points: 3
 
   - id: waist-length-cyberhair
     name: "Waist-Length Cyberhair"
@@ -1099,6 +1376,11 @@ implants:
     install: 10000
     cost_total: 14000
     stats_raw: "Extra Arm 1 (Extra-Flexible, +50%; Temporary Disadvantages, Electrical, -20%, and Maintenance, 1 person, weekly, -5%; Weak, 1/4 body ST, -50%) [8]. 8 points. Availability: Major procedure (minor at TL11-12). $4,000. LC3."
+    traits:
+    - trait: extra_arm
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly, extra_flexible, arm_weak_quarter]
+      points: 8
 
   - id: vysokopodvizhnye-sustavy-i-svyazki-iz-nanovolokna-ne
     name: "Высокоподвижные суставы и связки из нановолокна + Нейропроцессоры"
@@ -1130,6 +1412,14 @@ implants:
     install: 10000
     cost_total: 18000
     stats_raw: "DR 3 (One leg, -40%) [9]; Missing Legs (Mitigator, -70%) [-6]. 3 points. Availability: Major procedure. $8,000."
+    traits:
+    - trait: dr
+      levels: 3
+      mods: [dr_one_leg]
+      points: 9
+    - trait: missing_legs
+      mods: [mitigator_70]
+      points: -6
 
   - id: nogi-dlya-podvodnyh-rabot
     name: "Ноги для подводных работ"
@@ -1138,8 +1428,26 @@ implants:
     tl: 9
     cost: 25000
     lc: 3
+    points: 22
+    brackets: [8, 15, 8, -9]
     needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитан тип операции"
+    review_reason: "в прозе нет типа операции; книжный аналог Bionic Leg (UT210) — две серьёзные"
+    stats_raw: "Амфибия (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [8]; Увеличенное движение (Вода) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [15]; DR 2 (Ноги, -20%) [8]; Безногий (Смягчение, -70%) [-9]. 22 очка. $25.000 КЛ 3"
+    traits:
+    - trait: amphibious
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 8
+    - trait: enhanced_move
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 15
+    - trait: dr
+      levels: 2
+      mods: [dr_legs]
+      points: 8
+    - trait: legless
+      mods: [mitigator_70]
+      points: -9
 
   - id: rollery
     name: "Роллеры"
@@ -1153,6 +1461,22 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "((Увеличенное движение х3 (земля) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%, Магистральный -50%, Колесный-20%) [3]), ((Базовая движение +1 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [4]), DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] Итого: 6 очков. Цена $ 17,000 КЛ 4 Примечания: За 50% цены Пары Кибер-ног вы можете приобрести сменные ноги ниже колена, лишающие вас скорости, но позволяющие обходится без колеса."
+    traits:
+    - trait: enhanced_move
+      levels: 3
+      mods: [access_highway_only, access_wheeled, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 3
+    - trait: basic_move
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    - trait: dr
+      levels: 2
+      mods: [dr_legs]
+      points: 8
+    - trait: legless
+      mods: [mitigator_70]
+      points: -9
 
   - id: tsonda-ika-legs
     name: "Tsonda IKA Legs"
@@ -1167,6 +1491,26 @@ implants:
     install: 10000
     cost_total: 50000
     stats_raw: "* *(2 дополнительные руки 20 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%, Ноги-манипуляторы -30%, Очень гибкие +50%) [19] , (Растягивание 2 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%, Только ноги -20%) [7], DR 2 (Ноги, -20%) [8], (Феноменальна гибкость (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%, Только ноги -20%) [8]), Безногий (Смягчение, -70%) [-9] 33 очка. Цена 40 000$ КЛ 4 Доступность 2 серьезные операции."
+    traits:
+    - trait: extra_arm
+      levels: 2
+      mods: [temp_disadv_electrical, maintenance_1p_weekly, foot_manipulators,
+             extra_flexible]
+      points: 19
+    - trait: stretching
+      levels: 2
+      mods: [temp_disadv_electrical, maintenance_1p_weekly, only_legs]
+      points: 7
+    - trait: dr
+      levels: 2
+      mods: [dr_legs]
+      points: 8
+    - trait: double_jointed
+      mods: [temp_disadv_electrical, maintenance_1p_weekly, only_legs]
+      points: 8
+    - trait: legless
+      mods: [mitigator_70]
+      points: -9
 
   - id: begovye-pruzhiny
     name: "Беговые Пружины"
@@ -1181,6 +1525,29 @@ implants:
     install: 10000
     cost_total: 52000
     stats_raw: "(Гибкость (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [4]), ((Увеличенное движение +2 (земля) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [30])), ((Базовая движение +2 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [8])), (Супер-прыжки х2 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [15]), DR 2 (Ноги, -20%) [8]; Безногий (Смягчение, -70%) [-9]. **56 очков **Доступность: Две большие операции. $ 42,"
+    traits:
+    - trait: flexibility
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    - trait: enhanced_move
+      levels: 2
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 30
+    - trait: basic_move
+      levels: 2
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 8
+    - trait: super_jump
+      levels: 2
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 15
+    - trait: dr
+      levels: 2
+      mods: [dr_legs]
+      points: 8
+    - trait: legless
+      mods: [mitigator_70]
+      points: -9
 
   - id: koshachi-lapki
     name: "Кошачьи Лапки"
@@ -1189,19 +1556,47 @@ implants:
     tl: 10
     cost: 18000
     lc: 4
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 28000
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки"
 
   # перестроен на шасси «Кулак» (голень) — решение 0030
+    points: 24
+    brackets: [5, 8, 4, 8, 8, -9]
+    # Решение 0047. В прозе стоит «итого 16 очков», но все шесть скобок
+    # воспроизводятся книгой до очка, а их сумма равна 24. Двигаем ИТОГ,
+    # а не скобки: 5 + 8 + 4 + 8 + 8 - 9 = 24.
+    surgery: {level: major, count: 2}     # проза: «Доступность 2 серьезные операции»
+    install: 20000
+    cost_total: 38000
+    traits:
+    - trait: silence
+      levels: 4
+      mods: [access_only_movement, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 5
+    - trait: catfall
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 8
+    - trait: basic_move
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    - trait: super_jump
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 8
+    - trait: dr
+      levels: 2
+      mods: [dr_legs]
+      points: 8
+    - trait: legless
+      mods: [mitigator_70]
+      points: -9
+
   - id: nogi-kuznechika
     name: "Ноги Кузнечика"
     part: legs
     category: телесный
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_crushing
       mods: [striker_limb_shin, double_knockback,
@@ -1267,14 +1662,40 @@ implants:
     install: 10000
     cost_total: 30000
     stats_raw: "* *(2 дополнительные руки (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%, Ноги-манипуляторы -30%) [9]). Базовое Движение +1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%) [4]; Супер-прыжки 1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%) [8], Супер-Лазание 1 (Временные недостатки: Электрический -20% Требует обслуживания 1ч 1\\нед -5%) [2], DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] итого 22 очка. Цена $20.000 КЛ 4 Доступность 2 серьезные операции."
+    traits:
+    - trait: extra_arm
+      levels: 2
+      mods: [foot_manipulators, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 9
+    - trait: basic_move
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    - trait: super_jump
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 8
+    - trait: super_climbing
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 2
+    - trait: dr
+      levels: 2
+      mods: [dr_legs]
+      points: 8
+    - trait: legless
+      mods: [mitigator_70]
+      points: -9
 
   - id: bionic-voicebox
     name: "Bionic Voicebox"
     part: mouth
     category: социальный
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [cybervoder, silvertongue-implant]
 
   - id: cybervoder
     name: "Cybervoder"
@@ -1290,6 +1711,10 @@ implants:
     install: 1000
     cost_total: 2000
     stats_raw: "Cannot Speak (Mitigator, -70%) [-3]. -3 points. Availability: Minor procedure. $1,000. LC4."
+    traits:
+    - trait: cannot_speak
+      mods: [mitigator_70]
+      points: -3
 
   - id: scramble
     name: "Scramble"
@@ -1304,6 +1729,18 @@ implants:
     install: 1000
     cost_total: 15000
     stats_raw: "(Мимикрия 10 (Временные недостатки: Электрический -20%)[8]), Голос (Временные недостатки, Электрический, -20%) [8] Пронзительный голос [1], Не может говорить (Смягчение, -70%) [-3]; Итого 14 очков. Цена $14,000 КЛ 3 Доступность: Небольшая операция"
+    traits:
+    - trait: mimicry
+      mods: [temp_disadv_electrical]
+      points: 8
+    - trait: voice
+      mods: [temp_disadv_electrical]
+      points: 8
+    - trait: penetrating_voice
+      points: 1
+    - trait: cannot_speak
+      mods: [mitigator_70]
+      points: -3
 
   - id: advanced-scramble
     name: "Advanced Scramble"
@@ -1318,6 +1755,24 @@ implants:
     install: 1000
     cost_total: 16000
     stats_raw: "(Инфразвуковая речь(Временные недостатки: Электрический -20%) [8]), (Ультразвуковая речь(Временные недостатки: Электрический -20%) [8]), (Мимикрия 10 (Временные недостатки: Электрический -20%)[8]), Голос (Временные недостатки, Электрический, -20%) [8] Пронзительный голос [1], Не может говорить (Смягчение, -70%) [-3]; Итого 30 очков. Цена $15,000 КЛ 3 Доступность: Небольшая операция"
+    traits:
+    - trait: subsonic_speech
+      mods: [temp_disadv_electrical]
+      points: 8
+    - trait: ultrasonic_speech
+      mods: [temp_disadv_electrical]
+      points: 8
+    - trait: mimicry
+      mods: [temp_disadv_electrical]
+      points: 8
+    - trait: voice
+      mods: [temp_disadv_electrical]
+      points: 8
+    - trait: penetrating_voice
+      points: 1
+    - trait: cannot_speak
+      mods: [mitigator_70]
+      points: -3
 
   - id: silvertongue-implant
     name: "Silvertongue Implant"
@@ -1333,6 +1788,13 @@ implants:
     install: 1000
     cost_total: 6000
     stats_raw: "Cannot Speak (Mitigator, -70%) [-3]; Voice (Temporary Disadvantage, Electrical, -20%) [8]. 5 points. Availability: Minor procedure. $5,000. LC4."
+    traits:
+    - trait: cannot_speak
+      mods: [mitigator_70]
+      points: -3
+    - trait: voice
+      mods: [temp_disadv_electrical]
+      points: 8
 
   - id: tsonda-vocaloid
     name: "TSONDA VOCALOID"
@@ -1344,8 +1806,15 @@ implants:
     surgery: {level: minor, count: 1}
     install: 1000
     cost_total: 17000
+    points: 14
+    brackets: [6, 2, 8, 1, -3]
     needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки"
+    review_reason: >
+      сумма скобок сходится (6 + 2 + 8 + 1 - 3 = 14), но первая скобка не
+      воспроизводится: Мимикрия 10 (B68) x (1 +0.50 Память на звуки
+      -0.20 Электрический) = 13, а не 6. Ни «Память на звуки» как улучшение,
+      ни база 5 книгой не подтверждаются. Остальные четыре скобки сходятся
+      до очка. Ждёт решения ГМ. Решение 0047, список открытых расхождений. 
 
   - id: taste-boost
     name: "Taste Boost"
@@ -1359,6 +1828,10 @@ implants:
     install: 1000
     cost_total: 6000
     stats_raw: "(Необычный вкус (Временные недостатки: Электрический -20%) [8]) Итого 8 очков. $5,000 Доступность: Небольшая операция"
+    traits:
+    - trait: discriminatory_taste
+      mods: [temp_disadv_electrical]
+      points: 8
 
   - id: sintmyshcy
     name: "Синтмышцы"
@@ -1371,6 +1844,12 @@ implants:
     install: 100000
     cost_total: 115000
     stats_raw: "Вы можете добавить себе дополнительной СЛ в пределах 100% от стартовой (Временные недостатки Электрический -20% Требует обслуживания 1ч 1\\нед -5%) 8 очков за единицу. Цена$ 15.000 за ед. Доступность Радикальная операция. *Примечания: Прокачка выше 50% от старта требует от вас основы конструкции в виде любого Усиленного Скелета.*"
+    brackets: [8]
+    traits:
+    - trait: st
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 8
 
   - id: filter-implant
     name: "Filter Implant"
@@ -1387,14 +1866,41 @@ implants:
     needs_review: true
     review_reason: "не прочитаны очки"
     stats_raw: "Filter Lungs [5]. Availability: Minor procedure (simple at TL11-12). $2,500. LC4."
+    points: 5   # из книжного статблока
+    traits:
+    - trait: filter_lungs
+      points: 5
 
   - id: kidney-blood-cleaner
     name: "Kidney Blood Cleaner"
     part: organs
     category: телесный
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    points: 6
+    brackets: [4, 1, 1]
+    cost: 3000
+    lc: 4
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 4000
+    # Решение 0047. Статблок СОБРАН НАМИ ЦЕЛИКОМ: в прозе каталога у этой
+    # записи нет ни одной черты, только описание — «самый старинный тип
+    # имплантов, медицинский, снискал популярность у любителей покутить».
+    drafted: true
+    draft_reason: >
+      черты, уровни, цена и операция выбраны нами. Логика: это ТУ9 и почка,
+      то есть чистка крови, а не печень. Поэтому берётся узкая книжная
+      категория «Ingested Poison» (B80-81, Occasional, 10 очков, x1/2
+      за +8 = 5), а не «Poison» целиком, как у ТУ10 Liver toxin controller
+      (7 очков). Цена от книжной медианы малой операции.
+    traits:
+    - trait: resistant_ingested
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 4
+    - trait: alcohol_tolerance
+      points: 1
+    - trait: no_hangover
+      points: 1
 
   - id: boosted-heart
     name: "Boosted Heart"
@@ -1410,6 +1916,14 @@ implants:
     install: 10000
     cost_total: 20000
     stats_raw: "Basic Speed +1 (Costs Fatigue 1, -5%; Temporary Disadvantage, Electrical, -20%) [15]; Immunity to Heart Attack (Temporary Disadvantage, Electrical, -20%) [4]. 19 points. Availability: Major procedure (minor at TL11-12). $10,000. LC4"
+    traits:
+    - trait: basic_speed
+      levels: 1
+      mods: [temp_disadv_electrical, costs_fatigue_1]
+      points: 15
+    - trait: immunity_to_heart_attack
+      mods: [temp_disadv_electrical]
+      points: 4
 
   - id: decentralized-heart
     name: "Decentralized heart"
@@ -1424,6 +1938,18 @@ implants:
     install: 100000
     cost_total: 130000
     stats_raw: "Нет жизненно важных органов 5 (Временные недостатки только сердце -50%) [3]), (Иммунитет к сердечному приступу (Временные недостатки, электрический, -20%) [4]), Контроль метаболизма (Временные недостатки: электрический, -20%) [4], 11 очков 30.000$ КЛ4 Доступность 1 Радикальная операция."
+    traits:
+    - trait: no_vitals
+      # «5» в статблоке автора — книжная цена черты (B61), а не уровень:
+      # Injury Tolerance уровней не имеет.
+      mods: [access_only_heart]
+      points: 3
+    - trait: immunity_to_heart_attack
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: metabolism_control
+      mods: [temp_disadv_electrical]
+      points: 4
 
   - id: endure-lungs
     name: "Endure lungs"
@@ -1438,14 +1964,28 @@ implants:
     install: 100000
     cost_total: 112000
     stats_raw: "** (Задержка дыхания 5 (Временные недостатки: электрический, -20%) [8]), (Фильтрация воздуха (Временные недостатки: электрический, -20%) [4]) 12 очков. $12,000. КЛ 4 Доступность 1 радикальная операция."
+    traits:
+    - trait: breath_holding
+      levels: 5
+      mods: [temp_disadv_electrical]
+      points: 8
+    - trait: filter_lungs
+      mods: [temp_disadv_electrical]
+      points: 4
 
   - id: gastrointestinal-isolation-package
     name: "Gastrointestinal Isolation Package"
     part: organs
     category: телесный
     tl: 10
+    points: 5
+    brackets: [5]
     needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    review_reason: "в прозе нет ни цены, ни типа операции; модификаторы не выписаны"
+    stats_raw: "Universal Digestion 1"
+    traits:
+    - trait: universal_digestion
+      points: 5
 
   - id: gill-implant
     name: "Gill Implant"
@@ -1461,6 +2001,10 @@ implants:
     install: 10000
     cost_total: 18000
     stats_raw: "Doesn’t Breathe (Gills, -50%; Temporary Disadvantages, Maintenance, 1 hour, daily, -10%, and Electrical, -20%) [4]. 4 points. Availability: Major procedure (minor at TL11-12). $8,000. LC4"
+    traits:
+    - trait: doesn_t_breathe
+      mods: [temp_disadv_electrical, gills, maintenance_1p_daily]
+      points: 4
 
   - id: intestinal-recycler
     name: "Intestinal Recycler"
@@ -1476,6 +2020,10 @@ implants:
     install: 10000
     cost_total: 14000
     stats_raw: "Reduced Consumption 2 [4]. 4 points. Availability: Major procedure (minor at TL11-12). $4,000. LC4."
+    traits:
+    - trait: reduced_consumption
+      levels: 2
+      points: 4
 
   - id: liver-toxin-controller
     name: "Liver toxin controller"
@@ -1489,6 +2037,13 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "(Устойчивость к токсинам, +8 (Basic Set стр. 80) [5]); Толерантность к алкоголю [1]; Отсутствие похмелья [1]. 7 очков 10,000$ КЛ 4"
+    traits:
+    - trait: resistant
+      points: 5
+    - trait: alcohol_tolerance
+      points: 1
+    - trait: no_hangover
+      points: 1
 
   - id: oxygen-recycler
     name: "Oxygen Recycler"
@@ -1507,9 +2062,33 @@ implants:
     part: organs
     category: телесный
     tl: 10
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
     stats_raw: "(Универсальное Пищеварение (Временные недостатки: Электрический 20%, Требует обслуживания 1ч 1\\мес -1%) Стерильный метаболизм 1, Нет"
+    points: 8
+    brackets: [4, 4]
+    cost: 8000
+    lc: 4
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 18000
+    # Решение 0047. Строка статистики в прозе ОБОРВАНА на полуслове:
+    # «...Стерильный метаболизм 1, Нет » — и на этом текст кончается.
+    drafted: true
+    draft_reason: >
+      достроено нами. Универсальное пищеварение автор назвал сам, оно
+      и стоит первой чертой. «Стерильный метаболизм» в разбор НЕ вошёл:
+      такой черты нет ни в одной книге из books/ (поиск по всему индексу
+      пуст), и что автор имел в виду — неизвестно. Вместо неё взято
+      Reduced Consumption 2, ровно как у книжного Intestinal Recycler
+      (Ultra-Tech стр. 213): это и есть «закрытая система с хранением
+      отходов» из описания. Цена и операция — от того же Intestinal
+      Recycler, поднятые пропорционально очкам.
+    traits:
+    - trait: universal_digestion
+      mods: [temp_disadv_electrical, maintenance_1p_monthly]
+      points: 4
+    - trait: reduced_consumption
+      levels: 2
+      points: 4
 
   - id: tetravalle-oxys
     name: "Tetravalle Oxys"
@@ -1537,6 +2116,13 @@ implants:
     install: 100000
     cost_total: 125000
     stats_raw: "** (Фильтрация воздуха (Временные недостатки: электрический, -20%) [4]), (Очень Спортивный (Временные недостатки: электрический, -20%) [12]), (При беге и плавании вы совершаете броски ЗД против усталости с бонусом равным 1\\5 ТУ или другой активной нагрузке.) 16 очков. $25,000. КЛ 4 Доступность 1 радикальная операция. Шедевральное качество позволяет импланту давать бонус на броски ЗД от усталости при беге и плавании в 1\\2 ТУ."
+    traits:
+    - trait: filter_lungs
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: very_fit
+      mods: [temp_disadv_electrical]
+      points: 12
 
   - id: s-ur-du-marathonien
     name: "Сœur du marathonien"
@@ -1551,6 +2137,13 @@ implants:
     install: 100000
     cost_total: 130000
     stats_raw: "(Очень Спортивный (Временные недостатки, электрический, -20%; [12])), (Иммунитет к сердечному приступу (Временные недостатки, электрический, -20%) [4])) 16 очков $30,000. КЛ4 4 Доступность 1 радикальная операция."
+    traits:
+    - trait: very_fit
+      mods: [temp_disadv_electrical]
+      points: 12
+    - trait: immunity_to_heart_attack
+      mods: [temp_disadv_electrical]
+      points: 4
 
   - id: einziger-doppelherz
     name: "EINZIGER Doppelherz"
@@ -1579,6 +2172,14 @@ implants:
   # Уникальный образец закрытой программы. В свободной продаже не
   # существует; $250 000 — оценка для Signature Gear, а не прайс.
   # Разбор, лор и варианты сборки — персонажи/atlas-implant.md
+    traits:
+    - trait: unkillable
+      mods: [emergencies_only, achilles_heel_occasional, temp_disadv_electrical]
+      points: 10
+    - trait: immunity_to_heart_attack
+      mods: [temp_disadv_electrical]
+      points: 4
+
   - id: atlas-ibmmg
     name: ATLAS
     name_ru: Атлас
@@ -1586,6 +2187,7 @@ implants:
     category: телесный
     tl: 11
     homebrew: true
+    decision: "0023"   # авторский имплант, проверен по скобкам решением 0023
     biomod: true
     traits:
     - trait: regeneration_slow
@@ -1633,6 +2235,15 @@ implants:
     install: 2000
     cost_total: 7000
     stats_raw: "Discriminatory Hearing (Temporary Disadvantage, Electrical, -20%) [12]; Protected Hearing [5]; Deafness (Mitigator, -70%) [-6]. 11 points. Operation: Two minor procedures. $5,000. LC4. Acute Senses (Hearing) p35 Parabolic Hearing p72"
+    traits:
+    - trait: discriminatory_hearing
+      mods: [temp_disadv_electrical]
+      points: 12
+    - trait: protected_hearing
+      points: 5
+    - trait: deafness
+      mods: [mitigator_70]
+      points: -6
 
   - id: bionic-ear
     name: "Bionic Ear"
@@ -1648,6 +2259,10 @@ implants:
     install: 1000
     cost_total: 1500
     stats_raw: "Hard of Hearing (Mitigator, -70%) [-3]. -3 points. Operation: Minor procedure. $500. LC4."
+    traits:
+    - trait: hard_of_hearing
+      mods: [mitigator_70]
+      points: -3
 
   - id: bionic-ears
     name: "Bionic Ears"
@@ -1663,22 +2278,32 @@ implants:
     install: 2000
     cost_total: 3000
     stats_raw: "Protected Hearing [5]; Deafness (Mitigator, -70%) [-6]. -1 point. Operation: Two minor procedures. $1,000. LC4."
+    traits:
+    - trait: protected_hearing
+      points: 5
+    - trait: deafness
+      mods: [mitigator_70]
+      points: -6
 
   - id: bionic-eyes
     name: "Bionic Eyes"
     part: senses
     category: сенсорный
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [one-bionic-eye, two-bionic-eyes]
 
   - id: ears
     name: "Ears"
     part: senses
     category: сенсорный
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [bionic-ear, bionic-ears, advanced-bionic-ears]
 
   - id: lars
     name: "LARS"
@@ -1690,8 +2315,17 @@ implants:
     surgery: {level: minor, count: 1}
     install: 1000
     cost_total: 5000
+    points: 8
+    brackets: [8]
     needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки"
+    review_reason: >
+      скобка [8] не воспроизводится. Ладар 20 (B81) x (1 -0.10 Уменьшенная
+      дистанция x1/2 -0.40 Только наведение -0.20 Электрический) = 20 x 0.30
+      = 6. Ровно 8 выходит, если Уменьшенную дистанцию НЕ считать — но
+      примечание автора само говорит про 100 ярдов при книжных 200,
+      то есть делитель там есть. Разбор не внесён: ждёт решения ГМ,
+      8 или 6. Решение 0047, список открытых расхождений.
+    stats_raw: "Лазерный целеуказатель: Ладар (Уменьшенная дистанция, ×1/2, -10%; Только наведение, -40%; Электрический, -20%) [8]. 8 очков. Цена 4000$ КЛ 3 Доступность Небольшая Операция." 
 
   - id: one-bionic-eye
     name: "One Bionic Eye"
@@ -1706,14 +2340,60 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Accessory (Video Display) [1]; Nictitating Membrane 2 (One eye, -50%) [1]; Night Vision 2 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [2]; Telescopic Vision 1 (Temporary Disadvantages, Electrical and No Depth Perception, -35%) [4]; One Eye (Mitigator, -70%) [-4]. 4 points. Availability: Major eye procedure. $5,000. LC4."
+    traits:
+    - trait: accessory
+      points: 1
+    - trait: nictitating_membrane
+      levels: 2
+      mods: [nictitating_one_eye]
+      points: 1
+    - trait: night_vision
+      levels: 2
+      mods: [temp_disadv_electrical, temp_disadv_no_depth]
+      points: 2
+    - trait: telescopic_vision
+      levels: 1
+      mods: [temp_disadv_electrical, temp_disadv_no_depth]
+      points: 4
+    - trait: one_eye
+      mods: [mitigator_70]
+      points: -4
 
   - id: sound-controller
     name: "Sound Controller"
     part: senses
     category: сенсорный
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    points: 13
+    brackets: [4, 4, 5]
+    cost: 6000
+    lc: 4
+    surgery: {level: minor, count: 2}
+    install: 2000
+    cost_total: 8000
+    # Решение 0047. Статблок СОБРАН НАМИ, а не перенесён: проза каталога
+    # даёт только три имени черт со страницами — «Subsonic Hearing p89,
+    # Ultrahearing p94, Acute Senses (Hearing) p35» — без уровней, цены
+    # и типа операции. Уровень Обострённого слуха (3), цена и операция
+    # выбраны нами по книжной норме, а не автором.
+    drafted: true
+    draft_reason: >
+      уровень Acute Hearing, цена и тип операции выбраны нами: в прозе их нет.
+      Цена от книжной медианы малой операции ($455 за очко x 13 = $5 900,
+      округлено до $6 000); операция — две малые, как у Advanced Bionic Ears
+      (Ultra-Tech стр. 209, 11 очков за $5 000).
+    stats_raw: "Subsonic Hearing p89  Ultrahearing p94  Acute Senses (Hearing) p35"
+    traits:
+    - trait: subsonic_hearing
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: ultrahearing
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: acute_senses
+      levels: 3
+      mods: [temp_disadv_electrical]
+      points: 5
 
   - id: two-bionic-eyes
     name: "Two Bionic Eyes"
@@ -1728,9 +2408,28 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. -1 points. Availability: Two major eye procedures. $10,000. LC4"
+    traits:
+    - trait: accessory
+      points: 1
+    - trait: nictitating_membrane
+      levels: 2
+      points: 2
+    - trait: night_vision
+      levels: 2
+      mods: [temp_disadv_electrical]
+      points: 2
+    - trait: protected_vision
+      points: 5
+    - trait: telescopic_vision
+      levels: 1
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: blindness
+      mods: [mitigator_70]
+      points: -15
 
   - id: wide-angle-advansed-optical-system
-    name: "Wide-angle advansed optical system"
+    name: "Wide-angle advanced optical system"
     part: senses
     category: сенсорный
     tl: 9
@@ -1741,9 +2440,31 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Peripheral Vision 15 (Temporary Disadvantage, Electrical, -20%; Easy to hit, -20%) [9] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 8 points. Availability: Two major eye procedures. $12,000. LC4"
+    traits:
+    - trait: peripheral_vision
+      mods: [temp_disadv_electrical, easy_to_hit]
+      points: 9
+    - trait: accessory
+      points: 1
+    - trait: nictitating_membrane
+      levels: 2
+      points: 2
+    - trait: night_vision
+      levels: 2
+      mods: [temp_disadv_electrical]
+      points: 2
+    - trait: protected_vision
+      points: 5
+    - trait: telescopic_vision
+      levels: 1
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: blindness
+      mods: [mitigator_70]
+      points: -15
 
   - id: advansed-smell-sensors
-    name: "Advansed smell sensors"
+    name: "Advanced smell sensors"
     part: senses
     category: сенсорный
     tl: 10
@@ -1755,6 +2476,11 @@ implants:
     needs_review: true
     review_reason: "не прочитана цена"
     stats_raw: "(Обостренное чувство 4 (Обоняние) (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\год -1%) [6]) 6 очков. КЛ4. Доступность 1 небольшая операция."
+    traits:
+    - trait: acute_senses
+      levels: 4
+      mods: [temp_disadv_electrical, maintenance_1p_monthly]
+      points: 6
 
   - id: dog-nose
     name: "Dog Nose"
@@ -1769,6 +2495,10 @@ implants:
     needs_review: true
     review_reason: "не прочитана цена"
     stats_raw: "(Необычное обоняние (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\мес -1%) [12]) 12 очков. КЛ4. Доступность 1 серьезная операция."
+    traits:
+    - trait: discriminatory_smell
+      mods: [temp_disadv_electrical, maintenance_1p_monthly]
+      points: 12
 
   - id: hawon-ultrasenses-module
     name: "HAWON ULTRASENSES Module"
@@ -1783,6 +2513,11 @@ implants:
     needs_review: true
     review_reason: "не прочитана цена"
     stats_raw: "(Необычное обоняние Чувство Эмоций +50 (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\мес -1%) [20]) 20 очков. КЛ4. Доступность 1 серьезная операция."
+    traits:
+    - trait: discriminatory_smell
+      # «Обслуживание 1ч 1\мес» — самая редкая ступень, которую даёт B143.
+      mods: [emotion_sense, temp_disadv_electrical, maintenance_1p_monthly]
+      points: 20
 
   - id: spider-eyes
     name: "Spider Eyes"
@@ -1796,6 +2531,28 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "360 Vision (Temporary Disadvantage, Electrical, -20%, and Maintenance, 1 person, weekly, -5%) [19] Accessory (Video Display) [1]; Nictitating Membrane 2 [2]; Night Vision 2 (Temporary Disadvantage, Electrical, -20%) [2]; Protected Vision [5]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 18 points. Availability: Two major eye procedures. $12,000. LC4"
+    traits:
+    - trait: vision_360
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 19
+    - trait: accessory
+      points: 1
+    - trait: nictitating_membrane
+      levels: 2
+      points: 2
+    - trait: night_vision
+      levels: 2
+      mods: [temp_disadv_electrical]
+      points: 2
+    - trait: protected_vision
+      points: 5
+    - trait: telescopic_vision
+      levels: 1
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: blindness
+      mods: [mitigator_70]
+      points: -15
 
   - id: thermal-imaging-eyes
     name: "Thermal Imaging Eyes"
@@ -1811,6 +2568,22 @@ implants:
     install: 20000
     cost_total: 28000
     stats_raw: "Accessory (HUD) [1]; Infravision (Temporary Disadvantage, Electrical, -20%) [8]; Nictitating Membrane 2 [2]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 0 points. Availability: Two major procedures (minor if replacing existing bionic eyes). $8,000. LC4"
+    traits:
+    - trait: accessory
+      points: 1
+    - trait: infravision
+      mods: [temp_disadv_electrical]
+      points: 8
+    - trait: nictitating_membrane
+      levels: 2
+      points: 2
+    - trait: telescopic_vision
+      levels: 1
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: blindness
+      mods: [mitigator_70]
+      points: -15
 
   - id: vibrosense-transducer
     name: "Vibrosense transducer"
@@ -1825,6 +2598,13 @@ implants:
     install: 10000
     cost_total: 18000
     stats_raw: "(Чувство вибрации Действует в любой среде +50% (Временные недостатки Электрический -20%, Требует обслуживания 1ч 1\\год -1%) [12] 12 очков. Цена 8.000$ КЛ 4 Доступность 1 Серьезная операция"
+    traits:
+    - trait: vibration_sense
+      # В прозе стоит «1ч 1\год»; годового интервала в B143 нет, поэтому
+      # приводим к ближайшей книжной ступени — ежемесячной, как у
+      # advansed-smell-sensors, dog-nose и hypersense-hands.
+      mods: [universal_vibration, temp_disadv_electrical, maintenance_1p_monthly]
+      points: 12
 
   - id: hyperspectral-eyes
     name: "Hyperspectral Eyes"
@@ -1840,6 +2620,22 @@ implants:
     install: 20000
     cost_total: 32000
     stats_raw: "Accessory (HUD) [1]; Hyperspectral Vision (Temporary Disadvantage, Electrical, -20%) [20]; Nictitating Membrane 3 [3]; Telescopic Vision 1 (Temporary Disadvantage, Electrical, -20%) [4]; Blindness (Mitigator, -70%) [-15]. 13 points. Availability: Two major procedures (minor if replacing existing bionic eyes). $12,000. LC4."
+    traits:
+    - trait: accessory
+      points: 1
+    - trait: hyperspectral_vision
+      mods: [temp_disadv_electrical]
+      points: 20
+    - trait: nictitating_membrane
+      levels: 3
+      points: 3
+    - trait: telescopic_vision
+      levels: 1
+      mods: [temp_disadv_electrical]
+      points: 4
+    - trait: blindness
+      mods: [mitigator_70]
+      points: -15
 
   - id: armaham-combatant
     name: "Armaham Combatant"
@@ -1853,6 +2649,15 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -5%)[7]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -10%)[11]) 18 Очков 10,000$ КЛ3 Примечания: **Armaham Combatant M21 **дает +5 подемной и +5 ударной силы и стоит 28 очков. Цена 50,000$ КЛ 2. **Это военный имплант!**"
+    traits:
+    - trait: lifting_st
+      levels: 3
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 7
+    - trait: striking_st
+      levels: 3
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 11
 
   - id: tescler-bob
     name: "Tescler Bob"
@@ -1864,16 +2669,23 @@ implants:
     cost: 5000
     lc: 4
     needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "( Подъемная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -5%)[5]) 5 Очков 5,000$ КЛ 4 Примечания: **Bob Max **дает +5 подъемной силы и стоит 9 очков, цена 9,000$. **Bob Max Pro **дает +10 подъемной силы и стоит 18 очков, цена 25,000$ КЛ 3."
+    review_reason: >
+      не прочитан тип операции; скобка не воспроизводится. Подъёмная сила
+      +3 = 9 (B65, 3 за уровень) x 0,75 = 6,75 -> [7], а в скобке [5].
+      Соседний Armaham Combatant за те же +3 с тем же набором пишет [7],
+      то есть спорят между собой два авторских статблока. Ждёт решения ГМ.
+      Решение 0047.
 
   - id: implantiruemyy-ekzoskelet
     name: "Имплантируемый Экзоскелет"
     part: skeleton
     category: телесный
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [tescler-bob, armaham-combatant, ximei-w-d, tescler-terminator]
 
   - id: mercel-sceletal-frame
     name: "MERCEL SCELETAL FRAME"
@@ -1888,6 +2700,24 @@ implants:
     install: 100000
     cost_total: 194000
     stats_raw: "HP+8 [16]; DR 22 (Skull only, -70%) [33]; DR 12 (Limited, Crushing, -40%; Tough Skin, -40%) [12]; HT+2 [20]; Very Rapid Healing (Electronic, -20%) [12]. Total: 93 points. Availability: Radical procedure (major at TL11-12). $94,000. LC2 *Это военный имплант!*"
+    traits:
+    - trait: hp
+      levels: 8
+      points: 16
+    - trait: dr
+      levels: 22
+      mods: [dr_partial_skull]
+      points: 33
+    - trait: dr
+      levels: 12
+      mods: [dr_limited_common, tough_skin]
+      points: 12
+    - trait: ht
+      levels: 2
+      points: 20
+    - trait: very_rapid_healing
+      mods: [temp_disadv_electrical]
+      points: 12
 
   - id: tetracortex
     name: "TETRACORTEX"
@@ -1902,6 +2732,25 @@ implants:
     install: 200000
     cost_total: 285000
     stats_raw: "HP+6 [12]; DR 20 (Skull only, -70%) [30]; DR 10 (Limited, Crushing, -40%; Tough Skin, -40%) [10]; Improved G-Tolerance 10 [25]; Rapid Healing (Electronic -20%) [4] 81 points. Availability: 2 Radical procedure (major at TL11-12). $85,000. LC2 *Это военный имплант!*"
+    traits:
+    - trait: hp
+      levels: 6
+      points: 12
+    - trait: dr
+      levels: 20
+      mods: [dr_partial_skull]
+      points: 30
+    - trait: dr
+      levels: 10
+      mods: [dr_limited_common, tough_skin]
+      points: 10
+    - trait: improved_g_tolerance
+      # «10» — во сколько раз поднят предел перегрузки, а не уровень черты:
+      # цена у неё ступенчатая, верхняя ступень 25 очков (B60).
+      points: 25
+    - trait: rapid_healing
+      mods: [temp_disadv_electrical]
+      points: 4
 
   - id: tescler-terminator
     name: "Tescler TERMINATOR"
@@ -1913,8 +2762,16 @@ implants:
     cost: 175000
     lc: 2
     needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "** (**Подъемная сила +25** (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\\нед -5%; Ограниченный рацион -10% (электричество); Парализованный -40%) (электричество)[19]). ( **Ударная сила +25** (Временные недостатки: электрический, -20%; ; Ограниченный рацион -10% (электричество); Парализованный -40%; Нуждается в обслуживании 1 чел. 1\\нед -5%)[31]). (**Сопротивление Повреждениям : **(**DR 70** Только руки, ноги и спина -20%, Только Фронт и Тыл -40%; Распространенный тип повреждений -20%)[70]) Итого: 120 Очков Цена: 175.000$ КЛ 2 **Это военный имплант!**"
+    review_reason: >
+      не прочитан тип операции; и скобки не воспроизводятся. Камень
+      преткновения один — «Парализованный -40%». Temporary Disadvantage
+      (B115) стоит -1% за очко недостатка, а книга даёт только две
+      подходящие величины: Paraplegic -30 очков (B141, ступень Lame) и
+      Quadriplegic -80 очков (B150). Ступени -40 нет. При книжных -30%
+      Подъёмная сила даёт 26 вместо [19], Ударная — 44 вместо [31],
+      итог 140 вместо 120. DR 70 при этом сходится точно
+      (350 x 0,20 = 70). Ждёт решения ГМ. Решение 0047.
 
   - id: ximei-w-d
     name: "XIMEI Wúdí"
@@ -1928,6 +2785,15 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "(Подъемная сила +1 (Временные недостатки: , электрический, -20%; Нуждается в обслуживании 1 чел. 1\\нед -5%)[3]), ( Ударная сила +3 (Временные недостатки: , электрический, -20%; ; Нуждается в обслуживании 1 чел. 1\\нед -5%)[12]) 15 Очков Цена: 7.000$ КЛ 3"
+    traits:
+    - trait: lifting_st
+      levels: 1
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 3
+    - trait: striking_st
+      levels: 3
+      mods: [temp_disadv_electrical, maintenance_1p_weekly]
+      points: 12
 
   - id: usilennyy-skelet
     name: "Усиленный Скелет"
@@ -1942,6 +2808,18 @@ implants:
     install: 100000
     cost_total: 150000
     stats_raw: "HP+5 [10]; DR 20 (Skull only, -70%) [30]; DR 10 (Limited, Crushing, -40%; Tough Skin, -40%) [10]. 50 points. Availability: Radical procedure (major at TL11-12). $50,000. LC3"
+    traits:
+    - trait: hp
+      levels: 5
+      points: 10
+    - trait: dr
+      levels: 20
+      mods: [dr_partial_skull]
+      points: 30
+    - trait: dr
+      levels: 10
+      mods: [dr_limited_common, tough_skin]
+      points: 10
 
   - id: tsonda-genesys
     name: "TSONDA GENESYS"
@@ -1956,6 +2834,24 @@ implants:
     install: 100000
     cost_total: 300000
     stats_raw: "HP+5 [10]; DR 40 (Skull only, -70%) [60]; DR 22 (Limited, Crushing, -40%; Tough Skin, -40%) [22]; Very Rapid Healing (Electronic, -20%) [12]; Increased Dexterity +1 [20]. Total: 124 points. Availability: Radical procedure (major at TL12). $200,000. LC2"
+    traits:
+    - trait: hp
+      levels: 5
+      points: 10
+    - trait: dr
+      levels: 40
+      mods: [dr_partial_skull]
+      points: 60
+    - trait: dr
+      levels: 22
+      mods: [dr_limited_common, tough_skin]
+      points: 22
+    - trait: very_rapid_healing
+      mods: [temp_disadv_electrical]
+      points: 12
+    - trait: dx
+      levels: 1
+      points: 20
 
   - id: sverhplotnyy-skelet
     name: "Сверхплотный скелет"
@@ -1971,6 +2867,18 @@ implants:
     install: 100000
     cost_total: 200000
     stats_raw: "HP+5 [10]; DR 40 (Skull only, -70%) [60]; DR 20 (Limited, Crushing, -40%; Tough Skin, -40%) [20]. 90 points. Availability: Radical procedure (major at TL12). $100,000. LC2"
+    traits:
+    - trait: hp
+      levels: 5
+      points: 10
+    - trait: dr
+      levels: 40
+      mods: [dr_partial_skull]
+      points: 60
+    - trait: dr
+      levels: 20
+      mods: [dr_limited_common, tough_skin]
+      points: 20
 
   - id: zapominayuschaya-plot
     name: "Запоминающая Плоть"
@@ -1983,6 +2891,11 @@ implants:
     needs_review: true
     review_reason: "не прочитаны очки; не прочитан тип операции"
     stats_raw: "Альтернативная форма (косметическая -50%, Временный недостаток, электрическая -20%) [5]. 5 баллов. Доступность: Радикальная процедура (основная при TL10-12). $20,000. LC3. Если у пациента уже есть биопластическая кожа (стр. 212), это незначительная процедура."
+    points: 5   # из разбора статблока
+    traits:
+    - trait: alternate_form
+      mods: [cosmetic_alt_form, temp_disadv_electrical]
+      points: 5
 
   - id: podkozhnaya-bronya
     name: "Подкожная броня"
@@ -2002,6 +2915,15 @@ implants:
     install: 100000
     cost_total: 102000
     stats_raw: "DR 8 (Limited, Piercing and Cutting, -20%; Tough Skin, -40%) [16]; DR 4 (Tough Skin, -40%) [12]. 28 points. Availability: Radical procedure (mainor at TL10-12). $2,000. LC3."
+    traits:
+    - trait: dr
+      levels: 8
+      mods: [dr_limited_very_common, tough_skin]
+      points: 16
+    - trait: dr
+      levels: 4
+      mods: [tough_skin]
+      points: 12
 
   - id: defense-skin-liquid-spines
     name: "Defense Skin Liquid Spines"
@@ -2014,6 +2936,9 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Шипы [1] Итого 1 очко. Цена: $4,000 Доступность: Небольшая процедура."
+    traits:
+    - trait: spines
+      points: 1
 
   - id: bioplastovaya-kozha
     name: "Биопластовая кожа"
@@ -2029,6 +2954,15 @@ implants:
     install: 10000
     cost_total: 30000
     stats_raw: "DR 10 (Limited, Burning and Piercing damage, -20%; Tough Skin, -40%) [20]; DR 5 (Tough Skin, -40%) [15]. 35 points. Доступность: Major procedure. $20,000. LC3."
+    traits:
+    - trait: dr
+      levels: 10
+      mods: [dr_limited_very_common, tough_skin]
+      points: 20
+    - trait: dr
+      levels: 5
+      mods: [tough_skin]
+      points: 15
 
   - id: variskin
     name: "Варискин"
@@ -2043,6 +2977,13 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Аксессуар (видеотерминал) [1]; Хамелеон 1 (управляемый), +20%) [6]. 7 очки. Доступность: Небольшая процедура (простая при TL11+). 1000$. LC2. Если у пациента биопластическая кожа (стр. 212), процедура становится простой."
+    traits:
+    - trait: accessory
+      points: 1
+    - trait: chameleon
+      levels: 1
+      mods: [controllable]
+      points: 6
 
   - id: nanovoloknistaya-podkozhnaya-bronya
     name: "Нановолокнистая Подкожная Броня"
@@ -2058,14 +2999,25 @@ implants:
     install: 10000
     cost_total: 15000
     stats_raw: "DR 12 (Limited, Piercing and Cutting, -20%; Tough Skin, -40%) [24]; DR 6 (Tough Skin, -40%) [18]. 42 points. Availability: Major procedure (minor at TL11-12). $5,000. LC2"
+    traits:
+    - trait: dr
+      levels: 12
+      mods: [dr_limited_very_common, tough_skin]
+      points: 24
+    - trait: dr
+      levels: 6
+      mods: [tough_skin]
+      points: 18
 
   - id: poliskin
     name: "Полискин"
     part: skin
     category: социальный
     tl: 10
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [poliskinovoe-telo, poliskinovoe-lico]
 
   - id: poliskinovoe-lico
     name: "Полискиновое лицо"
@@ -2081,6 +3033,10 @@ implants:
     install: 10000
     cost_total: 25000
     stats_raw: "Elastic Skin (face only, -25%; Temporary Disadvantage, Electrical, -20%) [11]. 11 points. Availability: Major procedure. $15,000. LC2."
+    traits:
+    - trait: elastic_skin
+      mods: [access_face_only, temp_disadv_electrical]
+      points: 11
 
   - id: poliskinovoe-telo
     name: "Полискиновое тело"
@@ -2096,6 +3052,10 @@ implants:
     install: 100000
     cost_total: 136000
     stats_raw: "Elastic Skin (Temporary Disadvantage, Electrical, -20%) [16]. 16 points. Availability: Radical procedure. $36,000. LC2. This is only a major procedure if the recipient already has bioplastic or living metal skin."
+    traits:
+    - trait: elastic_skin
+      mods: [temp_disadv_electrical]
+      points: 16
 
   - id: slikskin
     name: "Сликскин"
@@ -2110,6 +3070,10 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Скользкий 3 [6]. 6 очков. Доступность: Основная процедура (второстепенная в 11-12 TL). 12 000 $ Lc 3"
+    traits:
+    - trait: slippery
+      levels: 3
+      points: 6
 
   - id: monokrizovaya-podkozhnaya-bronya
     name: "Монокризовая Подкожная Броня"
@@ -2126,6 +3090,16 @@ implants:
     stats_raw: "DR 16 (Ограниченный, колющий и режущий, -20%; Жесткая кожа, -40%) [32]; DR8 (Жесткая кожа, -40%) [24]. 56 очков. Доступность: Основная процедура. $10,000. LC2."
 
   # перестроен на шасси «Клинок» — решение 0030
+    traits:
+    - trait: dr
+      levels: 16
+      mods: [dr_limited_very_common, tough_skin]
+      points: 32
+    - trait: dr
+      levels: 8
+      mods: [tough_skin]
+      points: 24
+
   - id: chainsaw-handblade
     name: "Chainsaw handblade"
     name_ru: "Ручная бензопила"
@@ -2133,6 +3107,7 @@ implants:
     category: боевой
     tl: 9
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_cutting
       mods: [striker_long_1sm, armor_divisor_2, striker_cannot_parry,
@@ -2202,6 +3177,7 @@ implants:
     category: боевой
     tl: 9
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: arm_st
       levels: 2
@@ -2241,6 +3217,7 @@ implants:
     category: боевой
     tl: 9
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_cutting
       mods: [striker_long_1sm, armor_divisor_2, switchable,
@@ -2279,6 +3256,21 @@ implants:
     install: 10000
     cost_total: 30000
     stats_raw: "(Smoke) (+190% 130/+100% 40): Воздействие 1 (HT; Область действия, 2 ярда, +50%; Кашель, +20%; Дрейф, +20%; Связь, +10%; Продолжительность, +40%; Респираторное действие, +50%, Перезарядка -35%, Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [23] + Глушение 5 (Зрение; Дрейф, +20%; Расширенное, Ладар, +20%; Связь, +10%; Дистанционность, +50%, Перезарядка -35%, Электрический -20%, Требует обслуживания 1ч 1\\нед -5%) [14]. Итого: 37 очков. Цена $20,000. КЛ 2 Доступность 1 серьезная операция. Примечания: Поднимает облако дыма, достаточно обширное, чтобы скрыться за ним. Те, кто попытается пр"
+    traits:
+    # Автор пишет перезарядку как -35%; B115 даёт ровно три ступени
+    # (5 сек -10%, 15 сек -20%, час -30%), поэтому берём ближайшую -30%.
+    # Отсюда пол-очка расхождения: 23.5 против авторских 23 и 14.5 против 14.
+    - trait: affliction
+      levels: 1
+      mods: [area_effect_1, affliction_coughing, drifting, link_10,
+             extended_duration_10, respiratory_agent, takes_recharge_1h,
+             temp_disadv_electrical, maintenance_1p_weekly]
+      points: 23
+    - trait: obscure
+      levels: 5
+      mods: [drifting, extended_obscure_1, link_10, obscure_ranged,
+             takes_recharge_1h, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 14
 
   - id: stinger
     name: "Stinger"
@@ -2294,6 +3286,10 @@ implants:
     install: 1000
     cost_total: 1500
     stats_raw: "Extra Arm (Switchable, +10%; Takes Recharge, -10%; Weapon Mount, -80%) [2]. 2 points. Availability: Minor procedure. $500 (hypos not included). LC3."
+    traits:
+    - trait: extra_arm
+      mods: [takes_recharge_5s, weapon_mount, switchable_arm]
+      points: 2
 
   # шасси «Контакт» — решение 0030. Скобки не пересчитывались: арифметика
   # авторских воздействий разбирается отдельно (аудит/otchet-implanty.md, §4).
@@ -2353,25 +3349,38 @@ implants:
     needs_review: true
     review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
     stats_raw: "Дополнительная Рука (крепление для оружия, -80%) [2]. Доступность: Незначительная процедура. (доступна только с бионической рукой или кистью) 100 долларов за фунт веса оружия. LC оружия."
+    points: 2   # из разбора статблока
+    traits:
+    - trait: extra_arm
+      mods: [weapon_mount]
+      points: 2
 
   - id: vstroennoe-oruzhie
     name: "Встроенное оружие"
     part: weapons
     category: боевой
     tl: 9
-    needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    # Решение 0047: это вводный абзац семейства, а не имплант.
+    # Статистики у него нет и быть не должно — она у наследников.
+    kind: rubric
+    rubric_of: [bionicheskoe-vzhivlennoe-oruzhie, heavy-weapon-arm]
 
   - id: implantirovannaya-bomba
     name: "Имплантированная бомба"
     part: weapons
     category: боевой
     tl: 9
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
     stats_raw: "Имплантированная бомба может квалифицироваться как атрибут недостатка Служба. Доступность: Простая процедура. Воспользуйтесь легальностью и ценой на Умную гранату (стр. 146); 25 мм или 40 мм могут поместиться в туловище, 15 мм - в конечностях, 10 мм - в других частях тела."
 
   # перестроен на шасси «Клинок» — решение 0030
+    # Решение 0047: книга пишет статистику словами, а не числом.
+    cost_formula: "цена гранаты нужной мощности (данные/grenades.yaml) + $500 за детонатор"
+    variable: true
+    variable_rule: >
+      Ultra-Tech стр. 210, Bomb Implant: книга сама не печатает очков —
+      заряд считается по гранате нужной мощности. Цена и КЛ идут
+      от взрывчатки, а не от импланта.
+
   - id: armaham-windowmaker
     name: "ARMAHAM WINDOWMAKER"
     name_ru: "Армахам «Вдоводел»"
@@ -2379,6 +3388,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     military: true
     traits:
     - trait: striker_cutting
@@ -2422,6 +3432,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_cutting
       mods: [striker_long_1sm, armor_divisor_10, switchable,
@@ -2455,6 +3466,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: arm_st
       levels: 4
@@ -2498,6 +3510,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     military: true
     traits:
     - trait: arm_st
@@ -2552,6 +3565,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     military: true
     traits:
     - trait: striker_impaling
@@ -2618,6 +3632,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_crushing
       mods: [striker_long_1sm, striker_cannot_parry, striker_clumsy_1,
@@ -2658,6 +3673,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: extra_arm
       mods: [weapon_mount, switchable,
@@ -2702,10 +3718,20 @@ implants:
     cost: 12000
     lc: 2
     needs_review: true
-    review_reason: "не прочитан тип операции"
     stats_raw: "Дротик с транквилизатором (Tranquilizer Dart) (-35%/+210%): Малая пробивающая атака 1к (Точность +1, +5%; Делитель брони (0.2), -50%; Увеличенная 1/2Д, ×5, +10%) [2] + Воздействие 1 (ЗД; Нужен носитель, Малая пробивающая атака, +10%; Потеря сознания, +200%, Перезарядка -30%, Электрический -20%, Малозаметный +10%) [17]. Итого: 19 очков. Цена $12,000 КЛ 2 Доступность 1 операция. Примечания: метает крохотный дротик, который не пробьет броню и не нанесет серьезного вреда… Состоящий, кстати из кристаллического яда. Но если он наносит хоть какой-то вред, жертва должна будет сделать бросок ЗД или пот"
 
   # шасси «Контакт» — решение 0030
+    review_reason: >
+      не прочитан тип операции; вторая скобка не воспроизводится. Первая
+      сходится: Малая пробивающая 1к = 3 (B61) x (1 +0,05 Точность
+      -0,50 Делитель 0.2 +0,10 Увеличенная 1/2Д x5) = 1,95 -> [2].
+      Вторая: Воздействие 1 = 10 (B35) x (1 +0,10 Носитель +2,00 Потеря
+      сознания -0,30 Перезарядка -0,20 Электрический +0,10 Малозаметный)
+      = 27, а в скобке [17]. Ровно та же картина, что у Thunderclap
+      Inductor: скобка МЕНЬШЕ расчёта, значит автор считал не от базы 10
+      либо применял проценты не ко всей стоимости. Ждёт решения ГМ.
+      Решение 0047.
+
   - id: neurotuch-hands
     name: "Neurotuch Hands"
     name_ru: "Нейрокасание"
@@ -2762,6 +3788,12 @@ implants:
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Оглушение (Sonic Stun): Воздействие 1 (ЗД; Основан на чувстве (слух) +150%; Зависит от окружения, Вода/Воздух -5%; Потеря сознания, +200%; Уменьшение дистанции х5 -20%, Электрический -20%, Требует обслуживания 1ч\\нед -5%, Перезарядка 4 -20%) [38]. Итого: 38 очков. Цена 15.000$ Примечания: Похож на нейронный станнер. Эта выводящая из строя атака полезна для героев, не любящих убивать. Пертурбатор питается от А-ячеек. Перезарядка занимает 3 секунды."
+    traits:
+    # скобка автора верна: 10 x 3,80 = 38 ровно
+    - trait: affliction
+      levels: 1
+      mods: [sense_based_hearing, environmental_air_water, affliction_unconscious, reduced_range_5, temp_disadv_electrical, maintenance_1p_weekly, takes_recharge_15s]
+      points: 38
 
   # перестроен на шасси «Клинок» — решение 0030
   - id: raptor-claws
@@ -2771,6 +3803,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_impaling
       mods: [armor_divisor_2, switchable,
@@ -2807,6 +3840,7 @@ implants:
     category: боевой
     tl: 10
     homebrew: true
+    decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_crushing
       mods: [striker_long_1sm, striker_cannot_parry, striker_clumsy_1,
@@ -2858,6 +3892,15 @@ implants:
     install: 10000
     cost_total: 36000
     stats_raw: "Extra Attack 1 (Ripsnake Only, -20%) [20]; Impaling Striker (Cannot Parry, -40%; Long, +1 SM, +100%; Temporary Disadvantage, Electrical, -20%) [12]. 32 points. Availability: Major procedure. $26,000. LC2."
+    traits:
+    # скобки автора верны: 25 x 0,80 = 20 и 8 x 1,40 = 11,2 -> 12
+    - trait: extra_attack
+      levels: 1
+      mods: [access_ripsnake_only]
+      points: 20
+    - trait: impaling_striker
+      mods: [cannot_parry, striker_long_1, temp_disadv_electrical]
+      points: 12
 
   - id: sonic-shuriken-launch-system
     name: "Sonic Shuriken launch system"
@@ -2872,19 +3915,31 @@ implants:
     install: 100
     cost_total: 10100
     stats_raw: "** **Режущая атака 1к (Дист. 10\\100, Точ. 6, сс1, отд1) (Делитель брони (5), +150%; Точность +2 +10%, 1 заряд Перезарядка -20%, Электрический -20%, Требует обслуживания 1ч 1\\нед -5%, Незаметность +20%) [17] Итого 17 очков. Цена 10.000$ КЛ2 Доступность 1 простая операция. Примечания: 1 Звуковой сюрикен стоит $400. Катапульта питается А ячейкой и тратит 1 на выстрел. Перезарядка занимает 3 секунды. За дополнительную плату на сюрикен может быть нанесен яд."
+    traits:
+    - trait: innate_cutting
+      levels: 1
+      mods: [armor_divisor_5, accurate_2, takes_recharge_15s,
+             temp_disadv_electrical, maintenance_1p_weekly, no_signature]
+      points: 17
 
   - id: thunderclap-inductor
     name: "Thunderclap Inductor"
     part: weapons
     category: боевой
     tl: 10
-    points: 20
+    points: 30
     brackets: [20]
     cost: 10000
     lc: 3
     needs_review: true
     review_reason: "не прочитан тип операции"
     stats_raw: "Грохот (Thunderclap) (+195%): Воздействие 1 (ЗД; Область действия, 8 ярдов, +100%; Недостаток, Глухота, +20%; Зависит от окружения, Воздух/Вода, -5%; Действует на слух, +150%; Оглушение, +10%; Рассеивание -50%; Перезарядка -25%; Требуется обслуживание 1ч 1\\нед -5%) [20]. Итого 20 очков. Цена $10.000 КЛ3 Доступность 1 операция. Примечания: Громкий звук взрыва, вызывающий глухоту и оглушение тех, кто находится в области. Может расколоть очень хрупкие предметы."
+    traits:
+    # ИСПРАВЛЕНИЕ: автор написал [20], книжный метод даёт другое
+    - trait: affliction
+      levels: 1
+      mods: [area_effect_2, affliction_disadv_deafness, environmental_air_water, sense_based_hearing, affliction_stunning, dissipation, takes_recharge_15s, maintenance_1p_weekly]
+      points: 30
 
   # шасси «Контакт» — решение 0030
   - id: untouchable-skin
@@ -2942,8 +3997,18 @@ implants:
     part: weapons
     category: боевой
     tl: 10
+    points: 27
+    brackets: [27]
     needs_review: true
-    review_reason: "нет строки Statistics; не прочитаны очки; не прочитана цена; не прочитан тип операции"
+    review_reason: >
+      скобка [27] не воспроизводится и цены в прозе нет. Глушение 7 (B71,
+      2 за уровень) = 14 x (1 +1.00 Область 8 ярдов +0.80 Расширенный на
+      4 чувства -0.50 Рассеивание -0.20 Электрический -0.05 Обслуживание
+      -0.10 Неудобства -0.10 Штраф к реакции) = 14 x 1.85 = 25.9 -> 26.
+      Ровно 27 даёт +90%, то есть без Обслуживания. У соседнего ZERO-FIELD
+      при том же наборе Обслуживание учтено и скобка сходится — значит
+      расходятся два авторских статблока между собой. Ждёт решения ГМ.
+      Решение 0047, список открытых расхождений. 
 
   - id: zero-field
     name: "ZERO-FIELD"
@@ -2958,6 +4023,12 @@ implants:
     install: 10000
     cost_total: 60000
     stats_raw: "*: ЭМП (Electromagnetic field) (+90%): Глушение 10 (Радар; Область действия, 8 ярдов, +100%; Расширенный,радио, сотовый, нейросвязь, тв сигнал, +80%;, Рассеивание -50%,Электрический -20%, Требует обслуживания 1ч 1\\нед -5%, Неудобства -10%) [39]. Итого: 39 очков Цена $ 50,000 КЛ 2 Доступность 1 серьезная операция. Примечание: **Это военный имплант! **Гражданская версия имеет глушение 5 и стоит 20 очков, ценой в 25.000$ КЛ3"
+    traits:
+    # скобка автора верна: 20 x 1,95 = 39 ровно
+    - trait: obscure
+      levels: 10
+      mods: [area_effect_2, extended_obscure_4, dissipation, temp_disadv_electrical, maintenance_1p_weekly, nuisance_effect_10]
+      points: 39
 
   # шасси «Контакт» — решение 0030
   - id: zapskin
@@ -3060,6 +4131,7 @@ implants:
     category: телесный
     tl: 10
     homebrew: true
+    decision: "0023"   # авторский имплант, проверен по скобкам решением 0023
     traits:
     - trait: arm_st
       levels: 10

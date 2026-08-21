@@ -41,6 +41,16 @@ traits:
       one_arm: 12
       both_arms: 16
 
+  st:
+    name: ST
+    ru: ["Сила", "СЛ"]
+    source: {book: basic-set, page: 14}
+    per_level: 10
+    note: >
+      B14: «10 points to raise ST or HT by one level, 20 points to raise
+      DX or IQ by one level». Черта была нужна синтмышцам и до решения 0047
+      в словаре отсутствовала — разбор упирался в её отсутствие.
+
   dr:
     name: Damage Resistance
     ru: ["DR"]
@@ -63,6 +73,13 @@ traits:
     source: {book: basic-set, page: 59}
     per_level: 5
     max_levels: 4
+
+  charisma:
+    name: Charisma
+    ru: ["Харизма"]
+    source: {book: basic-set, page: 41}
+    per_level: 5
+    note: "B41: «Charisma 2 / 5 points/level»."
 
   clinging:
     name: Clinging
@@ -346,9 +363,12 @@ traits:
   chameleon:
     name: Chameleon
     ru: ["Хамелеон"]
-    flat: 5
-    source: {book: ultra-tech, page: 213}
-    derived_from: "Variskin — [6] при +20%"
+    per_level: 5
+    source: {book: basic-set, page: 41}
+    note: >
+      ПОДТВЕРЖДЕНО (решение 0047). B41: «Chameleon 3 1 / 5 points/level.
+      You can change your surface pattern to blend into your surroundings.»
+      Прежде цена была выведена обратным счётом из Variskin (UT213).
 
   chip_slots:
     name: Chip Slots
@@ -383,8 +403,11 @@ traits:
     name: Doesn't Breathe
     ru: ["Не дышит"]
     flat: 20
-    source: {book: ultra-tech, page: 213}
-    derived_from: "Gill Implant — [4] при -80%"
+    source: {book: basic-set, page: 49}
+    note: >
+      ПОДТВЕРЖДЕНО (решение 0047). B49: «Doesn't Breathe 3 1 / 20 points.
+      You do not breathe or require oxygen.» Прежде цена была выведена
+      обратным счётом из Gill Implant (UT213).
 
   eidetic_memory:
     name: Eidetic Memory
@@ -399,12 +422,28 @@ traits:
     source: {book: ultra-tech, page: 214}
     derived_from: "Polyskin Body — [16] при -20%"
 
+  altered_time_rate:
+    name: "Altered Time Rate"
+    ru: ["Ускоренный ход времени", "Изменённый ход времени"]
+    per_level: 100
+    source: {book: basic-set, page: 38}
+    note: >
+      B38: «100 points/level». Первый уровень даёт вторую субъективную
+      секунду на каждую реальную — то есть лишнее действие в ход. Именно
+      это отличает её от Enhanced Time Sense, которая даёт только
+      инициативу и Combat Reflexes.
+
   enhanced_time_sense:
-    name: Enhanced Time Sense
-    ru: ["Ускоренный ход времени", "Ускоренное мышление"]
+    name: "Enhanced Time Sense"
+    ru: ["Ускоренное мышление"]
     flat: 45
-    source: {book: ultra-tech, page: 218}
-    derived_from: "Cognitive Enhancement — [45] при +0%"
+    source: {book: basic-set, page: 52}
+    note: >
+      Страница и цена подтверждены ГМ по книге (B52, 45 очков). Прежде запись
+      стояла с source ultra-tech/218 и derived_from «Cognitive Enhancement»,
+      то есть цена была выведена обратным счётом, а не прочитана.
+      ВАЖНО: подпись «Ускоренный ход времени» СНЯТА — она переводит
+      Altered Time Rate, это другая черта и другая цена.
 
   filter_lungs:
     name: Filter Lungs
@@ -596,11 +635,15 @@ traits:
     derived_from: "Two Bionic Eyes — [5] при +0%"
 
   radio:
-    name: Radio
+    name: Telecommunication (Radio)
     ru: ["Радио"]
     flat: 10
-    source: {book: ultra-tech, page: 211}
-    derived_from: "Implant Radio — [7] при -30%"
+    source: {book: basic-set, page: 91}
+    note: >
+      ПОДТВЕРЖДЕНО (решение 0047). B91, статья Telecommunication:
+      «Radio: You communicate using radio waves. Base range is 10 miles...
+      10 points.» Прежде цена была выведена обратным счётом из
+      Implant Radio (UT211, [7] при -30%) — совпала.
 
   reduced_consumption:
     name: Reduced Consumption
@@ -765,24 +808,27 @@ traits:
     per_level: 10
   mimicry:
     name: Mimicry
-    ru: ["Мимикрия"]
+    ru: ["Мимикрия", "Подражание звукам"]
     source: {book: basic-set, page: 68}
     flat: 10
-    confirmed: false
     note: >
-      НЕ НАЙДЕНО заголовком черты: в индексе «Mimicry† IQ/Hard» — это
-      НАВЫК, а не преимущество. База 10 сходится с собственной скобкой
-      каталога (10 × 0.8 = 8), но книгой не подтверждена. Проверить
-      глазами.
+      ПОДТВЕРЖДЕНО (решение 0047). Заголовок черты на B68 читается
+      «Mimicry 2 1 / 10 points. You can duplicate any simple sound
+      (alarm, gunshot, etc.) by listening to it for one second...».
+      Прежде запись стояла confirmed: false, потому что в индекс лез
+      одноимённый НАВЫК Mimicry† IQ/Hard. Навык и черта — разные вещи,
+      здесь черта.
   no_vitals:
     name: Injury Tolerance (No Vitals)
     ru: ["Нет жизненно важных органов"]
-    source: {book: basic-set, page: 60}
+    source: {book: basic-set, page: 61}
     flat: 5
-    confirmed: false
     note: >
-      НЕ НАЙДЕНО: список Injury Tolerance из PDF построчно не извлекается.
-      5 очков — распространённое значение, книгой здесь не подтверждено.
+      ПОДТВЕРЖДЕНО (решение 0047). B61 дословно: «No Vitals: You have no
+      vital organs (such as a heart or engine) that attackers can target
+      for extra damage. Treat hits to the "vitals" or "groin" as torso
+      hits. 5 points.» Цена БЕЗ уровней: число рядом с названием в
+      авторском статблоке — это цена, а не уровень.
 
 
   fit:
@@ -871,8 +917,11 @@ traits:
   obscure:
     name: Obscure
     ru: ["Глушение", "Затемнение"]
-    source: {book: basic-set, page: 71}
+    source: {book: basic-set, page: 72}
     per_level: 2
+    note: >
+      Страница уточнена (решение 0047): заголовок «Obscure 3 1 / 2 points
+      per level» стоит на B72, не на B71.
   alcohol_tolerance:
     name: Alcohol Tolerance
     ru: ["Толерантность к алкоголю"]
@@ -897,6 +946,17 @@ traits:
     flat: 20
 
 
+  resistant_ingested:
+    name: "Resistant to Ingested Poison (+8)"
+    ru: ["Устойчивость к проглоченным ядам"]
+    source: {book: basic-set, page: 80}
+    flat: 5
+    note: >
+      B80-81: категория «Occasional» (Ingested Poison) стоит 10 очков,
+      множитель за «+8 к ЗД» — x1/2, дробь отбрасывается. Итого 5.
+      Отличается от resistant тем, что там категория «Poison» целиком
+      (Common, 15 очков), а тут только проглоченное.
+
   resistant:
     name: Resistant
     ru: ["Устойчивость к токсинам", "Устойчивость"]
@@ -909,7 +969,7 @@ traits:
   draining:
     name: Draining
     ru: ["Истощение"]
-    source: {book: basic-set, page: 130}
+    source: {book: basic-set, page: 132}
     flat: -15
     note: >
       Недостаток. Цена по редкости вещества: редкое −15, нечастое −10,
@@ -919,6 +979,82 @@ traits:
     ru: ["Задержка дыхания"]
     source: {book: basic-set, page: 41}
     per_level: 2
+
+  # ── партия четвёртая, решение 0047: черты «безстатблочных» записей ──────
+  # Все двенадцать подтверждены поиском по аудит/books_index/, страница
+  # взята с заголовка черты, а не из сводной таблицы приложения.
+  silence:
+    name: Silence
+    ru: ["Бесшумность", "Тишина"]
+    source: {book: basic-set, page: 85}
+    per_level: 5
+    note: >
+      B85: «You can move and breathe noiselessly. You get +2 per level to
+      Stealth when perfectly motionless, or +1 if moving.» Половина черты
+      про неподвижность — отсюда авторское «Только передвижение».
+  catfall:
+    name: Catfall
+    ru: ["Кошачье Падение", "Кошачье падение"]
+    source: {book: basic-set, page: 41}
+    flat: 10
+  amphibious:
+    name: Amphibious
+    ru: ["Амфибия", "Земноводность"]
+    source: {book: basic-set, page: 40}
+    flat: 10
+  scanning_sense_ladar:
+    name: "Scanning Sense (Ladar)"
+    ru: ["Ладар"]
+    source: {book: basic-set, page: 81}
+    flat: 20
+    note: >
+      B81 даёт Scanning Sense «Variable» и цену по варианту: Radar 20,
+      Imaging Radar 20, Ladar 20, Para-Radar 40, Sonar 20. Базовая
+      дальность Ладара — 200 ярдов.
+  mind_reading:
+    name: Mind Reading
+    ru: ["Чтение разума"]
+    source: {book: basic-set, page: 69}
+    flat: 30
+  telesend:
+    name: "Telecommunication (Telesend)"
+    ru: ["Телесвязь", "Телепередача"]
+    source: {book: basic-set, page: 91}
+    flat: 30
+  universal_digestion:
+    name: Universal Digestion
+    ru: ["Универсальное Пищеварение", "Универсальное пищеварение"]
+    source: {book: basic-set, page: 95}
+    flat: 5
+  less_sleep:
+    name: Less Sleep
+    ru: ["Малый сон", "Меньше сна"]
+    source: {book: basic-set, page: 65}
+    per_level: 2
+    max_levels: 4
+  subsonic_hearing:
+    name: Subsonic Hearing
+    ru: ["Инфразвуковой слух"]
+    source: {book: basic-set, page: 89}
+    flat: 5
+    note: "«0 or 5 points»: ноль, если так слышит вся раса."
+  ultrahearing:
+    name: Ultrahearing
+    ru: ["Ультразвуковой слух"]
+    source: {book: basic-set, page: 94}
+    flat: 5
+    note: "«0 or 5 points»: ноль, если так слышит вся раса."
+  parabolic_hearing:
+    name: Parabolic Hearing
+    ru: ["Параболический слух"]
+    source: {book: basic-set, page: 72}
+    per_level: 4
+  penetrating_voice:
+    name: Penetrating Voice
+    ru: ["Пронзительный голос"]
+    source: {book: basic-set, page: 101}
+    flat: 1
+    note: "Перк; в статблоках стоит [1]."
 
 
 # Правила, без которых врождённые атаки каталога не считаются.
@@ -948,6 +1084,547 @@ attack_rules:
 
 
 modifiers:
+
+  takes_recharge_1h:
+    name: "Takes Recharge, час"
+    ru: ["Перезарядка час"]
+    percent: -30
+    source: {book: basic-set, page: 115}
+    note: >
+      B115 даёт РОВНО три ступени: пять секунд -10%, пятнадцать -20%, час -30%.
+      «Longer recharge times are not valid as limitations». Авторские -25% и
+      -35% на шкале отсутствуют и приведены к ближайшей книжной ступени.
+
+  nuisance_effect_10:
+    name: "Nuisance Effect"
+    ru: ["Неудобства"]
+    percent: -10
+    source: {book: basic-set, page: 112}
+    note: >
+      B112: величина Variable, «The GM must approve this limitation and
+      determine its value in each case». То есть -10% здесь не догадка,
+      а ровно то решение, которое книга поручает принимать ГМ.
+
+  environmental_air_water:
+    name: "Accessibility: только воздух или вода"
+    ru: ["Зависит от окружения, Воздух/Вода", "Зависит от окружения, Вода/Воздух"]
+    percent: -5
+    source: {book: basic-set, page: 110}
+    note: >
+      Звуковой атаке нужна среда: в вакууме она не работает. Отдельного
+      правила для этого в книге нет, поэтому берём книжный catchall —
+      Accessibility (B110). По шкале ограничение, которое почти никогда
+      не срабатывает, стоит у самого низа; -5% совпадает с тем, что стояло
+      в авторских статблоках.
+
+  # ── модификаторы Affliction и Innate Attack ──────────────────────────────
+  area_effect_1:
+    name: "Area Effect, 2 ярда"
+    ru: ["Область действия, 2 ярда"]
+    percent: 50
+    source: {book: basic-set, page: 102}
+    note: "B102: +50% за уровень; первый уровень — радиус 2 ярда."
+
+  area_effect_2:
+    name: "Area Effect, 8 ярдов"
+    ru: ["Область действия, 8 ярдов"]
+    percent: 100
+    source: {book: basic-set, page: 102}
+    note: "B102: +50% за уровень, каждый уровень удваивает радиус. 8 ярдов — второй."
+
+  affliction_coughing:
+    name: "Coughing"
+    ru: ["Кашель"]
+    percent: 20
+    source: {book: basic-set, page: 36}
+    note: "B36, Irritant: «Coughing, +20%». Условия — B428."
+
+  affliction_unconscious:
+    name: "Unconsciousness"
+    ru: ["Потеря сознания"]
+    percent: 200
+    source: {book: basic-set, page: 36}
+    note: "B36, Incapacitation: «Unconsciousness, +200%». Эффекты — B428."
+
+  affliction_stunning:
+    name: "Stunning"
+    ru: ["Оглушение"]
+    percent: 10
+    source: {book: basic-set, page: 36}
+    note: >
+      B36: сопровождает Advantage, Attribute Penalty, Disadvantage или
+      Negated Advantage; жертва вдобавок оглушается.
+
+  affliction_disadv_deafness:
+    name: "Disadvantage, Deafness"
+    ru: ["Недостаток, Глухота"]
+    percent: 20
+    source: {book: basic-set, page: 36}
+    note: >
+      B36, Disadvantage: улучшение стоит +1% за очко навязанного недостатка.
+      Глухота — -20 очков (B129), отсюда +20%.
+
+  respiratory_agent:
+    name: "Respiratory Agent"
+    ru: ["Респираторное действие"]
+    percent: 50
+    source: {book: basic-set, page: 108}
+    note: >
+      B108: атака действует только при вдыхании, но игнорирует любой DR.
+      Полностью защищают лишь Doesn't Breathe и Filter Lungs.
+
+  drifting:
+    name: "Drifting"
+    ru: ["Дрейф"]
+    percent: 20
+    source: {book: basic-set, page: 105}
+    note: "B105: только вместе с Delay или Persistent; облако сносит ветром."
+
+  dissipation:
+    name: "Dissipation"
+    ru: ["Рассеивание"]
+    percent: -50
+    source: {book: basic-set, page: 112}
+    note: >
+      B112: только вместе с Area Effect или Cone. Чем дальше жертва от центра,
+      тем слабее действие.
+
+  link_10:
+    name: "Link"
+    ru: ["Связь"]
+    percent: 10
+    source: {book: basic-set, page: 106}
+    note: "B106: способности намертво связаны в одну и применяются только вместе."
+
+  extended_duration_10:
+    name: "Extended Duration, x10"
+    ru: ["Продолжительность"]
+    percent: 40
+    source: {book: basic-set, page: 105}
+    note: "B105, таблица: x3 длительности +20%, x10 +40%, x30 дороже."
+
+  sense_based_hearing:
+    name: "Sense-Based (слух)"
+    ru: ["Действует на слух", "Основан на чувстве (слух)", "Основан на чувстве"]
+    percent: 150
+    source: {book: basic-set, page: 109}
+    note: >
+      B109: атака идёт через чувство жертвы и игнорирует DR. Величина зависит
+      от того, сколько чувств затронуто и насколько от них легко закрыться.
+
+  accurate_1:
+    name: "Accurate +1"
+    ru: ["Точность +1"]
+    percent: 5
+    source: {book: basic-set, page: 102}
+    note: "B102: +5% за каждый +1 к Точности."
+
+  accurate_2:
+    name: "Accurate +2"
+    ru: ["Точность +2"]
+    percent: 10
+    source: {book: basic-set, page: 102}
+
+  extended_obscure_1:
+    name: "Extended, ещё одно чувство"
+    ru: ["Расширенное, Ладар"]
+    percent: 20
+    source: {book: basic-set, page: 41}
+    note: "B41: каждое чувство сверх первого — +20%."
+
+  extended_obscure_4:
+    name: "Extended, ещё четыре чувства"
+    ru: ["Расширенный,радио, сотовый, нейросвязь, тв сигнал"]
+    percent: 80
+    source: {book: basic-set, page: 41}
+    note: "B41: четыре чувства сверх первого — 4 x 20% = +80%."
+
+  cannot_parry:
+    name: "Cannot Parry"
+    ru: ["Нельзя парировать", "Cannot Parry"]
+    percent: -40
+    source: {book: basic-set, page: 88}
+    note: "B88: Страйкером нельзя парировать."
+
+  striker_long_1:
+    name: "Long, +1 SM"
+    ru: ["Длинный, +1 SM", "Long, +1 SM"]
+    percent: 100
+    source: {book: basic-set, page: 88}
+    note: >
+      B88: +100% за каждый +1 к SM, если бить можно на любой дистанции от C
+      до предельной; +75%, если только на предельной.
+
+  reduced_range_5:
+    name: "Reduced Range, x1/5"
+    ru: ["Уменьшение дистанции х5", "Уменьшенное расстояние x1/5"]
+    percent: -20
+    source: {book: basic-set, page: 115}
+    note: "B115, таблица делителей: 2 -10%, 5 -20%, 10 -30%."
+
+  takes_recharge_15s:
+    name: "Takes Recharge, 15 секунд"
+    ru: ["Перезарядка 15 секунд"]
+    percent: -20
+    source: {book: basic-set, page: 115}
+    note: "B115: пять секунд -10%, пятнадцать -20%, час дороже."
+
+  # ── Accessibility, Basic Set стр. 110 ─────────────────────────────────────
+  # СТАТУС: подтверждено. B110 — не «похожее правило», а прямо заявленный
+  # catchall: «Accessibility is a catchall limitation you can use to cover any
+  # restriction not specifically defined elsewhere». Книга даёт и механизм,
+  # и шкалу цен, и правило половинения для ослабления вместо отключения.
+  # Ступень для каждого случая выбрана по проценту, который стоял в авторском
+  # статблоке, и проверена на попадание в книжную скобку. ГМ распорядился
+  # решать такие случаи самостоятельно (решение 0046), поэтому пометки
+  # «не подтверждено» здесь больше нет: это не догадка, а применение правила.
+  # Книжный catchall для ограничений, которым нет отдельного определения.
+  # Шкала примеров и правило половинения — в шапке скрипта, что их заводил.
+  access_only_heart:
+    name: "Accessibility: только сердце"
+    ru: ["Только сердце", "только сердце"]
+    percent: -50
+    source: {book: basic-set, page: 110}
+    note: >
+      Черта работает лишь применительно к сердцу.
+      По шкале B110 узкая привязка к одному органу — рядом с «только на псиоников» (-50%).
+
+  access_only_breath:
+    name: "Accessibility: только дыхание"
+    ru: ["Только дыхание", "только дыхание"]
+    percent: -50
+    source: {book: basic-set, page: 110}
+    note: >
+      Тишина, действующая лишь на дыхание.
+      Та же ступень, что «только сердце».
+
+  access_only_smell:
+    name: "Accessibility: только обоняние"
+    ru: ["Только обоняние", "только обоняние"]
+    percent: -20
+    source: {book: basic-set, page: 110}
+    note: >
+      Ограничение одним чувством из пяти.
+      Ступень «примерно половина» (-20%) выбрана автором; по букве шкалы могло бы быть и уже.
+
+  access_only_implant:
+    name: "Accessibility: только имплант"
+    ru: ["Только Имплант", "только имплант"]
+    percent: -20
+    source: {book: basic-set, page: 110}
+    note: >
+      Работает лишь через имплант.
+      Прямой аналог книжного «только на машины» (-20%).
+
+  access_recorded_only:
+    name: "Accessibility: только записанные данные"
+    ru: ["Только записанные данные", "только записанные данные"]
+    percent: -20
+    source: {book: basic-set, page: 110}
+    note: >
+      Идеальная память работает лишь с тем, что записано в имплант, а не с живым восприятием.
+      Ступень -20%.
+
+  access_highway_only:
+    name: "Accessibility: только магистраль"
+    ru: ["Магистральный", "магистральный"]
+    percent: -50
+    source: {book: basic-set, page: 110}
+    note: >
+      Роллеры едут только по ровному покрытию.
+      Ситуационное ограничение; автор поставил -50%, что на шкале B110 соответствует самой узкой ступени.
+
+  access_wheeled:
+    name: "Accessibility: колёсный ход"
+    ru: ["Колесный", "Колёсный", "колесный"]
+    percent: -20
+    source: {book: basic-set, page: 110}
+    note: >
+      Движение только качением.
+      Ступень -20%.
+
+  access_ripsnake_only:
+    name: "Accessibility: только Ripsnake"
+    ru: ["Ripsnake Only", "только ripsnake"]
+    percent: -20
+    source: {book: basic-set, page: 110}
+    note: >
+      Дополнительная атака доступна лишь этому импланту.
+      Прямой аналог книжного «только пока играешь на трубе» (-20%).
+
+  access_typical_beauty:
+    name: "Accessibility: типовая красота"
+    ru: ["Ограничение типовая красота", "типовая красота"]
+    percent: -50
+    source: {book: basic-set, page: 110}
+    note: >
+      Биоскульпт даёт лишь стандартную, узнаваемую красоту, а не любую внешность.
+      Ступень -50%.
+
+  tough_skin:
+    name: "Tough Skin"
+    ru: ["Прочная кожа", "Жёсткая кожа", "Жесткая кожа"]
+    percent: -40
+    source: {book: basic-set, page: 47}
+    note: >
+      B47: по умолчанию DR «твёрдая» — броневая пластина, хитин. С этим
+      ограничением DR — всего лишь прочная кожа: всё, чему хватает царапины
+      (яд) или касания кожи (удар током, Pressure Points), проходит.
+      Включает в себя эффекты Flexible; вместе они не берутся.
+      Несовместима с Force Field.
+
+  # ── Limited Defenses, Basic Set стр. 46 ──────────────────────────────────
+  # Ширина категории урона задаёт скидку: чем у́же — тем больше.
+  dr_limited_very_common:
+    name: "Limited, Very Common"
+    ru: ["Ограничено, очень частый урон", "Limited, Piercing and Cutting",
+         "Limited, Burning and Piercing"]
+    percent: -20
+    source: {book: basic-set, page: 46}
+    note: >
+      B46: «An extremely broad category of damage» — дальнобойные атаки,
+      рукопашные, все физические, вся энергия. Пара типов урона сразу
+      («колющий и режущий») в каталоге проходит по этой ступени.
+
+  dr_limited_common:
+    name: "Limited, Common"
+    ru: ["Ограничено, частый урон", "Limited, Crushing"]
+    percent: -40
+    source: {book: basic-set, page: 46}
+    note: >
+      B46: «a standard damage type (one of burning, corrosion, crushing,
+      cutting, impaling, piercing, or toxic)». Один тип урона — это сюда.
+
+  dr_limited_occasional:
+    name: "Limited, Occasional"
+    ru: ["Ограничено, нечастый урон"]
+    percent: -60
+    source: {book: basic-set, page: 46}
+
+  dr_limited_rare:
+    name: "Limited, Rare"
+    ru: ["Ограничено, редкий урон"]
+    percent: -80
+    source: {book: basic-set, page: 46}
+
+  # ── Partial, Basic Set стр. 47: -10% за каждый -1 к попаданию ───────────
+  dr_partial_skull:
+    name: "Partial: только череп"
+    ru: ["Skull only", "Только череп"]
+    percent: -70
+    source: {book: basic-set, page: 47}
+    note: "B47 приводит череп как пример: -7 к попаданию, значит -70%."
+
+  dr_partial_torso:
+    name: "Partial: только торс"
+    ru: ["Torso only", "Только торс"]
+    percent: -10
+    source: {book: basic-set, page: 47}
+    note: "B47: «Torso only is -10%, and also protects the vital organs»."
+
+  # ── спец. ограничения Extra Arms, Basic Set стр. 53 ──────────────────────
+  foot_manipulators:
+    name: "Foot Manipulators"
+    ru: ["Ноги-манипуляторы", "Нога-манипулятор"]
+    percent: -30
+    source: {book: basic-set, page: 53}
+    note: >
+      B53: «рука» на самом деле необычно ловкая нога; ходить, манипулируя ею,
+      нельзя. Формально это Temporary Disadvantage с недостатком Legless.
+
+  no_physical_attack:
+    name: "No Physical Attack"
+    ru: ["Без физической атаки", "Не бьёт"]
+    percent: -50
+    source: {book: basic-set, page: 53}
+    note: >
+      B53: конечность манипулирует, но не бьёт и не держит рукопашное оружие,
+      и не даёт бонуса в ближнем бою. Огнестрел держать может.
+  limited_use_3_4:
+    name: "Limited Use, 3-4 раза в день"
+    ru: ["Ограниченное использование, 3-4 раза в день"]
+    percent: -20
+    source: {book: basic-set, page: 112}
+    note: >
+      B112, таблица: 1 раз в день -40%, 2 раза -30%, 3-4 раза -20%,
+      5-10 раз -10%. Больше десяти — уже не ограничение.
+
+  costs_fatigue_1_per_second:
+    name: "Costs Fatigue, 1 FP посекундно"
+    ru: ["Вызывает усталость 1, посекундно"]
+    percent: -10
+    source: {book: basic-set, page: 111}
+    note: >
+      B111 дословно: «If an advantage that produces continuing effects only
+      lasts one second, and you must pay the cost to maintain it every second,
+      this doubles the value of the limitation to -10% per FP». Обычный
+      Costs Fatigue 1 FP стоит -5%; посекундный — -10%.
+
+  # ── найдено по книгам, решение 0046 ──────────────────────────────────────
+  cosmetic_alt_form:
+    name: "Cosmetic"
+    ru: ["Косметическая"]
+    percent: -50
+    source: {book: basic-set, page: 84}
+    note: >
+      Специальное ограничение Alternate Form: «You can assume a second,
+      distinct appearance with no change in abilities or racial template.»
+
+  video_comm:
+    name: "Video"
+    ru: ["Видео"]
+    percent: 40
+    source: {book: basic-set, page: 91}
+    note: >
+      Специальное улучшение Telecommunication: «You can transmit real-time
+      video of anything you can see.»
+
+  costs_fatigue_1:
+    name: "Costs Fatigue, 1 FP"
+    ru: ["Стоит усталости, 1 ЕУ"]
+    percent: -5
+    source: {book: basic-set, page: 111}
+    note: "B111: -5% за каждое очко усталости за использование."
+
+  costs_fatigue_2:
+    name: "Costs Fatigue, 2 FP"
+    ru: ["Стоит усталости, 2 ЕУ"]
+    percent: -10
+    source: {book: basic-set, page: 111}
+    note: "B111: -5% за ЕУ, значит два ЕУ дают -10%."
+
+  gills:
+    name: "Gills"
+    ru: ["Жабры"]
+    percent: -50
+    source: {book: basic-set, page: 49}
+    note: >
+      Специальное ограничение Doesn't Breathe. Если носитель выживает ТОЛЬКО
+      под водой, это вообще черта в 0 очков; -50% — вариант «и там, и там».
+
+  takes_recharge_5s:
+    name: "Takes Recharge, 5 секунд"
+    ru: ["Требует перезарядки, 5 секунд"]
+    percent: -10
+    source: {book: basic-set, page: 115}
+    note: >
+      B115 даёт лестницу: пять секунд -10%, пятнадцать -20%, минута и дольше
+      дороже. Здесь заведена только пятисекундная ступень — та, что
+      встречается в статблоках Ultra-Tech.
+
+  weapon_mount:
+    name: "Weapon Mount"
+    ru: ["Оружейный пилон", "Крепление для оружия"]
+    percent: -80
+    source: {book: basic-set, page: 53}
+    note: >
+      Специальное ограничение Extra Arms: вместо руки «хардпоинт», годный
+      только чтобы нести оружие. Несовместимо с Feet Manipulator,
+      No Physical Attack, Short и Weak.
+
+  temp_disadv_no_depth:
+    name: "Temporary Disadvantage, No Depth Perception"
+    ru: ["Временный недостаток: нет глубины зрения"]
+    percent: -15
+    source: {book: basic-set, page: 115}
+    note: >
+      Temporary Disadvantage стоит -1% за очко недостатка (B115).
+      No Depth Perception — -15 очков (B145), отсюда -15%.
+      В статблоках Ultra-Tech идёт в паре с Electrical: вместе -35%.
+
+  switchable_arm:
+    name: "Switchable"
+    ru: ["Переключаемая"]
+    percent: 10
+    source: {book: basic-set, page: 63}
+    confirmed: false
+    note: >
+      +10% определено на стр. 63 для Invisibility («normally visible, but can
+      become invisible at will»). Ultra-Tech применяет то же слово и тот же
+      процент к Extra Arm в статблоке Stinger. Общего определения
+      «Switchable» поиском по индексу не нашлось — процент подтверждён
+      применением, не определением. Проверить глазами.
+
+  nictitating_one_eye:
+    name: "One eye"
+    ru: ["Один глаз"]
+    percent: -50
+    source: {book: ultra-tech, page: 209}
+    confirmed: false
+    note: >
+      Ultra-Tech применяет -50% к Nictitating Membrane в статблоке One Bionic
+      Eye: черта работает на одном глазу вместо двух. Отдельного абзаца с
+      определением нет, это локационное ограничение по образцу Partial (B47).
+
+  transsexual_form:
+    name: "transsexual form also"
+    ru: ["плюс трансформа"]
+    percent: 20
+    source: {book: ultra-tech, page: 214}
+    confirmed: false
+    note: >
+      Улучшение Hermaphromorph из статблока Sexmorph (UT214): помимо мужской
+      и женской формы доступна промежуточная. Определения отдельным абзацем
+      нет, процент взят из применения.
+
+  # ── Extra Arms, специальные модификаторы (Basic Set стр. 53) ──────────────
+  extra_flexible:
+    name: "Extra-Flexible"
+    ru: ["Сверхгибкая"]
+    percent: 50
+    source: {book: basic-set, page: 53}
+  arm_short:
+    name: "Short"
+    ru: ["Короткая"]
+    percent: -50
+    source: {book: basic-set, page: 53}
+  arm_long:
+    name: "Long"
+    ru: ["Длинная"]
+    percent: 100
+    source: {book: ultra-tech, page: 211}
+    confirmed: false
+    note: >
+      Процент взят из книжного статблока Knee-Length Cyberhair (UT211), где
+      Ultra-Tech применяет его к Extra Arm. Собственного абзаца «Long» в
+      Basic Set стр. 53 поиском не нашлось — величина подтверждена только
+      применением, не определением. Проверить глазами по книге.
+  arm_weak_half:
+    name: "Weak, 1/2 body ST"
+    ru: ["Слабая, 1/2 силы тела"]
+    percent: -25
+    source: {book: basic-set, page: 53}
+  arm_weak_quarter:
+    name: "Weak, 1/4 body ST"
+    ru: ["Слабая, 1/4 силы тела"]
+    percent: -50
+    source: {book: basic-set, page: 53}
+
+  # ── Telecommunication, специальные модификаторы ───────────────────────────
+  send_only:
+    name: "Send Only"
+    ru: ["Только передача"]
+    percent: -50
+    source: {book: basic-set, page: 91}
+  sensie:
+    name: "Sensie"
+    ru: ["Сэнси"]
+    percent: 80
+    source: {book: ultra-tech, page: 31}
+  secure_comm:
+    name: "Secure"
+    ru: ["Шифрованное"]
+    percent: 20
+    source: {book: ultra-tech, page: 31}
+  reduced_range_10:
+    name: "Reduced Range, x1/10"
+    ru: ["Уменьшенное расстояние x1/10"]
+    percent: -30
+    source: {book: basic-set, page: 115}
+    note: >
+      Подтверждено: B115 даёт таблицу делителей дальности — 2 это -10%,
+      5 это -20%, 10 это -30%. Прежде запись стояла с пометкой
+      «не подтверждено», потому что абзац не извлекался из индекса.
   temp_disadv_electrical:
     name: "Temporary Disadvantage, Electrical"
     percent: -20
@@ -1003,17 +1680,6 @@ modifiers:
       сидит внутри Mitigator −70% (Ultra-Tech стр. 207) и отдельной
       строкой не пишется.
 
-  maintenance_1p_yearly:
-    name: "Maintenance, 1 человек, ежегодно"
-    percent: 0
-    source: {book: basic-set, page: 143}
-    homebrew: true
-    note: >
-      ХОУМРУЛ. Частоты реже ежемесячной в таблице Basic Set стр. 143 нет:
-      она начинается с ежемесячной (×1/5). Ноль процентов означает, что
-      обслуживание раз в год слишком редко, чтобы стоить очков. Стоит
-      в единственном месте — авторском импланте Hypersense Hands, который
-      и сам помечен homebrew.
 
   # --- Заведены решением 0035 под биомоды.
 
@@ -1394,3 +2060,226 @@ modifiers:
     ru: ["Один навык"]
     percent: -20
     source: {book: martial-arts, page: 44}
+
+  # ── партия четвёртая, решение 0047 ───────────────────────────────────────
+  # Модификаторы связи, переменных статблоков и «авторских оборотов»,
+  # которые при проверке оказались книжными. Не подтверждены книгой
+  # только три помеченных confirmed: false.
+  burst_1000:
+    name: "Burst, 1000x"
+    ru: ["Ускоренная передача, 1,000x", "Ускоренная передача"]
+    percent: 90
+    source: {book: ultra-tech, page: 31}
+    note: >
+      UT31: «+30% for 10 times normal speed, +60% for 100 times, +90% for
+      1,000 times, and so on. Each factor of 10 gives -1 to attempts to
+      intercept the transmission.»
+  increased_range_20:
+    name: "Increased Range, x20"
+    ru: ["Увеличенная дистанция, ×20", "Увеличенная дистанция x20"]
+    percent: 40
+    source: {book: basic-set, page: 106}
+    note: >
+      B106, таблица: x2 +10%, x5 +20%, x10 +30%, x20 +40%, x50 +50%,
+      x100 +60%. Та же лесенка «2-5-10», что у Reduced Range на B115,
+      только в другую сторону.
+  reduced_range_2:
+    name: "Reduced Range, x1/2"
+    ru: ["Уменьшенная дистанция, ×1/2", "Уменьшенная дистанция x1/2"]
+    percent: -10
+    source: {book: basic-set, page: 115}
+    note: "B115: делитель 2 это -10%, 5 это -20%, 10 это -30%."
+  universal_telecom:
+    name: "Universal"
+    ru: ["Универсальная", "Универсальный"]
+    percent: 50
+    source: {book: basic-set, page: 91}
+    note: >
+      B91: «Your messages are automatically translated into your subject's
+      language.» Улучшение Telecommunication; ГМ вправе разрешить его
+      только для Telesend.
+  telecom_contact:
+    name: "Telecommunication"
+    ru: ["Телекоммуникация, Телесвязь", "Телекоммуникация"]
+    percent: -20
+    source: {book: basic-set, page: 70}
+    note: >
+      B70, ограничение Mind Reading: «Your ability only works on those with
+      whom you are presently in contact via Telecommunication (p. 91).»
+  sense_based_limit_1:
+    name: "Sense-Based (одно чувство), ограничение"
+    ru: ["Основано на слухе", "Основан на чувстве, ограничение"]
+    percent: -20
+    source: {book: basic-set, page: 109}
+    note: >
+      B109: «when added to an ability that already ignores DR (e.g., Mind
+      Control or Mind Reading), Sense-Based becomes a limitation. It is
+      worth -20% if it works through one sense, -15% if two senses,
+      or -10% if three senses.» Это НЕ то же самое, что улучшение
+      Sense-Based +150% для атак — там оно даёт обход DR, здесь отнимает.
+  sensie_only:
+    name: "Sensie Only"
+    ru: ["Только Сэнси", "только для Сэнси устройств", "Только Сэнси устройств"]
+    percent: 0
+    source: {book: ultra-tech, page: 31}
+    note: >
+      UT31: «As above, but you cannot transmit or receive signals other
+      than sensory impressions... +0%.»
+  emergencies_only:
+    name: "Emergencies Only"
+    ru: ["Только экстренные случаи", "Только в экстренных случаях"]
+    percent: -30
+    source: {book: basic-set, page: 112}
+    note: >
+      B112 дословно: «Emergencies Only -30%. Your ability is triggered by
+      your fear or excitement; you cannot use it under "routine" conditions.»
+  achilles_heel_occasional:
+    name: "Achilles' Heel, нечастый источник"
+    ru: ["Ахиллесова пята, частые", "Ахиллесова пята"]
+    percent: -30
+    source: {book: basic-set, page: 95}
+    note: >
+      B95, специальное ограничение Unkillable: «-10% if "Rare", -30% if
+      "Occasional", or -50% if "Common" or "Very Common"». В статблоке
+      EINZIGER Doppelherz стоит -30%, то есть ступень «Occasional»;
+      уязвимое место — раны в голову.
+  easy_to_hit:
+    name: "Easy to Hit"
+    ru: ["Easy to hit", "Легко попасть"]
+    percent: -20
+    source: {book: basic-set, page: 75}
+    note: >
+      B75, специальное ограничение Peripheral Vision и 360 Vision:
+      «Your eyes are on stalks, unusually large, or otherwise more
+      vulnerable to attack. Others can target your eyes from within their
+      arc of vision at only -6 to hit. -20%.» Ровно случай вживлённых
+      в лицо «спортивных очков».
+  emotion_sense:
+    name: "Emotion Sense"
+    ru: ["Чувство Эмоций", "Чувство эмоций"]
+    percent: 50
+    source: {book: basic-set, page: 49}
+    note: >
+      B49, улучшение Discriminatory Smell: «You can detect a person or
+      animal's emotional state by odor. This functions as the Empathy
+      advantage (p. 51), but you must be within 2 yards. +50%.»
+  universal_vibration:
+    name: "Universal (вибрация)"
+    ru: ["Действует в любой среде", "Действует в любой среде +50%"]
+    percent: 50
+    source: {book: basic-set, page: 96}
+    note: >
+      B96, улучшение Vibration Sense: «Universal: Your Vibration Sense
+      works both in the air and in the water. +50%.»
+  controllable:
+    name: "Controllable"
+    ru: ["управляемый", "Управляемый"]
+    percent: 20
+    source: {book: ultra-tech, page: 213}
+    note: >
+      Улучшение Хамелеона: узор меняется по воле носителя, а не сам.
+      Абзац с общим правилом на B41 из индекса не извлёкся (там врезка),
+      поэтому источник — собственный статблок книги: UT213, Variskin,
+      «Chameleon 1 (Controllable, +20%) [6]».
+  access_face_only:
+    name: "Accessibility: только лицо"
+    ru: ["face only", "Face only", "только лицо"]
+    percent: -25
+    source: {book: ultra-tech, page: 214}
+    note: >
+      Эластичная кожа, поставленная только на лицо. Источник — статблок
+      книги: UT214, Polyskin Face, «Elastic Skin (Face only, -25%;
+      Temporary Disadvantage, Electrical, -20%) [11]». Общей шкалы под
+      этот случай в Basic Set нет; -25% — это то, что печатает книга.
+  access_only_movement:
+    name: "Accessibility: только в движении"
+    ru: ["Только передвижение"]
+    percent: -50
+    source: {book: basic-set, page: 110}
+    confirmed: false
+    note: >
+      Бесшумность (B85) даёт +2 в неподвижности и +1 в движении. Автор
+      срезает первую половину. Книжного правила ровно на этот случай нет,
+      берётся catchall Accessibility (B110); ступень -50% выбрана нами
+      по проценту из статблока, а не книгой.
+  access_sound_only:
+    name: "Accessibility: только звук"
+    ru: ["Только звук", "Доступность, Только звук"]
+    percent: -80
+    source: {book: basic-set, page: 110}
+    confirmed: false
+    note: >
+      Фотографическая память, сведённая к записи звука. Шкала B110
+      обрывается на -50%; -80% ниже всего, что книга называет. Взято из
+      статблока TSONDA VOCALOID, чтобы скобка [2] читалась, но книгой
+      это НЕ подтверждено — кандидат на пересмотр.
+  access_targeting_only:
+    name: "Accessibility: только наведение"
+    ru: ["Только наведение"]
+    percent: -40
+    source: {book: basic-set, page: 110}
+    confirmed: false
+    note: >
+      Ладар, который умеет только подсветить и померить дальность, но не
+      строит картинку. Catchall Accessibility (B110); ступень выбрана нами
+      по проценту автора.
+
+  # ── партия пятая, решение 0047: модификаторы врождённых атак и Глушения ──
+  obscure_ranged:
+    name: "Ranged (Глушение)"
+    ru: ["Дистанционность", "Дистанционно"]
+    percent: 50
+    source: {book: basic-set, page: 72}
+    note: >
+      B72, спец. улучшение Obscure: «You produce your obscuring effect at
+      a distant point rather than around your body... 1/2D -, Max 100,
+      Acc 3, RoF 1, Shots N/A, Recoil 1. Duration is 10 seconds... +50%.»
+      Это НЕ обычное Ranged (B107): здесь способность можно применить
+      снова, не дожидаясь конца действия, — потому и дороже.
+  no_signature:
+    name: "No Signature"
+    ru: ["Незаметность", "Без следа"]
+    percent: 20
+    source: {book: basic-set, page: 106}
+    note: >
+      B106: «No Signature: The attack is almost completely unnoticeable;
+      e.g., a blowgun's dart. +20%.»
+  low_signature:
+    name: "Low Signature"
+    ru: ["Малозаметный", "Малозаметность"]
+    percent: 10
+    source: {book: basic-set, page: 106}
+    note: >
+      B106: «Low Signature: The attack is no more easily identifiable as
+      an attack than the loud pop of a champagne cork; e.g., a suppressed
+      pistol shot. +10%.»
+  armor_divisor_0_2:
+    name: "Armor Divisor (0.2)"
+    ru: ["Делитель брони (0.2)", "Делитель брони 0,2"]
+    percent: -50
+    source: {book: basic-set, page: 110}
+    note: >
+      B110, ограничительная форма делителя: «(0.5) DR x2 -30%;
+      (0.2) DR x5 -50%; (0.1) DR x10 -70%». Плюс цели с DR 0 получают
+      против такой атаки DR 1.
+  increased_half_d_5:
+    name: "Increased 1/2D, x5"
+    ru: ["Увеличенная 1/2Д, ×5", "Увеличенная 1/2Д x5"]
+    percent: 10
+    source: {book: basic-set, page: 106}
+    note: >
+      B106: полный Increased Range стоит +10% за ступень (x2 +10%,
+      x5 +20%), но «Increased 1/2D» и «Increased Max» по отдельности
+      идут за полцены, +5% за ступень. x5 — вторая ступень, значит +10%.
+  access_respiratory_only:
+    name: "Accessibility: только через дыхание"
+    ru: ["Респираторное действие", "Респираторное действие -50%"]
+    percent: -50
+    source: {book: basic-set, page: 110}
+    confirmed: false
+    note: >
+      Феромоны действуют только на того, кто дышит вашим воздухом.
+      Книжный Respiratory Agent (B108) — это УЛУЧШЕНИЕ атаки (+50%),
+      здесь же оборот стоит с минусом и работает как ограничение охвата.
+      Берём catchall Accessibility (B110); ступень -50% взята из
+      авторского статблока, книгой она НЕ подтверждена.
