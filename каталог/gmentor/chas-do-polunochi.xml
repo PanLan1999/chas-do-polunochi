@@ -930,7 +930,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Кошачьи Лапки</name>
-	<notes>ТУ10 · $18 000 · операция серьёзная ×2 · установка $20 000 · итого $38 000 · КЛ4 · Нагрузка 24</notes>
+	<notes>ТУ10 · $18 000 · операция серьёзная ×2 · установка $20 000 · итого $38 000 · КЛ4 · Нагрузка 28</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -947,7 +947,7 @@
 			<name>Accessibility: только в движении</name>
 			<name-loc>Только передвижение</name-loc>
 			<cost_type>percentage</cost_type>
-			<cost>-50</cost>
+			<cost>-30</cost>
 			<affects>total</affects>
 			<reference>B110</reference>
 		</modifier>
@@ -3260,7 +3260,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>TSONDA VOCALOID</name>
-	<notes>ТУ10 · $16 000 · операция малая · установка $1 000 · итого $17 000 · КЛ3 · Нагрузка 16</notes>
+	<notes>ТУ10 · $16 000 · операция малая · установка $1 000 · итого $17 000 · КЛ3 · Нагрузка 19</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
@@ -3288,7 +3288,7 @@
 			<name>Accessibility: только звук</name>
 			<name-loc>Только звук</name-loc>
 			<cost_type>percentage</cost_type>
-			<cost>-80</cost>
+			<cost>-50</cost>
 			<affects>total</affects>
 			<reference>B110</reference>
 		</modifier>
@@ -7399,7 +7399,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Pheromone sprayer</name>
-	<notes>ТУ10 · $10 000 · операция простая · установка $100 · итого $10 100 · КЛ4 · Нагрузка 8</notes>
+	<notes>ТУ10 · $10 000 · операция простая · установка $100 · итого $10 100 · КЛ4 · Нагрузка 14</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
@@ -7425,7 +7425,7 @@
 			<name>Accessibility: только через дыхание</name>
 			<name-loc>Респираторное действие</name-loc>
 			<cost_type>percentage</cost_type>
-			<cost>-50</cost>
+			<cost>-20</cost>
 			<affects>total</affects>
 			<reference>B110</reference>
 		</modifier>

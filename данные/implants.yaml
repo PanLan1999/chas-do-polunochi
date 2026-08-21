@@ -328,26 +328,30 @@ implants:
     part: appearance
     category: социальный
     tl: 10
-    points: 8
+    points: 14
     cost: 10000
     lc: 4
     surgery: {level: simple, count: 1}
     install: 100
     cost_total: 10100
     stats_raw: "Харизма x8 (Временные недостатки: только обоняние -20% -Респираторное действие -50%, Электрический -20%, Требует обслуживания 1ч\\нед -5%) 2 очка. 10,000$ КЛ4 Доступность Простая операция"
-    brackets: [8]
+    brackets: [14]
     traits:
     - trait: charisma
       levels: 8
-      # Решение 0051. Сумма ограничений упирается в книжный потолок:
-      # B101 — «Modifiers can never reduce cost by more than 80%...
-      # you cannot lower the cost of a trait to less than 1/5 its base
-      # cost». Написано -95%, считается как -80%.
-      # 40 x 0,20 = 8, а стояло [2]. Автор рассчитывал уронить Харизму x8
-      # до двух очков, но книга такого не позволяет ни при каком наборе.
+      # Решение 0052. «Респираторное действие» приведено к книжной шкале
+      # B110: -20% вместо -50%, потому что дышит воздухом почти каждый,
+      # а B110 велит не давать скидку за ограничение, которое ничего
+      # не ограничивает. Сумма стала -65%, и в потолок она больше
+      # не упирается: 40 x 0,35 = 14.
+      #
+      # Путь этой скобки за две сессии: автор написал [2]; решение 0051
+      # подняло до [8], потому что -95% ограничений упирались в книжный
+      # потолок -80% (B101); решение 0052 подняло до [14], убрав из набора
+      # внекнижные -50%.
       mods: [access_only_smell, access_respiratory_only, temp_disadv_electrical,
              maintenance_1p_weekly]
-      points: 8
+      points: 14
 
   - id: reproduction-cycle-controller
     name: "Reproduction cycle controller"
@@ -1588,8 +1592,8 @@ implants:
     lc: 4
 
   # перестроен на шасси «Кулак» (голень) — решение 0030
-    points: 24
-    brackets: [5, 8, 4, 8, 8, -9]
+    points: 28
+    brackets: [9, 8, 4, 8, 8, -9]
     # Решение 0047. В прозе стоит «итого 16 очков», но все шесть скобок
     # воспроизводятся книгой до очка, а их сумма равна 24. Двигаем ИТОГ,
     # а не скобки: 5 + 8 + 4 + 8 + 8 - 9 = 24.
@@ -1599,8 +1603,11 @@ implants:
     traits:
     - trait: silence
       levels: 4
+      # Решение 0052. Стояло [5] при «Только передвижение -50%». Шкала
+      # ситуаций B110 кончается на -40%, так что -50% были вне книги.
+      # При книжных -30%: 20 x 0,45 = 9.
       mods: [access_only_movement, temp_disadv_electrical, maintenance_1p_weekly]
-      points: 5
+      points: 9
     - trait: catfall
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 8
@@ -1842,15 +1849,18 @@ implants:
     # Scramble того же автора: Мимикрия 10 (B68) x 0,80 = [8].
     # «Память на звуки» снята и как невнятная, и как лишняя: способность
     # хранить запись уже оплачена отдельной скобкой Фотографической памяти.
-    points: 16
-    brackets: [8, 2, 8, 1, -3]
+    points: 19
+    brackets: [8, 5, 8, 1, -3]
     traits:
     - trait: mimicry
       mods: [temp_disadv_electrical]
       points: 8
     - trait: photographic_memory
+      # Решение 0052. Стояло [2] при «Только звук -80%» — ниже всего,
+      # что называет B110, где шкала целей кончается на -50%.
+      # При книжных -50%: 10 x 0,50 = 5.
       mods: [access_sound_only]
-      points: 2
+      points: 5
     - trait: voice
       mods: [temp_disadv_electrical]
       points: 8

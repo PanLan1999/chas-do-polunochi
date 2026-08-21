@@ -7,8 +7,8 @@
 </profile>
 
 	<spend_points>0</spend_points>
-	<created_date>21.08.2026 17:36</created_date>
-	<modified_date>21.08.2026 17:36</modified_date>
+	<created_date>21.08.2026 17:47</created_date>
+	<modified_date>21.08.2026 17:47</modified_date>
 	<advantage_list>
 <advantage_container open="no">
 	<name>Руки</name>
@@ -920,7 +920,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Кошачьи Лапки</name>
-	<notes>ТУ10 · $38 000 · КЛ4 · серьёзная операция · Нагрузка 24 · телесный</notes>
+	<notes>ТУ10 · $38 000 · КЛ4 · серьёзная операция · Нагрузка 28 · телесный</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -931,12 +931,12 @@
 		<name-loc>Бесшумность</name-loc>
 		<base_points>0</base_points>
 		<reference>B85</reference>
-		<notes>Нагрузка 5</notes>
+		<notes>Нагрузка 9</notes>
 		<modifier version="2">
 			<name>Accessibility: только в движении</name>
 			<name-loc>Только передвижение</name-loc>
 			<cost_type>percentage</cost_type>
-			<cost>-50</cost>
+			<cost>-30</cost>
 			<affects>total</affects>
 			<reference>B110</reference>
 		</modifier>
@@ -3287,7 +3287,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>TSONDA VOCALOID</name>
-	<notes>ТУ10 · $17 000 · КЛ3 · малая операция · Нагрузка 16 · социальный</notes>
+	<notes>ТУ10 · $17 000 · КЛ3 · малая операция · Нагрузка 19 · социальный</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
@@ -3312,12 +3312,12 @@
 		<name-loc>Фотографическая память</name-loc>
 		<base_points>0</base_points>
 		<reference>UT215</reference>
-		<notes>Нагрузка 2</notes>
+		<notes>Нагрузка 5</notes>
 		<modifier version="2">
 			<name>Accessibility: только звук</name>
 			<name-loc>Только звук</name-loc>
 			<cost_type>percentage</cost_type>
-			<cost>-80</cost>
+			<cost>-50</cost>
 			<affects>total</affects>
 			<reference>B110</reference>
 		</modifier>
@@ -7400,7 +7400,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Pheromone sprayer</name>
-	<notes>ТУ10 · $10 100 · КЛ4 · простая операция · Нагрузка 8 · социальный</notes>
+	<notes>ТУ10 · $10 100 · КЛ4 · простая операция · Нагрузка 14 · социальный</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
@@ -7412,7 +7412,7 @@
 		<name-loc>Харизма</name-loc>
 		<base_points>0</base_points>
 		<reference>B41</reference>
-		<notes>Нагрузка 8</notes>
+		<notes>Нагрузка 14</notes>
 		<modifier version="2">
 			<name>Accessibility: только обоняние</name>
 			<name-loc>Только обоняние</name-loc>
@@ -7425,7 +7425,7 @@
 			<name>Accessibility: только через дыхание</name>
 			<name-loc>Респираторное действие</name-loc>
 			<cost_type>percentage</cost_type>
-			<cost>-50</cost>
+			<cost>-20</cost>
 			<affects>total</affects>
 			<reference>B110</reference>
 		</modifier>
