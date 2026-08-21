@@ -8,10 +8,11 @@
 
 Делает четыре библиотеки в каталог/gmentor/:
 
-    oruzhie.eqp   оружие из weapons.yaml       (86 стволов)
-    bronya.eqp    броня из armor.yaml          (141 предмет)
-    granaty.eqp   гранаты из grenades.yaml     (корпус × боевая часть)
-    obvesy.eqp    обвесы из attachments.yaml   (32 штуки)
+    oruzhie.eqp     оружие из weapons.yaml       (86 стволов)
+    bronya.eqp      броня из armor.yaml          (141 предмет)
+    granaty.eqp     гранаты из grenades.yaml     (корпус × боевая часть)
+    obvesy.eqp      обвесы из attachments.yaml   (32 штуки)
+    boepripasy.eqp  боеприпасы из ammunition.yaml (патрон × тип)
 
 Формат тот же, что у имплантов (см. render_gmentor_lib.py), только предмет —
 это `<equipment>`, а не `<advantage>`. Название лежит в `<description>`,
@@ -44,6 +45,14 @@ OUTDIR = ROOT / "каталог" / "gmentor"
 
 def load(name):
     return yaml.safe_load((ROOT / "данные" / f"{name}.yaml").read_text(encoding="utf-8"))
+
+
+# Проза к стволам живёт отдельным файлом: цифры выверены валидатором,
+# а текст — черновик под ручную правку (решение 0043).
+_PROSE_FILE = ROOT / "данные" / "weapon_prose.yaml"
+PROSE = {}
+if _PROSE_FILE.exists():
+    PROSE = (yaml.safe_load(_PROSE_FILE.read_text(encoding="utf-8")) or {}).get("prose", {})
 
 
 # Зоны брони: слева наши, справа то, что понимает <dr_bonus><location>.
@@ -143,6 +152,71 @@ CLASS_RU = {"pistol": "Пистолеты", "smg": "Пистолеты-пуле�
             "shotgun": "Дробовики", "mg": "Пулемёты",
             "sniper": "Снайперские", "heavy": "Тяжёлое"}
 
+# Библиотека раскладывается на два уровня: сначала семейство (чем метает),
+# потом роль ствола. Так же устроена рабочая библиотека ГМ, по которой
+# сверялась структура. Решение 0041.
+FAMILY_GROUP = [("gauss", "Гаусс Пушки"),
+                ("powder", "Пули и Порох"),
+                ("gyroc", "Гирганы")]
+
+# Порядок групп внутри семейства — от лёгкого к тяжёлому.
+CLASS_GROUP = [("pistol", "Пистолеты"),
+               ("hand_cannon", "Ручные пушки"),
+               ("smg", "Пистолеты-пулемёты"),
+               ("rifle", "Винтовки автоматические"),
+               ("shotgun", "Ружья и дробовики"),
+               ("sniper", "Винтовки снайперские"),
+               ("lmg", "Пулемёты"),
+               ("gatling", "Пулемёты роторные"),
+               ("autocannon", "Автопушки")]
+
+
+def group_of(w):
+    """Ключ группы второго уровня. Снайперская винтовка — не подкласс
+    в данных, а роль: поле role в данные/weapons.yaml."""
+    cls = w.get("class")
+    if cls == "rifle" and w.get("role") == "sniper":
+        return "sniper"
+    return cls
+
+
+def weapon_tree(weapons, render):
+    """Двухуровневое дерево: семейство -> роль -> стволы.
+
+    Пустые группы не выводятся; всё, что не попало в известные семейства
+    или классы, собирается в «Прочее» — потеряться ствол не должен."""
+    blocks, placed = [], set()
+
+    for fam, fam_title in FAMILY_GROUP:
+        in_family = [w for w in weapons if w.get("family") == fam]
+        if not in_family:
+            continue
+        kids, total = [], 0
+        for key, title in CLASS_GROUP:
+            group = sorted([w for w in in_family if group_of(w) == key],
+                           key=lambda x: x.get("name", ""))
+            if not group:
+                continue
+            kids += container(title, f"{len(group)} шт.",
+                              [render(w) for w in group])
+            total += len(group)
+            placed.update(id(w) for w in group)
+        rest = sorted([w for w in in_family if id(w) not in placed],
+                      key=lambda x: x.get("name", ""))
+        if rest:
+            kids += container("Прочее", f"{len(rest)} шт.",
+                              [render(w) for w in rest])
+            total += len(rest)
+            placed.update(id(w) for w in rest)
+        blocks += container(fam_title, f"{total} шт.", kids)
+
+    orphans = sorted([w for w in weapons if id(w) not in placed],
+                     key=lambda x: x.get("name", ""))
+    if orphans:
+        blocks += container("Прочее оружие", f"{len(orphans)} шт.",
+                            [render(w) for w in orphans])
+    return blocks
+
 
 def build_weapons():
     data = load("weapons")
@@ -150,18 +224,7 @@ def build_weapons():
 
     out = header("Час до Полуночи: оружие",
                  f"Стволы кампании из данные/weapons.yaml. {len(weapons)} шт.")
-
-    order = list(dict.fromkeys([w.get("class") for w in weapons]))
-    for cls in order:
-        group = [w for w in weapons if w.get("class") == cls]
-        if not group:
-            continue
-        children = []
-        for w in sorted(group, key=lambda x: x.get("name", "")):
-            children.append(render_weapon(w))
-        out += container(CLASS_RU.get(cls, cls or "Прочее"),
-                         f"{len(group)} шт.", children)
-
+    out += weapon_tree(weapons, render_weapon)
     out += footer()
     return "\n".join(out) + "\n"
 
@@ -188,7 +251,12 @@ def render_weapon(w):
     ranged += tag("shots", w.get("shots"), "\t\t")
     ranged += tag("bulk", w.get("bulk"), "\t\t")
     ranged += tag("recoil", w.get("rcl"), "\t\t")
-    ranged += tag("ammo", w.get("cartridge"), "\t\t")
+    # У пороха боеприпас — патрон, у гаусса патрона нет: там снаряд задаётся
+    # калибром, и в листе он должен читаться как «4mm», а не пустой строкой.
+    ammo = w.get("cartridge")
+    if not ammo and w.get("caliber_mm"):
+        ammo = f"{w['caliber_mm']:g}mm"
+    ranged += tag("ammo", ammo, "\t\t")
     ranged.append("\t</ranged_weapon>")
 
     notes = []
@@ -201,6 +269,11 @@ def render_weapon(w):
     if ammo_weight:
         notes.append(f"снаряжение {ammo_weight} фн")
 
+    # В карточку идёт сначала проза, потом техническая пометка: игрок
+    # читает описание, ГМ — приписку вроде «ручная пушка, решение 0005».
+    about = [PROSE.get(w["id"]), w.get("note")]
+    about = "\n\n".join(x.strip() for x in about if x)
+
     return equipment(
         description=w.get("name") or w["id"],
         value=w.get("cost"),
@@ -208,9 +281,10 @@ def render_weapon(w):
         tl=w.get("tl"),
         lc=w.get("lc"),
         notes=" · ".join(notes),
-        cats=["Оружие", CLASS_RU.get(w.get("class"), w.get("class")),
-              w.get("family")],
-        description_loc=w.get("note"),
+        cats=["Оружие", "Стрелковое",
+              dict(FAMILY_GROUP).get(w.get("family"), w.get("family")),
+              dict(CLASS_GROUP).get(group_of(w), w.get("class"))],
+        description_loc=about or None,
         blocks=["\n".join(ranged)],
     )
 
@@ -381,11 +455,53 @@ def build_attachments():
     return "\n".join(out) + "\n"
 
 
+# ------------------------------------------------------------- боеприпасы
+
+def build_ammunition():
+    data = load("ammunition")
+    items = data.get("ammunition") or []
+    box = (data.get("meta") or {}).get("box", 20)
+
+    out = header("Час до Полуночи: боеприпасы",
+                 f"Патрон × тип из данные/ammunition.yaml. "
+                 f"{len(items)} позиций по {box} выстрелов.")
+
+    # Группа — патрон: игрок знает свой калибр и ищет, чем его зарядить.
+    order = list(dict.fromkeys(i.get("cartridge_title") for i in items))
+    for title in order:
+        group = [i for i in items if i.get("cartridge_title") == title]
+        if not group:
+            continue
+        out += container(title, f"{len(group)} типов",
+                         [render_ammunition(i, box) for i in group])
+
+    out += footer()
+    return "\n".join(out) + "\n"
+
+
+def render_ammunition(item, box):
+    notes = [f"{item['cps']:g} $/выстрел", f"{item['wps']:g} фн/выстрел"]
+    if item.get("damage"):
+        notes.append(str(item["damage"]))
+
+    return equipment(
+        description=item["name"],
+        value=item.get("cost"),
+        weight=item.get("weight"),
+        tl=item.get("tl"),
+        lc=item.get("lc"),
+        notes=" · ".join(notes),
+        cats=["Боеприпасы", item.get("cartridge_title"), item.get("type_name")],
+        description_loc=item.get("note") or None,
+    )
+
+
 # ----------------------------------------------------------------------- сбор
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--only", default="",
-                choices=["", "oruzhie", "bronya", "granaty", "obvesy"],
+                choices=["", "oruzhie", "bronya", "granaty", "obvesy",
+                         "boepripasy"],
                 help="собрать только одну библиотеку")
 ap.add_argument("--stdout", action="store_true", help="напечатать, не записывая")
 a = ap.parse_args()
@@ -396,6 +512,7 @@ BUILDS = {
     "bronya": ("bronya.eqp", build_armor, "броня"),
     "granaty": ("granaty.eqp", lambda: grenades_text, "гранаты"),
     "obvesy": ("obvesy.eqp", build_attachments, "обвесы"),
+    "boepripasy": ("boepripasy.eqp", build_ammunition, "боеприпасы"),
 }
 
 targets = [a.only] if a.only else list(BUILDS)

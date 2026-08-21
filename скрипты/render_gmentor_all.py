@@ -64,17 +64,22 @@ OUT_DEFAULT = ROOT / "каталог" / "gmentor" / "chas-do-polunochi.xml"
 
 # Разделы снаряжения: ключ --only у render_gmentor_gear.py и заголовок,
 # под которым группа ляжет в общей библиотеке.
+# Заголовок None означает «без обёртки»: раздел уже сам разложен по
+# контейнерам верхнего уровня и лишний слой только добавит клик. Так
+# устроено оружие — оно делится по семейству метания (решение 0041).
+SECTION_NAME = {"oruzhie": "оружие"}   # для строки-сводки в заметках
 GEAR = [
-    ("oruzhie", "Оружие"),
+    ("oruzhie", None),
     ("bronya", "Броня"),
     ("granaty", "Гранаты"),
+    ("boepripasy", "Боеприпасы"),
     ("obvesy", "Обвесы"),
 ]
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--points", choices=["load", "real"], default="load",
-                help="load — импланты в 0 очков и Нагрузка в заметке (по умолчанию); "
-                     "real — очки GURPS")
+ap.add_argument("--points", choices=["load", "real"], default="real",
+                help="real — настоящие очки, Ментор считает ХРОМ сам (по умолчанию); "
+                     "load — импланты в 0 очков, Нагрузка строкой в заметке")
 ap.add_argument("--out", default="", help="куда писать")
 ap.add_argument("--stdout", action="store_true", help="напечатать, не записывая")
 args = ap.parse_args()
@@ -138,10 +143,15 @@ for key, title in GEAR:
     raw = run("render_gmentor_gear.py", ["--only", key])
     body = section(raw, "equipment_list", f"render_gmentor_gear.py --only {key}")
     n = count_equipment(body)
-    gear_counts.append((title, n))
+    gear_counts.append((title or SECTION_NAME.get(key, key), n))
+
+    if title is None:
+        # раздел уже разложен генератором по контейнерам верхнего уровня
+        gear_blocks.append(body)
+        continue
 
     # Свой контейнер верхнего уровня на каждый раздел: без него все
-    # «Пистолеты», «Куртки» и «Прицелы» свалятся в один плоский список
+    # «Куртки» и «Прицелы» свалятся в один плоский список
     # и станут неразличимы.
     gear_blocks.append(
         f'<equipment_container open="no">\n'

@@ -50,6 +50,7 @@ EXPECTED = {
     "oruzhie.eqp": ("equipment", "weapons"),
     "bronya.eqp": ("equipment", "armor"),
     "granaty.eqp": ("equipment", None),
+    "boepripasy.eqp": ("equipment", "ammunition"),
     "obvesy.eqp": ("equipment", None),
     # Сводная библиотека: то же самое одним файлом, для одного листа-склада.
     "chas-do-polunochi.xml": ("advantage_container", "implants"),
@@ -135,20 +136,24 @@ else:
 
     got = len(list(root.iter("equipment")))
     want = 0
-    for src in ("oruzhie.eqp", "bronya.eqp", "granaty.eqp", "obvesy.eqp"):
+    for src in ("oruzhie.eqp", "bronya.eqp", "granaty.eqp",
+                "boepripasy.eqp", "obvesy.eqp"):
         p = LIBDIR / src
         if p.exists():
             want += len(list(parse(p)[0].iter("equipment")))
     if got != want:
         fail(f"chas-do-polunochi.xml: предметов снаряжения {got}, "
-             f"а в четырёх отдельных библиотеках {want} — склейка потеряла раздел")
+             f"а в отдельных библиотеках {want} — склейка потеряла раздел")
 
     # Разделы верхнего уровня должны остаться различимыми, иначе всё
     # снаряжение свалится в один плоский список на 342 позиции.
     tops = [c.findtext("description") for c
             in root.find("equipment_list").findall("equipment_container")] \
         if root.find("equipment_list") is not None else []
-    for title in ("Оружие", "Броня", "Гранаты", "Обвесы"):
+    # Оружие с решения 0041 идёт не одним разделом, а по семейству метания:
+    # «Гаусс Пушки», «Пули и Порох», «Гирганы» — сразу на верхнем уровне.
+    for title in ("Гаусс Пушки", "Пули и Порох", "Броня", "Гранаты",
+                  "Боеприпасы", "Обвесы"):
         if title not in tops:
             fail(f"chas-do-polunochi.xml: нет раздела «{title}» на верхнем уровне")
 
@@ -228,8 +233,11 @@ if path.exists():
         raw.replace('encoding="UTF8"', 'encoding="UTF-8"', 1).encode("utf-8"))
     guns = 0
     for c in root.find("equipment_list").findall("equipment_container"):
-        if (c.findtext("description") or "") == "Оружие":
-            guns = len(list(c.iter("equipment")))
+        # раздел оружия — либо старый общий «Оружие», либо семейства
+        # метания по решению 0041
+        if (c.findtext("description") or "") in (
+                "Оружие", "Гаусс Пушки", "Пули и Порох", "Гирганы"):
+            guns += len(list(c.iter("equipment")))
     with_img = len(root.findall(".//description-loc/img"))
     if guns and with_img < guns:
         fail(f"biblioteka-snaryazhenie.xml: картинок {with_img} на {guns} стволов "

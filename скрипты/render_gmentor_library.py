@@ -329,38 +329,32 @@ def build_equipment():
 
     blocks, counts = [], {}
 
-    # --- оружие
-    order = list(dict.fromkeys([w.get("class") for w in weapons]))
-    kids_all = []
-    for cls in order:
-        group = sorted([w for w in weapons if w.get("class") == cls],
-                       key=lambda x: x.get("name", ""))
-        kids = []
-        for w in group:
-            xml = GEAR.render_weapon(w)
-            extra = []
-            if w.get("cartridge"):
-                extra.append(str(w["cartridge"]))
-            elif w.get("caliber_mm"):
-                extra.append(f"{w['caliber_mm']} мм")
-            if w.get("dmg"):
-                extra.append(str(w["dmg"]))
-            xml = set_notes(xml, notes_line(w.get("tl"), w.get("cost"),
-                                            w.get("weight"), w.get("lc"), extra))
-            desc = art_block(art_map.get(w["id"])) + esc(" · ".join(
-                x for x in (w.get("name"),
-                            FAMILY_RU.get(w.get("family"), w.get("family")),
-                            GEAR.CLASS_RU.get(w.get("class"), w.get("class")),
-                            f"ствол {w['barrel']}" if w.get("barrel") else None)
-                if x))
-            old = keep_text(xml)
-            if old:
-                desc += "<br/>" + old
-            xml = set_description(xml, desc, "</equipment>")
-            kids.append(xml)
-        kids_all += GEAR.container(GEAR.CLASS_RU.get(cls, cls or "Прочее"),
-                                   f"{len(group)} шт.", kids)
-    blocks += GEAR.container("Оружие", f"{len(weapons)} шт.", kids_all)
+    # --- оружие: два уровня, семейство -> роль ствола (решение 0041).
+    # Дерево строит GEAR.weapon_tree, здесь только оформление карточки:
+    # арт, строка заметок и описание.
+    def rich_weapon(w):
+        xml = GEAR.render_weapon(w)
+        extra = []
+        if w.get("cartridge"):
+            extra.append(str(w["cartridge"]))
+        elif w.get("caliber_mm"):
+            extra.append(f"{w['caliber_mm']} мм")
+        if w.get("dmg"):
+            extra.append(str(w["dmg"]))
+        xml = set_notes(xml, notes_line(w.get("tl"), w.get("cost"),
+                                        w.get("weight"), w.get("lc"), extra))
+        desc = art_block(art_map.get(w["id"])) + esc(" · ".join(
+            x for x in (w.get("name"),
+                        FAMILY_RU.get(w.get("family"), w.get("family")),
+                        dict(GEAR.CLASS_GROUP).get(GEAR.group_of(w), w.get("class")),
+                        f"ствол {w['barrel']}" if w.get("barrel") else None)
+            if x))
+        old = keep_text(xml)
+        if old:
+            desc += "<br/>" + old
+        return set_description(xml, desc, "</equipment>")
+
+    blocks += GEAR.weapon_tree(weapons, rich_weapon)
     counts["оружие"] = len(weapons)
 
     # --- броня
@@ -391,6 +385,7 @@ def build_equipment():
 
     # --- гранаты и обвесы: берём готовые сборки целиком
     for title, builder, key in (("Гранаты", GEAR.build_grenades, "гранаты"),
+                                ("Боеприпасы", GEAR.build_ammunition, "боеприпасы"),
                                 ("Обвесы", GEAR.build_attachments, "обвесы")):
         made = builder()
         # build_grenades отдаёт (текст, собрано, пропущено) — берём текст.
