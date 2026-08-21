@@ -25,7 +25,7 @@ L2, сама скобка. Очки черты пересчитываются и
 ценах правило читается двояко (−4.5 → −4 или −5), поэтому принимаются
 оба варианта — расхождение в единицу не ошибка, а неоднозначность книги.
 """
-import sys, math
+import sys, math, re
 from pathlib import Path
 
 try:
@@ -118,6 +118,36 @@ def allowed_roundings(raw):
 
 
 MODIFIER_FLOOR = -80   # Basic Set стр. 101, потолок суммы ограничений
+
+# --- решение 0056: оговорка Ultra-Tech про ТУ.
+# Книга сплошь пишет уровень операции с оговоркой: «Major procedure
+# (minor at TL10-12)». Кампания идёт на ТУ10, значит оговорка в ней уже
+# действует, и держать базовый уровень значит платить ТУ8-9-шную цену
+# в ТУ10-шном мире. Проверка перечитывает оговорку из прозы и сверяет
+# с тем, что стоит в surgery: если поднять campaign_tl, все затронутые
+# записи вспыхнут сами, а не будут молча врать.
+_LVL_RU = {
+    "простая": "simple", "простой": "simple", "прсотая": "simple",
+    "simple": "simple",
+    "малая": "minor", "небольшая": "minor", "незначительная": "minor",
+    "второстепенная": "minor", "minor": "minor", "mainor": "minor",
+    "основная": "major", "крупная": "major", "серьезная": "major",
+    "серьёзная": "major", "major": "major",
+    "радикальная": "radical", "radical": "radical",
+}
+_TL_CLAUSE = re.compile(
+    "\\(\\s*([А-Яа-яA-Za-z]+)[\\s,\\-–—]*(?:на|при|в|at)?\\s*(?:ТУ|ТЛ|TL)\\s*(\\d+)", re.I)
+
+
+def tl_clause_level(raw):
+    """Уровень, до которого книга опускает операцию на ТУ кампании."""
+    best = None
+    for m in _TL_CLAUSE.finditer(raw or ""):
+        lv = _LVL_RU.get(m.group(1).lower())
+        if lv and int(m.group(2)) <= CAMPAIGN_TL:
+            best = lv
+    return best
+
 
 
 # --- решение 0051: сторож против повторяющихся ключей в словаре.
@@ -356,6 +386,23 @@ for im in IMPLANTS:
                     by_family.append((iid, msg, im["price_basis"]))
                 else:
                     bad("S2", iid, msg)
+
+    # Оговорка про ТУ, обе стороны сразу.
+    want_tl = tl_clause_level(im.get("stats_raw"))
+    have = (im.get("surgery") or {}).get("level")
+    base = im.get("surgery_book_base")
+    if want_tl and have and want_tl != have and not im.get("surgery_tl_basis"):
+        # оговорка действует, а скидка не применена
+        bad("S1", iid, f"операция «{have}», а книжная оговорка на ТУ{CAMPAIGN_TL} "
+                       f"даёт «{want_tl}» — либо чинить, либо объявить причину "
+                       f"в surgery_tl_basis (решение 0056)")
+    elif (base and not want_tl and have and have != base
+          and not im.get("surgery_tl_basis")):
+        # оговорка НЕ действует на этом ТУ, а скидка почему-то применена:
+        # так будет, если поднять или опустить campaign_tl и забыть пересчитать
+        bad("S1", iid, f"операция «{have}», но на ТУ{CAMPAIGN_TL} книжная "
+                       f"оговорка уже не действует — базовый уровень «{base}» "
+                       f"(решение 0056)")
 
     lc = im.get("lc")
     if lc is not None and not 0 <= lc <= 4:

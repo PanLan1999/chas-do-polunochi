@@ -37,6 +37,7 @@ S1. **Общие черты импланта.** UT207: кибернетичес�
 Запуск:  python скрипты/validate_book_priority.py
 """
 import io
+import re
 import sys
 from pathlib import Path
 
@@ -71,6 +72,24 @@ COMMON_AS_MODIFIER = {
 }
 
 problems = []
+
+
+CAMPAIGN_TL = (IMPL.get("meta") or {}).get("campaign_tl", 10)
+
+_TL_LVL = {"simple": "simple", "minor": "minor", "major": "major",
+           "radical": "radical"}
+_TL_RE = re.compile(r"\((\w+)\s+at\s+TL\s*(\d+)", re.I)
+
+
+def tl_adjusted_level(procedure_raw, base):
+    """Уровень операции с учётом книжной оговорки про ТУ (решение 0056)."""
+    if not procedure_raw:
+        return base
+    m = _TL_RE.search(procedure_raw)
+    if not m:
+        return base
+    lv = _TL_LVL.get(m.group(1).lower())
+    return lv if (lv and int(m.group(2)) <= CAMPAIGN_TL) else base
 
 
 def bad(sev, who, msg):
@@ -145,8 +164,17 @@ for i in IMPL["implants"]:
 
     bp = (b.get("procedures") or [{}])[0]
     ip = i.get("surgery") or {}
-    if bp.get("level") and ip.get("level") and bp["level"] != ip["level"]:
-        bad("S0", who, f"операция: книга «{bp['level']}», у нас «{ip['level']}»")
+    # Решение 0056: у книги уровень операции идёт с оговоркой про ТУ —
+    # «Major procedure (minor at TL10-12)». Кампания на ТУ10, оговорка в ней
+    # действует, и наш уровень СПЕЦИАЛЬНО ниже базового. Это не отступление
+    # от книги, а вторая половина той же книжной строки, поэтому сверяем
+    # с уровнем, скорректированным по ТУ, а не с базовым.
+    want = tl_adjusted_level(b.get("procedure_raw"), bp.get("level"))
+    if want and ip.get("level") and want != ip["level"]:
+        extra = ("" if want == bp.get("level")
+                 else f" (базовый «{bp.get('level')}», оговорка на ТУ{CAMPAIGN_TL} "
+                      f"даёт «{want}»)")
+        bad("S0", who, f"операция: книга «{want}», у нас «{ip['level']}»{extra}")
     if bp.get("count") and ip.get("count") and bp["count"] != ip["count"]:
         bad("S0", who, f"операций числом: книга {bp['count']}, у нас {ip['count']}")
 

@@ -7,8 +7,8 @@
 </profile>
 
 	<spend_points>0</spend_points>
-	<created_date>21.08.2026 18:33</created_date>
-	<modified_date>21.08.2026 18:33</modified_date>
+	<created_date>21.08.2026 19:21</created_date>
+	<modified_date>21.08.2026 19:21</modified_date>
 	<advantage_list>
 <advantage_container open="no">
 	<name>Руки</name>
@@ -3420,7 +3420,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Implant Video Comm</name>
-	<notes>ТУ9 · $1 200 · КЛ4 · малая операция · Нагрузка 9 · нейро</notes>
+	<notes>ТУ9 · $300 · КЛ4 · простая операция · Нагрузка 9 · нейро</notes>
 	<reference>UT211</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -3461,7 +3461,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Memory Flesh</name>
-	<notes>ТУ9 · $120 000 · КЛ3 · радикальная операция · Нагрузка 5 · социальный</notes>
+	<notes>ТУ9 · $30 000 · КЛ3 · серьёзная операция · Нагрузка 5 · социальный</notes>
 	<reference>UT211</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -3715,7 +3715,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Запоминающая Плоть</name>
-	<notes>ТУ9 · $120 000 · КЛ3 · радикальная операция · Нагрузка 5 · социальный</notes>
+	<notes>ТУ9 · $30 000 · КЛ3 · серьёзная операция · Нагрузка 5 · социальный</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
@@ -3851,7 +3851,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Подкожная броня</name>
-	<notes>ТУ9 · $102 000 · КЛ2 · радикальная операция · Нагрузка 28 · телесный</notes>
+	<notes>ТУ9 · $12 000 · КЛ2 · серьёзная операция · Нагрузка 28 · телесный</notes>
 	<reference>UT211</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -6385,7 +6385,7 @@
 	<notes>3 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Boosted Reflexes</name>
-	<notes>ТУ9 · $19 000 · КЛ3 · серьёзная операция · Нагрузка 18 · боевой</notes>
+	<notes>ТУ9 · $10 000 · КЛ3 · малая операция · Нагрузка 18 · боевой</notes>
 	<reference>UT210</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -7539,7 +7539,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Braintap Jack</name>
-	<notes>ТУ9 · $13 000 · КЛ4 · серьёзная операция · Нагрузка 7 · нейро</notes>
+	<notes>ТУ9 · $4 000 · КЛ4 · малая операция · Нагрузка 7 · нейро</notes>
 	<reference>UT215</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -7632,7 +7632,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Wireless Braintap</name>
-	<notes>ТУ9 · $22 000 · КЛ3 · серьёзная операция · Нагрузка 12 · нейро</notes>
+	<notes>ТУ9 · $13 000 · КЛ3 · малая операция · Нагрузка 12 · нейро</notes>
 	<reference>UT215</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -7685,7 +7685,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Беспроводной Нейроджек</name>
-	<notes>ТУ9 · $15 000 · КЛ3 · серьёзная операция · Нагрузка 17 · нейро</notes>
+	<notes>ТУ9 · $6 000 · КЛ3 · малая операция · Нагрузка 17 · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7729,7 +7729,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Беспроводной Сэнси-Джек</name>
-	<notes>ТУ9 · $14 500 · КЛ3 · серьёзная операция · Нагрузка 9 · нейро</notes>
+	<notes>ТУ9 · $5 500 · КЛ3 · малая операция · Нагрузка 9 · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7785,7 +7785,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Компьютерный имплантат</name>
-	<notes>ТУ9 · $14 000 · КЛ4 · серьёзная операция · Нагрузка 7 · нейро</notes>
+	<notes>ТУ9 · $5 000 · КЛ4 · малая операция · Нагрузка 7 · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7824,7 +7824,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Нейроджек</name>
-	<notes>ТУ9 · $14 000 · КЛ3 · серьёзная операция · Нагрузка 9 · нейро</notes>
+	<notes>ТУ9 · $5 000 · КЛ3 · малая операция · Нагрузка 9 · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7866,7 +7866,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Нейротерапевтический имплантат</name>
-	<notes>ТУ9 · КЛ3 · серьёзная операция · нейро</notes>
+	<notes>ТУ9 · КЛ3 · малая операция · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7881,7 +7881,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Психо-Имплант</name>
-	<notes>ТУ9 · КЛ3 · серьёзная операция · нейро</notes>
+	<notes>ТУ9 · КЛ3 · малая операция · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7896,7 +7896,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>СКИП-СЛОТ</name>
-	<notes>ТУ9 · $27 000 · КЛ3 · серьёзная операция · Нагрузка 14 · нейро</notes>
+	<notes>ТУ9 · $18 000 · КЛ3 · малая операция · Нагрузка 14 · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7937,7 +7937,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Сэнси-Джек</name>
-	<notes>ТУ9 · $12 500 · КЛ4 · серьёзная операция · Нагрузка 5 · нейро</notes>
+	<notes>ТУ9 · $3 500 · КЛ4 · малая операция · Нагрузка 5 · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7962,7 +7962,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Чип-Слот</name>
-	<notes>ТУ9 · КЛ3 · серьёзная операция · нейро</notes>
+	<notes>ТУ9 · КЛ3 · малая операция · нейро</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>

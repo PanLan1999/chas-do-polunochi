@@ -722,9 +722,6 @@ implants:
     brackets: [7]
     cost: 3000
     lc: 4
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 13000
     needs_review: true
     review_reason: "не прочитаны очки"
     stats_raw: "Cable Jack (Send Only, -50%; Sensie, +80%) [7]. Availability: Major procedure (minor at TL10-12). $3,000. LC4."
@@ -733,6 +730,12 @@ implants:
     - trait: cable_jack
       mods: [send_only, sensie]
       points: 7
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    cost_total: 4000
 
   - id: wireless-braintap
     name: "Wireless Braintap"
@@ -743,9 +746,6 @@ implants:
     brackets: [12]
     cost: 12000
     lc: 3
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 22000
     needs_review: true
     review_reason: "не прочитаны очки"
     stats_raw: "Radio (Secure, +20%; Reduced Range,x1/10, -30%; Send Only, -50%; Sensie, +80%) [12]. Availability: Major procedure (minor at TL10-12). $12,000. LC3."
@@ -754,6 +754,12 @@ implants:
     - trait: radio
       mods: [send_only, sensie, secure_comm, reduced_range_10]
       points: 12
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    cost_total: 13000
 
   - id: besprovodnoy-neyrodzhek
     name: "Беспроводной Нейроджек"
@@ -773,10 +779,15 @@ implants:
       points: 17
     # Решение 0055. Тип операции перенесён из прозы.
     # проза: «Крупная операция»
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 15000
     price_basis: "книжная цена: Wireless Neural Interface, UT217 — 17 очков за $5 000. Семья мозга у нас идёт по $500 за очко, это её нижний край, а не ошибка"
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    surgery_tl_basis: >
+      в русской прозе стоит «Прсотая», то есть простая. Это описка перевода: на UT217 ВСЕ строки доступности читаются «Major procedure (minor at TL10-12)», простой среди них нет ни одной. Взято книжное «малая».
+    cost_total: 6000
 
   - id: besprovodnoy-sensi-dzhek
     name: "Беспроводной Сэнси-Джек"
@@ -799,9 +810,12 @@ implants:
       points: 9
     # Решение 0055. Тип операции перенесён из прозы.
     # проза: «Основная процедура»
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 14500
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    cost_total: 5500
 
   - id: kompyuternyy-implantat-2
     name: "Компьютерный имплантат"
@@ -812,9 +826,6 @@ implants:
     brackets: [1, 6]
     cost: 4000
     lc: 4
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 14000
     stats_raw: "Аксессуар (крошечный компьютер) [1]; Фотографическая память (Временный недостаток, электрическая, -20%; Только записанные данные, -20%) [6]. 7 очков. **Доступность: **Большая операция (малая в TL10-12). 4000 $ + стоимость крошечного компьютера (стр. 22) с опцией compact. LC4. Считайте, что в него заранее встроен аналог **Marquee Interface **как вид нейроинтерфейса**.**"
     traits:
     - trait: accessory
@@ -822,6 +833,12 @@ implants:
     - trait: photographic_memory
       mods: [temp_disadv_electrical, access_recorded_only]
       points: 6
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    cost_total: 5000
 
   - id: neyrodzhek
     name: "Нейроджек"
@@ -841,9 +858,12 @@ implants:
       points: 9
     # Решение 0055. Тип операции перенесён из прозы.
     # проза: «Крупная операция»
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 14000
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    cost_total: 5000
 
   - id: neyrointerfeysnyy-implantat
     name: "Нейроинтерфейсный имплантат"
@@ -872,8 +892,13 @@ implants:
       Прежде здесь стояло points: -1 — это перенос прочитал ЦЕНУ
       («$500 за -1 очко») как очки. Артефакт, а не число автора.
     cost_formula: "$500 за каждое -1 очко смягчаемого недостатка (Ultra-Tech стр. 217)"
-    surgery: {level: major, count: 1}
-    install: 10000
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    surgery_tl_basis: >
+      в прозе оговорка искажена до «второстепенная на уровне 10-12 дней» — это перевранное «minor at TL10-12». Соседи по UT217 читаются так же.
 
   - id: psiho-implant
     name: "Психо-Имплант"
@@ -891,8 +916,11 @@ implants:
       Деньги: $1 000 за каждое -1 очко полученного или снятого.
       Прежнее points: -1 — тот же артефакт переноса, что выше.
     cost_formula: "$1 000 за каждое -1 очко полученного или подавленного недостатка (Ultra-Tech стр. 217)"
-    surgery: {level: major, count: 1}
-    install: 10000
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
 
   - id: skip-slot
     name: "СКИП-СЛОТ"
@@ -913,9 +941,12 @@ implants:
       points: 14
     # Решение 0055. Тип операции перенесён из прозы.
     # проза: «Основная Операция»
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 27000
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    cost_total: 18000
 
   - id: sensi-dzhek
     name: "Сэнси-Джек"
@@ -933,9 +964,12 @@ implants:
       points: 5
     # Решение 0055. Тип операции перенесён из прозы.
     # проза: «Крупная операция»
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 12500
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    cost_total: 3500
 
   - id: chip-slot
     name: "Чип-Слот"
@@ -954,8 +988,11 @@ implants:
       Деньги: $5 000 за слот плюс $3 000 за каждое очко ёмкости.
       В Нагрузку идёт то, что реально куплено на листе, а не запись.
     cost_formula: "$5 000 за слот + $3 000 за каждое очко ёмкости чипа (Ultra-Tech стр. 216)"
-    surgery: {level: major, count: 1}
-    install: 10000
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
 
   - id: biological-operating-system-bos-implant
     name: "Biological Operating System (BOS) Implant"
@@ -1262,14 +1299,17 @@ implants:
     brackets: [9]
     cost: 200
     lc: 4
-    surgery: {level: minor, count: 1}
-    install: 1000
-    cost_total: 1200
     stats_raw: "Radio (Reduced Range,x1/10, -30%; Temporary Disadvantage, Electrical, -20%; Video, +40%) [9]. 9 points. Availability: Minor procedure (simple at TL10-12). $200. LC4."
     traits:
     - trait: radio
       mods: [temp_disadv_electrical, reduced_range_10, video_comm]
       points: 9
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «simple at TL10-12» действует.
+    # Базовый уровень книги — «minor», он сохранён ниже в surgery_book_base.
+    surgery: {level: simple, count: 1}
+    surgery_book_base: minor
+    install: 100
+    cost_total: 300
 
   - id: memory-flesh
     name: "Memory Flesh"
@@ -1281,14 +1321,17 @@ implants:
     brackets: [5]
     cost: 20000
     lc: 3
-    surgery: {level: radical, count: 1}
-    install: 100000
-    cost_total: 120000
     stats_raw: "Alternate Form (Cosmetic, -50%, Temporary Disadvantage, Electrical, -20%) [5]. 5 points. Availability: Radical procedure (major at TL10-12). $20,000. LC3. If the subject already has bioplastic skin (p. 212), this is a minor procedure."
     traits:
     - trait: alternate_form
       mods: [temp_disadv_electrical, cosmetic_alt_form]
       points: 5
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «major at TL10-12» действует.
+    # Базовый уровень книги — «radical», он сохранён ниже в surgery_book_base.
+    surgery: {level: major, count: 1}
+    surgery_book_base: radical
+    install: 10000
+    cost_total: 30000
 
   - id: tactical-network-controller
     name: "Tactical Network Controller"
@@ -1327,9 +1370,6 @@ implants:
     brackets: [18]
     cost: 9000
     lc: 3
-    surgery: {level: major, count: 1}
-    install: 10000
-    cost_total: 19000
     stats_raw: "Basic Speed +2 (Costs Fatigue, 2 FP, -10%) [18]. 18 points. Availability: Major procedure (minor at TL10-12). $9,000. LC3"
     traits:
     # Эрратта книги, см. book_errata в данные/book_implants.yaml: статблок
@@ -1340,6 +1380,12 @@ implants:
       levels: 1
       mods: [costs_fatigue_2]
       points: 18
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
+    # Базовый уровень книги — «major», он сохранён ниже в surgery_book_base.
+    surgery: {level: minor, count: 1}
+    surgery_book_base: major
+    install: 1000
+    cost_total: 10000
 
   - id: radiation-absorber
     name: "Radiation absorber"
@@ -3171,10 +3217,13 @@ implants:
       points: 5
     # Решение 0055. Тип операции перенесён из прозы.
     # проза: «Радикальная процедура»
-    surgery: {level: radical, count: 1}
-    install: 100000
-    cost_total: 120000
     price_basis: "книжная цена: Memory Flesh, UT211 — 5 очков за $20 000. Дорого потому, что платят за синтетическую плоть, а не за очки"
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «major at TL10-12» действует.
+    # Базовый уровень книги — «radical», он сохранён ниже в surgery_book_base.
+    surgery: {level: major, count: 1}
+    surgery_book_base: radical
+    install: 10000
+    cost_total: 30000
 
   - id: podkozhnaya-bronya
     name: "Подкожная броня"
@@ -3190,9 +3239,6 @@ implants:
     # в той же строке и опечатка «mainor» вместо «major»: перепечатывали
     # руками. Книжное не двигаем.
     lc: 2
-    surgery: {level: radical, count: 1}
-    install: 100000
-    cost_total: 102000
     stats_raw: "DR 8 (Limited, Piercing and Cutting, -20%; Tough Skin, -40%) [16]; DR 4 (Tough Skin, -40%) [12]. 28 points. Availability: Radical procedure (mainor at TL10-12). $2,000. LC3."
     traits:
     - trait: dr
@@ -3203,6 +3249,14 @@ implants:
       levels: 4
       mods: [tough_skin]
       points: 12
+    # Решение 0056: ТУ кампании 10, и книжная оговорка «major at TL10-12» действует.
+    # Базовый уровень книги — «radical», он сохранён ниже в surgery_book_base.
+    surgery: {level: major, count: 1}
+    surgery_book_base: radical
+    install: 10000
+    surgery_tl_basis: >
+      в статблоке стоит «(mainor at TL10-12)» — это искажённое «major». Книга (UT211, Subdermal Armor) читается «Radical procedure (major at TL10-12)». Взято книжное «серьёзная», а не «малая» из опечатки.
+    cost_total: 12000
 
   - id: defense-skin-liquid-spines
     name: "Defense Skin Liquid Spines"
