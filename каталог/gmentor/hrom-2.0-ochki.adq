@@ -350,7 +350,8 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Только руки</name>
+			<name>Accessibility: только руки</name>
+			<name-loc>Только руки</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -421,10 +422,11 @@
 		<reference>B53</reference>
 		<modifier version="2">
 			<name>Weapon Mount</name>
+			<name-loc>Оружейный пилон</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-80</cost>
 			<affects>total</affects>
-			<reference>UT212</reference>
+			<reference>B53</reference>
 		</modifier>
 	</advantage>
 	<advantage version="2">
@@ -465,7 +467,8 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Только руки</name>
+			<name>Accessibility: только руки</name>
+			<name-loc>Только руки</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -528,7 +531,8 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Только руки</name>
+			<name>Accessibility: только руки</name>
+			<name-loc>Только руки</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -735,7 +739,8 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Только ноги</name>
+			<name>Accessibility: только ноги</name>
+			<name-loc>Только ноги</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -776,7 +781,8 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Только ноги</name>
+			<name>Accessibility: только ноги</name>
+			<name-loc>Только ноги</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -1114,7 +1120,8 @@
 		<levels>3</levels>
 		<reference>B88</reference>
 		<modifier version="2">
-			<name>Только ноги</name>
+			<name>Accessibility: только ноги</name>
+			<name-loc>Только ноги</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -1449,7 +1456,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Роллеры</name>
-	<notes>ТУ9 · $17 000 · КЛ4 · Нагрузка 6</notes>
+	<notes>ТУ9 · $17 000 · КЛ4 · Нагрузка 15</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -2803,7 +2810,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Stomach digestive convector</name>
-	<notes>ТУ10 · $8 000 · операция серьёзная · установка $10 000 · итого $18 000 · КЛ4 · Нагрузка 8</notes>
+	<notes>ТУ10 · $9 000 · операция серьёзная · установка $10 000 · итого $19 000 · КЛ4 · Нагрузка 9</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -2829,6 +2836,12 @@
 			<affects>total</affects>
 			<reference>B143</reference>
 		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Sanitized Metabolism</name>
+		<name-loc>Стерильный метаболизм</name-loc>
+		<base_points>1</base_points>
+		<reference>B101</reference>
 	</advantage>
 	<advantage version="2">
 		<name>Reduced Consumption</name>
@@ -4398,18 +4411,19 @@
 		</modifier>
 		<modifier version="2">
 			<name>Weapon Mount</name>
+			<name-loc>Оружейный пилон</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-80</cost>
 			<affects>total</affects>
-			<reference>UT212</reference>
+			<reference>B53</reference>
 		</modifier>
 		<modifier version="2">
 			<name>Switchable</name>
-			<name-loc>Переключаемая</name-loc>
+			<name-loc>Переключение (конечность)</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>10</cost>
 			<affects>total</affects>
-			<reference>B63</reference>
+			<reference>UT212</reference>
 		</modifier>
 	</advantage>
 </advantage_container>
@@ -4871,10 +4885,11 @@
 		<reference>B53</reference>
 		<modifier version="2">
 			<name>Weapon Mount</name>
+			<name-loc>Оружейный пилон</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-80</cost>
 			<affects>total</affects>
-			<reference>UT212</reference>
+			<reference>B53</reference>
 		</modifier>
 	</advantage>
 </advantage_container>
@@ -4895,7 +4910,7 @@
 <advantage_container open="no" type="meta trait">
 	<name>Встроенный монострунный хлыст</name>
 	<name-loc>Implanted Monowire Whip</name-loc>
-	<notes>ТУ10 · $950 · операция простая · установка $100 · итого $1 050 · КЛ2 · Нагрузка 1 · хоумрул</notes>
+	<notes>ТУ10 · $950 · операция простая · установка $100 · итого $1 050 · КЛ2 · Нагрузка 2 · хоумрул</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
@@ -4914,14 +4929,15 @@
 	<advantage version="2">
 		<name>Extra Arms</name>
 		<name-loc>Дополнительная Рука</name-loc>
-		<base_points>1</base_points>
+		<base_points>2</base_points>
 		<reference>B53</reference>
 		<modifier version="2">
 			<name>Weapon Mount</name>
+			<name-loc>Оружейный пилон</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-80</cost>
 			<affects>total</affects>
-			<reference>UT212</reference>
+			<reference>B53</reference>
 		</modifier>
 		<modifier version="2">
 			<name>Switchable</name>
@@ -5031,7 +5047,8 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Только руки</name>
+			<name>Accessibility: только руки</name>
+			<name-loc>Только руки</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -5057,7 +5074,8 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Только руки</name>
+			<name>Accessibility: только руки</name>
+			<name-loc>Только руки</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -5169,7 +5187,8 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Только с зап-кулаком</name>
+			<name>Accessibility: только с зап-кулаком</name>
+			<name-loc>Только с зап-кулаком</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
@@ -5631,11 +5650,12 @@
 			<reference>B143</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Хрупкий (авторское)</name>
+			<name>Nuisance Effect: излучатель легко вывести из строя</name>
+			<name-loc>Хрупкий</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-20</cost>
 			<affects>total</affects>
-			<reference>B111</reference>
+			<reference>B112</reference>
 		</modifier>
 	</advantage>
 </advantage_container>
@@ -6520,11 +6540,11 @@
 		</modifier>
 		<modifier version="2">
 			<name>Long</name>
-			<name-loc>Длинная</name-loc>
+			<name-loc>Длинная рука</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>100</cost>
 			<affects>total</affects>
-			<reference>UT211</reference>
+			<reference>B53</reference>
 		</modifier>
 		<modifier version="2">
 			<name>Weak, 1/2 body ST</name>
@@ -7071,7 +7091,7 @@
 			<reference>B47</reference>
 		</modifier>
 		<modifier version="2">
-			<name>Directional: фронт и тыл</name>
+			<name>Directional: тыл</name>
 			<name-loc>Только Фронт и Тыл</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>-40</cost>
@@ -7378,7 +7398,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Pheromone sprayer</name>
-	<notes>ТУ10 · $10 000 · операция простая · установка $100 · итого $10 100 · КЛ4 · Нагрузка 2</notes>
+	<notes>ТУ10 · $10 000 · операция простая · установка $100 · итого $10 100 · КЛ4 · Нагрузка 8</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
@@ -7464,7 +7484,7 @@
 		</modifier>
 		<modifier version="2">
 			<name>transsexual form also</name>
-			<name-loc>плюс трансформа</name-loc>
+			<name-loc>промежуточная форма</name-loc>
 			<cost_type>percentage</cost_type>
 			<cost>20</cost>
 			<affects>total</affects>

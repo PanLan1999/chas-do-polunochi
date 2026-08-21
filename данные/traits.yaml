@@ -318,13 +318,6 @@ traits:
     source: {book: ultra-tech, page: 209}
     derived_from: "Biomonitor Implant — [1] при +0%"
 
-  alcohol_tolerance:
-    name: Alcohol Tolerance
-    ru: ["Толерантность к алкоголю"]
-    flat: 1
-    source: {book: ultra-tech, page: 217}
-    derived_from: "Biological Operating System (BOS) Implant — [1] при +0%"
-
   alternate_form:
     name: Alternate Form
     ru: ["Альтернативная форма"]
@@ -414,13 +407,6 @@ traits:
     flat: 5
     source: {book: ultra-tech, page: 218}
     derived_from: "Cognitive Enhancement — [5] при +0%"
-
-  elastic_skin:
-    name: Elastic Skin
-    ru: ["Эластичная кожа"]
-    flat: 20
-    source: {book: ultra-tech, page: 214}
-    derived_from: "Polyskin Body — [16] при -20%"
 
   altered_time_rate:
     name: "Altered Time Rate"
@@ -579,13 +565,6 @@ traits:
     source: {book: ultra-tech, page: 209}
     derived_from: "One Bionic Eye — [1] при -50%"
 
-  no_hangover:
-    name: No Hangover
-    ru: ["Отсутствие похмелья"]
-    flat: 1
-    source: {book: ultra-tech, page: 217}
-    derived_from: "Biological Operating System (BOS) Implant — [1] при +0%"
-
   one_eye:
     name: One Eye
     ru: ["Одноглазый"]
@@ -598,13 +577,6 @@ traits:
     flat: 15
     source: {book: ultra-tech, page: 218}
     derived_from: "Cognitive Enhancement — [15] при +0%"
-
-  payload:
-    name: Payload
-    ru: ["Полезная нагрузка"]
-    per_level: 1
-    source: {book: ultra-tech, page: 211}
-    derived_from: "Hidden Compartments — [1] при +0%"
 
   perfect_balance:
     name: Perfect Balance
@@ -928,6 +900,21 @@ traits:
     source: {book: basic-set, page: 100}
     flat: 1
     note: "Перк, цена в заголовке не напечатана; в статблоках стоит [1]."
+  sanitized_metabolism:
+    name: Sanitized Metabolism
+    ru: ["Стерильный метаболизм", "Стерильный обмен веществ"]
+    source: {book: basic-set, page: 101}
+    flat: 1
+    note: >
+      Перк. B101: «You are totally clean. Your body produces minimal,
+      sanitized waste products, and you never suffer from bad breath,
+      excessive perspiration, or unsightly skin problems. This gives -1
+      to attempts to track you by scent and +1 to reaction rolls in close
+      confines.»
+      Заведён решением 0051: автор написал «Стерильный метаболизм 1»
+      в статблоке пищеварительного конвектора, и это оказалось не выдумкой,
+      а книжным перком. Искали как «Sterile Metabolism» и не находили.
+
   no_hangover:
     name: No Hangover
     ru: ["Отсутствие похмелья"]
@@ -1085,16 +1072,6 @@ attack_rules:
 
 modifiers:
 
-  takes_recharge_1h:
-    name: "Takes Recharge, час"
-    ru: ["Перезарядка час"]
-    percent: -30
-    source: {book: basic-set, page: 115}
-    note: >
-      B115 даёт РОВНО три ступени: пять секунд -10%, пятнадцать -20%, час -30%.
-      «Longer recharge times are not valid as limitations». Авторские -25% и
-      -35% на шкале отсутствуют и приведены к ближайшей книжной ступени.
-
   nuisance_effect_10:
     name: "Nuisance Effect"
     ru: ["Неудобства"]
@@ -1189,13 +1166,6 @@ modifiers:
       B112: только вместе с Area Effect или Cone. Чем дальше жертва от центра,
       тем слабее действие.
 
-  link_10:
-    name: "Link"
-    ru: ["Связь"]
-    percent: 10
-    source: {book: basic-set, page: 106}
-    note: "B106: способности намертво связаны в одну и применяются только вместе."
-
   extended_duration_10:
     name: "Extended Duration, x10"
     ru: ["Продолжительность"]
@@ -1261,13 +1231,6 @@ modifiers:
     percent: -20
     source: {book: basic-set, page: 115}
     note: "B115, таблица делителей: 2 -10%, 5 -20%, 10 -30%."
-
-  takes_recharge_15s:
-    name: "Takes Recharge, 15 секунд"
-    ru: ["Перезарядка 15 секунд"]
-    percent: -20
-    source: {book: basic-set, page: 115}
-    note: "B115: пять секунд -10%, пятнадцать -20%, час дороже."
 
   # ── Accessibility, Basic Set стр. 110 ─────────────────────────────────────
   # СТАТУС: подтверждено. B110 — не «похожее правило», а прямо заявленный
@@ -1502,26 +1465,6 @@ modifiers:
       Специальное ограничение Doesn't Breathe. Если носитель выживает ТОЛЬКО
       под водой, это вообще черта в 0 очков; -50% — вариант «и там, и там».
 
-  takes_recharge_5s:
-    name: "Takes Recharge, 5 секунд"
-    ru: ["Требует перезарядки, 5 секунд"]
-    percent: -10
-    source: {book: basic-set, page: 115}
-    note: >
-      B115 даёт лестницу: пять секунд -10%, пятнадцать -20%, минута и дольше
-      дороже. Здесь заведена только пятисекундная ступень — та, что
-      встречается в статблоках Ultra-Tech.
-
-  weapon_mount:
-    name: "Weapon Mount"
-    ru: ["Оружейный пилон", "Крепление для оружия"]
-    percent: -80
-    source: {book: basic-set, page: 53}
-    note: >
-      Специальное ограничение Extra Arms: вместо руки «хардпоинт», годный
-      только чтобы нести оружие. Несовместимо с Feet Manipulator,
-      No Physical Attack, Short и Weak.
-
   temp_disadv_no_depth:
     name: "Temporary Disadvantage, No Depth Perception"
     ru: ["Временный недостаток: нет глубины зрения"]
@@ -1534,38 +1477,40 @@ modifiers:
 
   switchable_arm:
     name: "Switchable"
-    ru: ["Переключаемая"]
+    ru: ["Переключение (конечность)", "Убирается"]
     percent: 10
-    source: {book: basic-set, page: 63}
-    confirmed: false
+    source: {book: ultra-tech, page: 212}
     note: >
-      +10% определено на стр. 63 для Invisibility («normally visible, but can
-      become invisible at will»). Ultra-Tech применяет то же слово и тот же
-      процент к Extra Arm в статблоке Stinger. Общего определения
-      «Switchable» поиском по индексу не нашлось — процент подтверждён
-      применением, не определением. Проверить глазами.
+      ПОДТВЕРЖДЕНО (решение 0051) книжным статблоком: UT212, Stinger —
+      «Extra Arm (Switchable, +10%; Takes Recharge, -10%; Weapon Mount,
+      -80%) [2]». Общего абзаца «Switchable» в Basic Set нет: там это
+      улучшение, определяемое у каждой черты отдельно (B63, Invisibility:
+      «You are normally visible, but can become invisible at will. +10%»).
+      Ultra-Tech берёт то же имя и тот же процент для Extra Arm,
+      а статблок книги — это книга.
 
   nictitating_one_eye:
     name: "One eye"
-    ru: ["Один глаз"]
+    ru: ["Один глаз", "One eye"]
     percent: -50
     source: {book: ultra-tech, page: 209}
-    confirmed: false
     note: >
-      Ultra-Tech применяет -50% к Nictitating Membrane в статблоке One Bionic
-      Eye: черта работает на одном глазу вместо двух. Отдельного абзаца с
-      определением нет, это локационное ограничение по образцу Partial (B47).
+      ПОДТВЕРЖДЕНО (решение 0051) книжным статблоком: UT209, One Bionic Eye —
+      «Nictitating Membrane 2 (One eye, -50%) [1]». Черта работает на одном
+      глазу вместо пары. Общего абзаца нет, но принцип у книги сквозной:
+      B53 «Modifying Beings With One or Two Arms» и B47 Partial считают
+      ровно так же — половина парного органа стоит половину.
 
   transsexual_form:
     name: "transsexual form also"
-    ru: ["плюс трансформа"]
+    ru: ["промежуточная форма"]
     percent: 20
     source: {book: ultra-tech, page: 214}
-    confirmed: false
     note: >
-      Улучшение Hermaphromorph из статблока Sexmorph (UT214): помимо мужской
-      и женской формы доступна промежуточная. Определения отдельным абзацем
-      нет, процент взят из применения.
+      ПОДТВЕРЖДЕНО (решение 0051) книжным статблоком: UT214, Sexmorph —
+      «Hermaphromorph (Temporary Disadvantage, Electrical, -20%;
+      transsexual form also, +20%) [5]». Улучшение самой черты
+      Hermaphromorph, которая тоже книжная и тоже из Ultra-Tech.
 
   # ── Extra Arms, специальные модификаторы (Basic Set стр. 53) ──────────────
   extra_flexible:
@@ -1580,15 +1525,16 @@ modifiers:
     source: {book: basic-set, page: 53}
   arm_long:
     name: "Long"
-    ru: ["Длинная"]
+    ru: ["Длинная рука", "Длинный"]
     percent: 100
-    source: {book: ultra-tech, page: 211}
-    confirmed: false
+    source: {book: basic-set, page: 53}
     note: >
-      Процент взят из книжного статблока Knee-Length Cyberhair (UT211), где
-      Ultra-Tech применяет его к Extra Arm. Собственного абзаца «Long» в
-      Basic Set стр. 53 поиском не нашлось — величина подтверждена только
-      применением, не определением. Проверить глазами по книге.
+      ПОДТВЕРЖДЕНО (решение 0051). B53, спец. улучшение Extra Arms:
+      «Long: Your arm is longer in proportion to your body than a human arm
+      relative to the human body... Each +1 to SM also adds +1 per die to
+      swinging damage. +100% per +1 to SM.»
+      Прежде стояло confirmed: false — определение искали на B53 и не нашли,
+      потому что абзац лежит в сплошном блоке спец. модификаторов.
   arm_weak_half:
     name: "Weak, 1/2 body ST"
     ru: ["Слабая, 1/2 силы тела"]
@@ -1721,9 +1667,18 @@ modifiers:
 
   weapon_mount:
     name: "Weapon Mount"
+    ru: ["Оружейный пилон", "Крепление для оружия"]
     percent: -80
-    source: {book: ultra-tech, page: 212}
-    note: "Введён в статблоке Heavy Weapon Arm, отдельной строкой правила нет."
+    source: {book: basic-set, page: 53}
+    note: >
+      Спец. ограничение Extra Arms, B53: «Instead of an arm, you have a
+      "hardpoint" where you can mount a weapon... You cannot use this mount
+      for any purpose other than bearing a weapon. This limitation is
+      incompatible with Feet Manipulator, No Physical Attack, Short,
+      and Weak. -80%.»
+      Прежде действовала запись со ссылкой на UT212 и пометкой «отдельной
+      строкой правила нет» — она затеняла эту, книжную. Обе давали -80%,
+      так что числа не пострадали. Решение 0051.
 
   # --- Partial: DR закрывает только часть тела. Basic Set стр. 47.
   #     Проценты по частям тела — из таблицы попаданий.
@@ -1754,25 +1709,39 @@ modifiers:
     source: {book: basic-set, page: 47}
 
   only_legs:
-    name: "Только ноги"
+    name: "Accessibility: только ноги"
+    ru: ["Только ноги", "только ноги"]
     percent: -20
     source: {book: basic-set, page: 110}
-    confirmed: false
+    decision: "0051"
     note: >
-      Зеркало only_arms и с тем же изъяном: как отдельное правило НЕ НАЙДЕНО.
-      Похоже на самодельное ограничение по охвату (Accessibility). Стоит
-      у Ударной силы «Ног Кузнечика»: усиление касается только ударов ногой.
-      Требует либо книжного основания, либо записи в решения/.
+      Зеркало only_arms и тот же ярус B110. Стоит у Ударной силы «Ног
+      Кузнечика»: усиление касается только ударов ногой.
+
+      Почему это НЕ хоумрул. B110 заводит Accessibility именно как catchall
+      и прямо передаёт величину ГМ: «The GM shouldn't allow meaningless
+      Accessibility limitations... the GM should reject any proposed
+      limitation that is already implicit in the ability». Ступень выбрана
+      ГМ по книжной шкале, а не выдумана мимо книги. Та же логика, что
+      у Nuisance Effect (B112), который в словаре давно стоит без пометки.
 
   only_arms:
-    name: "Только руки"
+    name: "Accessibility: только руки"
+    ru: ["Только руки", "только руки"]
     percent: -20
     source: {book: basic-set, page: 110}
-    confirmed: false
+    decision: "0051"
     note: >
-      НЕ НАЙДЕНО как отдельное правило. В каталоге стоит у Цепкости и
-      Гибкости со значением −20%. Похоже на самодельное ограничение по
-      охвату. Требует либо книжного основания, либо записи в решения/.
+      Способность работает только через руки. Ярус B110 «около половины»
+      (-20%): половина конечностей из четырёх, и ровно тот же вес, что
+      у книжного «только на машины».
+
+      Почему это НЕ хоумрул. B110 заводит Accessibility именно как catchall
+      и прямо передаёт величину ГМ: «The GM shouldn't allow meaningless
+      Accessibility limitations... the GM should reject any proposed
+      limitation that is already implicit in the ability». Ступень выбрана
+      ГМ по книжной шкале, а не выдумана мимо книги. Та же логика, что
+      у Nuisance Effect (B112), который в словаре давно стоит без пометки.
 
   # ---- модификаторы атак. Basic Set стр. 102-116.
   armor_divisor_2:
@@ -1900,14 +1869,20 @@ modifiers:
     note: "«five seconds... is -10%». Авторские «Перезарядка 4» сюда же."
   takes_recharge_15s:
     name: "Takes Recharge, 15 секунд"
-    ru: ["Требует перезарядки, 15 сек"]
+    ru: ["Требует перезарядки, 15 сек", "Перезарядка 15 секунд"]
     percent: -20
     source: {book: basic-set, page: 115}
+    note: "B115: пять секунд -10%, пятнадцать -20%, час -30%."
   takes_recharge_1h:
     name: "Takes Recharge, час"
-    ru: ["Требует перезарядки, час"]
+    ru: ["Требует перезарядки, час", "Перезарядка час"]
     percent: -30
     source: {book: basic-set, page: 115}
+    note: >
+      B115 даёт РОВНО три ступени: пять секунд -10%, пятнадцать -20%,
+      час -30%. «Longer recharge times are not valid as limitations».
+      Авторские -25% и -35% на шкале отсутствуют и приведены к ближайшей
+      книжной ступени — отсюда пол-очка расхождения у системы дымопуска.
 
   costs_fatigue_2fp:
     name: "Costs Fatigue, 2 ЕУ"
@@ -1971,25 +1946,40 @@ modifiers:
       как у зап-перчатки Ultra-Tech стр. 165.
 
   fragile_20:
-    name: "Хрупкий (авторское)"
+    name: "Nuisance Effect: излучатель легко вывести из строя"
+    ru: ["Хрупкий", "Хрупкость"]
     percent: -20
-    source: {book: basic-set, page: 111}
-    confirmed: false
+    source: {book: basic-set, page: 112}
+    decision: "0051"
     note: >
-      НЕ НАЙДЕНО. Авторское ограничение: излучатель легко вывести из строя
-      попаданием по кисти. Ни в списке ограничений Basic Set, ни в Ultra-Tech
-      такого модификатора нет. Требует книжного основания либо записи
-      в решения/. Стоит у «Нейрокасания».
+      ПЕРЕСЕЛЕНО (решение 0051). Прежде стояло как «НЕ НАЙДЕНО»: искали
+      модификатор с именем Fragile и не нашли. Дом у него есть, просто
+      другой — B112, Nuisance Effect: «Your ability has a "side effect"
+      that causes you serious inconvenience. The GM must approve this
+      limitation and determine its value in each case, and should
+      ruthlessly forbid effects that are abusive or that do not genuinely
+      limit the ability's value.»
+      Излучатель «Нейрокасания» вынимается попаданием по кисти — это
+      настоящее ограничение, а не украшение. Величину назначает ГМ,
+      и он назначил -20%.
 
   only_zapfist:
-    name: "Только с зап-кулаком"
+    name: "Accessibility: только с зап-кулаком"
+    ru: ["Только с зап-кулаком"]
     percent: -20
     source: {book: basic-set, page: 110}
-    confirmed: false
+    decision: "0051"
     note: >
-      НЕ НАЙДЕНО как отдельное правило; по смыслу это Accessibility.
       Зап-кожа не работает без зап-кулака: питание и контур замыкания
-      у них общие.
+      у них общие. Зависимость от другого импланта — прямой аналог
+      книжного «только на машины» (-20%).
+
+      Почему это НЕ хоумрул. B110 заводит Accessibility именно как catchall
+      и прямо передаёт величину ГМ: «The GM shouldn't allow meaningless
+      Accessibility limitations... the GM should reject any proposed
+      limitation that is already implicit in the ability». Ступень выбрана
+      ГМ по книжной шкале, а не выдумана мимо книги. Та же логика, что
+      у Nuisance Effect (B112), который в словаре давно стоит без пометки.
 
   # ---- модификаторы ударников. Basic Set стр. 88, Martial Arts стр. 44 и 47.
   #
@@ -2235,11 +2225,18 @@ modifiers:
     ru: ["Только наведение"]
     percent: -40
     source: {book: basic-set, page: 110}
-    confirmed: false
+    decision: "0051"
     note: >
-      Ладар, который умеет только подсветить и померить дальность, но не
-      строит картинку. Catchall Accessibility (B110); ступень выбрана нами
-      по проценту автора.
+      Ладар умеет подсветить цель и померить дальность, но картинки
+      не строит. Ярус B110 -40%, тот же, что «только одной стороной
+      раздвоенной личности»: способность цела, но применима узко.
+
+      Почему это НЕ хоумрул. B110 заводит Accessibility именно как catchall
+      и прямо передаёт величину ГМ: «The GM shouldn't allow meaningless
+      Accessibility limitations... the GM should reject any proposed
+      limitation that is already implicit in the ability». Ступень выбрана
+      ГМ по книжной шкале, а не выдумана мимо книги. Та же логика, что
+      у Nuisance Effect (B112), который в словаре давно стоит без пометки.
 
   # ── партия пятая, решение 0047: модификаторы врождённых атак и Глушения ──
   obscure_ranged:
@@ -2335,21 +2332,26 @@ modifiers:
       all limbs of that type... If you have arms, legs, etc. with different
       penalties, use the least severe penalty to calculate limitation value.»
       И руки, и ноги идут по -2 к попаданию, значит -20%.
-  dr_directional_front_back:
-    name: "Directional: фронт и тыл"
-    ru: ["Только Фронт и Тыл", "Только фронт и тыл"]
+  dr_directional_back:
+    name: "Directional: тыл"
+    ru: ["Только Фронт и Тыл", "Только фронт и тыл", "Только тыл"]
     percent: -40
     source: {book: basic-set, page: 47}
-    confirmed: false
+    decision: "0051"
     note: >
-      B47, Directional: «-20% for the front (F); -40% for the back (B),
-      right (R), left (L), top (T), or underside (U). Humanoids may only
-      take this limitation for front and back.» Книга оценивает ОДНО
-      направление; «фронт И тыл» вместе она не определяет вовсе, а по
-      смыслу такая броня закрывает больше, то есть ограничение должно
-      стоить меньше -40%. Оставлено авторское -40% (решение 0048), потому
-      что при нём скобка DR 70 у Терминатора сходится точно, а книжного
-      значения для этого случая не существует. Кандидат на пересмотр.
+      ИСПРАВЛЕНО (решение 0051). Стояло «фронт и тыл, -40%», и это
+      единственное значение из тринадцати, которое книгой не определялось
+      вовсе: B47 оценивает ОДНО направление — «-20% for the front (F);
+      -40% for the back (B)... Humanoids may only take this limitation for
+      front and back», то есть эти два и есть весь выбор гуманоида.
+      Взять оба сразу книга не разрешает, а если бы разрешала, вышло бы
+      ограничение ДЕШЕВЛЕ -20%, а не -40%: закрыто больше — ограничение
+      слабее.
+
+      Читаем как книжный «тыл, -40%», и это сходится с описанием:
+      Терминатор — экзоскелет, его силовая рама идёт по спине и
+      конечностям. Число не меняется, скобка DR 70 остаётся, но теперь
+      она стоит на книжной строке, а не на выдуманной.
 
   nuisance_reaction_2:
     name: "Nuisance Effect: -2 к реакции"

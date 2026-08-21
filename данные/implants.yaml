@@ -328,20 +328,26 @@ implants:
     part: appearance
     category: социальный
     tl: 10
-    points: 2
+    points: 8
     cost: 10000
     lc: 4
     surgery: {level: simple, count: 1}
     install: 100
     cost_total: 10100
     stats_raw: "Харизма x8 (Временные недостатки: только обоняние -20% -Респираторное действие -50%, Электрический -20%, Требует обслуживания 1ч\\нед -5%) 2 очка. 10,000$ КЛ4 Доступность Простая операция"
-    brackets: [2]
+    brackets: [8]
     traits:
     - trait: charisma
       levels: 8
+      # Решение 0051. Сумма ограничений упирается в книжный потолок:
+      # B101 — «Modifiers can never reduce cost by more than 80%...
+      # you cannot lower the cost of a trait to less than 1/5 its base
+      # cost». Написано -95%, считается как -80%.
+      # 40 x 0,20 = 8, а стояло [2]. Автор рассчитывал уронить Харизму x8
+      # до двух очков, но книга такого не позволяет ни при каком наборе.
       mods: [access_only_smell, access_respiratory_only, temp_disadv_electrical,
              maintenance_1p_weekly]
-      points: 2
+      points: 8
 
   - id: reproduction-cycle-controller
     name: "Reproduction cycle controller"
@@ -1472,7 +1478,8 @@ implants:
     part: legs
     category: телесный
     tl: 9
-    points: 6
+    points: 15
+    brackets: [12, 4, 8, -9]
     brackets: [3, 4, 8, -9]
     cost: 17000
     lc: 4
@@ -1482,8 +1489,13 @@ implants:
     traits:
     - trait: enhanced_move
       levels: 3
+      # Решение 0051. Сумма ограничений упирается в книжный потолок:
+      # B101 — «Modifiers can never reduce cost by more than 80%...
+      # you cannot lower the cost of a trait to less than 1/5 its base
+      # cost». Написано -95%, считается как -80%.
+      # 60 x 0,20 = 12, а стояло [3].
       mods: [access_highway_only, access_wheeled, temp_disadv_electrical, maintenance_1p_weekly]
-      points: 3
+      points: 12
     - trait: basic_move
       levels: 1
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
@@ -2101,30 +2113,35 @@ implants:
     category: телесный
     tl: 10
     stats_raw: "(Универсальное Пищеварение (Временные недостатки: Электрический 20%, Требует обслуживания 1ч 1\\мес -1%) Стерильный метаболизм 1, Нет"
-    points: 8
-    brackets: [4, 4]
-    cost: 8000
+    points: 9
+    brackets: [4, 1, 4]
+    cost: 9000
     lc: 4
     surgery: {level: major, count: 1}
     install: 10000
-    cost_total: 18000
+    cost_total: 19000
     # Решение 0047. Строка статистики в прозе ОБОРВАНА на полуслове:
     # «...Стерильный метаболизм 1, Нет » — и на этом текст кончается.
     drafted: true
     decision: "0050"   # подписан ГМ 2026-08-21
     draft_reason: >
-      достроено нами. Универсальное пищеварение автор назвал сам, оно
-      и стоит первой чертой. «Стерильный метаболизм» в разбор НЕ вошёл:
-      такой черты нет ни в одной книге из books/ (поиск по всему индексу
-      пуст), и что автор имел в виду — неизвестно. Вместо неё взято
-      Reduced Consumption 2, ровно как у книжного Intestinal Recycler
-      (Ultra-Tech стр. 213): это и есть «закрытая система с хранением
-      отходов» из описания. Цена и операция — от того же Intestinal
-      Recycler, поднятые пропорционально очкам.
+      достроено нами, но меньше, чем казалось. Решение 0051 опознало
+      «Стерильный метаболизм» автора: это книжный перк Sanitized Metabolism
+      (B101, 1 очко). Искали его как «Sterile Metabolism» и не находили.
+      Универсальное пищеварение автор назвал сам.
+      Нашим остаётся третья черта и цена. Оборванное «...Нет » так и не
+      восстановлено; вместо него стоит Reduced Consumption 2, и теперь
+      у этого есть прямая книжная опора: Bio-Tech стр. 46 — «General
+      improvements to the digestive and urinary system can give the
+      advantage Reduced Consumption; digestive improvements provide
+      Reduced Consumption (Food)». Цена $1 000 за очко по книжной медиане
+      серьёзной операции.
     traits:
     - trait: universal_digestion
       mods: [temp_disadv_electrical, maintenance_1p_monthly]
       points: 4
+    - trait: sanitized_metabolism
+      points: 1
     - trait: reduced_consumption
       levels: 2
       points: 4
@@ -2840,7 +2857,7 @@ implants:
       points: 44
     - trait: dr
       levels: 70
-      mods: [dr_partial_limbs, dr_directional_front_back,
+      mods: [dr_partial_limbs, dr_directional_back,
              dr_limited_very_common]
       points: 70
 
@@ -3747,10 +3764,16 @@ implants:
     decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: extra_arm
+      # Решение 0051. Сумма ограничений упирается в книжный потолок:
+      # B101 — «Modifiers can never reduce cost by more than 80%...
+      # you cannot lower the cost of a trait to less than 1/5 its base
+      # cost». Написано -95%, считается как -80%.
+      # 10 x 0,20 = 2, а стояло [1]. Книжный Stinger (UT212) собран
+      # ровно так же и стоит [2] — там сумма ровно -80%, без перебора.
       mods: [weapon_mount, switchable,
              temp_disadv_electrical, maintenance_1p_weekly]
-      points: 1
-    points: 1
+      points: 2
+    points: 2
     melee:
       chassis: gear
       form: whip

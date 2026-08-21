@@ -106,13 +106,49 @@ def mod_percent(t):
 
 def allowed_roundings(raw):
     """Что считать допустимым округлением сырого значения."""
+    # Сначала сбиваем мусор двоичной дроби. 1 + (-80/100) даёт
+    # 0.19999999999999996, и 10 x 0.2 превращается в 1.9999999999999996:
+    # floor от такого числа возвращает 1 вместо 2, и неверная скобка [1]
+    # проходит проверку. Ровно так проскакивал Встроенный монострунный хлыст
+    # (решение 0051).
+    raw = round(raw, 9)
     return {math.ceil(raw), math.floor(raw),
             math.trunc(raw), -math.floor(-raw),
             int(math.copysign(math.ceil(abs(raw)), raw))}
 
 
+MODIFIER_FLOOR = -80   # Basic Set стр. 101, потолок суммы ограничений
+
+
+# --- решение 0051: сторож против повторяющихся ключей в словаре.
+# YAML на дубликат не ругается, он молча берёт последний. В traits.yaml
+# так накопилось девять пар: правишь верхнюю запись — и ничего не меняется,
+# потому что читается нижняя. Числа тогда совпали и расчёты не пострадали,
+# но это была случайность, а не свойство.
+def _dup_keys(path):
+    import re
+    sect, seen, dups = None, {}, []
+    for i, ln in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+        if re.match(r"^(traits|modifiers|attack_rules|meta):", ln):
+            sect = ln.split(":")[0]
+        m = re.match(r"^  ([a-z0-9_]+):\s*$", ln)
+        if m and sect in ("traits", "modifiers"):
+            key = (sect, m.group(1))
+            if key in seen:
+                dups.append((sect, m.group(1), seen[key], i))
+            else:
+                seen[key] = i
+    return dups
+
+
+for _sect, _key, _first, _second in _dup_keys(TRAIT_FILE):
+    bad("S0", f"traits.yaml / {_sect}/{_key}",
+        f"ключ объявлен дважды, строки {_first} и {_second}. YAML молча "
+        f"возьмёт вторую, первая мертва — сверить и удалить лишнюю")
+
 seen = set()
 unconfirmed_used = set()
+capped = []
 not_decomposed = []
 
 # Плата хирургу — из книжной лесенки, чтобы копия таблицы была одна.
@@ -378,9 +414,17 @@ for im in IMPLANTS:
             if MODS.get(m, {}).get("confirmed") is False:
                 unconfirmed_used.add(m)
 
-        if pct <= -100:
-            bad("S1", who, f"модификаторы дают {pct}% — черта обнуляется или меняет знак")
-            continue
+        # Книжный потолок ограничений. Basic Set стр. 101 дословно:
+        # «Modifiers can never reduce cost by more than 80%. Treat a net
+        # modifier of -80% or worse as -80%. Thus, no matter how many
+        # limitations you take, you cannot lower the cost of a trait to less
+        # than 1/5 its base cost.»
+        #
+        # Правило книжное и жёсткое, а мы его не проверяли: набрать -95%
+        # ограничений и заплатить 1/20 цены было можно. Решение 0051.
+        if pct < MODIFIER_FLOOR:
+            capped.append((who, pct))
+            pct = MODIFIER_FLOOR
 
         raw = base * (1 + pct / 100)
         got = t.get("points")
@@ -418,6 +462,12 @@ if unsigned:
 if SIGNED:
     print("\n[инфо] статблок собран нами и подписан решением "
           f"({len(SIGNED)}): " + ", ".join(SIGNED))
+
+if capped:
+    print("\n[инфо] сумма ограничений упёрлась в книжный потолок -80% "
+          f"(B101), у {len(capped)} черт:")
+    for who, pct in capped:
+        print(f"    {who}: написано {pct}%, считается как -80%")
 
 if unconfirmed_used:
     print(f"\n[S2] используются модификаторы, не подтверждённые книгой: "
