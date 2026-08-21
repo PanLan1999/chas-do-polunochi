@@ -197,6 +197,7 @@ VARIABLES = []
 DRAFTED = []
 SIGNED = []
 TRUNCATED = []
+by_family = []
 
 for im in IMPLANTS:
     iid = im.get("id", "<без id>")
@@ -342,9 +343,19 @@ for im in IMPLANTS:
                 and isinstance(cost, (int, float)) and cost > 0):
             k = (cost / pts) / ratio_ref
             if k > CALIBRATION_TOLERANCE or k < 1 / CALIBRATION_TOLERANCE:
-                bad("S2", iid, f"${cost / pts:,.0f} за очко — {k:.2f}× книжной "
-                               f"медианы для операции «{lvl}» "
-                               f"(${ratio_ref:,.0f}/очко)")
+                msg = (f"${cost / pts:,.0f} за очко — {k:.2f}× книжной "
+                       f"медианы для операции «{lvl}» "
+                       f"(${ratio_ref:,.0f}/очко)")
+                # Медиана по ТИПУ ОПЕРАЦИИ — грубая линейка: книжные импланты
+                # связи стоят $14-22 за очко при медиане простой операции
+                # $257, то есть в десять раз дешевле, и это не ошибка,
+                # а свойство семьи. Запись, у которой цена объявлена
+                # по семье (price_basis), из предупреждений уходит
+                # в справку. Решение 0054.
+                if im.get("price_basis"):
+                    by_family.append((iid, msg, im["price_basis"]))
+                else:
+                    bad("S2", iid, msg)
 
     lc = im.get("lc")
     if lc is not None and not 0 <= lc <= 4:
@@ -486,6 +497,13 @@ if capped:
           f"(B101), у {len(capped)} черт:")
     for who, pct in capped:
         print(f"    {who}: написано {pct}%, считается как -80%")
+
+if by_family:
+    print("\n[инфо] цена объявлена по семье, а не по медиане операции "
+          f"({len(by_family)}):")
+    for iid, msg, basis in by_family:
+        print(f"    {iid}: {msg}")
+        print(f"        основание: {basis}")
 
 if TRUNCATED:
     print("\n[инфо] проза автора оборвана на полуслове "

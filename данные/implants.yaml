@@ -963,8 +963,6 @@ implants:
     tl: 10
     points: 78
     brackets: [33, 45]
-    needs_review: true
-    review_reason: "в прозе нет ни цены, ни типа операции"
     stats_raw: "Чтение разума (Основано на слухе, -20%; Телекоммуникация, Телесвязь, -20%; Универсальная, +50%) [33] + Телесвязь (Универсальная, +50%) [45]. 78 очков."
     traits:
     - trait: mind_reading
@@ -973,6 +971,17 @@ implants:
     - trait: telesend
       mods: [universal_telecom]
       points: 45
+    # Решение 0054. Семья мозговых имплантов: книга даёт медиану $750
+    # за очко (Braintap Jack $429, Сэнси-Джек $500, Wireless Braintap
+    # $1 000, СКИП-СЛОТ $1 214, BOS $1 250), наши девять — $500.
+    # 78 очков x $750 = $58 500, округлено до $60 000.
+    # Операция — серьёзная, как у всей мозговой полки Ultra-Tech.
+    lc: 3
+    cost: 60000
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 70000
+    price_basis: "семья мозговых имплантов, книга $750 за очко" 
 
   - id: kognitivnoe-uluchshenie
     name: "Когнитивное улучшение"
@@ -1252,14 +1261,25 @@ implants:
     tl: 9
     points: 25
     brackets: [25]
-    needs_review: true
-    review_reason: "в прозе нет ни цены, ни типа операции"
     stats_raw: "Тактическая рация: Радио (Ускоренная передача, 1,000x, +90%; Увеличенная дистанция, ×20, +40%; Шифрование, +20%) [25]. 25 очков. ВОЕННЫЙ ИМПЛАНТ!"
     military: true
     traits:
     - trait: radio
       mods: [burst_1000, increased_range_20, secure_comm]
       points: 25
+    # Решение 0054. Здесь общая медиана дала бы $25 000 — и это было бы
+    # неверно в полсотни раз. Собственные книжные импланты связи стоят
+    # $14-22 за очко: Implant Radio 7 очков за $100, Implant Video Comm
+    # 9 очков за $200 (Ultra-Tech стр. 211). Радиожелезо на ТУ9 дёшево,
+    # очки покупают возможность, а доллары — производство.
+    # 25 очков x $20 = $500.
+    lc: 2
+    military: true
+    cost: 500
+    surgery: {level: simple, count: 1}
+    install: 100
+    cost_total: 600
+    price_basis: "семья связи, UT211: Implant Radio $14 за очко, Implant Video Comm $22; взято $20" 
 
   - id: boosted-reflexes
     name: "Boosted Reflexes"
@@ -2036,7 +2056,10 @@ implants:
     points: 5
     brackets: [5]
     needs_review: true
-    review_reason: "в прозе нет ни цены, ни типа операции"
+    review_reason: >
+      статистика в прозе оборвана (см. prose_fragment ниже); очки стоят
+      на том, что автор успел написать. Цена и операция закрыты
+      решением 0054 по книжному близнецу Intestinal Recycler.
     prose_truncated: true
     prose_fragment: "Universal Digestion 1"
     prose_truncation_note: >
@@ -2051,6 +2074,15 @@ implants:
     traits:
     - trait: universal_digestion
       points: 5
+    # Решение 0054. Цена и операция взяты у прямого книжного близнеца:
+    # Intestinal Recycler (Ultra-Tech стр. 213) — 4 очка, $4 000, серьёзная
+    # операция. Наш пакет на очко дороже и делает больше.
+    lc: 4
+    cost: 5000
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 15000
+    price_basis: "книжный близнец Intestinal Recycler, UT213: 4 очка за $4 000, серьёзная операция" 
 
   - id: gill-implant
     name: "Gill Implant"
@@ -2567,14 +2599,19 @@ implants:
     lc: 4
     surgery: {level: minor, count: 1}
     install: 1000
-    needs_review: true
-    review_reason: "не прочитана цена"
     stats_raw: "(Обостренное чувство 4 (Обоняние) (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\год -1%) [6]) 6 очков. КЛ4. Доступность 1 небольшая операция."
     traits:
     - trait: acute_senses
       levels: 4
       mods: [temp_disadv_electrical, maintenance_1p_monthly]
       points: 6
+    # Решение 0054. Цены в прозе не было. Взята по СЕМЬЕ, а не по общей
+    # медиане: книжные импланты чувств идут по $923 за очко (Advanced
+    # Bionic Ears $455, Hyperspectral Eyes $923, One Bionic Eye $1 250),
+    # наши восемь — по $667. Берём округлённые $700.
+    price_basis: "семья органов чувств: книга $923 за очко, наш каталог $667; взято $700"
+    cost: 4000
+    cost_total: 5000
 
   - id: dog-nose
     name: "Dog Nose"
@@ -2586,13 +2623,18 @@ implants:
     lc: 4
     surgery: {level: major, count: 1}
     install: 10000
-    needs_review: true
-    review_reason: "не прочитана цена"
     stats_raw: "(Необычное обоняние (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\мес -1%) [12]) 12 очков. КЛ4. Доступность 1 серьезная операция."
     traits:
     - trait: discriminatory_smell
       mods: [temp_disadv_electrical, maintenance_1p_monthly]
       points: 12
+    # Решение 0054. Цены в прозе не было. Взята по СЕМЬЕ, а не по общей
+    # медиане: книжные импланты чувств идут по $923 за очко (Advanced
+    # Bionic Ears $455, Hyperspectral Eyes $923, One Bionic Eye $1 250),
+    # наши восемь — по $667. Берём округлённые $700.
+    price_basis: "семья органов чувств: книга $923 за очко, наш каталог $667; взято $700"
+    cost: 8000
+    cost_total: 18000
 
   - id: hawon-ultrasenses-module
     name: "HAWON ULTRASENSES Module"
@@ -2604,14 +2646,19 @@ implants:
     lc: 4
     surgery: {level: major, count: 1}
     install: 10000
-    needs_review: true
-    review_reason: "не прочитана цена"
     stats_raw: "(Необычное обоняние Чувство Эмоций +50 (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\мес -1%) [20]) 20 очков. КЛ4. Доступность 1 серьезная операция."
     traits:
     - trait: discriminatory_smell
       # «Обслуживание 1ч 1\мес» — самая редкая ступень, которую даёт B143.
       mods: [emotion_sense, temp_disadv_electrical, maintenance_1p_monthly]
       points: 20
+    # Решение 0054. Цены в прозе не было. Взята по СЕМЬЕ, а не по общей
+    # медиане: книжные импланты чувств идут по $923 за очко (Advanced
+    # Bionic Ears $455, Hyperspectral Eyes $923, One Bionic Eye $1 250),
+    # наши восемь — по $667. Берём округлённые $700.
+    price_basis: "семья органов чувств: книга $923 за очко, наш каталог $667; взято $700"
+    cost: 14000
+    cost_total: 24000
 
   - id: spider-eyes
     name: "Spider Eyes"
@@ -3462,14 +3509,20 @@ implants:
     category: боевой
     tl: 9
     brackets: [2]
-    needs_review: true
-    review_reason: "не прочитаны очки; не прочитана цена; не прочитан тип операции"
     stats_raw: "Дополнительная Рука (крепление для оружия, -80%) [2]. Доступность: Незначительная процедура. (доступна только с бионической рукой или кистью) 100 долларов за фунт веса оружия. LC оружия."
     points: 2   # из разбора статблока
     traits:
     - trait: extra_arm
       mods: [weapon_mount]
       points: 2
+    # Решение 0054. Книга не даёт числа: Ultra-Tech стр. 212, Bionic Arm
+    # or Hand Mount — «Availability: Minor procedure. $100/lb. of weapon
+    # weight». Цена зависит от того, что повесили, поэтому формула.
+    lc: 4
+    cost_formula: "$100 за фунт веса навешенного оружия (Ultra-Tech стр. 212)"
+    surgery: {level: minor, count: 1}
+    install: 1000
+    price_basis: "книжная формула UT212, а не число" 
 
   - id: vstroennoe-oruzhie
     name: "Встроенное оружие"

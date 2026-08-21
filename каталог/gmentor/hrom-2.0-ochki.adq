@@ -1604,16 +1604,13 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Advanced smell sensors</name>
-	<notes>ТУ10 · операция малая · установка $1 000 · КЛ4 · Нагрузка 6</notes>
+	<notes>ТУ10 · $4 000 · операция малая · установка $1 000 · итого $5 000 · КЛ4 · Нагрузка 6</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
 		<category>Органы чувств</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>(Обостренное чувство 4 (Обоняние) (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\год -1%) [6]) 6 очков. КЛ4. Доступность 1 небольшая операция.
-
-[проверить] не прочитана цена</description-loc>
+	<description-loc>(Обостренное чувство 4 (Обоняние) (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\год -1%) [6]) 6 очков. КЛ4. Доступность 1 небольшая операция.</description-loc>
 	<advantage version="2">
 		<name>Acute Senses</name>
 		<name-loc>Обостренное чувство</name-loc>
@@ -1707,16 +1704,13 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Dog Nose</name>
-	<notes>ТУ10 · операция серьёзная · установка $10 000 · КЛ4 · Нагрузка 12</notes>
+	<notes>ТУ10 · $8 000 · операция серьёзная · установка $10 000 · итого $18 000 · КЛ4 · Нагрузка 12</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
 		<category>Органы чувств</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>(Необычное обоняние (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\мес -1%) [12]) 12 очков. КЛ4. Доступность 1 серьезная операция.
-
-[проверить] не прочитана цена</description-loc>
+	<description-loc>(Необычное обоняние (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\мес -1%) [12]) 12 очков. КЛ4. Доступность 1 серьезная операция.</description-loc>
 	<advantage version="2">
 		<name>Discriminatory Smell</name>
 		<name-loc>Необычное обоняние</name-loc>
@@ -1754,16 +1748,13 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>HAWON ULTRASENSES Module</name>
-	<notes>ТУ10 · операция серьёзная · установка $10 000 · КЛ4 · Нагрузка 20</notes>
+	<notes>ТУ10 · $14 000 · операция серьёзная · установка $10 000 · итого $24 000 · КЛ4 · Нагрузка 20</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
 		<category>Органы чувств</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>(Необычное обоняние Чувство Эмоций +50 (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\мес -1%) [20]) 20 очков. КЛ4. Доступность 1 серьезная операция.
-
-[проверить] не прочитана цена</description-loc>
+	<description-loc>(Необычное обоняние Чувство Эмоций +50 (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\мес -1%) [20]) 20 очков. КЛ4. Доступность 1 серьезная операция.</description-loc>
 	<advantage version="2">
 		<name>Discriminatory Smell</name>
 		<name-loc>Необычное обоняние</name-loc>
@@ -2631,7 +2622,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Gastrointestinal Isolation Package</name>
-	<notes>ТУ10 · Нагрузка 5</notes>
+	<notes>ТУ10 · $5 000 · операция серьёзная · установка $10 000 · итого $15 000 · КЛ4 · Нагрузка 5</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -2640,7 +2631,7 @@
 	</categories>
 	<description-loc>Universal Digestion 1
 
-[проверить] в прозе нет ни цены, ни типа операции</description-loc>
+[проверить] статистика в прозе оборвана (см. prose_fragment ниже); очки стоят на том, что автор успел написать. Цена и операция закрыты решением 0054 по книжному близнецу Intestinal Recycler.</description-loc>
 	<advantage version="2">
 		<name>Universal Digestion</name>
 		<name-loc>Универсальное Пищеварение</name-loc>
@@ -3466,17 +3457,14 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Tactical Network Controller</name>
-	<notes>ТУ9 · Нагрузка 25 · военный</notes>
+	<notes>ТУ9 · $500 · операция простая · установка $100 · итого $600 · КЛ2 · Нагрузка 25 · военный</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
 		<category>Связь</category>
 		<category>Военный</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Тактическая рация: Радио (Ускоренная передача, 1,000x, +90%; Увеличенная дистанция, ×20, +40%; Шифрование, +20%) [25]. 25 очков. ВОЕННЫЙ ИМПЛАНТ!
-
-[проверить] в прозе нет ни цены, ни типа операции</description-loc>
+	<description-loc>Тактическая рация: Радио (Ускоренная передача, 1,000x, +90%; Увеличенная дистанция, ×20, +40%; Шифрование, +20%) [25]. 25 очков. ВОЕННЫЙ ИМПЛАНТ!</description-loc>
 	<advantage version="2">
 		<name>Telecommunication (Radio)</name>
 		<name-loc>Радио</name-loc>
@@ -4868,16 +4856,13 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Бионическое вживленное оружие</name>
-	<notes>ТУ9 · Нагрузка 2</notes>
+	<notes>ТУ9 · $100 за фунт веса навешенного оружия (Ultra-Tech стр. 212) · операция малая · установка $1 000 · КЛ4 · Нагрузка 2</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
 		<category>Встроенное оружие</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Дополнительная Рука (крепление для оружия, -80%) [2]. Доступность: Незначительная процедура. (доступна только с бионической рукой или кистью) 100 долларов за фунт веса оружия. LC оружия.
-
-[проверить] не прочитаны очки; не прочитана цена; не прочитан тип операции</description-loc>
+	<description-loc>Дополнительная Рука (крепление для оружия, -80%) [2]. Доступность: Незначительная процедура. (доступна только с бионической рукой или кистью) 100 долларов за фунт веса оружия. LC оружия.</description-loc>
 	<advantage version="2">
 		<name>Extra Arms</name>
 		<name-loc>Дополнительная Рука</name-loc>
@@ -7585,16 +7570,13 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>SI Universal Translator</name>
-	<notes>ТУ10 · Нагрузка 78</notes>
+	<notes>ТУ10 · $60 000 · операция серьёзная · установка $10 000 · итого $70 000 · КЛ3 · Нагрузка 78</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
 		<category>Мозг</category>
-		<category>Требует проверки</category>
 	</categories>
-	<description-loc>Чтение разума (Основано на слухе, -20%; Телекоммуникация, Телесвязь, -20%; Универсальная, +50%) [33] + Телесвязь (Универсальная, +50%) [45]. 78 очков.
-
-[проверить] в прозе нет ни цены, ни типа операции</description-loc>
+	<description-loc>Чтение разума (Основано на слухе, -20%; Телекоммуникация, Телесвязь, -20%; Универсальная, +50%) [33] + Телесвязь (Универсальная, +50%) [45]. 78 очков.</description-loc>
 	<advantage version="2">
 		<name>Mind Reading</name>
 		<name-loc>Чтение разума</name-loc>
