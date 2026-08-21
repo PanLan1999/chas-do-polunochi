@@ -295,13 +295,100 @@ def render_modifier(mod_id):
     russian = m.get("ru") or []
     if russian:
         out.append(f"\t\t\t<name-loc>{esc(russian[0])}</name-loc>")
-    out.append("\t\t\t<cost_type>percentage</cost_type>")
-    out.append(f"\t\t\t<cost>{m.get('percent', 0)}</cost>")
+    # Решение 0059, справка/gmentor/00-format.md: тип цены — АТРИБУТ тега
+    # <cost>, а не отдельный тег <cost_type>. В эталоне 467 процентных,
+    # 66 очковых и 3 множителя, и все записаны так.
+    out.append(f'\t\t\t<cost type="percentage">{m.get("percent", 0)}</cost>')
     out.append("\t\t\t<affects>total</affects>")
     reference = ref(m.get("source"))
     if reference:
         out.append(f"\t\t\t<reference>{reference}</reference>")
     out.append("\t\t</modifier>")
+    return out
+
+
+def trait_type(trait, points):
+    """Служебный тип черты. Эталон: Physical, Exotic / Physical / Mental.
+
+    Импланты почти все физические и экзотические — так помечены 61 черта
+    из 146 в общинной библиотеке. Ментальные узнаём по книжной странице:
+    в Basic Set умственные преимущества идут своим блоком.
+    """
+    explicit = trait.get("gmentor_type")
+    if explicit:
+        return explicit
+    return "Mental" if trait.get("mental") else "Physical, Exotic"
+
+
+def trait_category(trait, points):
+    """Advantage / Disadvantage / Perk — служебная категория Ментора."""
+    if trait.get("perk") or (trait.get("flat") == 1 and not trait.get("per_level")):
+        return "Perk"
+    base = trait.get("flat")
+    if base is None:
+        base = trait.get("per_level")
+    # per_level бывает СЛОВАРЁМ: у Arm ST цена зависит от числа рук
+    # (3 за одну, 5 за обе, 8 за три). Тогда знак берём по любому варианту —
+    # они всегда одного знака.
+    if isinstance(base, dict):
+        base = next(iter(base.values()), None)
+    if (isinstance(base, (int, float)) and base < 0) or        (isinstance(points, (int, float)) and points < 0):
+        return "Disadvantage"
+    return "Advantage"
+
+
+# Черта -> характеристика листа, которую она двигает. Решение 0059.
+# Без этого блока Ментор показывает строку с ценой, но Движение и Силу
+# не меняет: черта висит украшением.
+TAB = chr(9)   # табуляция отступа, как во всех файлах Ментора
+
+ATTR_OF = {
+    "st": "st", "dx": "dx", "iq": "iq", "ht": "ht", "hp": "hp",
+    "basic_move": "move", "basic_speed": "speed",
+}
+
+# Модификатор охвата -> локация брони словарём Ментора (справка/gmentor).
+DR_LOCATION = {
+    "dr_arms": "arms", "dr_legs": "legs", "dr_partial_skull": "skull",
+    "dr_partial_torso": "torso", "dr_partial_limbs": "arms",
+    "dr_one_arm": "arm @Какая рука?@", "dr_one_hand": "hand @Какая рука?@",
+    "dr_one_leg": "leg @Какая нога?@",
+}
+
+
+def render_bonus(entry, trait_id, levels, points):
+    """Действующий бонус черты: то, что Ментор реально применит к листу."""
+    out = []
+    attr = ATTR_OF.get(trait_id)
+    if attr:
+        out.append(TAB * 2 + "<attribute_bonus>")
+        out.append(TAB * 3 + f"<attribute>{attr}</attribute>")
+        out.append(TAB * 3 + '<amount per_level="yes">1</amount>')
+        out.append(TAB * 2 + "</attribute_bonus>")
+        return out
+
+    if trait_id != "dr" or not levels:
+        return out
+
+    mods = entry.get("mods") or []
+    # ОСТОРОЖНО: если DR ограничена типом урона («Limited, Very Common»),
+    # честного способа выписать <damage-type> у нас нет — один и тот же
+    # модификатор в каталоге означает то «колющий и режущий», то
+    # «горящий и колющий». Выписать бонус без ограничения значит подарить
+    # игроку броню против всего. Поэтому такие DR не выгружаем вовсе:
+    # пусть их проставят рукой, чем лист соврёт в пользу игрока.
+    if any(m.startswith("dr_limited") for m in mods):
+        return out
+
+    location = "full body except eyes"
+    for m in mods:
+        if m in DR_LOCATION:
+            location = DR_LOCATION[m]
+            break
+    out.append(TAB * 2 + "<dr_bonus>")
+    out.append(TAB * 3 + f"<location>{esc(location)}</location>")
+    out.append(TAB * 3 + '<amount level_mod="yes">1</amount>')
+    out.append(TAB * 2 + "</dr_bonus>")
     return out
 
 
@@ -329,11 +416,12 @@ def render_trait(entry, load):
         label = f"{label or name} {levels}"
     if label:
         out.append(f"\t\t<name-loc>{esc(label)}</name-loc>")
-    if load:
-        # Режим Нагрузки: очки на лист не идут, честная цифра — в заметке.
-        out.append("\t\t<base_points>0</base_points>")
-    elif per is not None and levels:
-        out.append("\t\t<base_points>0</base_points>")
+    # Решение 0059. Очки пишем НАСТОЯЩИЕ в обоих режимах. Раньше в режиме
+    # Нагрузки везде стоял ноль — Ментор считал каждый имплант в 0 очков,
+    # и это ломало сам смысл мета-черты. Обнуление под Хром 2.0
+    # (решение 0001) делается не враньём в библиотеке, а тем, что импланты
+    # лежат отдельным разделом, который на листе зануляют целиком.
+    if per is not None and levels:
         out.append(f"\t\t<points_per_level>{per}</points_per_level>")
         out.append(f"\t\t<levels>{levels}</levels>")
     else:
@@ -342,6 +430,15 @@ def render_trait(entry, load):
     reference = ref(trait.get("source"))
     if reference:
         out.append(f"\t\t<reference>{reference}</reference>")
+
+    # Служебные тип и категория — тем же словарём, что у эталона.
+    # Это НЕ наши категории кампании: те висят на самом импланте.
+    out.append(f"\t\t<type>{esc(trait_type(trait, points))}</type>")
+    out.append("\t\t<categories>")
+    out.append(f"\t\t\t<category>{trait_category(trait, points)}</category>")
+    out.append("\t\t</categories>")
+
+    out += render_bonus(entry, trait_id, levels, points)
 
     notes = []
     if levels and levels != 1:
@@ -363,8 +460,6 @@ def render_trait(entry, load):
 
 # Русские названия навыков -> английские, которыми Ментор ищет умение
 # на листе. Сверено с живым листом: там <default><name>Brawling</name>.
-TAB = chr(9)   # табуляция отступа, как во всех файлах Ментора
-
 SKILL_EN = {
     "драка": "Brawling", "бокс": "Boxing", "карате": "Karate",
     "нож": "Knife", "короткий меч": "Shortsword", "меч": "Broadsword",
