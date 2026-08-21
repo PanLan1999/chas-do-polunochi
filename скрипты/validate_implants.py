@@ -159,6 +159,7 @@ CALIBRATION_TOLERANCE = 3.0   # во сколько раз авторской з
 RUBRICS = []
 VARIABLES = []
 DRAFTED = []
+SIGNED = []
 
 for im in IMPLANTS:
     iid = im.get("id", "<без id>")
@@ -206,6 +207,15 @@ for im in IMPLANTS:
         if not im.get("draft_reason"):
             bad("S1", iid, "drafted без draft_reason — не видно, что именно "
                            "выдумано и от чего оттолкнулись")
+        # Подпись ГМ снимает вопрос, но НЕ снимает пометку: происхождение
+        # числа важно навсегда. Ссылка на несуществующее решение — ошибка
+        # сама по себе, иначе поле стало бы способом заткнуть проверку.
+        dec = im.get("decision")
+        if dec and not list((ROOT / "решения").glob(f"{dec}-*.md")):
+            bad("S0", iid, f"ссылается на решение {dec}, которого нет "
+                           f"в решения/")
+        elif dec:
+            SIGNED.append(iid)
 
     for f in REQUIRED:
         if im.get("variable") and f == "points":
@@ -401,9 +411,13 @@ problems.sort(key=lambda p: order.get(p[0], 9))
 for sev, who, msg in problems:
     print(f"[{sev}] {who}: {msg}")
 
-if DRAFTED:
+unsigned = [x for x in DRAFTED if x not in SIGNED]
+if unsigned:
     print("\n[S2] статблок собран нами, а не автором — ждёт подписи ГМ "
-          f"({len(DRAFTED)}): " + ", ".join(DRAFTED))
+          f"({len(unsigned)}): " + ", ".join(unsigned))
+if SIGNED:
+    print("\n[инфо] статблок собран нами и подписан решением "
+          f"({len(SIGNED)}): " + ", ".join(SIGNED))
 
 if unconfirmed_used:
     print(f"\n[S2] используются модификаторы, не подтверждённые книгой: "
@@ -411,7 +425,8 @@ if unconfirmed_used:
 
 print(f"\nпроверено имплантов: {len(IMPLANTS)}, замечаний: {len(problems)}")
 print(f"из них рубрик: {len(RUBRICS)}, с переменной статистикой: "
-      f"{len(VARIABLES)}, собранных нами: {len(DRAFTED)}")
+      f"{len(VARIABLES)}, собранных нами: {len(DRAFTED)} "
+      f"(из них подписано: {len(SIGNED)})")
 print(f"сумма положительных очков по всем: {positive} "
       f"(это ХРОМ персонажа с полным набором, до вычета Порога)")
 
