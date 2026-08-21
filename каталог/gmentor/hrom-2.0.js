@@ -1,21 +1,28 @@
-// ЧАС ДО ПОЛУНОЧИ — счётчик Хрома 2.0 для листа GMentor.
+// ЧАС ДО ПОЛУНОЧИ — счётчик Хрома 3.0 для листа GMentor.
 //
 // Куда вставлять: поле Custom JS на листе. Ментор выполняет этот код после
 // каждого пересчёта, поэтому панель обновляется сама.
 //
-// Формулы — правила/03-kiberpsihoz.md §1, редакция решения 0037.
-// Нагрузок ДВЕ, и считаются они по-разному:
+// Формулы — решение 0045. ДВА независимых счёта, и только один из них
+// с множителями:
 //
-//   Телесная Нагрузка = Σ (Нагрузка импланта × множитель КЛАССА хрома)
-//   Разумная Нагрузка = Σ (Нагрузка импланта × вес КАТЕГОРИИ)
+//   РАССУДОК (правила/03-kiberpsihoz.md)
+//   ХРОМ   = Σ очковой стоимости имплантов — БЕЗ единого множителя
+//   ПОРОГ  = Воля × 3            (Thaum 77: умолчание 30 при Воле 10)
+//   ДРЕЙФ  = ⌈(ХРОМ − ПОРОГ) ÷ 25⌉, минимум 0
+//
+//   ТЕЛО (правила/07-ottorzhenie.md)
+//   Телесная Нагрузка = Σ (очки импланта × множитель КЛАССА хрома)
 //   Телесный порог    = HT × 4 + бонус иммика
-//   Разумный порог    = Воля × 4
 //   Тир               = ⌈Телесное превышение ÷ 25⌉
-//   Дрейф             = ⌈Разумное превышение ÷ 25⌉
 //
-// Смысл разделения: телу безразлично, зачем в нём деталь, но не безразлично,
-// как она сделана. Рассудку наоборот — важно, что лезет в голову, и всё
-// равно, ровный ли шов. Деньги покупают тело, но не разум.
+// Решение 0045 убрало веса категорий (MIND_WEIGHT). Это был множитель
+// на КАЖДЫЙ имплант, и полученное число нигде не печаталось — из-за него
+// лист нельзя было посчитать вручную. Категория осталась: она выбирает
+// дугу распада сравнением пяти сумм, без арифметики.
+//
+// Телу безразлично, зачем в нём деталь, но не безразлично, как она сделана.
+// Рассудку безразлично и то, и другое: он считает, сколько всего.
 //
 // ## Откуда берётся стоимость импланта — четыре источника по убыванию доверия
 //
@@ -83,17 +90,12 @@
     "военн": "военный", "шедевральн": "шедевральный"
   };
 
-  // Вес категории в Разумную Нагрузку. Сумма пяти = 5,0, среднее = 1,0:
-  // у персонажа с ровным набором обе Нагрузки совпадут.
-  var MIND_WEIGHT = {
-    "нейро": 1.5,
-    "сенсорный": 1.25,
-    "социальный": 1.0,
-    "боевой": 0.75,
-    "телесный": 0.5
-  };
+  // Множитель Порога от Воли. Thaum 77 даёт умолчание 30; Воля 10 × 3 = 30.
+  var THRESHOLD_MULT = 3;
+  // Шаг Дрейфа. Главная ручка темпа — см. «Настраиваемые числа» в правилах.
+  var DRIFT_STEP = 25;
 
-  // Бонус к Телесному порогу по классу препарата — §7.1.
+  // Бонус к Телесному порогу по классу препарата — 07-ottorzhenie.md §5.
   var IMMIK_BONUS = { 0: 0, 1: 5, 2: 10, 3: 20, 4: 30 };
   var IMMIK_HINT = /иммик|иммуносупресс/i;
   var ROMAN = { i: 1, ii: 2, iii: 3, iv: 4 };
@@ -169,17 +171,6 @@
       if (stem.indexOf(key) === 0) return CLASS_CANON[key];
     }
     return "стандартный";
-  }
-
-  // Вес категории для Разумной Нагрузки. Категорий у импланта несколько
-  // («Хром 2.0», «боевой», «Руки») — берём ту, что из пятёрки §2.
-  // Категории нет вовсе — вес 1,0: не наказываем за неразмеченный лист.
-  function mindWeightOf(categories) {
-    for (var i = 0; i < categories.length; i++) {
-      var w = MIND_WEIGHT[categories[i]];
-      if (w !== undefined) return w;
-    }
-    return 1.0;
   }
 
   // Стоимость одной черты по обычной формуле GURPS:
@@ -351,7 +342,7 @@
   }
 
   function calc(units, ht, will, immik) {
-    var raw = 0, body = 0, mind = 0;
+    var raw = 0, body = 0;
     var byCategory = {};
     var bySource = {};
     var byClass = {};
@@ -362,13 +353,11 @@
 
       raw += unit.value;
       body += unit.value * mult;
-      mind += unit.value * mindWeightOf(unit.categories || []);
 
       bySource[unit.source] = (bySource[unit.source] || 0) + unit.value;
       byClass[unit.cls] = (byClass[unit.cls] || 0) + unit.value;
 
-      // Доминанта считается по СЫРОЙ Нагрузке (§10): дуга — про то, чего
-      // в тебе больше, а не про то, что сильнее давит.
+      // Доминанта считается по ХРОМу: дуга — про то, чего в тебе больше.
       (unit.categories || []).forEach(function (c) {
         if (CATEGORIES.indexOf(c) === -1) return;
         byCategory[c] = (byCategory[c] || 0) + unit.value;
@@ -377,14 +366,13 @@
 
     // Округление вверх один раз, после суммирования, а не на каждом импланте.
     body = Math.ceil(body);
-    mind = Math.ceil(mind);
 
     immik = immik || 0;
     var immikBonus = IMMIK_BONUS[immik] || 0;
     var bodyLimit = ht * 4 + immikBonus;
-    var mindLimit = will * 4;
+    var threshold = will * THRESHOLD_MULT;
     var bodyOver = Math.max(0, body - bodyLimit);
-    var mindOver = Math.max(0, mind - mindLimit);
+    var over = Math.max(0, raw - threshold);
 
     var dominant = "", best = 0;
     Object.keys(byCategory).forEach(function (c) {
@@ -394,15 +382,14 @@
     return {
       load: raw,
       loadBody: body,
-      loadMind: mind,
       immik: immik,
       immikBonus: immikBonus,
       bodyLimit: bodyLimit,
-      mindLimit: mindLimit,
+      threshold: threshold,
       bodyOver: bodyOver,
-      mindOver: mindOver,
+      over: over,
       tier: Math.ceil(bodyOver / 25),
-      drift: Math.ceil(mindOver / 25),
+      drift: Math.ceil(over / DRIFT_STEP),
       dominant: dominant,
       dominantValue: best,
       bySource: bySource,
@@ -444,14 +431,15 @@
       "display:block; margin:8px 0; padding:8px 10px; font-size:90%;" +
       "border:1px solid var(--color-border); border-left:4px solid " + accent + ";" +
       "background:var(--color-bg); color:var(--color-text);\">" +
-      "<div style='font-weight:700; margin-bottom:4px; color:" + accent + "'>ХРОМ 2.0</div>" +
-      row("Сырая Нагрузка", state.load, breakdown) +
-      row("Телесная", state.loadBody, "с множителем класса: " + (classes || "—")) +
-      row("Разумная", state.loadMind, "с весом категории") +
+      "<div style='font-weight:700; margin-bottom:4px; color:" + accent + "'>ХРОМ 3.0</div>" +
+      row("ХРОМ", state.load, breakdown) +
+      row("ПОРОГ", state.threshold, "Воля × " + THRESHOLD_MULT) +
+      row("ДРЕЙФ", state.drift + (state.over ? " (превышение " + state.over + ")" : ""),
+          "⌈превышение ÷ " + DRIFT_STEP + "⌉ — прирост Диссонанса за месяц, Дрейф×1d") +
+      row("Телесная Нагрузка", state.loadBody, "с множителем класса: " + (classes || "—")) +
       row("Телесный порог", state.bodyLimit, "HT × 4 + иммик") +
-      row("Разумный порог", state.mindLimit, "Воля × 4") +
-      row("Тир", state.tier + (state.bodyOver ? " (превышение " + state.bodyOver + ")" : "")) +
-      row("Дрейф", state.drift + (state.mindOver ? " (превышение " + state.mindOver + ")" : "")) +
+      row("Тир", state.tier + (state.bodyOver ? " (превышение " + state.bodyOver + ")" : ""),
+          "отторжение, правила/07-ottorzhenie.md") +
       (state.dominant ? row("Доминанта", state.dominant + " (" + state.dominantValue + ")", "дуга распада") : "") +
       (state.declared && state.declared !== state.load
         ? "<div style='margin-top:4px; color:#c0392b; font-size:85%;'>на группе заявлено " +
@@ -492,7 +480,6 @@
       isChrome: isChrome,
       isMetaTrait: isMetaTrait,
       classOf: classOf,
-      mindWeightOf: mindWeightOf,
       immikClassOf: immikClassOf
     }
   };

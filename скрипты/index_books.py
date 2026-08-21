@@ -327,6 +327,10 @@ def slug(name):
 
 
 def main():
+    # Консоль Windows по умолчанию cp1251: стрелки '→' и '↔' в отчёте
+    # роняли скрипт на последней строке, уже после записи индекса.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if not SRC.is_dir():
         sys.exit(f"нет папки {SRC} — положи туда PDF книг")
     pdfs = sorted(SRC.glob("*.pdf"))

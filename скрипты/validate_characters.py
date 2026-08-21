@@ -18,14 +18,23 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 LIMIT_POINTS, LIMIT_DISAD, LIMIT_QUIRKS = 250, -50, 5
 
-# Хром 2.0, решение 0037. Множители и веса — источник истины в
-# данные/implants.yaml (meta.chrome_classes, meta.category_mind_weight);
-# здесь читаются оттуда, чтобы правка YAML не требовала правки скрипта.
+# Хром 3.0, решение 0045. Два независимых счёта.
+#
+# РАССУДОК (правила/03-kiberpsihoz.md): ХРОМ = сырая сумма очков имплантов,
+# без единого множителя; ПОРОГ = Воля × 3 (Thaum 77); ДРЕЙФ = ⌈превышение/25⌉.
+# ТЕЛО (правила/07-ottorzhenie.md): Телесная Нагрузка множится на класс хрома,
+# Телесный порог = HT × 4 + бонус иммика, Тир = ⌈превышение/25⌉.
+#
+# Веса категорий (meta.category_mind_weight) отменены решением 0045: это были
+# множители на каждый имплант, из-за которых лист нельзя было посчитать.
+# Категория осталась — она выбирает дугу распада одним сравнением сумм.
 _IMPL = yaml.safe_load((ROOT / "данные" / "implants.yaml").read_text(encoding="utf-8"))
 CLASS_LOAD = {k: v["load_mult"] for k, v in _IMPL["meta"]["chrome_classes"].items()}
-MIND_WEIGHT = dict(_IMPL["meta"]["category_mind_weight"])
-# Бонус иммика к Телесному порогу по классу препарата (§7.1 правила).
+CATEGORIES = set(_IMPL["meta"]["categories"])
+# Бонус иммика к Телесному порогу по классу препарата (07-ottorzhenie.md §5).
 IMMIK_THRESHOLD = {0: 0, 1: 5, 2: 10, 3: 20, 4: 30}
+MIND_THRESHOLD_MULT = 3   # Воля × 3; Thaum 77 даёт умолчание 30 при Воле 10
+DRIFT_STEP = 25           # ⌈превышение ÷ 25⌉; ручка темпа, см. «Настраиваемые числа»
 
 ATTR_COST = {"st": 10, "dx": 20, "iq": 20, "ht": 10}
 SEC_COST  = {"hp": 2, "fp": 3, "will": 5, "per": 5, "move": 5}   # speed отдельно
@@ -92,20 +101,17 @@ def check(path):
     if qpts < -LIMIT_QUIRKS:
         out.append(("S0", f"причуды дают {qpts}, лимит −{LIMIT_QUIRKS}"))
 
-    # Хром 2.0 (решения 0008, 0033, 0037). Два фронта, и у каждого своя
-    # Нагрузка. ТЕЛЕСНАЯ множится на класс хрома: качество сборки решает,
-    # как железо приживается. РАЗУМНАЯ взвешивается по категории: с ума
-    # сводит то, что лезет в голову. Порог тоже двойной — Телесный держит
-    # отторжение и поднимается иммиком, Разумный держит дрейф Диссонанса
-    # и не поднимается ничем.
+    # Хром 3.0 (решения 0008, 0045). Два счёта, и они не смешиваются.
+    # ХРОМ — сырая сумма очков имплантов, никаких множителей: именно это
+    # число печатается на карточке и складывается игроком.
+    # Телесная Нагрузка — та же сумма, но с множителем по классу детали.
     ch = c.get("chrome", {})
     if ch:
         implants = ch.get("implants") or []
         will = s.get("will", a["iq"])
 
-        # --- сырая Нагрузка и обе производные, по списку имплантов
         load_raw = sum(i.get("points", 0) for i in implants)
-        load_body = load_mind = 0.0
+        load_body = 0.0
         for i in implants:
             pts = i.get("points", 0)
             cls = i.get("class", "стандартный")
@@ -114,58 +120,80 @@ def check(path):
                 out.append(("S0", f"имплант {i.get('id')}: класс «{cls}» "
                                   f"не из {sorted(CLASS_LOAD)}"))
                 continue
-            if cat not in MIND_WEIGHT:
+            if cat not in CATEGORIES:
                 out.append(("S0", f"имплант {i.get('id')}: категория «{cat}» "
-                                  f"не из {sorted(MIND_WEIGHT)}"))
+                                  f"не из {sorted(CATEGORIES)}"))
                 continue
             load_body += pts * CLASS_LOAD[cls]
-            load_mind += pts * MIND_WEIGHT[cat]
         load_body = math.ceil(load_body)
-        load_mind = math.ceil(load_mind)
 
         immik = ch.get("immik_class", 0)
         if immik not in IMMIK_THRESHOLD:
             out.append(("S0", f"класс иммика {immik} не из {sorted(IMMIK_THRESHOLD)}"))
             immik = 0
+
+        # --- рассудок
+        threshold = will * MIND_THRESHOLD_MULT
+        excess = max(0, load_raw - threshold)
+        drift = math.ceil(excess / DRIFT_STEP)
+        # --- тело
         body_thr = a["ht"] * 4 + IMMIK_THRESHOLD[immik]
-        mind_thr = will * 4
         body_exc = max(0, load_body - body_thr)
-        mind_exc = max(0, load_mind - mind_thr)
+        tier = math.ceil(body_exc / 25)
 
         checks = [
-            ("сырая Нагрузка",       ch.get("load_raw"),        load_raw),
+            ("ХРОМ",                 ch.get("chrome_load"),     load_raw),
+            ("ПОРОГ",                ch.get("threshold"),       threshold),
+            ("ДРЕЙФ",                ch.get("drift"),           drift),
             ("Телесная Нагрузка",    ch.get("load_body"),       load_body),
-            ("Разумная Нагрузка",    ch.get("load_mind"),       load_mind),
             ("Телесный порог",       ch.get("body_threshold"),  body_thr),
-            ("Разумный порог",       ch.get("mind_threshold"),  mind_thr),
-            ("Телесное превышение",  ch.get("body_excess"),     body_exc),
-            ("Разумное превышение",  ch.get("mind_excess"),     mind_exc),
-            ("Тир",                  ch.get("tier"),            math.ceil(body_exc / 25)),
-            ("Дрейф",                ch.get("drift"),           math.ceil(mind_exc / 25)),
-            ("Диссонанс на старте",  ch.get("dissonance_start"), math.ceil(mind_exc / 5)),
+            ("Тир",                  ch.get("tier"),            tier),
         ]
         for label, got, exp in checks:
             if got is not None and got != exp:
                 out.append(("S1", f"{label}: на листе {got}, по формуле {exp}"))
 
-        # Отменённое поле: единая Нагрузка больше не существует (решение 0037).
-        if ch.get("load") is not None:
-            out.append(("S0", "поле chrome.load отменено решением 0037 — "
-                              "нужны load_raw, load_body, load_mind"))
+        # Поля, отменённые решением 0045. Молчаливо оставленные, они врут:
+        # старая Разумная Нагрузка ничего больше не задаёт.
+        for dead, why in (
+            ("load",             "отменено решением 0037"),
+            ("load_mind",        "Разумная Нагрузка отменена решением 0045 — теперь chrome_load"),
+            ("mind_threshold",   "отменено решением 0045 — теперь threshold = Воля × 3"),
+            ("mind_excess",      "отменено решением 0045"),
+            ("body_excess",      "отменено решением 0045 — выводится из load_body и body_threshold"),
+            ("dissonance_start", "отменено решением 0045 — стартовый Диссонанс равен 0 (H147)"),
+        ):
+            if ch.get(dead) is not None:
+                out.append(("S0", f"поле chrome.{dead}: {why}"))
 
-        # Категория с наибольшей СЫРОЙ Нагрузкой задаёт дугу распада (§2):
-        # дуга про то, чего в тебе больше, а не про то, что сильнее давит.
+        # load_raw переименовано в chrome_load: имя должно совпадать с правилом.
+        if ch.get("load_raw") is not None and ch.get("chrome_load") is None:
+            out.append(("S0", "поле chrome.load_raw переименовано в chrome_load "
+                              "(решение 0045)"))
+
+        # Категория с наибольшей суммой очков задаёт дугу распада
+        # (03-kiberpsihoz.md §2). Одно сравнение, без арифметики.
         cats = ch.get("by_category") or {}
         if cats:
             if sum(cats.values()) != load_raw:
-                out.append(("S0", f"Нагрузка по категориям {sum(cats.values())} "
-                                  f"≠ сырой {load_raw}"))
+                out.append(("S0", f"сумма по категориям {sum(cats.values())} "
+                                  f"≠ ХРОМу {load_raw}"))
+            unknown = sorted(set(cats) - CATEGORIES)
+            if unknown:
+                out.append(("S0", f"неизвестные категории в by_category: {unknown}"))
             top = max(cats.values())
             dom = [k for k, v in cats.items() if v == top]
             got = ch.get("dominant")
             if got is not None and got not in dom:
-                out.append(("S1", f"доминанта: на листе «{got}», "
-                                  f"по Нагрузке {dom}"))
+                out.append(("S1", f"доминанта: на листе «{got}», по ХРОМу {dom}"))
+            # Вторичная дуга — категория с суммой ≥ половины доминанты.
+            sec = ch.get("secondary_arc")
+            if sec is not None:
+                if sec not in cats:
+                    out.append(("S0", f"вторичная дуга «{sec}» отсутствует в by_category"))
+                elif cats[sec] * 2 < top:
+                    out.append(("S1", f"вторичная дуга «{sec}»: {cats[sec]} очков — "
+                                      f"меньше половины доминанты ({top})"))
     return name, total, out
 
 files = sorted((ROOT / "персонажи").glob("*.yaml"))
