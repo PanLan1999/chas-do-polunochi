@@ -1,0 +1,3461 @@
+<!--?xml version="1.0" encoding="UTF-8" ?-->
+<name>Час до Полуночи: боеприпасы</name>
+<notes>Патрон × тип из данные/ammunition.yaml. 230 позиций по 20 выстрелов.</notes>
+<equipment_list>
+<equipment_container open="no">
+	<description>10 мм (гаусс)</description>
+	<notes>11 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 10 мм (гаусс), 20 шт.</description>
+	<value>13.74</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>0.687 $/выстрел · 0.0687 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 10 мм (гаусс), 20 шт.</description>
+	<value>68.7</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>3.435 $/выстрел · 0.0687 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 10 мм (гаусс), 20 шт.</description>
+	<value>137.4</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>6.87 $/выстрел · 0.0687 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 10 мм (гаусс), 20 шт.</description>
+	<value>54.96</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>2.748 $/выстрел · 0.0687 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 10 мм (гаусс), 20 шт.</description>
+	<value>13.74</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>0.687 $/выстрел · 0.0687 фн/выстрел · 1d cr ex [1d-2]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 10 мм (гаусс), 20 шт.</description>
+	<value>13.74</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>0.687 $/выстрел · 0.0687 фн/выстрел · 1d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 10 мм (гаусс), 20 шт.</description>
+	<value>27.48</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>1.374 $/выстрел · 0.0687 фн/выстрел · 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 10 мм (гаусс), 20 шт.</description>
+	<value>13.74</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>0.687 $/выстрел · 0.0687 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 10 мм (гаусс), 20 шт.</description>
+	<value>13.74</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>0.687 $/выстрел · 0.0687 фн/выстрел · spec. (лицо)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 10 мм (гаусс), 20 шт.</description>
+	<value>68.7</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>3.435 $/выстрел · 0.0687 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 10 мм (гаусс), 20 шт.</description>
+	<value>68.7</value>
+	<weight>1.374</weight>
+	<quantity>1</quantity>
+	<notes>3.435 $/выстрел · 0.0687 фн/выстрел · 1d-3 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10 мм (гаусс)</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>10mmCLP</description>
+	<notes>13 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 10mmCLP, 20 шт.</description>
+	<value>5.6</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>0.28 $/выстрел · 0.014 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 10mmCLP, 20 шт.</description>
+	<value>28.0</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>1.4 $/выстрел · 0.014 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 10mmCLP, 20 шт.</description>
+	<value>56.0</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>2.8 $/выстрел · 0.014 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 10mmCLP, 20 шт.</description>
+	<value>11.2</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>0.56 $/выстрел · 0.014 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 10mmCLP, 20 шт.</description>
+	<value>56.0</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>2.8 $/выстрел · 0.014 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 10mmCLP, 20 шт.</description>
+	<value>22.4</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>1.12 $/выстрел · 0.014 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 10mmCLP, 20 шт.</description>
+	<value>5.6</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>0.28 $/выстрел · 0.014 фн/выстрел · 1d cr ex [1d-2]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 10mmCLP, 20 шт.</description>
+	<value>5.6</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>0.28 $/выстрел · 0.014 фн/выстрел · 1d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 10mmCLP, 20 шт.</description>
+	<value>11.2</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>0.56 $/выстрел · 0.014 фн/выстрел · 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 10mmCLP, 20 шт.</description>
+	<value>5.6</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>0.28 $/выстрел · 0.014 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 10mmCLP, 20 шт.</description>
+	<value>5.6</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>0.28 $/выстрел · 0.014 фн/выстрел · spec. (лицо)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 10mmCLP, 20 шт.</description>
+	<value>28.0</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>1.4 $/выстрел · 0.014 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 10mmCLP, 20 шт.</description>
+	<value>28.0</value>
+	<weight>0.28</weight>
+	<quantity>1</quantity>
+	<notes>1.4 $/выстрел · 0.014 фн/выстрел · 1d-3 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLP</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>10mmCLR</description>
+	<notes>13 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 10mmCLR, 20 шт.</description>
+	<value>24.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>1.2 $/выстрел · 0.06 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 10mmCLR, 20 шт.</description>
+	<value>120.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>6 $/выстрел · 0.06 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 10mmCLR, 20 шт.</description>
+	<value>240.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>12 $/выстрел · 0.06 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 10mmCLR, 20 шт.</description>
+	<value>48.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>2.4 $/выстрел · 0.06 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 10mmCLR, 20 шт.</description>
+	<value>240.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>12 $/выстрел · 0.06 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 10mmCLR, 20 шт.</description>
+	<value>96.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>4.8 $/выстрел · 0.06 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 10mmCLR, 20 шт.</description>
+	<value>24.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>1.2 $/выстрел · 0.06 фн/выстрел · 1d cr ex [1d-2]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 10mmCLR, 20 шт.</description>
+	<value>24.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>1.2 $/выстрел · 0.06 фн/выстрел · 1d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 10mmCLR, 20 шт.</description>
+	<value>48.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>2.4 $/выстрел · 0.06 фн/выстрел · 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 10mmCLR, 20 шт.</description>
+	<value>24.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>1.2 $/выстрел · 0.06 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 10mmCLR, 20 шт.</description>
+	<value>24.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>1.2 $/выстрел · 0.06 фн/выстрел · spec. (лицо)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 10mmCLR, 20 шт.</description>
+	<value>120.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>6 $/выстрел · 0.06 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 10mmCLR, 20 шт.</description>
+	<value>120.0</value>
+	<weight>1.2</weight>
+	<quantity>1</quantity>
+	<notes>6 $/выстрел · 0.06 фн/выстрел · 1d-3 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>10mmCLR</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>11mmCLP</description>
+	<notes>13 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 11mmCLP, 20 шт.</description>
+	<value>7.44</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>0.372 $/выстрел · 0.0186 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 11mmCLP, 20 шт.</description>
+	<value>37.2</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>1.86 $/выстрел · 0.0186 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 11mmCLP, 20 шт.</description>
+	<value>74.4</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>3.72 $/выстрел · 0.0186 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 11mmCLP, 20 шт.</description>
+	<value>14.88</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>0.744 $/выстрел · 0.0186 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 11mmCLP, 20 шт.</description>
+	<value>74.4</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>3.72 $/выстрел · 0.0186 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 11mmCLP, 20 шт.</description>
+	<value>29.76</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>1.488 $/выстрел · 0.0186 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 11mmCLP, 20 шт.</description>
+	<value>7.44</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>0.372 $/выстрел · 0.0186 фн/выстрел · 1d cr ex [1d-2]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 11mmCLP, 20 шт.</description>
+	<value>7.44</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>0.372 $/выстрел · 0.0186 фн/выстрел · 1d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 11mmCLP, 20 шт.</description>
+	<value>14.88</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>0.744 $/выстрел · 0.0186 фн/выстрел · 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 11mmCLP, 20 шт.</description>
+	<value>7.44</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>0.372 $/выстрел · 0.0186 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 11mmCLP, 20 шт.</description>
+	<value>7.44</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>0.372 $/выстрел · 0.0186 фн/выстрел · spec. (лицо)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 11mmCLP, 20 шт.</description>
+	<value>37.2</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>1.86 $/выстрел · 0.0186 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 11mmCLP, 20 шт.</description>
+	<value>37.2</value>
+	<weight>0.372</weight>
+	<quantity>1</quantity>
+	<notes>1.86 $/выстрел · 0.0186 фн/выстрел · 1d-3 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>11mmCLP</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>12.7mmCLP</description>
+	<notes>13 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 12.7mmCLP, 20 шт.</description>
+	<value>11.48</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>0.574 $/выстрел · 0.0287 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 12.7mmCLP, 20 шт.</description>
+	<value>57.4</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>2.87 $/выстрел · 0.0287 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 12.7mmCLP, 20 шт.</description>
+	<value>114.8</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>5.74 $/выстрел · 0.0287 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 12.7mmCLP, 20 шт.</description>
+	<value>22.96</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>1.148 $/выстрел · 0.0287 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 12.7mmCLP, 20 шт.</description>
+	<value>114.8</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>5.74 $/выстрел · 0.0287 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 12.7mmCLP, 20 шт.</description>
+	<value>45.92</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>2.296 $/выстрел · 0.0287 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 12.7mmCLP, 20 шт.</description>
+	<value>11.48</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>0.574 $/выстрел · 0.0287 фн/выстрел · 1d cr ex [1d-2]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 12.7mmCLP, 20 шт.</description>
+	<value>11.48</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>0.574 $/выстрел · 0.0287 фн/выстрел · 1d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 12.7mmCLP, 20 шт.</description>
+	<value>22.96</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>1.148 $/выстрел · 0.0287 фн/выстрел · 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 12.7mmCLP, 20 шт.</description>
+	<value>11.48</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>0.574 $/выстрел · 0.0287 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 12.7mmCLP, 20 шт.</description>
+	<value>11.48</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>0.574 $/выстрел · 0.0287 фн/выстрел · spec. (лицо)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 12.7mmCLP, 20 шт.</description>
+	<value>57.4</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>2.87 $/выстрел · 0.0287 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 12.7mmCLP, 20 шт.</description>
+	<value>57.4</value>
+	<weight>0.574</weight>
+	<quantity>1</quantity>
+	<notes>2.87 $/выстрел · 0.0287 фн/выстрел · 1d-3 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12.7mmCLP</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>12 мм (гаусс)</description>
+	<notes>11 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 12 мм (гаусс), 20 шт.</description>
+	<value>21.67</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>1.0834 $/выстрел · 0.10834 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 12 мм (гаусс), 20 шт.</description>
+	<value>108.34</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>5.417 $/выстрел · 0.10834 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 12 мм (гаусс), 20 шт.</description>
+	<value>216.68</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>10.834 $/выстрел · 0.10834 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 12 мм (гаусс), 20 шт.</description>
+	<value>86.67</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>4.3336 $/выстрел · 0.10834 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 12 мм (гаусс), 20 шт.</description>
+	<value>21.67</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>1.0834 $/выстрел · 0.10834 фн/выстрел · 1d cr ex [1d-2]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 12 мм (гаусс), 20 шт.</description>
+	<value>21.67</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>1.0834 $/выстрел · 0.10834 фн/выстрел · 1d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 12 мм (гаусс), 20 шт.</description>
+	<value>43.34</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>2.1668 $/выстрел · 0.10834 фн/выстрел · 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 12 мм (гаусс), 20 шт.</description>
+	<value>21.67</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>1.0834 $/выстрел · 0.10834 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 12 мм (гаусс), 20 шт.</description>
+	<value>21.67</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>1.0834 $/выстрел · 0.10834 фн/выстрел · spec. (лицо)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 12 мм (гаусс), 20 шт.</description>
+	<value>108.34</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>5.417 $/выстрел · 0.10834 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 12 мм (гаусс), 20 шт.</description>
+	<value>108.34</value>
+	<weight>2.1668</weight>
+	<quantity>1</quantity>
+	<notes>5.417 $/выстрел · 0.10834 фн/выстрел · 1d-3 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12 мм (гаусс)</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>12mmCL</description>
+	<notes>13 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 12mmCL, 20 шт.</description>
+	<value>27.64</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>1.382 $/выстрел · 0.0691 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 12mmCL, 20 шт.</description>
+	<value>138.2</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>6.91 $/выстрел · 0.0691 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 12mmCL, 20 шт.</description>
+	<value>276.4</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>13.82 $/выстрел · 0.0691 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 12mmCL, 20 шт.</description>
+	<value>55.28</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>2.764 $/выстрел · 0.0691 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 12mmCL, 20 шт.</description>
+	<value>276.4</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>13.82 $/выстрел · 0.0691 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 12mmCL, 20 шт.</description>
+	<value>110.56</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>5.528 $/выстрел · 0.0691 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 12mmCL, 20 шт.</description>
+	<value>27.64</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>1.382 $/выстрел · 0.0691 фн/выстрел · 1d cr ex [1d-2]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 12mmCL, 20 шт.</description>
+	<value>27.64</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>1.382 $/выстрел · 0.0691 фн/выстрел · 1d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 12mmCL, 20 шт.</description>
+	<value>55.28</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>2.764 $/выстрел · 0.0691 фн/выстрел · 8d(5) imp inc + связанный 1d-2 cr ex [1d-2]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 12mmCL, 20 шт.</description>
+	<value>27.64</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>1.382 $/выстрел · 0.0691 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 12mmCL, 20 шт.</description>
+	<value>27.64</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>1.382 $/выстрел · 0.0691 фн/выстрел · spec. (лицо)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 12mmCL, 20 шт.</description>
+	<value>138.2</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>6.91 $/выстрел · 0.0691 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 12mmCL, 20 шт.</description>
+	<value>138.2</value>
+	<weight>1.382</weight>
+	<quantity>1</quantity>
+	<notes>6.91 $/выстрел · 0.0691 фн/выстрел · 1d-3 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>12mmCL</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>15 мм (гирган)</description>
+	<notes>17 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 15 мм (гирган), 20 шт.</description>
+	<value>37.84</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>1.892 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 15 мм (гирган), 20 шт.</description>
+	<value>189.2</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>9.46 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 15 мм (гирган), 20 шт.</description>
+	<value>378.4</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>18.92 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 15 мм (гирган), 20 шт.</description>
+	<value>75.68</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>3.784 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 15 мм (гирган), 20 шт.</description>
+	<value>378.4</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>18.92 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 15 мм (гирган), 20 шт.</description>
+	<value>151.36</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>7.568 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 15 мм (гирган), 20 шт.</description>
+	<value>37.84</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>1.892 $/выстрел · 0.1892 фн/выстрел · 2d cr ex [1d-1]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 15 мм (гирган), 20 шт.</description>
+	<value>37.84</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>1.892 $/выстрел · 0.1892 фн/выстрел · 2d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 15 мм (гирган), 20 шт.</description>
+	<value>75.68</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>3.784 $/выстрел · 0.1892 фн/выстрел · 5dx2(5) imp inc + связанный 1d cr ex [1d-1]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Самоприцеливающийся ударный (SEFOP) — 15 мм (гирган), 20 шт.</description>
+	<value>189.2</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>9.46 $/выстрел · 0.1892 фн/выстрел · 4d (2) imp inc</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Самоприцеливающийся ударный (SEFOP)</category>
+	</categories>
+	<description-loc>Только для самонаводящихся снарядов. Подрывается над целью и бьёт сверху, игнорируя укрытие, не защищающее с воздуха, и штрафы за позу. С ТУ10 переключается в режим APHEX — выбирается до выстрела.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 15 мм (гирган), 20 шт.</description>
+	<value>37.84</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>1.892 $/выстрел · 0.1892 фн/выстрел · spec. (1 ярд)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический жидкостный — 15 мм (гирган), 20 шт.</description>
+	<value>37.84</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>1.892 $/выстрел · 0.1892 фн/выстрел · spec. (1 ярд)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Химический жидкостный</category>
+	</categories>
+	<description-loc>Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта. Цена обычная плюс наполнитель за дозу (UT160-161).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Осветительный — 15 мм (гирган), 20 шт.</description>
+	<value>75.68</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>3.784 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Осветительный</category>
+	</categories>
+	<description-loc>Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные недобору; в темноте бросок идёт с −3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Резиновая палка памяти — 15 мм (гирган), 20 шт.</description>
+	<value>189.2</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>9.46 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Резиновая палка памяти</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 15 мм (гирган), 20 шт.</description>
+	<value>189.2</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>9.46 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Дробовой — 15 мм (гирган), 20 шт.</description>
+	<value>37.84</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>1.892 $/выстрел · 0.1892 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Дробовой</category>
+	</categories>
+	<description-loc>Это и есть тот профиль, который в «Часе до полуночи» стоял у всех дробовиков как основной: 4d+4 pi++ поделить на 4 даёт 1d+1 pi, RoF x9, Rcl 1. Автор записал дробовой режим вместо пулевого.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 15 мм (гирган), 20 шт.</description>
+	<value>189.2</value>
+	<weight>3.784</weight>
+	<quantity>1</quantity>
+	<notes>9.46 $/выстрел · 0.1892 фн/выстрел · 1d-1 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15 мм (гирган)</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>15mmCL</description>
+	<notes>15 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 15mmCL, 20 шт.</description>
+	<value>80</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>4 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 15mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 15mmCL, 20 шт.</description>
+	<value>800</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>40 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 15mmCL, 20 шт.</description>
+	<value>160</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>8 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 15mmCL, 20 шт.</description>
+	<value>800</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>40 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 15mmCL, 20 шт.</description>
+	<value>320</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>16 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 15mmCL, 20 шт.</description>
+	<value>80</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>4 $/выстрел · 0.2 фн/выстрел · 2d cr ex [1d-1]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 15mmCL, 20 шт.</description>
+	<value>80</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>4 $/выстрел · 0.2 фн/выстрел · 2d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 15mmCL, 20 шт.</description>
+	<value>160</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>8 $/выстрел · 0.2 фн/выстрел · 5dx2(5) imp inc + связанный 1d cr ex [1d-1]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 15mmCL, 20 шт.</description>
+	<value>80</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>4 $/выстрел · 0.2 фн/выстрел · spec. (1 ярд)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический жидкостный — 15mmCL, 20 шт.</description>
+	<value>80</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>4 $/выстрел · 0.2 фн/выстрел · spec. (1 ярд)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Химический жидкостный</category>
+	</categories>
+	<description-loc>Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта. Цена обычная плюс наполнитель за дозу (UT160-161).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Осветительный — 15mmCL, 20 шт.</description>
+	<value>160</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>8 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Осветительный</category>
+	</categories>
+	<description-loc>Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные недобору; в темноте бросок идёт с −3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Резиновая палка памяти — 15mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Резиновая палка памяти</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 15mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 0.2 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 15mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>4.0</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 0.2 фн/выстрел · 1d-1 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>15mmCL</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>18.5mmPC</description>
+	<notes>16 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 18.5mmPC, 20 шт.</description>
+	<value>36.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>1.8 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 18.5mmPC, 20 шт.</description>
+	<value>180.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>9 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 18.5mmPC, 20 шт.</description>
+	<value>360.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>18 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 18.5mmPC, 20 шт.</description>
+	<value>72.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>3.6 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 18.5mmPC, 20 шт.</description>
+	<value>360.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>18 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 18.5mmPC, 20 шт.</description>
+	<value>144.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>7.2 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 18.5mmPC, 20 шт.</description>
+	<value>36.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>1.8 $/выстрел · 0.092 фн/выстрел · 2d+2 cr ex [1d]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 18.5mmPC, 20 шт.</description>
+	<value>36.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>1.8 $/выстрел · 0.092 фн/выстрел · 2d+2 cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 18.5mmPC, 20 шт.</description>
+	<value>72.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>3.6 $/выстрел · 0.092 фн/выстрел · 6dx2(5) imp inc + связанный 1d+1 cr ex [1d]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 18.5mmPC, 20 шт.</description>
+	<value>36.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>1.8 $/выстрел · 0.092 фн/выстрел · spec. (1.5 ярда)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический жидкостный — 18.5mmPC, 20 шт.</description>
+	<value>36.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>1.8 $/выстрел · 0.092 фн/выстрел · spec. (1.5 ярда)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Химический жидкостный</category>
+	</categories>
+	<description-loc>Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта. Цена обычная плюс наполнитель за дозу (UT160-161).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Осветительный — 18.5mmPC, 20 шт.</description>
+	<value>72.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>3.6 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Осветительный</category>
+	</categories>
+	<description-loc>Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные недобору; в темноте бросок идёт с −3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Резиновая палка памяти — 18.5mmPC, 20 шт.</description>
+	<value>180.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>9 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Резиновая палка памяти</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 18.5mmPC, 20 шт.</description>
+	<value>180.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>9 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Дробовой — 18.5mmPC, 20 шт.</description>
+	<value>36.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>1.8 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Дробовой</category>
+	</categories>
+	<description-loc>Это и есть тот профиль, который в «Часе до полуночи» стоял у всех дробовиков как основной: 4d+4 pi++ поделить на 4 даёт 1d+1 pi, RoF x9, Rcl 1. Автор записал дробовой режим вместо пулевого.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 18.5mmPC, 20 шт.</description>
+	<value>180.0</value>
+	<weight>1.84</weight>
+	<quantity>1</quantity>
+	<notes>9 $/выстрел · 0.092 фн/выстрел · 1d burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>20 мм (гаусс)</description>
+	<notes>13 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 20 мм (гаусс), 20 шт.</description>
+	<value>77.64</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>3.8822 $/выстрел · 0.38822 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 20 мм (гаусс), 20 шт.</description>
+	<value>388.22</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>19.411 $/выстрел · 0.38822 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 20 мм (гаусс), 20 шт.</description>
+	<value>776.44</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>38.822 $/выстрел · 0.38822 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 20 мм (гаусс), 20 шт.</description>
+	<value>310.58</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>15.5288 $/выстрел · 0.38822 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 20 мм (гаусс), 20 шт.</description>
+	<value>77.64</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>3.8822 $/выстрел · 0.38822 фн/выстрел · 2d+2 cr ex [1d]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 20 мм (гаусс), 20 шт.</description>
+	<value>77.64</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>3.8822 $/выстрел · 0.38822 фн/выстрел · 2d+2 cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 20 мм (гаусс), 20 шт.</description>
+	<value>155.29</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>7.7644 $/выстрел · 0.38822 фн/выстрел · 6dx2(5) imp inc + связанный 1d+1 cr ex [1d]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 20 мм (гаусс), 20 шт.</description>
+	<value>77.64</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>3.8822 $/выстрел · 0.38822 фн/выстрел · spec. (1.5 ярда)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический жидкостный — 20 мм (гаусс), 20 шт.</description>
+	<value>77.64</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>3.8822 $/выстрел · 0.38822 фн/выстрел · spec. (1.5 ярда)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Химический жидкостный</category>
+	</categories>
+	<description-loc>Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта. Цена обычная плюс наполнитель за дозу (UT160-161).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Осветительный — 20 мм (гаусс), 20 шт.</description>
+	<value>155.29</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>7.7644 $/выстрел · 0.38822 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Осветительный</category>
+	</categories>
+	<description-loc>Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные недобору; в темноте бросок идёт с −3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Резиновая палка памяти — 20 мм (гаусс), 20 шт.</description>
+	<value>388.22</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>19.411 $/выстрел · 0.38822 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Резиновая палка памяти</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 20 мм (гаусс), 20 шт.</description>
+	<value>388.22</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>19.411 $/выстрел · 0.38822 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 20 мм (гаусс), 20 шт.</description>
+	<value>388.22</value>
+	<weight>7.7644</weight>
+	<quantity>1</quantity>
+	<notes>19.411 $/выстрел · 0.38822 фн/выстрел · 1d burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>20 мм (гаусс)</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>25mmCL</description>
+	<notes>18 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 25mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 25mmCL, 20 шт.</description>
+	<value>2000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>100 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 25mmCL, 20 шт.</description>
+	<value>4000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>200 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 25mmCL, 20 шт.</description>
+	<value>800</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>40 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 25mmCL, 20 шт.</description>
+	<value>4000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>200 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с зарядом — 25mmCL, 20 шт.</description>
+	<value>1600</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>80 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Бронебойный с зарядом</category>
+	</categories>
+	<description-loc>У гаусса и электромагнитных пушек штатный делитель брони понижается до (2) при стрельбе APHEX.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный — 25mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 1 фн/выстрел · 4d cr ex [1d+1]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Фугасный</category>
+	</categories>
+	<description-loc>На ТУ9 и выше несёт программируемый взрыватель: удар или, если цель дальше 40 ярдов, неконтактный подрыв. При неконтактном подрыве бросок идёт по правилам стрельбы по площади (B414) с +4, а урон только осколочный.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный ударной волны — 25mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 1 фн/выстрел · 4d cr ex</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Фугасный ударной волны</category>
+	</categories>
+	<description-loc>Лёгкий корпус, осколков почти нет. Наносится вдобавок к обычному пробитию.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Фугасный многоцелевой (HEMP) — 25mmCL, 20 шт.</description>
+	<value>800</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>40 $/выстрел · 1 фн/выстрел · 6dx3(10) cr inc + связанный 2d cr ex [1d+1]</notes>
+	<tech_level>10</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Фугасный многоцелевой (HEMP)</category>
+	</categories>
+	<description-loc>Кумулятивный заряд, ужатый до размера пули. Заменяет обычное пробитие. Ручная граната с такой начинкой не бросается, а ставится на цель.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический аэрозольный — 25mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 1 фн/выстрел · spec. (2 ярда)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Химический аэрозольный</category>
+	</categories>
+	<description-loc>Заменяет обычное пробитие облаком агента. На 10 мм действует только при попадании в лицо — газа слишком мало. Цена обычная плюс цена наполнителя за каждую дозу (UT159-160).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Химический жидкостный — 25mmCL, 20 шт.</description>
+	<value>400</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>20 $/выстрел · 1 фн/выстрел · spec. (2 ярда)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>по наполнителю</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Химический жидкостный</category>
+	</categories>
+	<description-loc>Тяжёлая жидкость или пена, оседающая на землю. Держится, пока не испарится или не будет смыта. Цена обычная плюс наполнитель за дозу (UT160-161).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Осветительный — 25mmCL, 20 шт.</description>
+	<value>800</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>40 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Осветительный</category>
+	</categories>
+	<description-loc>Горит пять минут, снимает все штрафы за темноту в радиусе освещения (в ярдах — см. таблицу). Прямое попадание даёт 1d ожога. Кто смотрит в сторону вспышки — бросок HT или ослепление на секунды, равные недобору; в темноте бросок идёт с −3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Резиновая палка памяти — 25mmCL, 20 шт.</description>
+	<value>2000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>100 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Резиновая палка памяти</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 25mmCL, 20 шт.</description>
+	<value>2000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>100 $/выстрел · 1 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Кумулятивный — 25mmCL, 20 шт.</description>
+	<value>800</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>40 $/выстрел · 1 фн/выстрел · 5dx3(10) cr inc + связанный 2d cr ex [1d+1]</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Кумулятивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковый (Stingray) — 25mmCL, 20 шт.</description>
+	<value>2000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>100 $/выстрел · 1 фн/выстрел · 1d+1 burn sur</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Электрошоковый (Stingray)</category>
+	</categories>
+	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Путанка — 25mmCL, 20 шт.</description>
+	<value>800</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>40 $/выстрел · 1 фн/выстрел · ST 15 (+1 за каждый слой)</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Путанка</category>
+	</categories>
+	<description-loc>Липкая полимерная паутина. Пойманный не может двигаться и менять позу, −4 к DX. Освобождение — быстрое состязание ST или Escape против ST путанки; провал стоит 1 FP. У нитей DR = ST/3, каждое очко урона снимает 1 ST.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Термобарический — 25mmCL, 20 шт.</description>
+	<value>2000</value>
+	<weight>20</weight>
+	<quantity>1</quantity>
+	<notes>100 $/выстрел · 1 фн/выстрел · 8d cr ex inc</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>25mmCL</category>
+		<category>Термобарический</category>
+	</categories>
+	<description-loc>Объёмный взрыв: облако горючего распыляется и поджигается. Заменяет обычное пробитие. В разрежённой атмосфере урон вдвое меньше, в вакууме и следовой атмосфере — вчетверо. Именно из-за таких боеприпасов носят герметичный боевой костюм.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>2 мм (гаусс)</description>
+	<notes>6 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 2 мм (гаусс), 20 шт.</description>
+	<value>0.25</value>
+	<weight>0.0246</weight>
+	<quantity>1</quantity>
+	<notes>0.0123 $/выстрел · 0.00123 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>2 мм (гаусс)</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 2 мм (гаусс), 20 шт.</description>
+	<value>1.23</value>
+	<weight>0.0246</weight>
+	<quantity>1</quantity>
+	<notes>0.0615 $/выстрел · 0.00123 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>2 мм (гаусс)</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 2 мм (гаусс), 20 шт.</description>
+	<value>2.46</value>
+	<weight>0.0246</weight>
+	<quantity>1</quantity>
+	<notes>0.123 $/выстрел · 0.00123 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>2 мм (гаусс)</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 2 мм (гаусс), 20 шт.</description>
+	<value>0.25</value>
+	<weight>0.0246</weight>
+	<quantity>1</quantity>
+	<notes>0.0123 $/выстрел · 0.00123 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>2 мм (гаусс)</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 2 мм (гаусс), 20 шт.</description>
+	<value>0.74</value>
+	<weight>0.0246</weight>
+	<quantity>1</quantity>
+	<notes>0.0369 $/выстрел · 0.00123 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>2 мм (гаусс)</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 2 мм (гаусс), 20 шт.</description>
+	<value>1.23</value>
+	<weight>0.0246</weight>
+	<quantity>1</quantity>
+	<notes>0.0615 $/выстрел · 0.00123 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>2 мм (гаусс)</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>3 мм (гаусс)</description>
+	<notes>6 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 3 мм (гаусс), 20 шт.</description>
+	<value>0.68</value>
+	<weight>0.0678</weight>
+	<quantity>1</quantity>
+	<notes>0.0339 $/выстрел · 0.00339 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>3 мм (гаусс)</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 3 мм (гаусс), 20 шт.</description>
+	<value>3.39</value>
+	<weight>0.0678</weight>
+	<quantity>1</quantity>
+	<notes>0.1695 $/выстрел · 0.00339 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>3 мм (гаусс)</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 3 мм (гаусс), 20 шт.</description>
+	<value>6.78</value>
+	<weight>0.0678</weight>
+	<quantity>1</quantity>
+	<notes>0.339 $/выстрел · 0.00339 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>3 мм (гаусс)</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 3 мм (гаусс), 20 шт.</description>
+	<value>0.68</value>
+	<weight>0.0678</weight>
+	<quantity>1</quantity>
+	<notes>0.0339 $/выстрел · 0.00339 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>3 мм (гаусс)</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 3 мм (гаусс), 20 шт.</description>
+	<value>2.03</value>
+	<weight>0.0678</weight>
+	<quantity>1</quantity>
+	<notes>0.1017 $/выстрел · 0.00339 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>3 мм (гаусс)</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 3 мм (гаусс), 20 шт.</description>
+	<value>3.39</value>
+	<weight>0.0678</weight>
+	<quantity>1</quantity>
+	<notes>0.1695 $/выстрел · 0.00339 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>3 мм (гаусс)</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>4 мм (гаусс)</description>
+	<notes>6 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 4 мм (гаусс), 20 шт.</description>
+	<value>1.39</value>
+	<weight>0.1392</weight>
+	<quantity>1</quantity>
+	<notes>0.0696 $/выстрел · 0.00696 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>4 мм (гаусс)</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 4 мм (гаусс), 20 шт.</description>
+	<value>6.96</value>
+	<weight>0.1392</weight>
+	<quantity>1</quantity>
+	<notes>0.348 $/выстрел · 0.00696 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>4 мм (гаусс)</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 4 мм (гаусс), 20 шт.</description>
+	<value>13.92</value>
+	<weight>0.1392</weight>
+	<quantity>1</quantity>
+	<notes>0.696 $/выстрел · 0.00696 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>4 мм (гаусс)</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 4 мм (гаусс), 20 шт.</description>
+	<value>1.39</value>
+	<weight>0.1392</weight>
+	<quantity>1</quantity>
+	<notes>0.0696 $/выстрел · 0.00696 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>4 мм (гаусс)</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 4 мм (гаусс), 20 шт.</description>
+	<value>4.18</value>
+	<weight>0.1392</weight>
+	<quantity>1</quantity>
+	<notes>0.2088 $/выстрел · 0.00696 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>4 мм (гаусс)</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 4 мм (гаусс), 20 шт.</description>
+	<value>6.96</value>
+	<weight>0.1392</weight>
+	<quantity>1</quantity>
+	<notes>0.348 $/выстрел · 0.00696 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>4 мм (гаусс)</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>5mmCL</description>
+	<notes>8 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 5mmCL, 20 шт.</description>
+	<value>2.0</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>0.1 $/выстрел · 0.005 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>5mmCL</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 5mmCL, 20 шт.</description>
+	<value>10.0</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>0.5 $/выстрел · 0.005 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>5mmCL</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 5mmCL, 20 шт.</description>
+	<value>20.0</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>1 $/выстрел · 0.005 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>5mmCL</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 5mmCL, 20 шт.</description>
+	<value>4.0</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>0.2 $/выстрел · 0.005 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>5mmCL</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 5mmCL, 20 шт.</description>
+	<value>20.0</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>1 $/выстрел · 0.005 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>5mmCL</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 5mmCL, 20 шт.</description>
+	<value>2.0</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>0.1 $/выстрел · 0.005 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>5mmCL</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 5mmCL, 20 шт.</description>
+	<value>6.0</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>0.3 $/выстрел · 0.005 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>5mmCL</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 5mmCL, 20 шт.</description>
+	<value>10.0</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>0.5 $/выстрел · 0.005 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>5mmCL</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>7 мм (гаусс)</description>
+	<notes>6 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 7 мм (гаусс), 20 шт.</description>
+	<value>5.64</value>
+	<weight>0.5636</weight>
+	<quantity>1</quantity>
+	<notes>0.2818 $/выстрел · 0.02818 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7 мм (гаусс)</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 7 мм (гаусс), 20 шт.</description>
+	<value>28.18</value>
+	<weight>0.5636</weight>
+	<quantity>1</quantity>
+	<notes>1.409 $/выстрел · 0.02818 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7 мм (гаусс)</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 7 мм (гаусс), 20 шт.</description>
+	<value>56.36</value>
+	<weight>0.5636</weight>
+	<quantity>1</quantity>
+	<notes>2.818 $/выстрел · 0.02818 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7 мм (гаусс)</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 7 мм (гаусс), 20 шт.</description>
+	<value>5.64</value>
+	<weight>0.5636</weight>
+	<quantity>1</quantity>
+	<notes>0.2818 $/выстрел · 0.02818 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7 мм (гаусс)</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 7 мм (гаусс), 20 шт.</description>
+	<value>16.91</value>
+	<weight>0.5636</weight>
+	<quantity>1</quantity>
+	<notes>0.8454 $/выстрел · 0.02818 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7 мм (гаусс)</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 7 мм (гаусс), 20 шт.</description>
+	<value>28.18</value>
+	<weight>0.5636</weight>
+	<quantity>1</quantity>
+	<notes>1.409 $/выстрел · 0.02818 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7 мм (гаусс)</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>7mmCLP</description>
+	<notes>8 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 7mmCLP, 20 шт.</description>
+	<value>1.92</value>
+	<weight>0.096</weight>
+	<quantity>1</quantity>
+	<notes>0.096 $/выстрел · 0.0048 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7mmCLP</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 7mmCLP, 20 шт.</description>
+	<value>9.6</value>
+	<weight>0.096</weight>
+	<quantity>1</quantity>
+	<notes>0.48 $/выстрел · 0.0048 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7mmCLP</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 7mmCLP, 20 шт.</description>
+	<value>19.2</value>
+	<weight>0.096</weight>
+	<quantity>1</quantity>
+	<notes>0.96 $/выстрел · 0.0048 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7mmCLP</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 7mmCLP, 20 шт.</description>
+	<value>3.84</value>
+	<weight>0.096</weight>
+	<quantity>1</quantity>
+	<notes>0.192 $/выстрел · 0.0048 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7mmCLP</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 7mmCLP, 20 шт.</description>
+	<value>19.2</value>
+	<weight>0.096</weight>
+	<quantity>1</quantity>
+	<notes>0.96 $/выстрел · 0.0048 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7mmCLP</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 7mmCLP, 20 шт.</description>
+	<value>1.92</value>
+	<weight>0.096</weight>
+	<quantity>1</quantity>
+	<notes>0.096 $/выстрел · 0.0048 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7mmCLP</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 7mmCLP, 20 шт.</description>
+	<value>5.76</value>
+	<weight>0.096</weight>
+	<quantity>1</quantity>
+	<notes>0.288 $/выстрел · 0.0048 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7mmCLP</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 7mmCLP, 20 шт.</description>
+	<value>9.6</value>
+	<weight>0.096</weight>
+	<quantity>1</quantity>
+	<notes>0.48 $/выстрел · 0.0048 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>7mmCLP</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>8mmCL</description>
+	<notes>8 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 8mmCL, 20 шт.</description>
+	<value>8.2</value>
+	<weight>0.41</weight>
+	<quantity>1</quantity>
+	<notes>0.41 $/выстрел · 0.0205 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCL</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 8mmCL, 20 шт.</description>
+	<value>41.0</value>
+	<weight>0.41</weight>
+	<quantity>1</quantity>
+	<notes>2.05 $/выстрел · 0.0205 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCL</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 8mmCL, 20 шт.</description>
+	<value>82.0</value>
+	<weight>0.41</weight>
+	<quantity>1</quantity>
+	<notes>4.1 $/выстрел · 0.0205 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCL</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 8mmCL, 20 шт.</description>
+	<value>16.4</value>
+	<weight>0.41</weight>
+	<quantity>1</quantity>
+	<notes>0.82 $/выстрел · 0.0205 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCL</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 8mmCL, 20 шт.</description>
+	<value>82.0</value>
+	<weight>0.41</weight>
+	<quantity>1</quantity>
+	<notes>4.1 $/выстрел · 0.0205 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCL</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 8mmCL, 20 шт.</description>
+	<value>8.2</value>
+	<weight>0.41</weight>
+	<quantity>1</quantity>
+	<notes>0.41 $/выстрел · 0.0205 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCL</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 8mmCL, 20 шт.</description>
+	<value>24.6</value>
+	<weight>0.41</weight>
+	<quantity>1</quantity>
+	<notes>1.23 $/выстрел · 0.0205 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCL</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 8mmCL, 20 шт.</description>
+	<value>41.0</value>
+	<weight>0.41</weight>
+	<quantity>1</quantity>
+	<notes>2.05 $/выстрел · 0.0205 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCL</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>8mmCLP</description>
+	<notes>8 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 8mmCLP, 20 шт.</description>
+	<value>2.88</value>
+	<weight>0.144</weight>
+	<quantity>1</quantity>
+	<notes>0.144 $/выстрел · 0.0072 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCLP</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 8mmCLP, 20 шт.</description>
+	<value>14.4</value>
+	<weight>0.144</weight>
+	<quantity>1</quantity>
+	<notes>0.72 $/выстрел · 0.0072 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCLP</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 8mmCLP, 20 шт.</description>
+	<value>28.8</value>
+	<weight>0.144</weight>
+	<quantity>1</quantity>
+	<notes>1.44 $/выстрел · 0.0072 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCLP</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 8mmCLP, 20 шт.</description>
+	<value>5.76</value>
+	<weight>0.144</weight>
+	<quantity>1</quantity>
+	<notes>0.288 $/выстрел · 0.0072 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCLP</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 8mmCLP, 20 шт.</description>
+	<value>28.8</value>
+	<weight>0.144</weight>
+	<quantity>1</quantity>
+	<notes>1.44 $/выстрел · 0.0072 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCLP</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 8mmCLP, 20 шт.</description>
+	<value>2.88</value>
+	<weight>0.144</weight>
+	<quantity>1</quantity>
+	<notes>0.144 $/выстрел · 0.0072 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCLP</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 8mmCLP, 20 шт.</description>
+	<value>8.64</value>
+	<weight>0.144</weight>
+	<quantity>1</quantity>
+	<notes>0.432 $/выстрел · 0.0072 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCLP</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 8mmCLP, 20 шт.</description>
+	<value>14.4</value>
+	<weight>0.144</weight>
+	<quantity>1</quantity>
+	<notes>0.72 $/выстрел · 0.0072 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>8mmCLP</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>9mmCLP</description>
+	<notes>8 типов</notes>
+<equipment version="3" state="not carried">
+	<description>Обычный — 9mmCLP, 20 шт.</description>
+	<value>4.08</value>
+	<weight>0.204</weight>
+	<quantity>1</quantity>
+	<notes>0.204 $/выстрел · 0.0102 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>9mmCLP</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный подкалиберный с отделяемым поддоном — 9mmCLP, 20 шт.</description>
+	<value>20.4</value>
+	<weight>0.204</weight>
+	<quantity>1</quantity>
+	<notes>1.02 $/выстрел · 0.0102 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>9mmCLP</category>
+		<category>Бронебойный подкалиберный с отделяемым поддоном</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с усиленным пенетратором — 9mmCLP, 20 шт.</description>
+	<value>40.8</value>
+	<weight>0.204</weight>
+	<quantity>1</quantity>
+	<notes>2.04 $/выстрел · 0.0102 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>9mmCLP</category>
+		<category>Бронебойный с усиленным пенетратором</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный с твёрдым сердечником — 9mmCLP, 20 шт.</description>
+	<value>8.16</value>
+	<weight>0.204</weight>
+	<quantity>1</quantity>
+	<notes>0.408 $/выстрел · 0.0102 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>9mmCLP</category>
+		<category>Бронебойный с твёрдым сердечником</category>
+	</categories>
+	<description-loc>Гауссу и рельсотрону не нужен: у них уже похожий боеприпас.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Бронебойный гиперплотный дротик (APHD) — 9mmCLP, 20 шт.</description>
+	<value>40.8</value>
+	<weight>0.204</weight>
+	<quantity>1</quantity>
+	<notes>2.04 $/выстрел · 0.0102 фн/выстрел</notes>
+	<tech_level>11</tech_level>
+	<legality_class>1</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>9mmCLP</category>
+		<category>Бронебойный гиперплотный дротик (APHD)</category>
+	</categories>
+	<description-loc>«Гиперкор» — длинный оперённый дротик с сердечником из гиперплотного металла. Экспериментальный ТУ11: в свободной продаже не бывает.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Экспансивный — 9mmCLP, 20 шт.</description>
+	<value>4.08</value>
+	<weight>0.204</weight>
+	<quantity>1</quantity>
+	<notes>0.204 $/выстрел · 0.0102 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>9mmCLP</category>
+		<category>Экспансивный</category>
+	</categories>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Вгрызающиеся дротики — 9mmCLP, 20 шт.</description>
+	<value>12.24</value>
+	<weight>0.204</weight>
+	<quantity>1</quantity>
+	<notes>0.612 $/выстрел · 0.0102 фн/выстрел</notes>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>9mmCLP</category>
+		<category>Вгрызающиеся дротики</category>
+	</categories>
+	<description-loc>Пуля меняет форму в плоти и вгрызается дальше. Если нанесено хотя бы 1 очко ранения — по 1 HP каждый ход, пока цель не умрёт или не пройдёт столько секунд, каков калибр в миллиметрах. Извлечение — острый инструмент и бросок Первой помощи со штрафом −1 за каждую секунду; и успех, и провал стоят 1 HP.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Моноцепь — 9mmCLP, 20 шт.</description>
+	<value>20.4</value>
+	<weight>0.204</weight>
+	<quantity>1</quantity>
+	<notes>1.02 $/выстрел · 0.0102 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>9mmCLP</category>
+		<category>Моноцепь</category>
+	</categories>
+	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
+</equipment>
+</equipment_container>
+</equipment_list>
