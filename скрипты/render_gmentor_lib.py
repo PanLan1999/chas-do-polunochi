@@ -188,6 +188,50 @@ def implant_notes(imp, load):
     return " · ".join(bits)
 
 
+def implant_notes_mentor(imp, load):
+    """Заметка покроем Ментора: «ТУ10. Нагрузка 28. $18 000. КЛ4.»
+
+    Решение 0058. Раньше мы писали свой длинный ряд через точку с запятой,
+    куда сваливали и операцию, и установку, и итог. На живом листе заметка
+    короткая и точками: «TL10. 34 points. $42,000. LC4.» Доступность там
+    не в заметке, а последней строкой описания — туда её и уводим.
+    """
+    bits = []
+    if imp.get("tl") is not None:
+        bits.append(f"ТУ{imp['tl']}.")
+    if imp.get("points") is not None:
+        bits.append(f"Нагрузка {imp['points']}." if load
+                    else f"{imp['points']} очк.")
+    elif imp.get("variable"):
+        bits.append("Нагрузка переменная.")
+    if imp.get("cost") is not None:
+        bits.append(money(imp["cost"]) + ".")
+    elif imp.get("cost_formula"):
+        bits.append(imp["cost_formula"] + ".")
+    if imp.get("lc") is not None:
+        bits.append(f"КЛ{imp['lc']}.")
+    if imp.get("military"):
+        bits.append("Военный.")
+    return " ".join(bits)
+
+
+def availability_line(imp):
+    """Доступность отдельной строкой — как на листе Ментора."""
+    surgery = imp.get("surgery") or {}
+    if not surgery.get("level"):
+        return "Доступность: операции не существует." if imp.get("no_surgery") else ""
+    count = surgery.get("count") or 1
+    label = SURGERY_RU.get(surgery["level"], surgery["level"])
+    line = f"Доступность: {label} операция"
+    if count > 1:
+        line += f" ×{count}"
+    if imp.get("install"):
+        line += f", счёт клиники {money(imp['install'])}"
+    if imp.get("cost_total"):
+        line += f", итого {money(imp['cost_total'])}"
+    return line + "."
+
+
 def implant_categories(imp):
     """Категории — то, чем фильтруют библиотеку в панели Ментора."""
     cats = ["Хром 3.0", imp.get("category", ""), PARTS.get(imp.get("part"), "")]
@@ -243,7 +287,10 @@ def per_level_cost(trait, entry):
 def render_modifier(mod_id):
     """Модификатор черты -> активный <modifier>, а не строчка в заметке."""
     m = MODIFIERS.get(mod_id) or {}
-    out = ['\t\t<modifier version="2">']
+    # Решение 0058, сверено с живым листом gmentor.ru: Ментор пишет
+    # version="1" и ОБЯЗАТЕЛЬНЫЙ enabled. Без enabled="yes" модификатор
+    # лежит выключенным и в цену не идёт — наши проценты просто не считались.
+    out = ['\t\t<modifier version="1" enabled="yes">']
     out.append(f"\t\t\t<name>{esc(m.get('name') or mod_id)}</name>")
     russian = m.get("ru") or []
     if russian:
@@ -314,13 +361,65 @@ def render_trait(entry, load):
     return "\n".join(out)
 
 
-def render_melee_weapon(imp):
-    """Рукопашный блок импланта -> <melee_weapon>. Пусто — если он не оружие.
+# Русские названия навыков -> английские, которыми Ментор ищет умение
+# на листе. Сверено с живым листом: там <default><name>Brawling</name>.
+TAB = chr(9)   # табуляция отступа, как во всех файлах Ментора
 
-    Урон записывается ФОРМУЛОЙ («thr-1, +1/кубик (2) реж.»), а не готовыми
-    кубиками: он считается от силы носителя, а библиотека носителя не знает.
-    Тот же приём, что у ranged в render_gmentor_gear.py — там в <damage><v>
-    тоже кладётся готовая строка, просто у ствола она не зависит от ST.
+SKILL_EN = {
+    "драка": "Brawling", "бокс": "Boxing", "карате": "Karate",
+    "нож": "Knife", "короткий меч": "Shortsword", "меч": "Broadsword",
+    "кистень": "Flail", "топор/булава": "Axe/Mace", "хлыст": "Whip",
+    "монострунный хлыст": "Monowire Whip", "кусари": "Kusari",
+    "силовой меч": "Force Sword", "рукопашный бой": "Judo",
+}
+USAGE_RU = {"cut": "Рубящий", "imp": "Колющий", "cr": "Дробящий",
+            "pi": "Пронзающий", "pi+": "Пронзающий", "pi-": "Пронзающий"}
+
+
+def _skill_default(text):
+    """«Драка −2» -> (Brawling, -2). Неизвестный навык -> (None, 0)."""
+    if not text or text == "—":
+        return None, 0
+    raw = str(text).replace(chr(8722), "-").strip()
+    mod = 0
+    for i, ch in enumerate(raw):
+        if ch in "+-" and i > 0:
+            try:
+                mod = int(raw[i:].split()[0].split(",")[0])
+                raw = raw[:i].strip()
+            except ValueError:
+                pass
+            break
+    return SKILL_EN.get(raw.lower().strip(" ,.")), mod
+
+
+def _gcs_damage(mode):
+    """Режим урона -> строка GCS: «thr:+1 cut», «thr-1 cut(2)».
+
+    Формат подсмотрен на живом листе: <damage>thr-1:+1 cut</damage>.
+    До решения 0058 мы клали сюда русскую фразу в обёртке <v>, которую
+    Ментор прочитать не мог — атака на листе не появлялась вовсе.
+    """
+    base = mode.get("base") or "thr"
+    out = base
+    per = mode.get("per_die")
+    if per:
+        out += f":{per:+d}"
+    dtype = mode.get("dtype") or "cr"
+    out += f" {dtype}"
+    div = mode.get("divisor")
+    if div:
+        out += f"({div})"
+    return out
+
+
+def render_melee_weapon(imp):
+    """Рукопашный имплант -> <melee_weapon> покроем Ментора.
+
+    Решение 0058. Урон идёт ФОРМУЛОЙ («thr:+1 cut»), а не кубиками: он
+    считается от силы носителя, а библиотека носителя не знает. Ментор
+    такую запись понимает — ровно так у него написан ARMAHAM WINDOWMAKER
+    на живом листе ГМ.
 
     Шасси «contact» пропускается: по правила/06-rukopashnyy-hrom.md оно
     своего броска не имеет и урона не наносит — идёт вместе с касанием.
@@ -329,32 +428,37 @@ def render_melee_weapon(imp):
     profile = MELEE.profile(imp)
     if not profile or profile.get("chassis") == "contact":
         return []
-
-    damage = MELEE.formula(profile)
-    if not damage or damage == "—":
+    modes = profile.get("modes") or []
+    if not modes:
         return []
 
-    out = ["\t<melee_weapon>", f"\t\t<damage><v>{esc(damage)}</v></damage>"]
+    # Парирование в данных — фраза («да, +1 от массы», «нет — ногой
+    # не парируют»). Ментор ждёт число или No; фраза целиком остаётся
+    # в описании импланта, тут только годное к разбору.
+    parry_raw = str(profile.get("parry") or "").lower()
+    parry = "No" if parry_raw.startswith("нет") or not parry_raw else "0"
 
-    reach = profile.get("reach")
-    if reach:
-        out.append(f"\t\t<reach>{esc(reach)}</reach>")
+    skill, skill_mod = _skill_default(profile.get("skill"))
+    alt, alt_mod = _skill_default(profile.get("skill_alt"))
 
-    # Парирование в данных — фраза («да, +1 от массы», «нет — ногой не
-    # парируют»), а не число. Кладём как есть: врать числом хуже, чем
-    # показать словами то, что написано в каталоге.
-    parry = profile.get("parry")
-    if parry and parry != "—":
-        out.append(f"\t\t<parry>{esc(parry)}</parry>")
-
-    skill = profile.get("skill")
-    if skill and skill != "—":
-        bits = [str(skill)]
-        if profile.get("skill_alt"):
-            bits.append(str(profile["skill_alt"]))
-        out.append(f"\t\t<usage>{esc(' / '.join(bits))}</usage>")
-
-    out.append("\t</melee_weapon>")
+    out = []
+    for mode in modes:
+        out.append(TAB + "<melee_weapon>")
+        out.append(TAB * 2 + f"<damage>{esc(_gcs_damage(mode))}</damage>")
+        if profile.get("reach"):
+            out.append(TAB * 2 + f"<reach>{esc(profile['reach'])}</reach>")
+        out.append(TAB * 2 + f"<parry>{parry}</parry>")
+        out.append(TAB * 2 + "<block>No</block>")
+        for nm, md in ((skill, skill_mod), (alt, alt_mod)):
+            if not nm:
+                continue
+            out.append(TAB * 2 + "<default>")
+            out.append(TAB * 3 + "<type>Skill</type>")
+            out.append(TAB * 3 + f"<name>{esc(nm)}</name>")
+            out.append(TAB * 3 + f"<modifier>{md}</modifier>")
+            out.append(TAB * 2 + "</default>")
+        out.append(TAB * 2 + f"<usage>{esc(USAGE_RU.get(mode.get('dtype'), 'Удар'))}</usage>")
+        out.append(TAB + "</melee_weapon>")
     return out
 
 
@@ -362,14 +466,15 @@ def render_implant(imp, load):
     """Имплант -> <advantage_container type="meta trait">."""
     name = imp.get("name_ru") or imp.get("name") or imp["id"]
 
-    out = ['<advantage_container open="no" type="meta trait">']
+    # color="13" — тот же, которым помечены импланты на живом листе ГМ.
+    out = ['<advantage_container open="yes" color="13" type="meta trait">']
     out.append(f"\t<name>{esc(name)}</name>")
 
     # Английское имя не теряем — по нему ищут в книгах.
     if imp.get("name_ru") and imp.get("name"):
         out.append(f"\t<name-loc>{esc(imp['name'])}</name-loc>")
 
-    out.append(f"\t<notes>{esc(implant_notes(imp, load))}</notes>")
+    out.append(f"\t<notes>{esc(implant_notes_mentor(imp, load))}</notes>")
 
     reference = ref(imp.get("source"))
     if reference:
@@ -383,6 +488,9 @@ def render_implant(imp, load):
         out.append("\t</categories>")
 
     description = implant_description(imp)
+    avail = availability_line(imp)
+    if avail:
+        description = (description + "\n\n" + avail) if description else avail
     if description:
         out.append(f"\t<description-loc>{esc(description)}</description-loc>")
 
