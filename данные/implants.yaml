@@ -771,6 +771,12 @@ implants:
     - trait: radio
       mods: [reduced_range_10, secure_comm, sensie]
       points: 17
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Крупная операция»
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 15000
+    price_basis: "книжная цена: Wireless Neural Interface, UT217 — 17 очков за $5 000. Семья мозга у нас идёт по $500 за очко, это её нижний край, а не ошибка"
 
   - id: besprovodnoy-sensi-dzhek
     name: "Беспроводной Сэнси-Джек"
@@ -791,6 +797,11 @@ implants:
     - trait: radio
       mods: [secure_comm, reduced_range_10, sensie_only]
       points: 9
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Основная процедура»
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 14500
 
   - id: kompyuternyy-implantat-2
     name: "Компьютерный имплантат"
@@ -828,6 +839,11 @@ implants:
     - trait: cable_jack
       mods: [sensie]
       points: 9
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Крупная операция»
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 14000
 
   - id: neyrointerfeysnyy-implantat
     name: "Нейроинтерфейсный имплантат"
@@ -895,6 +911,11 @@ implants:
       levels: 1
       mods: [temp_disadv_electrical]
       points: 14
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Основная Операция»
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 27000
 
   - id: sensi-dzhek
     name: "Сэнси-Джек"
@@ -910,6 +931,11 @@ implants:
     - trait: cable_jack
       mods: [sensie_only]
       points: 5
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Крупная операция»
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 12500
 
   - id: chip-slot
     name: "Чип-Слот"
@@ -1072,6 +1098,11 @@ implants:
     - trait: high_pain_threshold
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 8
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "книжный Gyrobalance (UT211), 10 очков за $7 000 — «Minor procedure»; Painwall на 8 очков и $5 000"
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 6000
 
   - id: accelerated-reflexes
     name: "Accelerated Reflexes"
@@ -1151,6 +1182,11 @@ implants:
     - trait: ambidexterity
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 4
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "тот же Gyrobalance: нервный распределитель на 4 очка и $3 000"
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 4000
 
   - id: sandy
     name: "Sandy"
@@ -1318,6 +1354,10 @@ implants:
       100 — 30, 200 — 35, 500 — 40. Заказчик выбирает делитель; к нему
       прикладывается Electrical -20%. Проза каталога даёт только имя
       черты и страницу, поэтому уровень — покупка, а не запись.
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "книжный Boosted Reflexes (UT210), единственный эндокринный статблок книги — «Major procedure»"
+    surgery: {level: major, count: 1}
+    install: 10000
 
   - id: melatonin-controller-system
     name: "Melatonin controller system"
@@ -1331,6 +1371,10 @@ implants:
       каждый уровень снимает час сна из восьми. С Electrical -20% выходит
       2 / 4 / 5 / 7 очков за один-четыре часа. Проза каталога уровня
       не называет, поэтому его выбирает заказчик.
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "тот же Boosted Reflexes"
+    surgery: {level: major, count: 1}
+    install: 10000
 
   - id: cyberhair
     name: "Cyberhair"
@@ -1496,6 +1540,11 @@ implants:
     - trait: legless
       mods: [mitigator_70]
       points: -9
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "книжный Bionic Leg (UT210): пара ног — «Two major procedures»"
+    surgery: {level: major, count: 2}
+    install: 20000
+    cost_total: 45000
 
   - id: rollery
     name: "Роллеры"
@@ -1531,6 +1580,11 @@ implants:
     - trait: legless
       mods: [mitigator_70]
       points: -9
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "тот же Bionic Leg: роллеры это тоже пара ног"
+    surgery: {level: major, count: 2}
+    install: 20000
+    cost_total: 37000
 
   - id: tsonda-ika-legs
     name: "Tsonda IKA Legs"
@@ -2141,6 +2195,11 @@ implants:
       points: 1
     - trait: no_hangover
       points: 1
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "книжный Boosted Heart (UT210), замена органа — «Major procedure»"
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
 
   - id: oxygen-recycler
     name: "Oxygen Recycler"
@@ -2158,6 +2217,11 @@ implants:
     - trait: doesn_t_breathe
       mods: [temp_disadv_electrical, maintenance_1p_daily]
       points: 14
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "книжный Gill Implant (UT213), лёгкие — «Major procedure»"
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
 
   - id: stomach-digestive-convector
     name: "Stomach digestive convector"
@@ -2229,6 +2293,11 @@ implants:
       points: 7
     - trait: filter_lungs
       points: 5
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "тот же Gill Implant"
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 30000
 
   - id: turbo-lungs
     name: "Turbo lungs"
@@ -2347,6 +2416,12 @@ implants:
       при отсутствии платы за иммики.
 
       '
+    # Решение 0055. Типа операции нет и не будет: проза говорит прямо —
+    # «программа закрыта, образцы не воспроизводятся, ОПЕРАЦИИ НЕ
+    # СУЩЕСТВУЕТ». Это единственная запись каталога, которую нельзя
+    # поставить ни за какие деньги, и пустое поле здесь — содержание,
+    # а не пробел.
+    no_surgery: true
 
   - id: advanced-bionic-ears
     name: "Advanced Bionic Ears"
@@ -2483,6 +2558,11 @@ implants:
     - trait: one_eye
       mods: [mitigator_70]
       points: -4
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Major eye procedure»
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 15000
 
   - id: sound-controller
     name: "Sound Controller"
@@ -2553,6 +2633,11 @@ implants:
     - trait: blindness
       mods: [mitigator_70]
       points: -15
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Two major eye procedures»
+    surgery: {level: major, count: 2}
+    install: 20000
+    cost_total: 30000
 
   - id: wide-angle-advansed-optical-system
     name: "Wide-angle advanced optical system"
@@ -2588,6 +2673,11 @@ implants:
     - trait: blindness
       mods: [mitigator_70]
       points: -15
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Two major eye procedures»
+    surgery: {level: major, count: 2}
+    install: 20000
+    cost_total: 32000
 
   - id: advansed-smell-sensors
     name: "Advanced smell sensors"
@@ -2694,6 +2784,11 @@ implants:
     - trait: blindness
       mods: [mitigator_70]
       points: -15
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Two major eye procedures»
+    surgery: {level: major, count: 2}
+    install: 20000
+    cost_total: 32000
 
   - id: thermal-imaging-eyes
     name: "Thermal Imaging Eyes"
@@ -2799,6 +2894,11 @@ implants:
       levels: 3
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 11
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "сосед по полке Tescler Bob, серьёзная операция"
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
 
   - id: tescler-bob
     name: "Tescler Bob"
@@ -2935,6 +3035,11 @@ implants:
       mods: [dr_partial_limbs, dr_directional_back,
              dr_limited_very_common]
       points: 70
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "книжный Reinforced Skeleton (UT214) — «Radical procedure»; Терминатор тяжелее"
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 275000
 
   - id: ximei-w-d
     name: "XIMEI Wúdí"
@@ -2957,6 +3062,11 @@ implants:
       levels: 3
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 12
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "тот же Tescler Bob"
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 17000
 
   - id: usilennyy-skelet
     name: "Усиленный Скелет"
@@ -3059,6 +3169,12 @@ implants:
     - trait: alternate_form
       mods: [cosmetic_alt_form, temp_disadv_electrical]
       points: 5
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Радикальная процедура»
+    surgery: {level: radical, count: 1}
+    install: 100000
+    cost_total: 120000
+    price_basis: "книжная цена: Memory Flesh, UT211 — 5 очков за $20 000. Дорого потому, что платят за синтетическую плоть, а не за очки"
 
   - id: podkozhnaya-bronya
     name: "Подкожная броня"
@@ -3102,6 +3218,11 @@ implants:
     traits:
     - trait: spines
       points: 1
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Небольшая процедура»
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 5000
 
   - id: bioplastovaya-kozha
     name: "Биопластовая кожа"
@@ -3147,6 +3268,11 @@ implants:
       levels: 1
       mods: [controllable]
       points: 6
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Небольшая процедура»
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 2000
 
   - id: nanovoloknistaya-podkozhnaya-bronya
     name: "Нановолокнистая Подкожная Броня"
@@ -3237,6 +3363,11 @@ implants:
     - trait: slippery
       levels: 3
       points: 6
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Основная процедура»
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 22000
 
   - id: monokrizovaya-podkozhnaya-bronya
     name: "Монокризовая Подкожная Броня"
@@ -3262,6 +3393,11 @@ implants:
       levels: 8
       mods: [tough_skin]
       points: 24
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Основная процедура»
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
 
   - id: chainsaw-handblade
     name: "Chainsaw handblade"
@@ -3549,6 +3685,10 @@ implants:
       Ultra-Tech стр. 210, Bomb Implant: книга сама не печатает очков —
       заряд считается по гранате нужной мощности. Цена и КЛ идут
       от взрывчатки, а не от импланта.
+    # Решение 0055. Тип операции перенесён из прозы.
+    # проза: «Простая процедура»
+    surgery: {level: simple, count: 1}
+    install: 100
 
   - id: armaham-windowmaker
     name: "ARMAHAM WINDOWMAKER"
@@ -3919,6 +4059,7 @@ implants:
     # ЗД-4 против сна на три часа): ровно то, что делает статблок автора,
     # только оплачено деньгами, а не Нагрузкой.
     consumable: "дротик с препаратом, цена по правила/04-farma.md; $10 за дозу морфазина"
+    price_basis: "цена установки, а не импланта: очки малы намеренно, начинка ушла в снаряжение (решение 0048)"
     price_note: >
       $12 000 — цена самой установки, и на два очка это выходит дорого
       по книжной медиане. Так и задумано: деньгами платится за нанотех
@@ -3930,6 +4071,11 @@ implants:
       mods: [accurate_1, armor_divisor_0_2, increased_half_d_5,
              takes_recharge_5s, temp_disadv_electrical, low_signature]
       points: 2
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "книжный Stinger (UT212) — прямой родственник, «Minor procedure»"
+    surgery: {level: minor, count: 1}
+    install: 1000
+    cost_total: 13000
 
   - id: neurotuch-hands
     name: "Neurotuch Hands"
@@ -3995,6 +4141,12 @@ implants:
       points: 38
 
   # перестроен на шасси «Клинок» — решение 0030
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "та же семья встроенного оружия"
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 25000
+
   - id: raptor-claws
     name: "Raptor Claws"
     name_ru: "Когти раптора"
@@ -4141,6 +4293,12 @@ implants:
       points: 30
 
   # шасси «Контакт» — решение 0030
+    # Решение 0055. Тип операции взят по ближайшему родственнику.
+    surgery_basis: "семья встроенного оружия: серьёзная у 13 записей из 24"
+    surgery: {level: major, count: 1}
+    install: 10000
+    cost_total: 20000
+
   - id: untouchable-skin
     name: "Untouchable Skin"
     name_ru: "Неприкасаемая кожа"

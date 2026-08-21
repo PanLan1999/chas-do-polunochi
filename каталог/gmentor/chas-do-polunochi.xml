@@ -1240,7 +1240,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Ноги для подводных работ</name>
-	<notes>ТУ9 · $25 000 · КЛ3 · Нагрузка 22</notes>
+	<notes>ТУ9 · $25 000 · операция серьёзная ×2 · установка $20 000 · итого $45 000 · КЛ3 · Нагрузка 22</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -1457,7 +1457,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Роллеры</name>
-	<notes>ТУ9 · $17 000 · КЛ4 · Нагрузка 15</notes>
+	<notes>ТУ9 · $17 000 · операция серьёзная ×2 · установка $20 000 · итого $37 000 · КЛ4 · Нагрузка 15</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -1892,7 +1892,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>One Bionic Eye</name>
-	<notes>ТУ9 · $5 000 · КЛ4 · Нагрузка 4</notes>
+	<notes>ТУ9 · $5 000 · операция серьёзная · установка $10 000 · итого $15 000 · КЛ4 · Нагрузка 4</notes>
 	<reference>UT209</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -2038,7 +2038,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Spider Eyes</name>
-	<notes>ТУ10 · $12 000 · КЛ4 · Нагрузка 18</notes>
+	<notes>ТУ10 · $12 000 · операция серьёзная ×2 · установка $20 000 · итого $32 000 · КЛ4 · Нагрузка 18</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
@@ -2200,7 +2200,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Two Bionic Eyes</name>
-	<notes>ТУ9 · $10 000 · КЛ4 · Нагрузка -1</notes>
+	<notes>ТУ9 · $10 000 · операция серьёзная ×2 · установка $20 000 · итого $30 000 · КЛ4 · Нагрузка -1</notes>
 	<reference>UT209</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -2315,7 +2315,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Wide-angle advanced optical system</name>
-	<notes>ТУ9 · $12 000 · КЛ4 · Нагрузка 8</notes>
+	<notes>ТУ9 · $12 000 · операция серьёзная ×2 · установка $20 000 · итого $32 000 · КЛ4 · Нагрузка 8</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>сенсорный</category>
@@ -2741,7 +2741,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Liver toxin controller</name>
-	<notes>ТУ10 · $10 000 · КЛ4 · Нагрузка 7</notes>
+	<notes>ТУ10 · $10 000 · операция серьёзная · установка $10 000 · итого $20 000 · КЛ4 · Нагрузка 7</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -2772,7 +2772,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Oxygen Recycler</name>
-	<notes>ТУ10 · $10 000 · КЛ4 · Нагрузка 14</notes>
+	<notes>ТУ10 · $10 000 · операция серьёзная · установка $10 000 · итого $20 000 · КЛ4 · Нагрузка 14</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -2846,7 +2846,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Tetravalle Oxys</name>
-	<notes>ТУ10 · $20 000 · КЛ4 · Нагрузка 27</notes>
+	<notes>ТУ10 · $20 000 · операция серьёзная · установка $10 000 · итого $30 000 · КЛ4 · Нагрузка 27</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -3575,7 +3575,7 @@
 	<notes>11 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Defense Skin Liquid Spines</name>
-	<notes>ТУ10 · $4 000 · Нагрузка 1</notes>
+	<notes>ТУ10 · $4 000 · операция малая · установка $1 000 · итого $5 000 · Нагрузка 1</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
@@ -3645,7 +3645,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Варискин</name>
-	<notes>ТУ10 · $1 000 · КЛ2 · Нагрузка 7</notes>
+	<notes>ТУ10 · $1 000 · операция малая · установка $1 000 · итого $2 000 · КЛ2 · Нагрузка 7</notes>
 	<reference>UT213</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -3681,7 +3681,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Запоминающая Плоть</name>
-	<notes>ТУ9 · $20 000 · КЛ3 · Нагрузка 5</notes>
+	<notes>ТУ9 · $20 000 · операция радикальная · установка $100 000 · итого $120 000 · КЛ3 · Нагрузка 5</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>социальный</category>
@@ -3715,7 +3715,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Монокризовая Подкожная Броня</name>
-	<notes>ТУ11 · $10 000 · КЛ2 · Нагрузка 56</notes>
+	<notes>ТУ11 · $10 000 · операция серьёзная · установка $10 000 · итого $20 000 · КЛ2 · Нагрузка 56</notes>
 	<reference>UT215</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -3941,7 +3941,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Сликскин</name>
-	<notes>ТУ10 · $12 000 · КЛ3 · Нагрузка 6</notes>
+	<notes>ТУ10 · $12 000 · операция серьёзная · установка $10 000 · итого $22 000 · КЛ3 · Нагрузка 6</notes>
 	<reference>UT214</reference>
 	<categories>
 		<category>Хром 3.0</category>
@@ -3967,7 +3967,7 @@
 	<notes>29 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Nanodart launcher</name>
-	<notes>ТУ10 · $12 000 · КЛ2 · Нагрузка 2</notes>
+	<notes>ТУ10 · $12 000 · операция малая · установка $1 000 · итого $13 000 · КЛ2 · Нагрузка 2</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
@@ -4032,7 +4032,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Perturbator</name>
-	<notes>ТУ10 · $15 000 · Нагрузка 38</notes>
+	<notes>ТУ10 · $15 000 · операция серьёзная · установка $10 000 · итого $25 000 · Нагрузка 38</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
@@ -4418,7 +4418,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Thunderclap Inductor</name>
-	<notes>ТУ10 · $10 000 · КЛ3 · Нагрузка 30</notes>
+	<notes>ТУ10 · $10 000 · операция серьёзная · установка $10 000 · итого $20 000 · КЛ3 · Нагрузка 30</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
@@ -5283,7 +5283,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Имплантированная бомба</name>
-	<notes>ТУ9 · цена гранаты нужной мощности (данные/grenades.yaml) + $500 за детонатор</notes>
+	<notes>ТУ9 · цена гранаты нужной мощности (данные/grenades.yaml) + $500 за детонатор · операция простая · установка $100</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>боевой</category>
@@ -6117,7 +6117,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Arm Controller</name>
-	<notes>ТУ10 · $3 000 · КЛ4 · Нагрузка 4</notes>
+	<notes>ТУ10 · $3 000 · операция малая · установка $1 000 · итого $4 000 · КЛ4 · Нагрузка 4</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -6217,7 +6217,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Painwall</name>
-	<notes>ТУ9 · $5 000 · КЛ3 · Нагрузка 8</notes>
+	<notes>ТУ9 · $5 000 · операция малая · установка $1 000 · итого $6 000 · КЛ3 · Нагрузка 8</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -6385,7 +6385,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Melatonin controller system</name>
-	<notes>ТУ10 · цена не указана в прозе; по книжной медиане малой операции — около $455 за очко</notes>
+	<notes>ТУ10 · цена не указана в прозе; по книжной медиане малой операции — около $455 за очко · операция серьёзная · установка $10 000</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -6399,7 +6399,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Radiation absorber</name>
-	<notes>ТУ9 · цена не указана в прозе; по книжной медиане серьёзной операции — около $1 000 за очко</notes>
+	<notes>ТУ9 · цена не указана в прозе; по книжной медиане серьёзной операции — около $1 000 за очко · операция серьёзная · установка $10 000</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -6654,7 +6654,7 @@
 	<notes>10 шт.</notes>
 <advantage_container open="no" type="meta trait">
 	<name>Armaham Combatant</name>
-	<notes>ТУ9 · $10 000 · КЛ3 · Нагрузка 18</notes>
+	<notes>ТУ9 · $10 000 · операция серьёзная · установка $10 000 · итого $20 000 · КЛ3 · Нагрузка 18</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -6978,7 +6978,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Tescler TERMINATOR</name>
-	<notes>ТУ10 · $175 000 · КЛ2 · Нагрузка 141</notes>
+	<notes>ТУ10 · $175 000 · операция радикальная · установка $100 000 · итого $275 000 · КЛ2 · Нагрузка 141</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -7096,7 +7096,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>XIMEI Wúdí</name>
-	<notes>ТУ10 · $7 000 · КЛ3 · Нагрузка 15</notes>
+	<notes>ТУ10 · $7 000 · операция серьёзная · установка $10 000 · итого $17 000 · КЛ3 · Нагрузка 15</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>телесный</category>
@@ -7677,7 +7677,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Беспроводной Нейроджек</name>
-	<notes>ТУ9 · $5 000 · КЛ3 · Нагрузка 17</notes>
+	<notes>ТУ9 · $5 000 · операция серьёзная · установка $10 000 · итого $15 000 · КЛ3 · Нагрузка 17</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7720,7 +7720,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Беспроводной Сэнси-Джек</name>
-	<notes>ТУ9 · $4 500 · КЛ3 · Нагрузка 9</notes>
+	<notes>ТУ9 · $4 500 · операция серьёзная · установка $10 000 · итого $14 500 · КЛ3 · Нагрузка 9</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7812,7 +7812,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Нейроджек</name>
-	<notes>ТУ9 · $4 000 · КЛ3 · Нагрузка 9</notes>
+	<notes>ТУ9 · $4 000 · операция серьёзная · установка $10 000 · итого $14 000 · КЛ3 · Нагрузка 9</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7883,7 +7883,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>СКИП-СЛОТ</name>
-	<notes>ТУ9 · $17 000 · КЛ3 · Нагрузка 14</notes>
+	<notes>ТУ9 · $17 000 · операция серьёзная · установка $10 000 · итого $27 000 · КЛ3 · Нагрузка 14</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
@@ -7923,7 +7923,7 @@
 </advantage_container>
 <advantage_container open="no" type="meta trait">
 	<name>Сэнси-Джек</name>
-	<notes>ТУ9 · $2 500 · КЛ4 · Нагрузка 5</notes>
+	<notes>ТУ9 · $2 500 · операция серьёзная · установка $10 000 · итого $12 500 · КЛ4 · Нагрузка 5</notes>
 	<categories>
 		<category>Хром 3.0</category>
 		<category>нейро</category>
