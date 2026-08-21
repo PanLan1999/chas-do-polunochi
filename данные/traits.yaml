@@ -2229,24 +2229,27 @@ modifiers:
       (UT215) — сужает ту же черту до «только записанные данные»
       всего за -20%. Наши -50% и так вдвое щедрее книжного прецедента.
   access_targeting_only:
-    name: "Accessibility: только наведение"
+    name: "Targeting Only"
     ru: ["Только наведение"]
     percent: -40
-    source: {book: basic-set, page: 110}
-    decision: "0051"
+    source: {book: basic-set, page: 82}
+    decision: "0063"
     note: >
-      Ладар умеет подсветить цель и померить дальность, но картинки
-      не строит. Ярус B110 -40%, тот же, что «только одной стороной
-      раздвоенной личности»: способность цела, но применима узко.
+      ПОДТВЕРЖДЕНО КНИГОЙ. Прежде запись стояла как catchall Accessibility
+      (B110) со ступенью, выбранной ГМ по проценту автора (решение 0051).
+      На деле у Scanning Sense есть СВОЙ модификатор ровно на этот случай.
 
-      Почему это НЕ хоумрул. B110 заводит Accessibility именно как catchall
-      и прямо передаёт величину ГМ: «The GM shouldn't allow meaningless
-      Accessibility limitations... the GM should reject any proposed
-      limitation that is already implicit in the ability». Ступень выбрана
-      ГМ по книжной шкале, а не выдумана мимо книги. Та же логика, что
-      у Nuisance Effect (B112), который в словаре давно стоит без пометки.
+      B82 дословно: «Targeting Only: As Targeting, but you can only use
+      your sense to "lock onto" targets already spotted with another sense;
+      you cannot use it to spot things. -40%.»
 
-  # ── партия пятая, решение 0047: модификаторы врождённых атак и Глушения ──
+      Процент совпал с авторским до цифры, и это не совпадение: автор
+      писал Ладар по книге. Horror стр. 88 применяет модификатор буква
+      в букву — «(Targeting Only, -40%) [10]».
+
+      Число не изменилось, изменилось основание: было наше решение,
+      стала книга.
+
   obscure_ranged:
     name: "Ranged (Глушение)"
     ru: ["Дистанционность", "Дистанционно"]

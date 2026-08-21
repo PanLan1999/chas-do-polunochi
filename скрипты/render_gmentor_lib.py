@@ -343,11 +343,16 @@ TAB = chr(9)   # табуляция отступа, как во всех фай�
 
 # Палитры модификаторов, вынутые из общинной библиотеки Ментора
 # (скрипты/derive_gmentor_palettes.py). Решение 0062.
-_PAL_FILE = ROOT / "данные" / "gmentor_palettes.yaml"
+# Два источника, и порядок между ними важен. Палитра Ментора идёт первой:
+# она уже с русскими подписями и сверена общиной. Книжная (решение 0063)
+# добирает черты, которых у книжных 69 имплантов нет вовсе — ударники,
+# Глушение, Дополнительные руки, Воздействие.
 PALETTES = {}
-if _PAL_FILE.exists():
-    PALETTES = (yaml.safe_load(_PAL_FILE.read_text(encoding="utf-8"))
-                or {}).get("palettes") or {}
+for _name in ("gmentor_palettes_book.yaml", "gmentor_palettes.yaml"):
+    _f = ROOT / "данные" / _name
+    if _f.exists():
+        PALETTES.update((yaml.safe_load(_f.read_text(encoding="utf-8"))
+                         or {}).get("palettes") or {})
 
 
 def _en(text):
