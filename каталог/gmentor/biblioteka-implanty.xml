@@ -7,8 +7,8 @@
 </profile>
 
 	<spend_points>0</spend_points>
-	<created_date>22.08.2026 00:10</created_date>
-	<modified_date>22.08.2026 00:10</modified_date>
+	<created_date>22.08.2026 00:17</created_date>
+	<modified_date>22.08.2026 00:17</modified_date>
 	<advantage_list>
 <advantage_container open="no">
 	<name>Руки</name>
@@ -4354,6 +4354,12 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>burn</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
 		<notes>уровней 10 · Нагрузка 20</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Very Common</name>
@@ -4495,6 +4501,12 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cut</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
 		<notes>уровней 16 · Нагрузка 32</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Very Common</name>
@@ -4557,6 +4569,12 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cut</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
 		<notes>уровней 12 · Нагрузка 24</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Very Common</name>
@@ -4619,6 +4637,12 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cut</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
 		<notes>уровней 8 · Нагрузка 16</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Very Common</name>
@@ -7784,6 +7808,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 12 · Нагрузка 12</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>
@@ -7894,6 +7923,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 10 · Нагрузка 10</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>
@@ -7999,6 +8033,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 22 · Нагрузка 22</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>
@@ -8327,6 +8366,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 20 · Нагрузка 20</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>
@@ -8404,6 +8448,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 10 · Нагрузка 10</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>

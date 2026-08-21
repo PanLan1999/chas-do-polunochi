@@ -4221,6 +4221,12 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>burn</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
 		<notes>уровней 10</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Very Common</name>
@@ -4359,6 +4365,12 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cut</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
 		<notes>уровней 16</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Very Common</name>
@@ -4421,6 +4433,12 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cut</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
 		<notes>уровней 12</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Very Common</name>
@@ -4483,6 +4501,12 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cut</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
 		<notes>уровней 8</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Very Common</name>
@@ -7608,6 +7632,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 12</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>
@@ -7717,6 +7746,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 10</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>
@@ -7820,6 +7854,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 22</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>
@@ -8145,6 +8184,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 20</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>
@@ -8222,6 +8266,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cr</damage-type>
+		</dr_bonus>
 		<notes>уровней 10</notes>
 		<modifier version="1" enabled="yes">
 			<name>Limited, Common</name>

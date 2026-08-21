@@ -3001,6 +3001,7 @@ implants:
     - trait: dr
       levels: 12
       mods: [dr_limited_common, tough_skin]
+      dr_types: [cr]   # решение 0060: типы прочитаны из прозы
       points: 12
     - trait: ht
       levels: 2
@@ -3033,6 +3034,7 @@ implants:
     - trait: dr
       levels: 10
       mods: [dr_limited_common, tough_skin]
+      dr_types: [cr]   # решение 0060: типы прочитаны из прозы
       points: 10
     - trait: improved_g_tolerance
       # «10» — во сколько раз поднят предел перегрузки, а не уровень черты:
@@ -3132,6 +3134,7 @@ implants:
     - trait: dr
       levels: 10
       mods: [dr_limited_common, tough_skin]
+      dr_types: [cr]   # решение 0060: типы прочитаны из прозы
       points: 10
 
   - id: tsonda-genesys
@@ -3158,6 +3161,7 @@ implants:
     - trait: dr
       levels: 22
       mods: [dr_limited_common, tough_skin]
+      dr_types: [cr]   # решение 0060: типы прочитаны из прозы
       points: 22
     - trait: very_rapid_healing
       mods: [temp_disadv_electrical]
@@ -3191,6 +3195,7 @@ implants:
     - trait: dr
       levels: 20
       mods: [dr_limited_common, tough_skin]
+      dr_types: [cr]   # решение 0060: типы прочитаны из прозы
       points: 20
 
   - id: zapominayuschaya-plot
@@ -3236,6 +3241,7 @@ implants:
     - trait: dr
       levels: 8
       mods: [dr_limited_very_common, tough_skin]
+      dr_types: [cut, pi]   # решение 0060: типы прочитаны из прозы
       points: 16
     - trait: dr
       levels: 4
@@ -3286,6 +3292,7 @@ implants:
     - trait: dr
       levels: 10
       mods: [dr_limited_very_common, tough_skin]
+      dr_types: [burn, pi]   # решение 0060: типы прочитаны из прозы
       points: 20
     - trait: dr
       levels: 5
@@ -3334,6 +3341,7 @@ implants:
     - trait: dr
       levels: 12
       mods: [dr_limited_very_common, tough_skin]
+      dr_types: [cut, pi]   # решение 0060: типы прочитаны из прозы
       points: 24
     - trait: dr
       levels: 6
@@ -3426,6 +3434,7 @@ implants:
     - trait: dr
       levels: 16
       mods: [dr_limited_very_common, tough_skin]
+      dr_types: [cut, pi]   # решение 0060: типы прочитаны из прозы
       points: 32
     - trait: dr
       levels: 8

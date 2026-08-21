@@ -371,13 +371,21 @@ def render_bonus(entry, trait_id, levels, points):
         return out
 
     mods = entry.get("mods") or []
-    # ОСТОРОЖНО: если DR ограничена типом урона («Limited, Very Common»),
-    # честного способа выписать <damage-type> у нас нет — один и тот же
+    limited = [m for m in mods if m.startswith("dr_limited")]
+
+    # Решение 0060. Ограниченная по типу урона броня выгружается вместе
+    # с <damage-type> — так это сделано в общинной библиотеке Ментора,
+    # где подкожная броня стоит двумя ячейками: одна против cut и pi,
+    # вторая против остального.
+    #
+    # Типы НЕ угадываются рендером: они прочитаны из авторской прозы
+    # глазами и записаны в данные полем dr_types. Один и тот же
     # модификатор в каталоге означает то «колющий и режущий», то
-    # «горящий и колющий». Выписать бонус без ограничения значит подарить
-    # игроку броню против всего. Поэтому такие DR не выгружаем вовсе:
-    # пусть их проставят рукой, чем лист соврёт в пользу игрока.
-    if any(m.startswith("dr_limited") for m in mods):
+    # «горящий и колющий» — вывести их из ключа нельзя.
+    types = entry.get("dr_types") or []
+    if limited and not types:
+        # Ограничение есть, а тип не назван — молчим. Броня против всего
+        # была бы подарком игроку, а угаданный тип — выдумкой.
         return out
 
     location = "full body except eyes"
@@ -388,6 +396,8 @@ def render_bonus(entry, trait_id, levels, points):
     out.append(TAB * 2 + "<dr_bonus>")
     out.append(TAB * 3 + f"<location>{esc(location)}</location>")
     out.append(TAB * 3 + '<amount level_mod="yes">1</amount>')
+    for t in types:
+        out.append(TAB * 3 + f"<damage-type>{esc(t)}</damage-type>")
     out.append(TAB * 2 + "</dr_bonus>")
     return out
 
