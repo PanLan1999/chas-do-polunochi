@@ -1,0 +1,170 @@
+# Источник: cyberpunk.fandom.com, изображения оружия Cyberpunk 2077.
+# Права на изображения принадлежат CD PROJEKT RED; здесь они лежат
+# как иллюстрации для домашней настольной кампании.
+
+art:
+  арты и картинки/пушки/cyberpunk2077/heavy/militech-mk-31-hmg.png:
+    class: heavy
+    game_name: Militech Mk. 31 HMG
+  арты и картинки/пушки/cyberpunk2077/lmg/constitutional-arms-m2067-defender.png:
+    class: lmg
+    game_name: Constitutional Arms M2067 Defender
+  арты и картинки/пушки/cyberpunk2077/lmg/ma70-hb-x-mod2.png:
+    class: lmg
+    game_name: MA70 HB x-MOD2
+  арты и картинки/пушки/cyberpunk2077/lmg/midnight-arms-ma70-hb.png:
+    class: lmg
+    game_name: Midnight Arms MA70 HB
+  арты и картинки/пушки/cyberpunk2077/lmg/wild-dog.png:
+    class: lmg
+    game_name: Wild Dog
+  арты и картинки/пушки/cyberpunk2077/pistol/ambition.png:
+    class: pistol
+    game_name: Ambition
+  арты и картинки/пушки/cyberpunk2077/pistol/amnesty.png:
+    class: pistol
+    game_name: Amnesty
+  арты и картинки/пушки/cyberpunk2077/pistol/apparition.png:
+    class: pistol
+    game_name: Apparition
+  арты и картинки/пушки/cyberpunk2077/pistol/ar-raygun-supreme-9000.png:
+    class: pistol
+    game_name: AR Raygun Supreme 9000
+  арты и картинки/пушки/cyberpunk2077/pistol/arasaka-hjke-11-yukimura.png:
+    class: pistol
+    game_name: Arasaka HJKE-11 Yukimura
+  арты и картинки/пушки/cyberpunk2077/pistol/arasaka-jke-x2-kenshin.png:
+    class: pistol
+    game_name: Arasaka JKE-X2 Kenshin
+  арты и картинки/пушки/cyberpunk2077/pistol/budget-arms-slaught-o-matic.png:
+    class: pistol
+    game_name: Budget Arms Slaught-O-Matic
+  арты и картинки/пушки/cyberpunk2077/pistol/constitutional-arms-unity.png:
+    class: pistol
+    game_name: Constitutional Arms Unity
+  арты и картинки/пушки/cyberpunk2077/pistol/ha-4-grit.png:
+    class: pistol
+    game_name: HA-4 Grit
+  арты и картинки/пушки/cyberpunk2077/pistol/kang-tao-a-22b-chao.png:
+    class: pistol
+    game_name: Kang Tao A-22B Chao
+  арты и картинки/пушки/cyberpunk2077/pistol/malorian-overture.png:
+    class: pistol
+    game_name: Malorian Overture
+  арты и картинки/пушки/cyberpunk2077/pistol/militech-ticon.png:
+    class: pistol
+    game_name: Militech Ticon
+  арты и картинки/пушки/cyberpunk2077/pistol/techtronika-metel.png:
+    class: pistol
+    game_name: Techtronika Metel
+  арты и картинки/пушки/cyberpunk2077/pistol/techtronika-rt-46-burya.png:
+    class: pistol
+    game_name: Techtronika RT-46 Burya
+  арты и картинки/пушки/cyberpunk2077/pistol/tsunami-kappa.png:
+    class: pistol
+    game_name: Tsunami Kappa
+  арты и картинки/пушки/cyberpunk2077/pistol/tsunami-nue.png:
+    class: pistol
+    game_name: Tsunami Nue
+  арты и картинки/пушки/cyberpunk2077/rifle/arasaka-hjsh-18-masamune.png:
+    class: rifle
+    game_name: Arasaka HJSH-18 Masamune
+  арты и картинки/пушки/cyberpunk2077/rifle/arasaka-nowaki.png:
+    class: rifle
+    game_name: Arasaka Nowaki
+  арты и картинки/пушки/cyberpunk2077/rifle/carmen.png:
+    class: rifle
+    game_name: Carmen
+  арты и картинки/пушки/cyberpunk2077/rifle/chinook.png:
+    class: rifle
+    game_name: Chinook
+  арты и картинки/пушки/cyberpunk2077/rifle/darra-polytechnic-da8-umbra.png:
+    class: rifle
+    game_name: Darra Polytechnic DA8 Umbra
+  арты и картинки/пушки/cyberpunk2077/rifle/divided-we-stand.png:
+    class: rifle
+    game_name: Divided We Stand
+  арты и картинки/пушки/cyberpunk2077/rifle/hawk.png:
+    class: rifle
+    game_name: Hawk
+  арты и картинки/пушки/cyberpunk2077/rifle/tsunami-kyubi.png:
+    class: rifle
+    game_name: Tsunami Kyubi
+  арты и картинки/пушки/cyberpunk2077/shotgun/alabai.png:
+    class: shotgun
+    game_name: Alabai
+  арты и картинки/пушки/cyberpunk2077/shotgun/amstaff.png:
+    class: shotgun
+    game_name: Amstaff
+  арты и картинки/пушки/cyberpunk2077/shotgun/budget-arms-carnage.png:
+    class: shotgun
+    game_name: Budget Arms Carnage
+  арты и картинки/пушки/cyberpunk2077/shotgun/kang-tao-l-69-zhuo.png:
+    class: shotgun
+    game_name: Kang Tao L-69 Zhuo
+  арты и картинки/пушки/cyberpunk2077/shotgun/rostović-db-2-testera.png:
+    class: shotgun
+    game_name: Rostović DB-2 Testera
+  арты и картинки/пушки/cyberpunk2077/shotgun/rostović-db-4-palica.png:
+    class: shotgun
+    game_name: Rostović DB-4 Palica
+  арты и картинки/пушки/cyberpunk2077/smg/arasaka-senkoh-lx.png:
+    class: smg
+    game_name: Arasaka Senkoh LX
+  арты и картинки/пушки/cyberpunk2077/smg/arasaka-shigure.png:
+    class: smg
+    game_name: Arasaka Shigure
+  арты и картинки/пушки/cyberpunk2077/smg/arasaka-tki-20-shingen.png:
+    class: smg
+    game_name: Arasaka TKI-20 Shingen
+  арты и картинки/пушки/cyberpunk2077/smg/budget-arms-guillotine.png:
+    class: smg
+    game_name: Budget Arms Guillotine
+  арты и картинки/пушки/cyberpunk2077/smg/buzzsaw.png:
+    class: smg
+    game_name: Buzzsaw
+  арты и картинки/пушки/cyberpunk2077/smg/chesapeake.png:
+    class: smg
+    game_name: Chesapeake
+  арты и картинки/пушки/cyberpunk2077/smg/darra-polytechnic-ds1-pulsar.png:
+    class: smg
+    game_name: Darra Polytechnic DS1 Pulsar
+  арты и картинки/пушки/cyberpunk2077/smg/ha-7-warden.png:
+    class: smg
+    game_name: HA-7 Warden
+  арты и картинки/пушки/cyberpunk2077/sniper/achilles-x-mod2.png:
+    class: sniper
+    game_name: Achilles x-MOD2
+  арты и картинки/пушки/cyberpunk2077/sniper/borzaya.png:
+    class: sniper
+    game_name: Borzaya
+  арты и картинки/пушки/cyberpunk2077/sniper/breakthrough.png:
+    class: sniper
+    game_name: Breakthrough
+  арты и картинки/пушки/cyberpunk2077/sniper/foxhound.png:
+    class: sniper
+    game_name: Foxhound
+  арты и картинки/пушки/cyberpunk2077/sniper/hypercritical.png:
+    class: sniper
+    game_name: Hypercritical
+  арты и картинки/пушки/cyberpunk2077/sniper/midnight-arms-sor-22.png:
+    class: sniper
+    game_name: Midnight Arms SOR-22
+  арты и картинки/пушки/cyberpunk2077/sniper/militech-m-179-achilles.png:
+    class: sniper
+    game_name: Militech M-179 Achilles
+  арты и картинки/пушки/cyberpunk2077/sniper/nokota-osprey.png:
+    class: sniper
+    game_name: Nokota Osprey
+  арты и картинки/пушки/cyberpunk2077/sniper/ofive.png:
+    class: sniper
+    game_name: O'Five
+  арты и картинки/пушки/cyberpunk2077/sniper/overwatch.png:
+    class: sniper
+    game_name: Overwatch
+  арты и картинки/пушки/cyberpunk2077/sniper/rostović-kolac.png:
+    class: sniper
+    game_name: Rostović Kolac
+  арты и картинки/пушки/cyberpunk2077/sniper/tsunami-ashura.png:
+    class: sniper
+    game_name: Tsunami Ashura
