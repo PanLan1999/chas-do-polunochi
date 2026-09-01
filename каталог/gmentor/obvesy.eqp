@@ -2,7 +2,7 @@
 <name>Час до Полуночи: обвесы</name>
 <notes>Обвесы из данные/attachments.yaml. 32 шт.</notes>
 <equipment_list>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Прицелы</description>
 	<notes>5 шт.</notes>
 <equipment version="3" state="not carried">
@@ -11,12 +11,17 @@
 	<weight>0.25</weight>
 	<quantity>1</quantity>
 	<notes>навык +1 · питание XS/500 ч</notes>
+	<skill_bonus>
+		<name compare="is">Guns</name>
+		<amount>+1</amount>
+	</skill_bonus>
 	<tech_level>8</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Прицелы</category>
 	</categories>
+	<reference>High-Tech стр. 156, Reflex Sight (TL8)</reference>
 	<description-loc>+1 к навыку Guns на дистанции до 300 ярдов, снимает до -3 штрафа за темноту. С увеличивающим прицелом не сочетается, с лазерным целеуказателем — выбирать одно из двух.
 </description-loc>
 </equipment>
@@ -25,13 +30,17 @@
 	<value>1000</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>питание A/100 ч</notes>
+	<notes>питание A/100 ч · Acc +2</notes>
+	<equipment_modifier>
+		<accuracy type="add">+2</accuracy>
+	</equipment_modifier>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Прицелы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 149</reference>
 	<description-loc>+2 к прицельному выстрелу. Гиперспектральное зрение на ТУ10, увеличение 4x. Работает и как пассивный сенсор — но только по той цели, на которую наведён ствол (Restricted Vision).
 </description-loc>
 </equipment>
@@ -42,9 +51,10 @@
 	<tech_level>8</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Прицелы</category>
 	</categories>
+	<reference>High-Tech стр. 156, Variable-Power Scope (TL8)</reference>
 	<description-loc>+1 Acc за каждые $250. Три кратности на выбор от 1.5x до 32x. Бонус только на прицельный выстрел.
 </description-loc>
 </equipment>
@@ -53,13 +63,17 @@
 	<value>8000</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>питание B/400 ч</notes>
+	<notes>питание B/400 ч · Acc +3</notes>
+	<equipment_modifier>
+		<accuracy type="add">+3</accuracy>
+	</equipment_modifier>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Прицелы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 149</reference>
 	<description-loc>+3 к прицельному выстрелу, увеличение 8x, гиперспектральное зрение. Сам замеряет ветер, температуру воздуха и местную гравитацию и вносит поправку.
 </description-loc>
 </equipment>
@@ -68,53 +82,72 @@
 	<value>10000</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>питание 2xS/2 ч</notes>
+	<notes>питание 2xS/2 ч · Acc +2</notes>
+	<equipment_modifier>
+		<accuracy type="add">+2</accuracy>
+	</equipment_modifier>
 	<tech_level>8</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Прицелы</category>
 	</categories>
+	<reference>High-Tech стр. 157, Advanced Thermal-Imaging Sight (TL8)</reference>
 	<description-loc>Инфразрение и +2 Acc, габарит не меняет.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Глушители</description>
 	<notes>4 шт.</notes>
 <equipment version="3" state="not carried">
 	<description>Глушитель камерный, винтовочный</description>
 	<weight>1.5</weight>
 	<quantity>1</quantity>
+	<notes>Bulk -1</notes>
+	<equipment_modifier>
+		<bulk type="add">-1</bulk>
+	</equipment_modifier>
 	<tech_level>6</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Глушители</category>
 	</categories>
+	<reference>High-Tech стр. 159, Detachable Baffle Suppressor, Rifle</reference>
 	<description-loc>-1 к слышимости за каждые $250, от -2 до -4.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
 	<description>Глушитель камерный, крупнокалиберный</description>
 	<weight>5</weight>
 	<quantity>1</quantity>
+	<notes>Bulk -2</notes>
+	<equipment_modifier>
+		<bulk type="add">-2</bulk>
+	</equipment_modifier>
 	<tech_level>8</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Глушители</category>
 	</categories>
+	<reference>High-Tech стр. 159, Detachable Baffle Suppressor, Oversized (TL8)</reference>
 	<description-loc>-1 к слышимости за каждые $400, от -2 до -4. Для 15 мм и выше.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
 	<description>Глушитель камерный, пистолетный</description>
 	<weight>1</weight>
 	<quantity>1</quantity>
+	<notes>Bulk -1</notes>
+	<equipment_modifier>
+		<bulk type="add">-1</bulk>
+	</equipment_modifier>
 	<tech_level>6</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Глушители</category>
 	</categories>
+	<reference>High-Tech стр. 159, Detachable Baffle Suppressor, Pistol or SMG</reference>
 	<description-loc>-1 к слышимости за каждые $250, до -4. Урон и дальность не трогает.
 </description-loc>
 </equipment>
@@ -122,17 +155,22 @@
 	<description>Глушитель обтюраторный, одноразовый</description>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
+	<notes>Bulk -1</notes>
+	<equipment_modifier>
+		<bulk type="add">-1</bulk>
+	</equipment_modifier>
 	<tech_level>6</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Глушители</category>
 	</categories>
+	<reference>High-Tech стр. 159, Detachable Wiper Suppressor</reference>
 	<description-loc>Тише камерного и вдвое дешевле, но урон и дальность x0.8 у пистолетного и x0.5 у винтовочного, а обтюратор живёт 40 выстрелов. Оружие одного дела.
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Приклады</description>
 	<notes>2 шт.</notes>
 <equipment version="3" state="not carried">
@@ -143,9 +181,10 @@
 	<tech_level>7</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Приклады</category>
 	</categories>
+	<reference>High-Tech стр. 160, Pistol Stock (TL7)</reference>
 	<description-loc>Превращает пистолет в подобие карабина: стрельба с упора в плечо. Требование ST считается как у двуручного.
 </description-loc>
 </equipment>
@@ -157,14 +196,15 @@
 	<tech_level>7</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Приклады</category>
 	</categories>
+	<reference>High-Tech стр. 160, Folding Stock (TL7)</reference>
 	<description-loc>Сложенный — габарит на 1 меньше по модулю, разложенный — обычный. Разложить или сложить: один манёвр Ready.
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Сошки и станки</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
@@ -173,9 +213,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Сошки и станки</category>
 	</categories>
+	<reference>Ultra-Tech стр. 152, Shoulder Servomount (TL9)</reference>
 	<description-loc>Оружие носится на плече и наводится приводом. Книжный пример: упор под семифунтовый ствол — $12 000 и 21 фунт. Носить можно два, по одному на плечо.
 </description-loc>
 </equipment>
@@ -187,9 +228,10 @@
 	<tech_level>8</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Сошки и станки</category>
 	</categories>
+	<reference>High-Tech стр. 160, Bipod (TL8)</reference>
 	<description-loc>С упора требование ST считается как у двуручного (пометка B в статблоке). Разложить: один манёвр Ready.
 </description-loc>
 </equipment>
@@ -201,14 +243,15 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Сошки и станки</category>
 	</categories>
+	<reference>Ultra-Tech стр. 151, Tripod (TL9)</reference>
 	<description-loc>Требование ST не действует вовсе. Держит оружие до 125 фунтов. Снять или поставить оружие — три манёвра Ready.
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Рукояти</description>
 	<notes>1 шт.</notes>
 <equipment version="3" state="not carried">
@@ -216,17 +259,22 @@
 	<value>500</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
+	<notes>ST -1</notes>
+	<equipment_modifier>
+		<strength type="add">-1</strength>
+	</equipment_modifier>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Рукояти</category>
 	</categories>
+	<reference>Ultra-Tech стр. 152, Smartgrip (TL10)</reference>
 	<description-loc>Подстраивается под силу хвата и форму ладони. Требование ST на единицу ниже.
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Цевьё и планки</description>
 	<notes>1 шт.</notes>
 <equipment version="3" state="not carried">
@@ -237,14 +285,15 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Цевьё и планки</category>
 	</categories>
+	<reference>Ultra-Tech стр. 150, Accessory Rails (TL9)</reference>
 	<description-loc>Место под прицел, фонарь, лазер или подствольник. Больше четырёх на ствол не ставится: под стволом, над стволом, сбоку и сверху приклада — и то не на всяком.
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Ремни и подвесы</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
@@ -253,9 +302,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Ремни и подвесы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 150, Gyrostabilized Weapon Harness (TL9)</reference>
 	<description-loc>Снимает штраф за стрельбу в движении (Move and Attack, Basic Set стр. 365) полностью.
 </description-loc>
 </equipment>
@@ -268,9 +318,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Ремни и подвесы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 151, Power Holster (TL9)</reference>
 	<description-loc>Выбрасывает оружие в руку. Ствол считается готовым мгновенно, без броска Fast-Draw.
 </description-loc>
 </equipment>
@@ -280,14 +331,15 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Ремни и подвесы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 150-151, Articulated Weapon Harness (TL9)</reference>
 	<description-loc>Снимает вес оружия с рук. Считается по снаряжённому весу ствола. Ставится на оружие с габаритом -4 и крупнее.
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Магазины</description>
 	<notes>1 шт.</notes>
 <equipment version="3" state="not carried">
@@ -298,13 +350,14 @@
 	<tech_level>8</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Магазины</category>
 	</categories>
+	<reference>High-Tech стр. 155, Clamped Magazines (TL8)</reference>
 	<description-loc>Экономит один манёвр Ready при перезарядке.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Защита от чужой руки</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
@@ -315,9 +368,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Защита от чужой руки</category>
 	</categories>
+	<reference>Ultra-Tech стр. 150, Access Control (TL9)</reference>
 	<description-loc>Ствол не стреляет, пока на руке нет кольца. Дальность передатчика — дюйм. Кольцо вживляется в перчатку брони, если надо.
 </description-loc>
 </equipment>
@@ -329,9 +383,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Защита от чужой руки</category>
 	</categories>
+	<reference>Ultra-Tech стр. 151, D-Tag (TL9)</reference>
 	<description-loc>Крошечный приёмник в стволе. На кодовый сигнал по своей частоте отвечает своим — ствол находится. Ставится и хозяином, и без ведома хозяина.
 </description-loc>
 </equipment>
@@ -343,14 +398,15 @@
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Защита от чужой руки</category>
 	</categories>
+	<reference>Ultra-Tech стр. 150, Self-Destruct Anti-Theft (TL10^)</reference>
 	<description-loc>Биосенсор в рукояти читает генетический узор держащего. Чужому даётся десять секунд на голосовой код — иначе ствол взрывается на 6dx4. Предупреждать он не обязан.
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="6">
 	<description>Смарт-ган системы</description>
 	<notes>9 шт.</notes>
 <equipment version="3" state="not carried">
@@ -362,9 +418,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 64, Small Ladar (TL9)</reference>
 	<description-loc>Двадцать миль на ТУ10, точнее радара, выводится в HUD.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
@@ -376,9 +433,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 65, Small Radar (TL9)</reference>
 	<description-loc>Обзор на десять миль, построение картинки на милю. Крепится на ствол или на плечо, выводится в HUD. Излучение слышно чужим приёмникам издалека — Ultra-Tech стр. 65 говорит об этом прямо.
 </description-loc>
 </equipment>
@@ -391,9 +449,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 65, Small Terahertz Radar (TL9)</reference>
 	<description-loc>Двести ярдов, зато видит сквозь стены и дым. Городской вариант.
 </description-loc>
 </equipment>
@@ -404,9 +463,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>хоумрул на основе Ultra-Tech стр. 150; правила/01-oruzhie.md</reference>
 	<description-loc>Ствол стреляет сам по навыку 12: владелец направляет его в сторону цели и жмёт спуск. Каждые +50% к цене поднимают этот навык на +1. Целиться не нужно — и поэтому Acc, прицелы и манёвр Aim на таком стволе НЕ РАБОТАЮТ вовсе. Техники вроде Fast-Firing неприменимы; каждая обходится в +50% цены. Требует умного боеприпаса.
 </description-loc>
 </equipment>
@@ -416,12 +476,17 @@
 	<weight>0</weight>
 	<quantity>1</quantity>
 	<notes>навык +1</notes>
+	<skill_bonus>
+		<name compare="is">Guns</name>
+		<amount>+1</amount>
+	</skill_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 150 (Targeting), стр. 25 (цена по Complexity)</reference>
 	<description-loc>+1 к одной специализации Guns или Gunner. Требует HUD-подключения и компьютера Complexity 3 — и то, и другое уже стоит в каждом стволе бесплатно. Цена: базовые $10 за программу Complexity 3 на ТУ10, умноженные на пять как за специальную.
 </description-loc>
 </equipment>
@@ -431,12 +496,17 @@
 	<weight>0.5</weight>
 	<quantity>1</quantity>
 	<notes>навык +2</notes>
+	<skill_bonus>
+		<name compare="is">Guns</name>
+		<amount>+2</amount>
+	</skill_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 150 (Targeting), стр. 25 (цена по Complexity)</reference>
 	<description-loc>+2 к одной специализации Guns или Gunner. Требует компьютера Complexity 4 — крошечного уже не хватает, нужен малый ($100, 0.5 фунта).
 </description-loc>
 </equipment>
@@ -448,9 +518,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 149, Silhouette (TL9)</reference>
 	<description-loc>Опознаёт технику и снаряжение в прицеле и выдаёт по ним справку. Насколько подробную — зависит от базы: коммерческая подписка знает мало, военная требует допуска.
 </description-loc>
 </equipment>
@@ -461,9 +532,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 150, Targeting with Active Sensors</reference>
 	<description-loc>Программа наведения, слитая с активным сенсором, захватившим цель, даёт бонус, равный базовому Acc оружия — то есть Acc удваивается. Заменяет собой бонусы всех прицелов и сенсоров, а не складывается с ними. Только для оружия навыка Gunner: турели, техника, станок. Цена — малый радар ($1 000) плюс программа Complexity 4 ($150).
 </description-loc>
 </equipment>
@@ -475,9 +547,10 @@
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
-		<category>Обвесы</category>
+		<category>Модули</category>
 		<category>Смарт-ган системы</category>
 	</categories>
+	<reference>Ultra-Tech стр. 149-150, TacNet (TL9)</reference>
 	<description-loc>Сводит данные отряда в одну картину и расставляет цели по угрозе. Работает на группу, а не на ствол.
 </description-loc>
 </equipment>

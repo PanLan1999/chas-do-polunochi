@@ -8,7 +8,7 @@
 
 Результат — два файла в `каталог/gmentor/`:
 
-    biblioteka-implanty.xml     155 имплантов, обложка и шапка от ГМ
+    biblioteka-implanty.xml     142 импланта, обложка и шапка от ГМ
     biblioteka-snaryazhenie.xml 342 предмета: оружие, броня, гранаты, обвесы
 
 ## Чем это отличается от render_gmentor_all.py
@@ -67,16 +67,19 @@
 
 ## Единый стиль записи
 
-Все предметы и импланты несут заметку одного покроя — порядок полей
+Все ПРЕДМЕТЫ снаряжения несут заметку одного покроя — порядок полей
 не меняется от раздела к разделу:
 
     ТУ · деньги · вес · КЛ · особое
 
     ТУ10 · $1 200 · 3 фн · КЛ3 · 10мм CLP · 3d pi+
     ТУ10 · $300 · 2 фн · КЛ3 · DR 12/4
-    ТУ9 · $22 000 · серьёзная операция · КЛ4 · Нагрузка 5 · телесный
 
 Пустые поля выпадают, а не печатаются прочерком.
+
+У ИМПЛАНТОВ покрой свой, менторовский, и ставит его render_gmentor_lib:
+«ТУ10. 18 очк. $12 000. КЛ4.» Второй раз мы его здесь не переписываем
+(решение 0079).
 """
 import sys, argparse, io, os, re, base64, datetime
 from pathlib import Path
@@ -98,13 +101,16 @@ sys.argv = sys.argv[:1]
 try:
     import render_gmentor_gear as GEAR
     import render_gmentor_lib as LIB
+    import render_gmentor_software as SOFT
+    import render_gmentor_computers as COMPU
 finally:
     sys.argv = _argv
+import gmentor_art as ART
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--no-art", action="store_true", help="не вкладывать картинки")
-ap.add_argument("--width", type=int, default=400, help="ширина картинки, px")
-ap.add_argument("--quality", type=int, default=72, help="качество JPEG")
+ap.add_argument("--width", type=int, default=ART.WIDTH, help="ширина картинки, px")
+ap.add_argument("--quality", type=int, default=ART.QUALITY, help="качество JPEG")
 args = ap.parse_args()
 
 TEMPLATE_FROM_GM = ROOT / "каталог" / "gmentor" / "_shablon-gm.xml"
@@ -174,67 +180,17 @@ def notes_line(tl=None, cost=None, weight=None, lc=None, extra=()):
 
 
 # ──────────────────────────────────────────────────────────── картинки
-_art_cache = {}
-
-
-def art_data_uri(path, width, quality):
-    """Сжатый арт как data:URI. None — если картинки нет или нет Pillow."""
-    key = (path, width, quality)
-    if key in _art_cache:
-        return _art_cache[key]
-    full = ROOT / path
-    if not full.exists():
-        _art_cache[key] = None
-        return None
-    try:
-        from PIL import Image
-    except ImportError:
-        _art_cache[key] = None
-        return None
-    im = Image.open(full).convert("RGB")
-    if im.width > width:
-        im = im.resize((width, max(1, round(im.height * width / im.width))),
-                       Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=quality, optimize=True)
-    uri = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-    _art_cache[key] = uri
-    return uri
+# Сжатие и обёртка живут в gmentor_art.py: тем же кодом кладёт картинки
+# в импланты render_gmentor_lib.py, и вторая копия разошлась бы с первой
+# на первой же правке ширины.
 
 
 def art_block(path):
     """<img> для вставки в описание. Пустая строка — если арта нет."""
-    if args.no_art or not path:
+    if args.no_art:
         return ""
-    uri = art_data_uri(path, args.width, args.quality)
-    if not uri:
-        return ""
-    # Настоящий элемент, не экранированный текст: описание выводится
-    # через .html(), и «&lt;img&gt;» отрисовалось бы как текст.
-    return (f'<img src="{uri}" alt="" '
-            f'style="max-width:100%; border-radius:6px; margin-bottom:6px;"/>')
+    return ART.img_tag(path, args.width, args.quality)
 
-
-def cover_png(paths, cols=2, cell=(420, 300)):
-    """Обложка библиотеки: коллаж из артов, base64 PNG."""
-    try:
-        from PIL import Image
-    except ImportError:
-        return None
-    paths = [p for p in paths if (ROOT / p).exists()]
-    if not paths:
-        return None
-    rows = (len(paths) + cols - 1) // cols
-    sheet = Image.new("RGB", (cell[0] * cols, cell[1] * rows), (18, 18, 22))
-    for i, p in enumerate(paths):
-        im = Image.open(ROOT / p).convert("RGB")
-        im.thumbnail(cell, Image.LANCZOS)
-        x = (i % cols) * cell[0] + (cell[0] - im.width) // 2
-        y = (i // cols) * cell[1] + (cell[1] - im.height) // 2
-        sheet.paste(im, (x, y))
-    buf = io.BytesIO()
-    sheet.save(buf, "PNG", optimize=True)
-    return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
 # ──────────────────────────────────────────────── правка готовых блоков
@@ -315,49 +271,110 @@ def unify_block(block):
 
 
 # ─────────────────────────────────────────────────────────── снаряжение
-def build_equipment():
-    art_map = (load_yaml("art_map") or {}).get("weapons") or {}
+# build_equipment() удалён решением 0087: снаряжение собирается двумя
+# сборщиками — build_weapons_library() и build_gear_library(), — и вторая
+# копия того же кода расходилась бы с ними на первой же правке.
 
+def section(text, tag):
+    m = re.search(rf"<{tag}>\n?(.*)\n?</{tag}>", text, re.S)
+    if not m:
+        sys.exit(f"в выводе генератора нет секции <{tag}>")
+    return m.group(1).strip("\n")
+
+
+# ────────────────────────────────────── две библиотеки вместо одной (0085)
+
+# Решение 0085. Раньше всё снаряжение кампании лежало одним файлом на
+# 342 позиции: стволы, броня, гранаты, обвесы и 251 боеприпас вперемешку.
+# Библиотека ГМ (gmentor.ru) устроена иначе — оружие отдельно, и это
+# правильно: за столом их открывают в разные моменты и разные люди.
+#
+# Теперь их две:
+#   biblioteka-oruzhie.xml      оружие, гранаты, боеприпасы, модули
+#   biblioteka-snaryazhenie.xml броня и носимое снаряжение
+
+
+def rich_weapon(w, art_map):
+    """Карточка ствола: арт, единая заметка, описание одного покроя."""
+    xml = GEAR.render_weapon(w)
+    extra = []
+    if w.get("cartridge"):
+        extra.append(str(w["cartridge"]))
+    elif w.get("caliber_mm"):
+        extra.append(f"{w['caliber_mm']:g} мм")
+    if w.get("dmg"):
+        extra.append(str(w["dmg"]))
+    xml = set_notes(xml, notes_line(w.get("tl"), w.get("cost"),
+                                    w.get("weight"), w.get("lc"), extra))
+    # Описание единым покроем, как у имплантов (решение 0079):
+    # картинка, потом строка «что это», потом авторская проза.
+    line = " · ".join(x for x in (
+        FAMILY_RU.get(w.get("family"), w.get("family")),
+        dict(GEAR.CLASS_GROUP).get(GEAR.group_of(w), w.get("class")),
+        f"ствол {w['barrel']}" if w.get("barrel") else None,
+        f"{w['caliber_mm']:g} мм" if w.get("caliber_mm") else None,
+    ) if x)
+    desc = art_block(art_map.get(w["id"])) + esc(line)
+    old = keep_text(xml)
+    if old:
+        desc += "<br/>" + old
+    return set_description(xml, desc, "</equipment>")
+
+
+def build_weapons_library():
+    """Оружие + гранаты + боеприпасы + модули. Решение 0085."""
+    art_map = (load_yaml("art_map") or {}).get("weapons") or {}
     weapons = load_yaml("weapons")["weapons"]
+
+    blocks, counts = [], {}
+
+    # --- стволы: семейство -> роль (решение 0041, как в библиотеке ГМ)
+    blocks += GEAR.weapon_tree(weapons, lambda w: rich_weapon(w, art_map))
+    counts["оружие"] = len(weapons)
+
+    # --- гранаты и взрывчатка
+    made = GEAR.build_grenades()
+    body = unify_block(section(made[0] if isinstance(made, tuple) else made,
+                               "equipment_list"))
+    n = len(re.findall(r"<equipment\b(?![^>]*_container)", body))
+    blocks += GEAR.container("Гранаты и взрывчатка", f"{n} шт.", [body],
+                             color=GEAR.CVET_RAZDELY.get("Гранаты"))
+    counts["гранаты"] = n
+
+    # --- покупное ближнебойное оружие Ultra-Tech (решение 0086)
+    mel_kids, n_mel = GEAR.build_melee_weapons()
+    blocks += GEAR.container("Ближнебойное оружие", f"{n_mel} шт.", mel_kids,
+                             color=GEAR.CVET_RAZDELY.get("Ближнебойное оружие"))
+    counts["ближний бой"] = n_mel
+
+    # --- боеприпасы ТИПАМИ, без калибров (Ultra-Tech стр. 152-156)
+    ammo_kids, n_ammo = GEAR.build_ammo_types()
+    blocks += GEAR.container(
+        "Боеприпасы", f"{n_ammo} типов",
+        ["\n".join(ammo_kids)],
+        color=GEAR.CVET_RAZDELY.get("Боеприпасы"))
+    counts["боеприпасы"] = n_ammo
+
+    # --- модули: обвесы по категориям, каждый со своим действием на листе
+    body = unify_block(section(GEAR.build_attachments(), "equipment_list"))
+    n = len(re.findall(r"<equipment\b(?![^>]*_container)", body))
+    blocks += GEAR.container("Модули", f"{n} шт.", [body],
+                             color=GEAR.CVET_RAZDELY.get("Модули"))
+    counts["модули"] = n
+
+    return blocks, counts
+
+
+def build_gear_library():
+    """Броня и носимое снаряжение. Решение 0085."""
     armor = load_yaml("armor")["armor"]
 
     # Тёзки: «Бронеочки» четырёх поколений неразличимы в списке, если
-    # не приписать ТУ. Считаем заранее, кому приписывать.
+    # не приписать ТУ.
     seen = {}
     for a in armor:
         seen[a.get("name")] = seen.get(a.get("name"), 0) + 1
 
-    blocks, counts = [], {}
-
-    # --- оружие: два уровня, семейство -> роль ствола (решение 0041).
-    # Дерево строит GEAR.weapon_tree, здесь только оформление карточки:
-    # арт, строка заметок и описание.
-    def rich_weapon(w):
-        xml = GEAR.render_weapon(w)
-        extra = []
-        if w.get("cartridge"):
-            extra.append(str(w["cartridge"]))
-        elif w.get("caliber_mm"):
-            extra.append(f"{w['caliber_mm']} мм")
-        if w.get("dmg"):
-            extra.append(str(w["dmg"]))
-        xml = set_notes(xml, notes_line(w.get("tl"), w.get("cost"),
-                                        w.get("weight"), w.get("lc"), extra))
-        desc = art_block(art_map.get(w["id"])) + esc(" · ".join(
-            x for x in (w.get("name"),
-                        FAMILY_RU.get(w.get("family"), w.get("family")),
-                        dict(GEAR.CLASS_GROUP).get(GEAR.group_of(w), w.get("class")),
-                        f"ствол {w['barrel']}" if w.get("barrel") else None)
-            if x))
-        old = keep_text(xml)
-        if old:
-            desc += "<br/>" + old
-        return set_description(xml, desc, "</equipment>")
-
-    blocks += GEAR.weapon_tree(weapons, rich_weapon)
-    counts["оружие"] = len(weapons)
-
-    # --- броня
     kids_all = []
     tables = list(dict.fromkeys([a.get("table") for a in armor]))
     for t in tables:
@@ -370,73 +387,37 @@ def build_equipment():
             if dr is not None:
                 extra.append(f"DR {dr}" + (f"/{a['dr_reduced']}"
                                            if a.get("dr_reduced") else ""))
+            if a.get("full_dr_against"):
+                extra.append(f"полный DR: {a['full_dr_against']}")
             xml = set_notes(xml, notes_line(a.get("tl"), a.get("cost"),
                                             a.get("weight"), a.get("lc"), extra))
-            # Тёзке приписываем ТУ прямо в название, иначе в списке будет
-            # четыре одинаковых строки подряд.
             if seen.get(a.get("name"), 0) > 1 and a.get("tl"):
-                xml = xml.replace(f"<description>{GEAR.esc(a['name'])}</description>",
-                                  f"<description>{GEAR.esc(a['name'])} (ТУ{a['tl']})</description>", 1)
+                xml = xml.replace(
+                    f"<description>{GEAR.esc(a['name'])}</description>",
+                    f"<description>{GEAR.esc(a['name'])} (ТУ{a['tl']})</description>", 1)
             kids.append(xml)
         kids_all += GEAR.container(TABLE_RU.get(t, t or "Прочее"),
-                                   f"{len(group)} шт.", kids)
-    blocks += GEAR.container("Броня", f"{len(armor)} шт.", kids_all)
-    counts["броня"] = len(armor)
-
-    # --- гранаты и обвесы: берём готовые сборки целиком
-    for title, builder, key in (("Гранаты", GEAR.build_grenades, "гранаты"),
-                                ("Боеприпасы", GEAR.build_ammunition, "боеприпасы"),
-                                ("Обвесы", GEAR.build_attachments, "обвесы")):
-        made = builder()
-        # build_grenades отдаёт (текст, собрано, пропущено) — берём текст.
-        body = unify_block(section(made[0] if isinstance(made, tuple) else made,
-                                   "equipment_list"))
-        n = len(re.findall(r"<equipment\b(?![^>]*_container)", body))
-        blocks += GEAR.container(title, f"{n} шт.", [body])
-        counts[key] = n
-
-    return blocks, counts
-
-
-def section(text, tag):
-    m = re.search(rf"<{tag}>\n?(.*)\n?</{tag}>", text, re.S)
-    if not m:
-        sys.exit(f"в выводе генератора нет секции <{tag}>")
-    return m.group(1).strip("\n")
+                                   f"{len(group)} шт.", kids,
+                                   color=GEAR.CVET_RAZDELY.get("Броня"))
+    return kids_all, {"броня и снаряжение": len(armor)}
 
 
 # ──────────────────────────────────────────────────────────── импланты
 def build_implants():
-    body = section(LIB.build(load=True), "advantage_list")
-    data = load_yaml("implants")
-    by_id = {x["id"]: x for x in data["implants"]}
+    """Импланты берём у render_gmentor_lib целиком, как он их собрал.
 
-    # Единая заметка вместо той, что ставит render_gmentor_lib.
-    def fix(m):
-        block = m.group(0)
-        name = re.search(r"<name>(.*?)</name>", block, re.S)
-        if not name:
-            return block
-        imp = next((x for x in by_id.values()
-                    if (x.get("name_ru") or x.get("name") or x["id"]) == name.group(1)), None)
-        if not imp:
-            return block
-        extra = []
-        surg = (imp.get("surgery") or {}).get("level")
-        if surg:
-            extra.append(f"{LIB.SURGERY_RU.get(surg, surg)} операция")
-        if isinstance(imp.get("points"), (int, float)):
-            extra.append(f"Нагрузка {imp['points']}")
-        if imp.get("category"):
-            extra.append(str(imp["category"]))
-        if imp.get("biomod"):
-            extra.append("биотех")
-        line = notes_line(imp.get("tl"), imp.get("cost_total") or imp.get("cost"),
-                          None, imp.get("lc"), extra)
-        return NOTES_RE.sub(lambda _: f"<notes>{esc(line)}</notes>", block, count=1)
+    Раньше здесь заметка каждого импланта переписывалась заново — своим
+    покроем «ТУ · деньги · КЛ · операция · Нагрузка · категория». Правка
+    искала контейнер по строке `open="no" type="meta trait"`, а сборщик
+    с решения 0073 пишет между ними ещё и `color="N"`, так что не
+    срабатывала уже давно и молча: в файл ехала заметка сборщика.
 
-    body = re.sub(r'<advantage_container open="no" type="meta trait">.*?</advantage_container>',
-                  fix, body, flags=re.S)
+    С решения 0079 переписывать нечего. Заметка у импланта одна и та же
+    во всех выгрузках — «ТУ10. 18 очк. $12 000. КЛ4.», покроем живого
+    листа Ментора, — и второй покрой ей не нужен. Заодно ушла Нагрузка,
+    которой в библиотеке GURPS не место.
+    """
+    body = section(LIB.build(), "advantage_list")
     n = len(re.findall(r'<advantage_container[^>]*type="meta trait"', body))
     return body, n
 
@@ -473,34 +454,127 @@ def gm_profile():
     return grab("name"), grab("notes"), grab("portrait")
 
 
+
+# ─────────────────────────────── имя, авторы и обложка библиотеки (0087)
+
+# Все три библиотеки называются одинаково устроенно: что внутри, потом
+# сеттинг. Раньше библиотека имплантов брала имя из шаблона ГМ и звалась
+# «Хоумбрю и родные импланты для GURPS ULTRA-TECH» — по такому имени
+# в списке библиотек Ментора не видно ни сеттинга, ни того, что это наше.
+AUTHORS = 'Лев «SQR_SHTR» Корнев и Никита «PanLan» Лапан'
+
+# Подпись покроем журналов GURPS: сначала что это, потом кем сделано.
+SIGNATURE = (f"Авторский сеттинг «Час до Полуночи» — киберпанк, "
+             f"Калифорния 2121 года, GURPS 4e. {AUTHORS}.")
+
+
+def profile_notes(what):
+    """Подпись библиотеки: что внутри, потом сеттинг и авторы."""
+    return f"{what} {SIGNATURE}"
+
+
+# Обложка библиотеки. Если рядом лежит готовый файл — берём его; нет —
+# собираем коллаж из артов оружия, как было. Путь один и тот же для
+# любого формата, который умеет читать Pillow.
+COVERS = ROOT / "арты и картинки" / "обложки"
+
+
+def cover_file(stem):
+    """Готовая обложка `арты и картинки/обложки/<stem>.*` или None."""
+    if args.no_art or not COVERS.exists():
+        return None
+    for path in sorted(COVERS.glob(stem + ".*")):
+        data = ART.data_uri(path.relative_to(ROOT).as_posix(), 900, 82)
+        if not data:
+            continue
+        # <portrait> хочет голый base64, без префикса data:.
+        return data.split(",", 1)[1] if "," in data else None
+    return None
+
+
 OUTDIR.mkdir(parents=True, exist_ok=True)
 
 # --- библиотека 1: импланты
 adv, n_imp = build_implants()
-name, notes, portrait = gm_profile()
-if not name:
-    name = "Хоумбрю и родные импланты для GURPS ULTRA-TECH"
-    notes = 'Коллекция имплантов написанных для киберпанк мира ТУ 9-10 "Час до Полуночи".'
-    portrait = None
+# Обложку берём у ГМ, если его шаблон лежит рядом; имя и подпись — свои.
+portrait = cover_file("implanty") or gm_profile()[2]
 target = OUTDIR / "biblioteka-implanty.xml"
-target.write_text(library(name, notes, portrait, advantages="\n" + adv + "\n"),
-                  encoding="utf-8")
+target.write_text(
+    library("Импланты «Час до Полуночи»",
+            profile_notes(f"Хром кампании ТУ9-11, {n_imp} записей. "
+                          f"Очки книжные, Хром 2.0 считает лист."),
+            portrait, advantages="\n" + adv + "\n"),
+    encoding="utf-8")
 print(f"{target.relative_to(ROOT)}: {n_imp} имплантов, "
       f"{target.stat().st_size/1048576:.1f} МБ")
 
-# --- библиотека 2: снаряжение
-blocks, counts = build_equipment()
+# --- библиотека 2: оружие, боеприпасы и модули
 art_map = (load_yaml("art_map") or {}).get("weapons") or {}
-cover = None if args.no_art else cover_png(
+cover = None if args.no_art else ART.cover_png(
     [art_map.get("armaham-exxtreme-15mm"), art_map.get("armaham-ultrasaw-8mm"),
      art_map.get("aesir-brazilla-12mm"), art_map.get("ak-2047-flatline-8mm")])
-gear_note = ", ".join(f"{k} {v}" for k, v in counts.items())
+blocks, counts = build_weapons_library()
+note = ", ".join(f"{k} {v}" for k, v in counts.items())
+target = OUTDIR / "biblioteka-oruzhie.xml"
+target.write_text(
+    library("Оружие «Час до Полуночи»",
+            profile_notes(f"Стволы, ближний бой, гранаты, боеприпасы "
+                          f"и модули кампании ТУ9-11: {note}. "
+                          f"Боеприпас выложен типами Ultra-Tech, "
+                          f"а не по калибрам."),
+            cover_file("oruzhie") or cover, equipment="\n" + "\n".join(blocks) + "\n"),
+    encoding="utf-8")
+print(f"{target.relative_to(ROOT)}: {note}, "
+      f"{target.stat().st_size/1048576:.1f} МБ")
+
+# --- библиотека 3: броня и снаряжение
+blocks, counts = build_gear_library()
+note = ", ".join(f"{k} {v}" for k, v in counts.items())
 target = OUTDIR / "biblioteka-snaryazhenie.xml"
 target.write_text(
-    library("Снаряжение «Час до Полуночи»",
-            f"Оружие, броня, гранаты и обвесы кампании ТУ9-11. {gear_note}. "
-            f"Собрано из данные/*.yaml.",
-            cover, equipment="\n" + "\n".join(blocks) + "\n"),
+    library("Снаряжение и броня «Час до Полуночи»",
+            profile_notes(f"Броня и носимое снаряжение кампании ТУ9-11: "
+                          f"{note}."),
+            cover_file("snaryazhenie"), equipment="\n" + "\n".join(blocks) + "\n"),
     encoding="utf-8")
-print(f"{target.relative_to(ROOT)}: {gear_note}, "
+print(f"{target.relative_to(ROOT)}: {note}, "
       f"{target.stat().st_size/1048576:.1f} МБ")
+
+
+# --- библиотека 4: программы
+# Софт — предмет, а не черта (решение 0090). Отдельным файлом, потому что
+# кнопкой «Перезаписать» заливается ровно один документ на лист-склад,
+# а держать программы внутри оружия или брони не по смыслу.
+prog_body, n_prog = SOFT.build()
+target = OUTDIR / "biblioteka-programmy.xml"
+target.write_text(
+    library("Программы «Час до Полуночи»",
+            profile_notes(f"Софт кампании, {n_prog} позиций: взлом и защита, "
+                          f"связь, тактика, дополненная реальность, "
+                          f"виртуальность, обучение, чипы. Цены по ТУ10. "
+                          f"Третья редакция отменена решением 0090."),
+            cover_file("programmy"),
+            equipment="\n" + section(prog_body, "equipment_list") + "\n"),
+    encoding="utf-8")
+print(f"{target.relative_to(ROOT)}: {n_prog} позиций, "
+      f"{target.stat().st_size/1024:.0f} КБ")
+
+
+# --- библиотека 5: компьютеры
+# Железо, на котором крутятся программы (решение 0091). Отдельным файлом
+# по той же причине, что и программы: одна кнопка «Перезаписать» —
+# один документ на лист-склад.
+comp_body, n_comp = COMPU.build()
+target = OUTDIR / "biblioteka-kompyutery.xml"
+target.write_text(
+    library("Компьютеры «Час до Полуночи»",
+            profile_notes(f"Компьютеры и компьютеры-импланты кампании, "
+                          f"{n_comp} сборок: черепные машины, кибердеки-"
+                          f"импланты и носимые деки. Цена и Сложность "
+                          f"считаются из модели и опций Ultra-Tech стр. 22-23, "
+                          f"а не вписаны руками."),
+            cover_file("kompyutery"),
+            equipment="\n" + section(comp_body, "equipment_list") + "\n"),
+    encoding="utf-8")
+print(f"{target.relative_to(ROOT)}: {n_comp} сборок, "
+      f"{target.stat().st_size/1024:.0f} КБ")

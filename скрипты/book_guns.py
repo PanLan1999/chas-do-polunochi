@@ -287,7 +287,7 @@ def parse_row(line, skill=""):
         "rof": int(rof) if rof else None,
         "rof_burst": "!" in rof_t,
         "shots": shots, "chamber": chamber,
-        "st": st, "grip": grip,
+        "st": st, "grip": grip, "st_text": st_t.strip(),
         "bulk": int(bulk) if bulk is not None else None,
         "rcl": int(rcl) if rcl is not None else None,
         "cost": cost, "ammo_cost": ammo_cost,

@@ -252,11 +252,100 @@
     api.calc([u(3, "боевой", "уличный"), u(3, "сенсорный", "уличный")],
              10, 10, 0).loadBody, 9);
 
+  // ── Очки листа: обнуляющий раздел (решение 0074) ──────────────────
+  // Хром не должен попадать в 250 очков. Ментор про это не знает, и
+  // единственное, что его останавливает, — модификатор -100% на разделе.
+  // Здесь проверяется, что счётчик этот модификатор видит и отличает
+  // защищённый имплант от лежащего в обычной группе.
+
+  var ZERO_MOD = '<modifier><name>0 очков</name>' +
+                 '<cost type="percentage">-100</cost></modifier>';
+
+  check("zeroing", "раздел с -100% опознан",
+    api.zeroing(unit('<advantage_container><name>Импланты</name>' + ZERO_MOD +
+                     '</advantage_container>')), true);
+  check("zeroing", "раздел со -50% не обнуляющий",
+    api.zeroing(unit('<advantage_container><name>Скидка</name><modifier>' +
+                     '<cost type="percentage">-50</cost></modifier>' +
+                     '</advantage_container>')), false);
+  check("zeroing", "раздел без модификаторов не обнуляющий",
+    api.zeroing(unit('<advantage_container><name>Преимущества</name>' +
+                     '</advantage_container>')), false);
+  check("zeroing", "-100% в очках, а не в процентах — не считается",
+    api.zeroing(unit('<advantage_container><name>Х</name><modifier>' +
+                     '<cost type="points">-100</cost></modifier>' +
+                     '</advantage_container>')), false);
+
+  // guardOf смотрит ПРЕДКОВ, а не сам имплант: модификатор -100% на самом
+  // импланте означал бы бесплатную черту, а не «раздел не в очках».
+  var guarded = $('<advantage_container><name>Импланты</name>' + ZERO_MOD +
+    '<advantage_container type="meta trait"><name>Сэнди</name>' +
+    '<notes>Нагрузка 40</notes></advantage_container></advantage_container>');
+  check("guardOf", "имплант под обнуляющим разделом защищён",
+    api.guardOf(guarded.children('advantage_container').first()), true);
+
+  var loose = $('<advantage_container><name>Преимущества</name>' +
+    '<advantage_container type="meta trait"><name>Сэнди</name>' +
+    '<notes>Нагрузка 40</notes></advantage_container></advantage_container>');
+  check("guardOf", "имплант в обычной группе не защищён",
+    api.guardOf(loose.children('advantage_container').first()), false);
+
+  check("guardOf", "свой -100% импланту не помогает",
+    api.guardOf($('<advantage_container type="meta trait"><name>Сэнди</name>' +
+                  ZERO_MOD + '</advantage_container>')), false);
+
+  // ── Очки: смотрим арифметику Ментора, а не догадываемся (решение 0077)
+  // mentorCost читает <gc-container-cost> импланта — тот самый тег, который
+  // charCalcTotal() и складывает в стоимость листа. Ноль там означает,
+  // что модификатор -100% на разделе сработал.
+
+  check("mentorCost", "имплант с нулевой ценой Ментор не посчитал",
+    api.mentorCost($('<advantage_container type="meta trait"><name>А</name>' +
+      '<gc-container-cost>0</gc-container-cost></advantage_container>')), 0);
+  check("mentorCost", "имплант с ценой 27 Ментор посчитал",
+    api.mentorCost($('<advantage_container type="meta trait"><name>А</name>' +
+      '<gc-container-cost>27</gc-container-cost></advantage_container>')), 27);
+  check("mentorCost", "тега нет — считаем, что не посчитан",
+    api.mentorCost($('<advantage_container type="meta trait"><name>А</name>' +
+      '</advantage_container>')), 0);
+
+  // Вложенный в другую мета-черту контейнер charCalcTotal пропускает
+  // («ненадо считать вложеные контейнеры»), значит и мы обязаны.
+  var nested = $('<advantage_container type="meta trait"><name>Внешний</name>' +
+    '<gc-container-cost>10</gc-container-cost>' +
+    '<advantage_container type="meta trait"><name>Внутренний</name>' +
+    '<gc-container-cost>7</gc-container-cost></advantage_container>' +
+    '</advantage_container>');
+  check("mentorCost", "вложенный контейнер не считается",
+    api.mentorCost(nested.children('advantage_container').first()), 0);
+
+  // ── Кристаллизация: сколько очков падает в Банк (§3.2) ────────────
+  // ⌊Диссонанс ÷ 25⌋, критпровал — вдвое. При Диссонансе меньше 25
+  // провал не даёт ничего, и об этом надо писать словами, а не «0 очк.».
+  function crystals(diss, crit) { return Math.floor(diss / 25) * (crit ? 2 : 1); }
+
+  check("§3.2", "Диссонанс 0 — кристаллизовать нечего", crystals(0, false), 0);
+  check("§3.2", "Диссонанс 24 — всё ещё нечего", crystals(24, false), 0);
+  check("§3.2", "Диссонанс 25 — одно очко", crystals(25, false), 1);
+  check("§3.2", "Диссонанс 74 — два очка", crystals(74, false), 2);
+  check("§3.2", "критпровал удваивает", crystals(74, true), 4);
+
+  // Порог и штраф броска
+  check("§3.2", "штраф −1 за каждые полные 10 Диссонанса",
+    Math.floor(74 / 10), 7);
+  check("§1", "ПОРОГ = Воля × 3", 10 * 3, 30);
+
+  // ── Инструмент на месте ───────────────────────────────────────────
+  check("инструмент", "window.hrom.tool существует",
+    typeof (window.hrom||{}).tool === "function", true);
+  check("инструмент", "штатные функции Ментора доступны",
+    (typeof toolPopup === "function") && (typeof skillRoll === "function"), true);
+
   // ── Итог ──────────────────────────────────────────────────────────
   console.table(results);
 
   var failed = results.filter(function (r) { return r.Итог !== "ок"; });
-  var line = "ХРОМ 3.0 — проверок: " + results.length + ", провалено: " + failed.length;
+  var line = "ХРОМ 2.0 — проверок: " + results.length + ", провалено: " + failed.length;
   if (failed.length) {
     console.error(line);
     failed.forEach(function (f) {

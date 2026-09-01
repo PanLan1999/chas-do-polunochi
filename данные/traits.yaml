@@ -42,7 +42,7 @@ traits:
       both_arms: 16
 
   st:
-    name: ST
+    name: Increased Strength
     ru: ["Сила", "СЛ"]
     source: {book: basic-set, page: 14}
     per_level: 10
@@ -58,7 +58,7 @@ traits:
     per_level: 5
 
   extra_arm:
-    name: Extra Arms
+    name: Extra Arm
     ru: ["Дополнительная Рука", "Дополнительные руки", "дополнительные руки"]
     source: {book: basic-set, page: 53}
     per_level: 10          # цена за одну дополнительную руку
@@ -134,64 +134,64 @@ traits:
   # Its cost per level depends on the type of damage it inflicts.»
   # Этим считаются почти все имплант-оружия каталога.
   innate_crushing:
-    name: Crushing Attack
+    name: Innate Attack (Crush)
     ru: ["Тупая атака", "Дробящая атака", "Ударная атака"]
     source: {book: basic-set, page: 61}
     per_level: 5
   innate_burning:
-    name: Burning Attack
+    name: Innate Attack (Burn)
     ru: ["Жгучая атака", "Огненная атака", "Электрическая атака", "Обжигающая атака"]
     source: {book: basic-set, page: 61}
     per_level: 5
   innate_cutting:
-    name: Cutting Attack
+    name: Innate Attack (Cut)
     ru: ["Режущая атака", "Реж"]
     source: {book: basic-set, page: 61}
     per_level: 7
   innate_impaling:
-    name: Impaling Attack
+    name: Innate Attack (Impaling)
     ru: ["Пронзающая атака", "Колющая атака"]
     source: {book: basic-set, page: 61}
     per_level: 8
   innate_pi_small:
-    name: Small Piercing Attack
+    name: Innate Attack (Small Pierce)
     ru: ["Малая проникающая атака", "Малая пробивающая атака"]
     source: {book: basic-set, page: 61}
     per_level: 3
   innate_pi:
-    name: Piercing Attack
+    name: Innate Attack (Piercing)
     ru: ["Проникающая атака", "Проникающая Атака", "Пробивающая атака"]
     source: {book: basic-set, page: 61}
     per_level: 5
   innate_pi_large:
-    name: Large Piercing Attack
+    name: Innate Attack (Large Pierce)
     ru: ["Большая проникающая атака"]
     source: {book: basic-set, page: 61}
     per_level: 6
   innate_pi_huge:
-    name: Huge Piercing Attack
+    name: Innate Attack (Huge Pierce)
     ru: ["Огромная проникающая атака"]
     source: {book: basic-set, page: 61}
     per_level: 8
 
   # ---- когти. Цена фиксированная, уровней нет.
   claws_blunt:
-    name: Blunt Claws
+    name: "Claws, Blunt"
     ru: ["Тупые когти"]
     source: {book: basic-set, page: 42}
     flat: 3
   claws_sharp:
-    name: Sharp Claws
+    name: "Claws, Sharp"
     ru: ["Острые когти"]
     source: {book: basic-set, page: 42}
     flat: 5
   claws_talons:
-    name: Talons
+    name: "Claws, Talons"
     ru: ["Длинные когти"]
     source: {book: basic-set, page: 42}
     flat: 8
   claws_long_talons:
-    name: Long Talons
+    name: "Claws, Long Talons"
     ru: ["Очень Длинные когти", "Очень длинные когти"]
     source: {book: basic-set, page: 42}
     flat: 11
@@ -207,22 +207,22 @@ traits:
   # Ударником МОЖНО ПАРИРОВАТЬ: «You can also use it to parry as if you had
   # a weapon. Use the higher of (DX/2) + 3 or your Brawling parry.»
   striker_crushing:
-    name: "Striker (crushing or piercing)"
+    name: "Striker, Crushing (@Body Part@)"
     ru: ["Ударник дробящий", "Дробящий ударник", "Ударник проникающий"]
     source: {book: basic-set, page: 88}
     flat: 5
   striker_pi_large:
-    name: "Striker (large piercing)"
+    name: "Striker, Large Piercing (@Body Part@)"
     ru: ["Ударник большой проникающий"]
     source: {book: basic-set, page: 88}
     flat: 6
   striker_cutting:
-    name: "Striker (cutting)"
+    name: "Striker, Cutting (@Body Part@)"
     ru: ["Ударник режущий", "Режущий ударник"]
     source: {book: basic-set, page: 88}
     flat: 7
   striker_impaling:
-    name: "Striker (impaling)"
+    name: "Striker, Impaling (@Body Part@)"
     ru: ["Ударник пронзающий", "Пронзающий ударник"]
     source: {book: basic-set, page: 88}
     flat: 8
@@ -263,20 +263,26 @@ traits:
 
   # ---- прочее, встречающееся в каталоге
   hp:
-    name: Hit Points
+    name: Extra Hit Points
     ru: ["HP", "ХП"]
     source: {book: basic-set, page: 16}
     per_level: 2
   basic_move:
-    name: Basic Move
+    name: Increased Basic Move
     ru: ["Базовая движение", "Базовое движение"]
     source: {book: basic-set, page: 17}
     per_level: 5
   basic_speed:
-    name: Basic Speed
-    ru: ["Базовая скорость"]
+    name: Increased Basic Speed
+    ru: ["Повышенная скорость", "Базовая скорость"]
     source: {book: basic-set, page: 17}
-    per_level: 20
+    per_level: 5
+    decision: "0065"
+    note: >
+      B17: «Basic Speed: 5 points per +0.25». Уровень = четверть,
+      а не единица. Было per_level: 20 — цена целого шага, из-за чего
+      «уровень 1» значил у нас +1.00, а у Ментора +0.25. Число очков
+      не изменилось: где стоял один уровень по 20, теперь четыре по 5.
   super_jump:
     name: Super Jump
     ru: ["Супер-прыжки", "Суперпрыжок"]
@@ -349,9 +355,17 @@ traits:
   cannot_speak:
     name: Cannot Speak
     ru: ["Не может говорить"]
-    flat: -10
-    source: {book: ultra-tech, page: 210}
-    derived_from: "Cybervoder — [-3] при -70%"
+    flat: -15
+    source: {book: basic-set, page: 125}
+    decision: "0066"
+    note: >
+      B125: «Cannot Speak 3 -15 or -25 points» — первая ступень −15,
+      вторая (Mute) −25. Было −10, выведенное обратным счётом из
+      Ultra-Tech стр. 210: Cybervoder напечатан как «Cannot Speak
+      (Mitigator, -70%) [-3]», а −3 сходится только с базой −10.
+      Книга черты старше книжного статблока: −15 x 0.3 = −4.5, то есть
+      скобка [-4], и печатное [-3] у Ultra-Tech не воспроизводится.
+      Расхождение осознанное, решение 0066.
 
   chameleon:
     name: Chameleon
@@ -364,11 +378,19 @@ traits:
       Прежде цена была выведена обратным счётом из Variskin (UT213).
 
   chip_slots:
-    name: Chip Slots
-    ru: ["Количество слотов для микросхем", "Слоты для микросхем"]
-    flat: 18
-    source: {book: ultra-tech, page: 216}
-    derived_from: "Skip Slot — [14] при -20%"
+    name: Modular Abilities (Chip Slots)
+    ru: ["Изменяемые способности (Ячейки чипов)", "Слоты для микросхем"]
+    flat: 17
+    source: {book: basic-set, page: 71}
+    decision: "0066"
+    note: >
+      B71: «Cost per slot: 5 points base + 3 points per point of
+      abilities». Один слот на 4 очка способностей = 5 + 3x4 = 17.
+      Было 18 обратным счётом из Ultra-Tech стр. 216 (Skip Slot, [14]
+      при −20%): 14 / 0.8 = 17.5 округлили вверх. Книжные 17 дают ту же
+      скобку: 17 x 0.8 = 13.6 -> [14]. Цена плоская, потому что слот
+      в каталоге ровно один; на второй слот с другой ёмкостью нужна
+      своя запись.
 
 
   deafness:
@@ -476,7 +498,7 @@ traits:
     derived_from: "Hyperspectral Eyes — [20] при -20%"
 
   iq:
-    name: IQ
+    name: Increased Intelligence
     ru: ["Интеллект"]   # «ИН» как синоним НЕЛЬЗЯ: ловится внутри слов
     flat: 20
     source: {book: ultra-tech, page: 218}
@@ -494,13 +516,6 @@ traits:
   # Проверка: 8 x (1 + 100% Long - 40% Cannot Parry - 20% Electrical) = 11.2,
   # вверх ровно 12 — как в статблоке. База 9 давала 12.6 и сходилась только
   # округлением вниз. Пользоваться striker_impaling.
-  impaling_striker:
-    name: Impaling Striker
-    ru: ["Пронзающий ударник"]
-    flat: 8
-    source: {book: basic-set, page: 88}
-    superseded_by: striker_impaling
-
   infravision:
     name: Infravision
     ru: ["Инфразрение"]
@@ -517,9 +532,14 @@ traits:
   klutz:
     name: Klutz
     ru: ["Неуклюжий"]
-    flat: -7
-    source: {book: ultra-tech, page: 211}
-    derived_from: "Gyrobalance — [-2] при -70%"
+    flat: -5
+    source: {book: basic-set, page: 141}
+    decision: "0066"
+    note: >
+      B141: «Klutz 3 -5 or -15 points» — вторая ступень Total Klutz.
+      Было −7 обратным счётом из Ultra-Tech стр. 211 (Gyrobalance,
+      «Klutz (Mitigator, -70%) [-2]»). Обратный счёт был не нужен:
+      книжные −5 x 0.3 = −1.5 дают ту же скобку [-2].
 
   language_talent:
     name: Language Talent
@@ -528,7 +548,7 @@ traits:
     derived_from: "Cognitive Enhancement — [10] при +0%"
 
   legless:
-    name: Legless
+    name: Lame (Legless)
     ru: ["Безногий"]
     flat: -30
     source: {book: ultra-tech, page: 210}
@@ -552,7 +572,7 @@ traits:
       из-за этого не искалось.
 
   missing_legs:
-    name: Missing Legs
+    name: Lame (Missing Legs)
     ru: ["Нет ног"]
     flat: -20
     source: {book: ultra-tech, page: 209}
@@ -568,9 +588,14 @@ traits:
   one_eye:
     name: One Eye
     ru: ["Одноглазый"]
-    flat: -13
-    source: {book: ultra-tech, page: 209}
-    derived_from: "One Bionic Eye — [-4] при -70%"
+    flat: -15
+    source: {book: basic-set, page: 147}
+    decision: "0066"
+    note: >
+      B147 и сводная таблица B300: «One Eye P — -15». Было −13
+      обратным счётом из Ultra-Tech стр. 209 (One Bionic Eye,
+      «One Eye (Mitigator, -70%) [-4]»). Обратный счёт был не нужен:
+      книжные −15 x 0.3 = −4.5 дают ту же скобку [-4].
 
   oracle:
     name: Oracle
@@ -593,14 +618,14 @@ traits:
     derived_from: "Computer Implant — [6] при -40%"
 
   protected_hearing:
-    name: Protected Hearing
+    name: Protected Sense (Hearing)
     ru: ["Защищенный слух", "Защищённый слух"]
     flat: 5
     source: {book: ultra-tech, page: 209}
     derived_from: "Advanced Bionic Ears — [5] при +0%"
 
   protected_vision:
-    name: Protected Vision
+    name: Protected Sense (Vision)
     ru: ["Защищенное зрение", "Защищённое зрение"]
     flat: 5
     source: {book: ultra-tech, page: 209}
@@ -673,15 +698,28 @@ traits:
     derived_from: "Silvertongue Implant — [8] при -20%"
 
 
-  enhanced_move:
-    name: Enhanced Move
-    ru: ["Увеличенное движение", "Увеличенная движение"]
+  enhanced_move_ground:
+    name: "Enhanced Move (Ground: @New Move@)"
+    ru: ["Увеличенная скорость (Земля)", "Увеличенное движение"]
     source: {book: basic-set, page: 52}
     per_level: 20
+    decision: "0065"
     note: >
       Заголовок черты в индексе: «Enhanced Move 3 1 20 points/level».
       Уровень удваивает Базовую Скорость по земле; половина уровня
-      стоит 10 очков.
+      стоит 10 очков. Была одна черта `enhanced_move` на все среды;
+      книга и Ментор различают Землю, Воду, Воздух и Космос, и цена
+      у них одна, а запись разная.
+
+  enhanced_move_water:
+    name: "Enhanced Move (Water: @New Move@)"
+    ru: ["Увеличенная скорость (Вода)"]
+    source: {book: basic-set, page: 52}
+    per_level: 20
+    decision: "0065"
+    note: >
+      Та же цена, другая среда. В каталоге на ней ноги для подводных
+      работ: в статблоке прямо написано «Увеличенное движение (Вода)».
 
 
   # ---------------------------------------------------------------------
@@ -705,7 +743,7 @@ traits:
     source: {book: basic-set, page: 74}
     flat: 15
   vision_360:
-    name: 360 Vision
+    name: 360° Vision
     ru: ["Круговое зрение"]
     source: {book: ultra-tech, page: 215}
     flat: 25
@@ -737,11 +775,28 @@ traits:
     source: {book: basic-set, page: 94}
     flat: 10
     note: "«0 or 10 points», как и инфразвуковая."
-  acute_senses:
-    name: Acute Senses
-    ru: ["Обостренное чувство", "Обострённое чувство"]
+  acute_hearing:
+    name: Acute Hearing
+    ru: ["Обостренный слух", "Обострённый слух"]
     source: {book: basic-set, page: 35}
     per_level: 2
+    decision: "0065"
+    note: >
+      Была общая `acute_senses` с подставным чувством. B35 даёт цену
+      2 очка за уровень на каждое чувство отдельно, и Ментор держит
+      их пятью записями: слух, зрение, вкус/обоняние, осязание
+      и Acute Sense (@Special Sense@) под всё остальное.
+
+  acute_taste_smell:
+    name: "Acute Taste & Smell"
+    ru: ["Обостренный вкус / обоняние"]
+    source: {book: basic-set, page: 35}
+    per_level: 2
+    decision: "0065"
+    note: >
+      Амперсанд в имени голый: экранирует его сама выгрузка. Записанный
+      сущностью, он проходил экранирование дважды и выходил на лист
+      как «Acute Taste &amp;amp; Smell».
   discriminatory_smell:
     name: Discriminatory Smell
     ru: ["Необычное обоняние", "Различающее обоняние"]
@@ -758,7 +813,7 @@ traits:
     source: {book: basic-set, page: 96}
     flat: 10
   improved_g_tolerance:
-    name: Improved G-Tolerance
+    name: Improved G-tolerance
     ru: ["Улучшенная переносимость перегрузок"]
     source: {book: basic-set, page: 60}
     flat: 25
@@ -769,12 +824,15 @@ traits:
     name: Unkillable
     ru: ["Бессмертие", "Неубиваемость"]
     source: {book: basic-set, page: 95}
-    flat: 50
+    per_level: 50
+    max_levels: 3
+    decision: "0066"
     note: >
-      «50 to 150 points» — три ступени. Взята первая; если в статблоке
-      подразумевается вторая или третья, это надо писать уровнем.
+      «50 to 150 points» — три ступени по 50. Было flat: 50 с оговоркой
+      «если подразумевается вторая или третья, это надо писать уровнем».
+      Теперь уровнями и пишется; при одном уровне число прежнее.
   ht:
-    name: HT
+    name: Increased Health
     ru: ["Здоровье"]   # «ЗД» как синоним НЕЛЬЗЯ: находится внутри «воздуха»
     source: {book: basic-set, page: 15}
     per_level: 10
@@ -809,7 +867,7 @@ traits:
     source: {book: basic-set, page: 55}
     flat: 5
   very_fit:
-    name: Very Fit
+    name: "Fit, Very"
     ru: ["Очень Спортивный", "Очень спортивный"]
     source: {book: basic-set, page: 55}
     flat: 15
@@ -872,12 +930,12 @@ traits:
     source: {book: basic-set, page: 96}
     flat: 10
   dx:
-    name: DX
+    name: Increased Dexterity
     ru: ["Increased Dexterity", "Ловкость"]
     source: {book: basic-set, page: 15}
     per_level: 20
   spines:
-    name: Spines
+    name: "Spines, Short"
     ru: ["Шипы"]
     source: {book: basic-set, page: 88}
     flat: 1
@@ -1043,6 +1101,50 @@ traits:
     flat: 1
     note: "Перк; в статблоках стоит [1]."
 
+  # --- добавлено под черновик имплантов Cyberpunk 2077 (решение 0070).
+  # Каждая страница подтверждена поиском по аудит/books_index/basic-set.txt,
+  # заголовком вида «## <черта> <цена>». Догадок здесь нет.
+  combat_reflexes:
+    name: Combat Reflexes
+    ru: ["Боевые рефлексы"]
+    source: {book: basic-set, page: 43}
+    flat: 15
+    note: "Не складывается сама с собой: два импланта с Боевыми рефлексами дают её один раз."
+  enhanced_dodge:
+    name: Enhanced Dodge
+    ru: ["Улучшенное уклонение"]
+    source: {book: basic-set, page: 51}
+    per_level: 15
+    note: "B51, врезка Enhanced Defenses: «Enhanced Dodge: You have +1 to your Dodge score. 15 points»."
+  danger_sense:
+    name: Danger Sense
+    ru: ["Чувство опасности"]
+    source: {book: basic-set, page: 47}
+    flat: 15
+  detect_occasional:
+    name: Detect (Occasional)
+    ru: ["Обнаружение (нечастое)"]
+    source: {book: basic-set, page: 48}
+    flat: 10
+    note: "B48 даёт лесенку по редкости цели: Rare 5, Occasional 10, Common 20, Very Common 30. Взята Occasional — «electric fields, magnetic fields, radar and radio» названы там прямо."
+  will:
+    name: Increased Will
+    ru: ["Воля"]
+    source: {book: basic-set, page: 16}
+    per_level: 5
+    note: "ВАЖНО для Хрома 2.0: Разумный Порог = Воля x 4 (решение 0033). Имплант, поднимающий Волю, поднимает и Порог — отдельного правила для этого не нужно."
+  fearlessness:
+    name: Fearlessness
+    ru: ["Бесстрашие"]
+    source: {book: basic-set, page: 55}
+    per_level: 2
+  berserk:
+    name: Berserk
+    ru: ["Берсерк"]
+    source: {book: basic-set, page: 124}
+    flat: -10
+    note: "Недостаток. В каталоге встречается как то, что имплант НАВЯЗЫВАЕТ, а не смягчает: скобка идёт со знаком минус и уменьшает Нагрузку."
+
 
 # Правила, без которых врождённые атаки каталога не считаются.
 # Обе страницы сверены с разворотом Basic Set 61-62 (снимок от соавтора).
@@ -1069,6 +1171,17 @@ attack_rules:
       Это книжный ответ на авторское «Тупая атака 10к ИЛИ Проникающая
       атака 10к». Через Switchable такие связки считать не нужно.
 
+
+# Поле `family` (решение 0068) называет семью, из которой модификатор —
+# одна ступень: Доступность, Смягчение, Обслуживание, Стоит усталости
+# и прочие книжные лесенки. По нему выгрузка кладёт рядом с применённой
+# ступенью всю остальную лесенку выключенной и связывает их радиогруппой,
+# чтобы игрок мог переключить ступень прямо на листе. Сами ступени лежат
+# в разделе `common` файла данные/gmentor_palettes.yaml.
+#
+# Семья — не украшение: если её проставить неверно, лист даст переключить
+# ограничение на чужую лесенку. Модификатор без семьи выгружается сам
+# по себе, и это нормальное состояние для большинства.
 
 modifiers:
 
@@ -1229,6 +1342,7 @@ modifiers:
     name: "Reduced Range, x1/5"
     ru: ["Уменьшение дистанции х5", "Уменьшенное расстояние x1/5"]
     percent: -20
+    family: "Reduced Range"
     source: {book: basic-set, page: 115}
     note: "B115, таблица делителей: 2 -10%, 5 -20%, 10 -30%."
 
@@ -1247,6 +1361,7 @@ modifiers:
     name: "Accessibility: только сердце"
     ru: ["Только сердце", "только сердце"]
     percent: -50
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Черта работает лишь применительно к сердцу.
@@ -1256,6 +1371,7 @@ modifiers:
     name: "Accessibility: только дыхание"
     ru: ["Только дыхание", "только дыхание"]
     percent: -50
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Тишина, действующая лишь на дыхание.
@@ -1265,6 +1381,7 @@ modifiers:
     name: "Accessibility: только обоняние"
     ru: ["Только обоняние", "только обоняние"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Ограничение одним чувством из пяти.
@@ -1274,6 +1391,7 @@ modifiers:
     name: "Accessibility: только имплант"
     ru: ["Только Имплант", "только имплант"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Работает лишь через имплант.
@@ -1283,6 +1401,7 @@ modifiers:
     name: "Accessibility: только записанные данные"
     ru: ["Только записанные данные", "только записанные данные"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Идеальная память работает лишь с тем, что записано в имплант, а не с живым восприятием.
@@ -1292,6 +1411,7 @@ modifiers:
     name: "Accessibility: только магистраль"
     ru: ["Магистральный", "магистральный"]
     percent: -50
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Роллеры едут только по ровному покрытию.
@@ -1301,6 +1421,7 @@ modifiers:
     name: "Accessibility: колёсный ход"
     ru: ["Колесный", "Колёсный", "колесный"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Движение только качением.
@@ -1310,6 +1431,7 @@ modifiers:
     name: "Accessibility: только Ripsnake"
     ru: ["Ripsnake Only", "только ripsnake"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Дополнительная атака доступна лишь этому импланту.
@@ -1319,6 +1441,7 @@ modifiers:
     name: "Accessibility: типовая красота"
     ru: ["Ограничение типовая красота", "типовая красота"]
     percent: -50
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     note: >
       Биоскульпт даёт лишь стандартную, узнаваемую красоту, а не любую внешность.
@@ -1407,6 +1530,7 @@ modifiers:
     name: "Limited Use, 3-4 раза в день"
     ru: ["Ограниченное использование, 3-4 раза в день"]
     percent: -20
+    family: "Limited Use"
     source: {book: basic-set, page: 112}
     note: >
       B112, таблица: 1 раз в день -40%, 2 раза -30%, 3-4 раза -20%,
@@ -1416,6 +1540,7 @@ modifiers:
     name: "Costs Fatigue, 1 FP посекундно"
     ru: ["Вызывает усталость 1, посекундно"]
     percent: -10
+    family: "Costs Fatigue"
     source: {book: basic-set, page: 111}
     note: >
       B111 дословно: «If an advantage that produces continuing effects only
@@ -1446,6 +1571,7 @@ modifiers:
     name: "Costs Fatigue, 1 FP"
     ru: ["Стоит усталости, 1 ЕУ"]
     percent: -5
+    family: "Costs Fatigue"
     source: {book: basic-set, page: 111}
     note: "B111: -5% за каждое очко усталости за использование."
 
@@ -1453,6 +1579,7 @@ modifiers:
     name: "Costs Fatigue, 2 FP"
     ru: ["Стоит усталости, 2 ЕУ"]
     percent: -10
+    family: "Costs Fatigue"
     source: {book: basic-set, page: 111}
     note: "B111: -5% за ЕУ, значит два ЕУ дают -10%."
 
@@ -1566,6 +1693,7 @@ modifiers:
     name: "Reduced Range, x1/10"
     ru: ["Уменьшенное расстояние x1/10"]
     percent: -30
+    family: "Reduced Range"
     source: {book: basic-set, page: 115}
     note: >
       Подтверждено: B115 даёт таблицу делителей дальности — 2 это -10%,
@@ -1573,6 +1701,7 @@ modifiers:
       «не подтверждено», потому что абзац не извлекался из индекса.
   temp_disadv_electrical:
     name: "Temporary Disadvantage, Electrical"
+    ru: ["Временный недостаток (Электрический)"]
     percent: -20
     source: {book: basic-set, page: 115}
     note: "Сам недостаток Electrical — Basic Set стр. 134."
@@ -1587,7 +1716,9 @@ modifiers:
 
   maintenance_1p_weekly:
     name: "Maintenance, 1 человек, еженедельно"
+    ru: ["Требует обслуживания, 1 чел, еженедельно"]
     percent: -5
+    family: "Maintenance (еженедельно)"
     source: {book: basic-set, page: 143}
     note: >
       Подтверждено: 1 человек = −10 очков, еженедельно = ×1/2 → −5.
@@ -1606,7 +1737,9 @@ modifiers:
 
   maintenance_1p_daily:
     name: "Maintenance, 1 человек, ежедневно"
+    ru: ["Требует обслуживания, 1 чел, ежедневно"]
     percent: -10
+    family: "Maintenance (ежедневно)"
     source: {book: basic-set, page: 143}
     note: >
       1 человек = −10 очков, ежедневно = ×1 → −10. Книга пользуется этой
@@ -1618,7 +1751,9 @@ modifiers:
 
   maintenance_1p_monthly:
     name: "Maintenance, 1 человек, ежемесячно"
+    ru: ["Требует обслуживания, 1 чел, ежемесячно"]
     percent: -2
+    family: "Maintenance (ежемесячно)"
     source: {book: basic-set, page: 143}
     note: >
       1 человек = −10 очков, ежемесячно = ×1/5 → −2. В каталоге пока
@@ -1631,6 +1766,7 @@ modifiers:
 
   nuisance_effect_5:
     name: "Nuisance Effect, −1 к реакции"
+    ru: ["Неудобство: −1 к реакции"]
     percent: -5
     source: {book: basic-set, page: 112}
     note: >
@@ -1641,6 +1777,7 @@ modifiers:
 
   mastery_40:
     name: "Mastery, +40%"
+    ru: ["Мастерство"]
     percent: 40
     source: {book: bio-tech, page: 166}
     note: >
@@ -1654,7 +1791,9 @@ modifiers:
 
   mitigator_70:
     name: "Mitigator, −70%"
+    ru: ["Смягчение"]
     percent: -70
+    family: "Mitigator"
     source: {book: basic-set, page: 112}
     note: >
       Применяется только к недостатку: имплант временно снимает недостаток,
@@ -1663,6 +1802,7 @@ modifiers:
   mitigator_60:
     name: "Mitigator, −60%"
     percent: -60
+    family: "Mitigator"
     source: {book: basic-set, page: 112}
 
   weapon_mount:
@@ -1685,26 +1825,31 @@ modifiers:
 
   dr_arms:
     name: "Partial: обе руки"
+    ru: ["Частичная защита: обе руки"]
     percent: -20
     source: {book: basic-set, page: 47}
 
   dr_one_arm:
     name: "Partial: одна рука"
+    ru: ["Частичная защита: одна рука"]
     percent: -40
     source: {book: basic-set, page: 47}
 
   dr_one_hand:
     name: "Partial: одна кисть"
+    ru: ["Частичная защита: одна кисть"]
     percent: -80
     source: {book: basic-set, page: 47}
 
   dr_legs:
     name: "Partial: обе ноги"
+    ru: ["Частичная защита: обе ноги"]
     percent: -20
     source: {book: basic-set, page: 47}
 
   dr_one_leg:
     name: "Partial: одна нога"
+    ru: ["Частичная защита: одна нога"]
     percent: -40
     source: {book: basic-set, page: 47}
 
@@ -1712,6 +1857,7 @@ modifiers:
     name: "Accessibility: только ноги"
     ru: ["Только ноги", "только ноги"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     decision: "0051"
     note: >
@@ -1729,6 +1875,7 @@ modifiers:
     name: "Accessibility: только руки"
     ru: ["Только руки", "только руки"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     decision: "0051"
     note: >
@@ -1748,21 +1895,25 @@ modifiers:
     name: "Armor Divisor (2)"
     ru: ["Делитель брони 2", "Делитель Брони 2"]
     percent: 50
+    family: "Armor Divisor"
     source: {book: basic-set, page: 102}
   armor_divisor_3:
     name: "Armor Divisor (3)"
     ru: ["Делитель брони 3", "Делитель Брони 3"]
     percent: 100
+    family: "Armor Divisor"
     source: {book: basic-set, page: 102}
   armor_divisor_5:
     name: "Armor Divisor (5)"
     ru: ["Делитель брони 5", "Делитель Брони 5"]
     percent: 150
+    family: "Armor Divisor"
     source: {book: basic-set, page: 102}
   armor_divisor_10:
     name: "Armor Divisor (10)"
     ru: ["Делитель брони 10", "Делитель Брони 10"]
     percent: 200
+    family: "Armor Divisor"
     source: {book: basic-set, page: 102}
   double_knockback:
     name: "Double Knockback"
@@ -1865,18 +2016,21 @@ modifiers:
     name: "Takes Recharge, 5 секунд"
     ru: ["Требует перезарядки, 5 сек", "Перезарядка 4", "Перезарядка 5"]
     percent: -10
+    family: "Takes Recharge"
     source: {book: basic-set, page: 115}
     note: "«five seconds... is -10%». Авторские «Перезарядка 4» сюда же."
   takes_recharge_15s:
     name: "Takes Recharge, 15 секунд"
     ru: ["Требует перезарядки, 15 сек", "Перезарядка 15 секунд"]
     percent: -20
+    family: "Takes Recharge"
     source: {book: basic-set, page: 115}
     note: "B115: пять секунд -10%, пятнадцать -20%, час -30%."
   takes_recharge_1h:
     name: "Takes Recharge, час"
     ru: ["Требует перезарядки, час", "Перезарядка час"]
     percent: -30
+    family: "Takes Recharge"
     source: {book: basic-set, page: 115}
     note: >
       B115 даёт РОВНО три ступени: пять секунд -10%, пятнадцать -20%,
@@ -1888,6 +2042,7 @@ modifiers:
     name: "Costs Fatigue, 2 ЕУ"
     ru: ["Вызывает усталость, 2 ЕУ"]
     percent: -10
+    family: "Costs Fatigue"
     source: {book: basic-set, page: 111}
     note: "«This is worth -5% per FP per use.» Два ЕУ — −10%."
 
@@ -1967,6 +2122,7 @@ modifiers:
     name: "Accessibility: только с зап-кулаком"
     ru: ["Только с зап-кулаком"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     decision: "0051"
     note: >
@@ -2094,6 +2250,7 @@ modifiers:
     name: "Reduced Range, x1/2"
     ru: ["Уменьшенная дистанция, ×1/2", "Уменьшенная дистанция x1/2"]
     percent: -10
+    family: "Reduced Range"
     source: {book: basic-set, page: 115}
     note: "B115: делитель 2 это -10%, 5 это -20%, 10 это -30%."
   universal_telecom:
@@ -2192,6 +2349,7 @@ modifiers:
     name: "Accessibility: только лицо"
     ru: ["face only", "Face only", "только лицо"]
     percent: -25
+    family: "Accessibility"
     source: {book: ultra-tech, page: 214}
     note: >
       Эластичная кожа, поставленная только на лицо. Источник — статблок
@@ -2202,6 +2360,7 @@ modifiers:
     name: "Accessibility: только в движении"
     ru: ["Только передвижение"]
     percent: -30
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     decision: "0052"
     note: >
@@ -2217,6 +2376,7 @@ modifiers:
     name: "Accessibility: только звук"
     ru: ["Только звук", "Доступность, Только звук"]
     percent: -50
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     decision: "0052"
     note: >
@@ -2282,6 +2442,7 @@ modifiers:
     name: "Armor Divisor (0.2)"
     ru: ["Делитель брони (0.2)", "Делитель брони 0,2"]
     percent: -50
+    family: "Armor Divisor"
     source: {book: basic-set, page: 110}
     note: >
       B110, ограничительная форма делителя: «(0.5) DR x2 -30%;
@@ -2300,6 +2461,7 @@ modifiers:
     name: "Accessibility: только через дыхание"
     ru: ["Респираторное действие", "Респираторное действие -50%"]
     percent: -20
+    family: "Accessibility"
     source: {book: basic-set, page: 110}
     decision: "0052"
     note: >

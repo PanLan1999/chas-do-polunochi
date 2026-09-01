@@ -2,30 +2,9 @@
 <name>Час до Полуночи: гранаты</name>
 <notes>Корпус × боевая часть из данные/grenades.yaml.</notes>
 <equipment_list>
-<equipment_container open="no">
+<equipment_container open="no" color="7">
 	<description>Ручная граната</description>
-	<notes>22 шт.</notes>
-<equipment version="3" state="not carried">
-	<description>Ручная граната — Бронебойно-фугасная (APHEX)</description>
-	<value>160</value>
-	<weight>1</weight>
-	<quantity>1</quantity>
-	<notes>64 мм · на ТУ10 усилена</notes>
-	<ranged_weapon>
-		<damage><v>4d cr ex [3d]</v></damage>
-		<strength>6</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-2</bulk>
-	</ranged_weapon>
-	<tech_level>9</tech_level>
-	<legality_class>1</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Ручная граната</category>
-	</categories>
-	<description-loc>Armor-Piercing Hardcore Explosive (APHEX) Warhead</description-loc>
-</equipment>
+	<notes>16 шт.</notes>
 <equipment version="3" state="not carried">
 	<description>Ручная граната — Химическая аэрозольная</description>
 	<value>40</value>
@@ -33,7 +12,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (7 yards)</v></damage>
+		<damage>spec. (7 yards)</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -53,7 +32,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (9 yards)</v></damage>
+		<damage>spec. (9 yards)</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -73,7 +52,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (8 yard) + 2d cr ex</v></damage>
+		<damage>spec. (8 yard) + 2d cr ex</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -94,7 +73,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (600 yards)</v></damage>
+		<damage>spec. (600 yards)</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -113,15 +92,15 @@
 	<value>40</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>64 мм · на ТУ10 усилена</notes>
+	<notes>64 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8dx2 cr ex</v></damage>
+		<damage>(8d+8)x2 cr ex</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -134,15 +113,15 @@
 	<value>40</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>64 мм · на ТУ10 усилена</notes>
+	<notes>64 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8dx2 cr ex [3d]</v></damage>
+		<damage>(8d+8)x2 cr ex [3d]</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -157,7 +136,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>60-yard radius</v></damage>
+		<damage>60-yard radius</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -176,15 +155,15 @@
 	<value>80</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>64 мм · на ТУ10 усилена</notes>
+	<notes>64 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>6dx7(10) cr inc + linked 8d cr ex [3d]</v></damage>
+		<damage>(6d+6)x7(10) cr inc + linked 8d cr ex [3d]</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -193,34 +172,13 @@
 	<description-loc>Shaped Charge Warhead</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Ручная граната — Ударное ядро (SEFOP)</description>
-	<value>200</value>
-	<weight>1</weight>
-	<quantity>1</quantity>
-	<notes>64 мм · на ТУ10 усилена</notes>
-	<ranged_weapon>
-		<damage><v>6dx7 (3) cr inc</v></damage>
-		<strength>6</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-2</bulk>
-	</ranged_weapon>
-	<tech_level>9</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Ручная граната</category>
-	</categories>
-	<description-loc>Smart Explosively Forged Projectile (SEFOP) Warhead</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
 	<description>Ручная граната — Стробоскопическая</description>
 	<value>160</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>HT-6 aff (6-yard radius)</v></damage>
+		<damage>HT-6 aff (6-yard radius)</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -241,7 +199,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>ST 36 (+2 per additional layer); 1-yard radius</v></damage>
+		<damage>ST 36 (+2 per additional layer); 1-yard radius</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -260,15 +218,15 @@
 	<value>200</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>64 мм · на ТУ10 усилена</notes>
+	<notes>64 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>6dx5 cr ex inc</v></damage>
+		<damage>(6d+6)x5 cr ex inc</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -283,7 +241,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>8dx2 cr dkb ex</v></damage>
+		<damage>8dx2 cr dkb ex</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -304,7 +262,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx8(10) cr inc + linked 8d cr ex [3d]</v></damage>
+		<damage>6dx8(10) cr inc + linked 8d cr ex [3d]</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -325,7 +283,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx4 burn ex sur</v></damage>
+		<damage>6dx4 burn ex sur</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -340,34 +298,13 @@
 	<description-loc>Plasma Warhead</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Ручная граната — Электрошоковая (Stingray)</description>
-	<value>200</value>
-	<weight>1</weight>
-	<quantity>1</quantity>
-	<notes>64 мм</notes>
-	<ranged_weapon>
-		<damage><v>3d burn sur</v></damage>
-		<strength>6</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-2</bulk>
-	</ranged_weapon>
-	<tech_level>10</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Ручная граната</category>
-	</categories>
-	<description-loc>Stingray Round</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
 	<description>Ручная граната — Рой микророботов</description>
 	<value>200</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (4-square-yard swarm)</v></damage>
+		<damage>spec. (4-square-yard swarm)</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -387,7 +324,7 @@
 	<quantity>1</quantity>
 	<notes>64 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx50 cr dkb ex + 6dx60 tox rad ex</v></damage>
+		<damage>6dx50 cr dkb ex + 6dx60 tox rad ex</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -401,94 +338,10 @@
 	</categories>
 	<description-loc>Implosion Warhead</description-loc>
 </equipment>
-<equipment version="3" state="not carried">
-	<description>Ручная граната — Пси-бомба</description>
-	<value>40</value>
-	<weight>1</weight>
-	<quantity>1</quantity>
-	<notes>64 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (8 yard radius)</v></damage>
-		<strength>6</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-2</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Ручная граната</category>
-	</categories>
-	<description-loc>Psi-Bomb</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Ручная граната — Стазисная</description>
-	<value>40</value>
-	<weight>1</weight>
-	<quantity>1</quantity>
-	<notes>64 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (3-yard radius)</v></damage>
-		<strength>6</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-2</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>0</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Ручная граната</category>
-	</categories>
-	<description-loc>Stasis Warhead</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Ручная граната — Вихревая</description>
-	<value>40</value>
-	<weight>1</weight>
-	<quantity>1</quantity>
-	<notes>64 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (3-yard radius)</v></damage>
-		<strength>6</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-2</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>0</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Ручная граната</category>
-	</categories>
-	<description-loc>Vortex Warhead</description-loc>
-</equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="7">
 	<description>Малая ручная граната</description>
-	<notes>22 шт.</notes>
-<equipment version="3" state="not carried">
-	<description>Малая ручная граната — Бронебойно-фугасная (APHEX)</description>
-	<value>40</value>
-	<weight>0.25</weight>
-	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
-	<ranged_weapon>
-		<damage><v>2d cr ex [2d]</v></damage>
-		<strength>5</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>9</tech_level>
-	<legality_class>1</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Малая ручная граната</category>
-	</categories>
-	<description-loc>Armor-Piercing Hardcore Explosive (APHEX) Warhead</description-loc>
-</equipment>
+	<notes>16 шт.</notes>
 <equipment version="3" state="not carried">
 	<description>Малая ручная граната — Химическая аэрозольная</description>
 	<value>10</value>
@@ -496,7 +349,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (4 yards)</v></damage>
+		<damage>spec. (4 yards)</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -516,7 +369,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (4 yards)</v></damage>
+		<damage>spec. (4 yards)</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -536,7 +389,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (4 yard) + 1d cr ex</v></damage>
+		<damage>spec. (4 yard) + 1d cr ex</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -557,7 +410,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (400 yards)</v></damage>
+		<damage>spec. (400 yards)</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -576,15 +429,15 @@
 	<value>10</value>
 	<weight>0.25</weight>
 	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
+	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8d cr ex</v></damage>
+		<damage>8d+8 cr ex</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -597,15 +450,15 @@
 	<value>10</value>
 	<weight>0.25</weight>
 	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
+	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8d cr ex [2d]</v></damage>
+		<damage>8d+8 cr ex [2d]</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -620,7 +473,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>40-yard radius</v></damage>
+		<damage>40-yard radius</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -639,15 +492,15 @@
 	<value>20</value>
 	<weight>0.25</weight>
 	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
+	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>6dx4(10) cr inc + linked 4d cr ex [2d]</v></damage>
+		<damage>(6d+6)x4(10) cr inc + linked 4d cr ex [2d]</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -656,34 +509,13 @@
 	<description-loc>Shaped Charge Warhead</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Малая ручная граната — Ударное ядро (SEFOP)</description>
-	<value>50</value>
-	<weight>0.25</weight>
-	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
-	<ranged_weapon>
-		<damage><v>6dx4 (3) cr inc</v></damage>
-		<strength>5</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>9</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Малая ручная граната</category>
-	</categories>
-	<description-loc>Smart Explosively Forged Projectile (SEFOP) Warhead</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
 	<description>Малая ручная граната — Стробоскопическая</description>
 	<value>40</value>
 	<weight>0.25</weight>
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>HT-4 aff (4-yard radius)</v></damage>
+		<damage>HT-4 aff (4-yard radius)</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -704,7 +536,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>ST 24 (+2 per additional layer)</v></damage>
+		<damage>ST 24 (+2 per additional layer)</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -723,15 +555,15 @@
 	<value>50</value>
 	<weight>0.25</weight>
 	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
+	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8dx2 cr ex inc</v></damage>
+		<damage>(8d+8)x2 cr ex inc</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -746,7 +578,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>8d cr dkb ex</v></damage>
+		<damage>8d cr dkb ex</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -767,7 +599,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx5(10) cr inc + linked 4d cr ex [2d]</v></damage>
+		<damage>6dx5(10) cr inc + linked 4d cr ex [2d]</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -788,7 +620,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx2 burn ex sur</v></damage>
+		<damage>6dx2 burn ex sur</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -803,34 +635,13 @@
 	<description-loc>Plasma Warhead</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Малая ручная граната — Электрошоковая (Stingray)</description>
-	<value>50</value>
-	<weight>0.25</weight>
-	<quantity>1</quantity>
-	<notes>40 мм</notes>
-	<ranged_weapon>
-		<damage><v>2d burn sur</v></damage>
-		<strength>5</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>10</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Малая ручная граната</category>
-	</categories>
-	<description-loc>Stingray Round</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
 	<description>Малая ручная граната — Рой микророботов</description>
 	<value>50</value>
 	<weight>0.25</weight>
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (1-square-yard swarm)</v></damage>
+		<damage>spec. (1-square-yard swarm)</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -850,7 +661,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx25 cr dkb ex + 6dx40 tox rad ex</v></damage>
+		<damage>6dx25 cr dkb ex + 6dx40 tox rad ex</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -864,94 +675,10 @@
 	</categories>
 	<description-loc>Implosion Warhead</description-loc>
 </equipment>
-<equipment version="3" state="not carried">
-	<description>Малая ручная граната — Пси-бомба</description>
-	<value>10</value>
-	<weight>0.25</weight>
-	<quantity>1</quantity>
-	<notes>40 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (4 yard radius)</v></damage>
-		<strength>5</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Малая ручная граната</category>
-	</categories>
-	<description-loc>Psi-Bomb</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Малая ручная граната — Стазисная</description>
-	<value>10</value>
-	<weight>0.25</weight>
-	<quantity>1</quantity>
-	<notes>40 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (2-yard radius)</v></damage>
-		<strength>5</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>0</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Малая ручная граната</category>
-	</categories>
-	<description-loc>Stasis Warhead</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Малая ручная граната — Вихревая</description>
-	<value>10</value>
-	<weight>0.25</weight>
-	<quantity>1</quantity>
-	<notes>40 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (2-yard radius)</v></damage>
-		<strength>5</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>0</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Малая ручная граната</category>
-	</categories>
-	<description-loc>Vortex Warhead</description-loc>
-</equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="7">
 	<description>Граната-блюдце</description>
-	<notes>22 шт.</notes>
-<equipment version="3" state="not carried">
-	<description>Граната-блюдце — Бронебойно-фугасная (APHEX)</description>
-	<value>160</value>
-	<weight>0.5</weight>
-	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
-	<ranged_weapon>
-		<damage><v>2d cr ex [2d]</v></damage>
-		<strength>5</strength>
-		<accuracy>2</accuracy>
-		<range>x3/x5</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>9</tech_level>
-	<legality_class>1</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-блюдце</category>
-	</categories>
-	<description-loc>Armor-Piercing Hardcore Explosive (APHEX) Warhead</description-loc>
-</equipment>
+	<notes>16 шт.</notes>
 <equipment version="3" state="not carried">
 	<description>Граната-блюдце — Химическая аэрозольная</description>
 	<value>40</value>
@@ -959,7 +686,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (4 yards)</v></damage>
+		<damage>spec. (4 yards)</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -979,7 +706,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (4 yards)</v></damage>
+		<damage>spec. (4 yards)</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -999,7 +726,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (4 yard) + 1d cr ex</v></damage>
+		<damage>spec. (4 yard) + 1d cr ex</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1020,7 +747,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (400 yards)</v></damage>
+		<damage>spec. (400 yards)</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1039,15 +766,15 @@
 	<value>40</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
+	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8d cr ex</v></damage>
+		<damage>8d+8 cr ex</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -1060,15 +787,15 @@
 	<value>40</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
+	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8d cr ex [2d]</v></damage>
+		<damage>8d+8 cr ex [2d]</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -1083,7 +810,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>40-yard radius</v></damage>
+		<damage>40-yard radius</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1102,15 +829,15 @@
 	<value>80</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
+	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>6dx4(10) cr inc + linked 4d cr ex [2d]</v></damage>
+		<damage>(6d+6)x4(10) cr inc + linked 4d cr ex [2d]</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -1119,34 +846,13 @@
 	<description-loc>Shaped Charge Warhead</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Граната-блюдце — Ударное ядро (SEFOP)</description>
-	<value>200</value>
-	<weight>0.5</weight>
-	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
-	<ranged_weapon>
-		<damage><v>6dx4 (3) cr inc</v></damage>
-		<strength>5</strength>
-		<accuracy>2</accuracy>
-		<range>x3/x5</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>9</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-блюдце</category>
-	</categories>
-	<description-loc>Smart Explosively Forged Projectile (SEFOP) Warhead</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
 	<description>Граната-блюдце — Стробоскопическая</description>
 	<value>160</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>HT-4 aff (4-yard radius)</v></damage>
+		<damage>HT-4 aff (4-yard radius)</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1167,7 +873,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>ST 24 (+2 per additional layer)</v></damage>
+		<damage>ST 24 (+2 per additional layer)</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1186,15 +892,15 @@
 	<value>200</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>40 мм · на ТУ10 усилена</notes>
+	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8dx2 cr ex inc</v></damage>
+		<damage>(8d+8)x2 cr ex inc</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -1209,7 +915,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>8d cr dkb ex</v></damage>
+		<damage>8d cr dkb ex</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1230,7 +936,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx5(10) cr inc + linked 4d cr ex [2d]</v></damage>
+		<damage>6dx5(10) cr inc + linked 4d cr ex [2d]</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1251,7 +957,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx2 burn ex sur</v></damage>
+		<damage>6dx2 burn ex sur</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1266,34 +972,13 @@
 	<description-loc>Plasma Warhead</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Граната-блюдце — Электрошоковая (Stingray)</description>
-	<value>200</value>
-	<weight>0.5</weight>
-	<quantity>1</quantity>
-	<notes>40 мм</notes>
-	<ranged_weapon>
-		<damage><v>2d burn sur</v></damage>
-		<strength>5</strength>
-		<accuracy>2</accuracy>
-		<range>x3/x5</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>10</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-блюдце</category>
-	</categories>
-	<description-loc>Stingray Round</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
 	<description>Граната-блюдце — Рой микророботов</description>
 	<value>200</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (1-square-yard swarm)</v></damage>
+		<damage>spec. (1-square-yard swarm)</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1313,7 +998,7 @@
 	<quantity>1</quantity>
 	<notes>40 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx25 cr dkb ex + 6dx40 tox rad ex</v></damage>
+		<damage>6dx25 cr dkb ex + 6dx40 tox rad ex</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
@@ -1327,94 +1012,10 @@
 	</categories>
 	<description-loc>Implosion Warhead</description-loc>
 </equipment>
-<equipment version="3" state="not carried">
-	<description>Граната-блюдце — Пси-бомба</description>
-	<value>40</value>
-	<weight>0.5</weight>
-	<quantity>1</quantity>
-	<notes>40 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (4 yard radius)</v></damage>
-		<strength>5</strength>
-		<accuracy>2</accuracy>
-		<range>x3/x5</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-блюдце</category>
-	</categories>
-	<description-loc>Psi-Bomb</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Граната-блюдце — Стазисная</description>
-	<value>40</value>
-	<weight>0.5</weight>
-	<quantity>1</quantity>
-	<notes>40 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (2-yard radius)</v></damage>
-		<strength>5</strength>
-		<accuracy>2</accuracy>
-		<range>x3/x5</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>0</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-блюдце</category>
-	</categories>
-	<description-loc>Stasis Warhead</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Граната-блюдце — Вихревая</description>
-	<value>40</value>
-	<weight>0.5</weight>
-	<quantity>1</quantity>
-	<notes>40 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (2-yard radius)</v></damage>
-		<strength>5</strength>
-		<accuracy>2</accuracy>
-		<range>x3/x5</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>0</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-блюдце</category>
-	</categories>
-	<description-loc>Vortex Warhead</description-loc>
-</equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container open="no" color="7">
 	<description>Граната-напёрсток</description>
-	<notes>17 шт.</notes>
-<equipment version="3" state="not carried">
-	<description>Граната-напёрсток — Бронебойно-фугасная (APHEX)</description>
-	<value>10.0</value>
-	<weight>0.06</weight>
-	<quantity>1</quantity>
-	<notes>25 мм · на ТУ10 усилена</notes>
-	<ranged_weapon>
-		<damage><v>1d cr ex [1d+1]</v></damage>
-		<strength>4</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>9</tech_level>
-	<legality_class>1</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-напёрсток</category>
-	</categories>
-	<description-loc>Armor-Piercing Hardcore Explosive (APHEX) Warhead</description-loc>
-</equipment>
+	<notes>13 шт.</notes>
 <equipment version="3" state="not carried">
 	<description>Граната-напёрсток — Химическая аэрозольная</description>
 	<value>2.5</value>
@@ -1422,7 +1023,7 @@
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (2 yards)</v></damage>
+		<damage>spec. (2 yards)</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1442,7 +1043,7 @@
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (2 yards)</v></damage>
+		<damage>spec. (2 yards)</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1462,7 +1063,7 @@
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (2 yard) + 1d-2 cr ex</v></damage>
+		<damage>spec. (2 yard) + 1d-2 cr ex</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1483,7 +1084,7 @@
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>spec. (250 yards)</v></damage>
+		<damage>spec. (250 yards)</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1502,15 +1103,15 @@
 	<value>2.5</value>
 	<weight>0.06</weight>
 	<quantity>1</quantity>
-	<notes>25 мм · на ТУ10 усилена</notes>
+	<notes>25 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>4d cr ex</v></damage>
+		<damage>4d+4 cr ex</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -1523,15 +1124,15 @@
 	<value>2.5</value>
 	<weight>0.06</weight>
 	<quantity>1</quantity>
-	<notes>25 мм · на ТУ10 усилена</notes>
+	<notes>25 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>4d cr ex [1d+1]</v></damage>
+		<damage>4d+4 cr ex [1d+1]</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -1544,15 +1145,15 @@
 	<value>5.0</value>
 	<weight>0.06</weight>
 	<quantity>1</quantity>
-	<notes>25 мм · на ТУ10 усилена</notes>
+	<notes>25 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>5dx3(10) cr inc + linked 2d cr ex [1d+1]</v></damage>
+		<damage>(5d+5)x3(10) cr inc + linked 2d cr ex [1d+1]</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -1561,34 +1162,13 @@
 	<description-loc>Shaped Charge Warhead</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Граната-напёрсток — Ударное ядро (SEFOP)</description>
-	<value>12.5</value>
-	<weight>0.06</weight>
-	<quantity>1</quantity>
-	<notes>25 мм · на ТУ10 усилена</notes>
-	<ranged_weapon>
-		<damage><v>5dx3 (3) cr inc</v></damage>
-		<strength>4</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>9</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-напёрсток</category>
-	</categories>
-	<description-loc>Smart Explosively Forged Projectile (SEFOP) Warhead</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
 	<description>Граната-напёрсток — Стробоскопическая</description>
 	<value>10.0</value>
 	<weight>0.06</weight>
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>HT-3 aff (3-yard radius)</v></damage>
+		<damage>HT-3 aff (3-yard radius)</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1609,7 +1189,7 @@
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>ST 15 (+1 per additional layer)</v></damage>
+		<damage>ST 15 (+1 per additional layer)</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1628,15 +1208,15 @@
 	<value>12.5</value>
 	<weight>0.06</weight>
 	<quantity>1</quantity>
-	<notes>25 мм · на ТУ10 усилена</notes>
+	<notes>25 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage><v>8d cr ex inc</v></damage>
+		<damage>8d+8 cr ex inc</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
 	</ranged_weapon>
-	<tech_level>9</tech_level>
+	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
 	<categories>
 		<category>Гранаты</category>
@@ -1651,7 +1231,7 @@
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>4d cr dkb ex</v></damage>
+		<damage>4d cr dkb ex</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1672,7 +1252,7 @@
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>6dx3(10) cr inc + linked 2d cr ex [1d+1]</v></damage>
+		<damage>6dx3(10) cr inc + linked 2d cr ex [1d+1]</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1693,7 +1273,7 @@
 	<quantity>1</quantity>
 	<notes>25 мм</notes>
 	<ranged_weapon>
-		<damage><v>6d burn ex sur</v></damage>
+		<damage>6d burn ex sur</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
@@ -1706,48 +1286,6 @@
 		<category>Граната-напёрсток</category>
 	</categories>
 	<description-loc>Plasma Warhead</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Граната-напёрсток — Электрошоковая (Stingray)</description>
-	<value>12.5</value>
-	<weight>0.06</weight>
-	<quantity>1</quantity>
-	<notes>25 мм</notes>
-	<ranged_weapon>
-		<damage><v>1d+1 burn sur</v></damage>
-		<strength>4</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>10</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-напёрсток</category>
-	</categories>
-	<description-loc>Stingray Round</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Граната-напёрсток — Пси-бомба</description>
-	<value>2.5</value>
-	<weight>0.06</weight>
-	<quantity>1</quantity>
-	<notes>25 мм</notes>
-	<ranged_weapon>
-		<damage><v>spec. (2 yard radius)</v></damage>
-		<strength>4</strength>
-		<accuracy>0</accuracy>
-		<range>по силе броска</range>
-		<bulk>-1</bulk>
-	</ranged_weapon>
-	<tech_level>12</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Гранаты</category>
-		<category>Граната-напёрсток</category>
-	</categories>
-	<description-loc>Psi-Bomb</description-loc>
 </equipment>
 </equipment_container>
 </equipment_list>

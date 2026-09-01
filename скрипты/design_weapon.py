@@ -62,8 +62,12 @@ if AMMO_FILE.exists():
 # остаётся книжным конвенционным — множитель применяется поверх него.
 _WMETA = (yaml.safe_load((ROOT / "данные" / "weapons.yaml").read_text(
     encoding="utf-8")) or {}).get("meta", {})
-_ETC = _WMETA.get("etc_standard") or {}
-_ETC_ON = _ETC.get("applies_to") == "powder"
+# Со сменой сборки каталога блок переехал из meta.etc_standard в meta.etc,
+# а поле applies_to исчезло: теперь порох виден по наличию prototype.
+# Обе схемы читаются, иначе конструктор молча перестанет собирать ETC
+# и разойдётся с проверкой — ровно это и ловит скрипты/test_validators.py.
+_ETC = _WMETA.get("etc") or _WMETA.get("etc_standard") or {}
+_ETC_ON = "applies_to" not in _ETC or _ETC.get("applies_to") == "powder"
 ETC_DMG = _ETC.get("damage_multiplier", 1.0) if _ETC_ON else 1.0
 ETC_RANGE = _ETC.get("range_multiplier", 1.0) if _ETC_ON else 1.0
 ETC_COST = _ETC.get("cost_multiplier", 1.0) if _ETC_ON else 1.0
@@ -121,6 +125,41 @@ def dice_for(target):
                 best = (k, n, m)
     _, n, m = best
     return (f"{n}d{m:+d}" if m else f"{n}d"), n * 3.5 + m
+
+
+def round_rng(v):
+    """Округление дальности — то же, что в скрипты/derive_weapons.py
+    и в проверке: до 5 ниже 100, до 10 ниже 1000, до 50 выше."""
+    if v < 100:
+        return int(round(v / 5.0) * 5)
+    if v < 1000:
+        return int(round(v / 10.0) * 10)
+    return int(round(v / 50.0) * 50)
+
+
+def etc_from(pre_text, factor):
+    """Запись урона после ETC, посчитанная ровно так же, как её считает
+    проверка: от УЖЕ ОКРУГЛЁННОЙ книжной записи, а не от сырого среднего.
+
+    Разница не косметическая. 21 x 0.9 = 18.9 округляется до «6d-2» (19),
+    и полтора от девятнадцати — не то же самое, что полтора от 18.9.
+    Пока конструктор считал от сырого, а проверка от записи, они расходились
+    на единицу и ловили друг друга как ошибку."""
+    m = DMG_RE.match(pre_text.strip())
+    if not m:
+        return pre_text
+    target = (int(m.group("dice")) * 3.5 + int(m.group("mod") or 0)) * factor
+    best = None
+    for n in range(1, 80):
+        for mm in range(-2, 5):
+            val = n * 3.5 + mm
+            if val <= 0:
+                continue
+            k = (round(abs(val - target), 4), abs(mm), n)
+            if best is None or k < best[0]:
+                best = (k, n, mm)
+    _, n, mm = best
+    return f"{n}d{mm:+d}" if mm else f"{n}d"
 
 
 def parse_dmg(s):
@@ -323,6 +362,17 @@ if a.family == "powder":
         # через полгода на чужом стволе. Проверяется в
         # скрипты/test_validators.py.
         if a.yaml:
+            # Каталог проверяется по прототипу: «от чего считали и что
+            # получили». У конструктора прототип не книжная строка, а
+            # патрон с длиной ствола — но записать его надо так же, иначе
+            # собранный статблок не пройдёт собственную проверку.
+            pre_note = dice_for(base)[0]
+            # каталожные числа считаются ИЗ прототипа теми же правилами,
+            # что и в проверке, — иначе они разойдутся на округлении
+            entry_dmg = etc_from(pre_note, ETC_DMG)
+            pre_half, pre_max = round_rng(spec["half"] * rf), round_rng(spec["max"] * rf)
+            entry_half = round_rng(pre_half * ETC_RANGE)
+            entry_max = round_rng(pre_max * ETC_RANGE)
             rof_m = (FORM.get("rof", {}).get(SECTION.get(a.cls, ""))
                      or {}).get("powder") or {}
             lc_m = FORM.get("lc", {}).get(SECTION.get(a.cls, "")) or {}
@@ -347,9 +397,9 @@ if a.family == "powder":
     caliber_mm: {spec.get('caliber_mm', 0):g}
     cartridge: "{cart}"
     barrel: "{a.barrel}"
-    dmg: "{note} {spec['dmg_type'] if spec.get('dmg_type') else DMG_TYPE.get(spec.get('propellant'), 'pi')}"
+    dmg: "{entry_dmg} {spec['dmg_type'] if spec.get('dmg_type') else DMG_TYPE.get(spec.get('propellant'), 'pi')}"
     acc: "{acc['base'] if acc else 2}"
-    range: [{spec['half'] * rf:.0f}, {spec['max'] * rf:.0f}]
+    range: [{entry_half}, {entry_max}]
     weight: [{wt:g}, {mag:.2f}]
     rof: "{rof}"
     shots: "{shots}"
@@ -357,7 +407,17 @@ if a.family == "powder":
     bulk: "{-bulk['a'] * wt ** bulk['b']:.0f}"
     rcl: "{rcl}"
     cost: {round(price)}
-    lc: {lc}""")
+    lc: {lc}
+    prototype:
+      book: "конструктор"
+      name: "патрон {cart}, ствол {a.barrel}"
+      cartridge: "{cart}"
+      tl: {tl}
+      dmg: "{pre_note} {spec['dmg_type'] if spec.get('dmg_type') else DMG_TYPE.get(spec.get('propellant'), 'pi')}"
+      range: [{pre_half}, {pre_max}]
+      cost: {round(price / ETC_COST) if ETC_COST else round(price)}
+      rcl: {rcl}
+      etc: true""")
             shift = WEAPONS_META.get("lc_shift", 0)
             if shift and a.lc is None:
                 print()

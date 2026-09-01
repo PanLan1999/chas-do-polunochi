@@ -11,9 +11,14 @@ CLAUDE.md, раздел «ГЛАВНОЕ ПРАВИЛО», и решение 004
 
 S0. **Расхождение с книжным статблоком.** Для имплантов, у которых есть пара
     в данные/book_implants.yaml, сверяются очки, цена, класс законности
-    и тип операции. Расхождение — ошибка, пока оно не внесено в
-    `book_errata` или не помечено полем `homebrew_deviation` со ссылкой
-    на решение.
+    и тип операции. Расхождение — ошибка, пока запись не помечена полем
+    `homebrew_deviation: "NNNN"` с номером решения, и решение с таким
+    номером не лежит в решения/. Ссылка в никуда не глушит проверку:
+    иначе поле стало бы кнопкой «замолчать».
+
+    Раздел `book_errata` в данные/book_implants.yaml ничего не глушит —
+    это записка о том, где книга противоречит сама себе. Числа там
+    остаются книжными.
 
 S0. **Хоумрул без подписи.** Запись с `homebrew: true` обязана назвать
     решение в `decision:` либо честно сказать `homebrew_reason`. Хоумрул,
@@ -137,16 +142,18 @@ BY_NAME = {}
 for b in BOOK["implants"]:
     BY_NAME.setdefault(norm(b["name"]), b)
 
-ERRATA = {norm(e) for e in (BOOK.get("book_errata") or {})} if isinstance(
-    BOOK.get("book_errata"), dict) else set()
-
 checked = 0
 for i in IMPL["implants"]:
     b = BY_NAME.get(norm(i.get("name")))
     if not b:
         continue
-    if i.get("homebrew_deviation"):
-        continue          # расхождение подписано решением, см. поле
+    dev = i.get("homebrew_deviation")
+    if dev:
+        # Расхождение подписано решением — но решение должно быть.
+        if not list((ROOT / "решения").glob(f"{dev}-*.md")):
+            bad("S0", i["id"], f"homebrew_deviation ссылается на решение {dev}, "
+                               f"которого нет в решения/")
+        continue
     checked += 1
     who = i["id"]
 

@@ -3,7 +3,7 @@
 """Собирает ОДНУ библиотеку кампании для GMentor: хром и всё снаряжение разом.
 
     python скрипты/render_gmentor_all.py
-    python скрипты/render_gmentor_all.py --points real
+    python скрипты/render_gmentor_all.py --no-art
     python скрипты/render_gmentor_all.py --out каталог/gmentor/moya.xml
 
 Результат — `каталог/gmentor/chas-do-polunochi.xml`.
@@ -74,12 +74,33 @@ GEAR = [
     ("granaty", "Гранаты"),
     ("boepripasy", "Боеприпасы"),
     ("obvesy", "Обвесы"),
+    ("blizhniy-boy", "Ближнебойное оружие"),
 ]
 
+# Цветная метка раздела — данные/gmentor_cveta.yaml, решение 0073.
+# Вложенные группы красят сами генераторы; здесь только четыре контейнера
+# верхнего уровня, которые склеивает этот скрипт.
+_CVETA_FILE = ROOT / "данные" / "gmentor_cveta.yaml"
+try:
+    import yaml as _yaml
+    _CVETA = (_yaml.safe_load(_CVETA_FILE.read_text(encoding="utf-8"))
+              if _CVETA_FILE.exists() else {}) or {}
+except Exception:
+    _CVETA = {}
+CVET_RAZDELY = (_CVETA.get("snaryazhenie") or {}).get("razdely") or {}
+
+
+def color_razdela(title):
+    """Атрибут color="N" для контейнера раздела снаряжения."""
+    value = CVET_RAZDELY.get(title)
+    return f' color="{value}"' if value is not None else ""
+
+
 ap = argparse.ArgumentParser()
-ap.add_argument("--points", choices=["load", "real"], default="real",
-                help="real — настоящие очки, Ментор считает ХРОМ сам (по умолчанию); "
-                     "load — импланты в 0 очков, Нагрузка строкой в заметке")
+# Ключа --points больше нет: очки у имплантов книжные, других не бывает
+# (решение 0079). Хром 2.0 считает по ним лист, а не библиотека.
+ap.add_argument("--no-art", action="store_true",
+                help="не вкладывать картинки имплантов")
 ap.add_argument("--out", default="", help="куда писать")
 ap.add_argument("--stdout", action="store_true", help="напечатать, не записывая")
 args = ap.parse_args()
@@ -131,7 +152,7 @@ def count_implants(body):
 
 
 # ── импланты ──────────────────────────────────────────────────────────
-lib_args = ["--points", args.points]
+lib_args = ["--no-art"] if args.no_art else []
 implants_raw = run("render_gmentor_lib.py", lib_args)
 implants = section(implants_raw, "advantage_list", "render_gmentor_lib.py")
 n_implants = count_implants(implants)
@@ -154,17 +175,47 @@ for key, title in GEAR:
     # «Куртки» и «Прицелы» свалятся в один плоский список
     # и станут неразличимы.
     gear_blocks.append(
-        f'<equipment_container open="no">\n'
+        f'<equipment_container open="no"{color_razdela(title)}>\n'
         f'\t<description>{esc(title)}</description>\n'
         f'\t<notes>{n} шт.</notes>\n'
         f'{body}\n'
         f'</equipment_container>'
     )
 
-mode = "Нагрузка вместо очков" if args.points == "load" else "очки GURPS"
+# ── программы: свой генератор, свой контейнер ─────────────────────────
+# Софт живёт отдельным файлом данных и отдельным рендером (решение 0090),
+# но в общей библиотеке ему место рядом с остальным снаряжением: программа
+# в GURPS 4e — предмет, а не черта.
+prog_raw = run("render_gmentor_software.py", [])
+prog_body = section(prog_raw, "equipment_list", "render_gmentor_software.py")
+n_prog = count_equipment(prog_body)
+gear_counts.append(("Программы", n_prog))
+gear_blocks.append(
+    f'<equipment_container open="no"{color_razdela("Программы")}>\n'
+    f'\t<description>Программы</description>\n'
+    f'\t<notes>{n_prog} шт.</notes>\n'
+    f'{prog_body}\n'
+    f'</equipment_container>'
+)
+
+# ── компьютеры: тоже свой генератор ───────────────────────────────────
+# Железо, на котором программы крутятся (решение 0091). Цена и Сложность
+# у каждой сборки считаются из модели и опций, а не лежат числом.
+comp_raw = run("render_gmentor_computers.py", [])
+comp_body = section(comp_raw, "equipment_list", "render_gmentor_computers.py")
+n_comp = count_equipment(comp_body)
+gear_counts.append(("Компьютеры", n_comp))
+gear_blocks.append(
+    f'<equipment_container open="no"{color_razdela("Компьютеры")}>\n'
+    f'\t<description>Компьютеры</description>\n'
+    f'\t<notes>{n_comp} шт.</notes>\n'
+    f'{comp_body}\n'
+    f'</equipment_container>'
+)
+
 gear_note = ", ".join(f"{t.lower()} {n}" for t, n in gear_counts)
 notes = (f"Библиотека кампании «Час до Полуночи». Собрано из данные/*.yaml. "
-         f"Импланты: {n_implants} шт., режим «{mode}». "
+         f"Импланты: {n_implants} шт., очки книжные. "
          f"Снаряжение: {gear_note}.")
 
 out = [
@@ -193,4 +244,4 @@ else:
         shown = target          # --out мог увести файл за пределы проекта
     total_gear = sum(n for _, n in gear_counts)
     print(f"{shown}: {n_implants} имплантов + {total_gear} предметов "
-          f"({gear_note}), режим {args.points}")
+          f"({gear_note})")

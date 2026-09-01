@@ -28,9 +28,12 @@ GIST_ID = "e7cc895be65001f7518fd6ebfe816ea7"
 
 # Что публикуем. Скрипты подключения намеренно не выкладываем: они
 # вставляются в лист руками и в библиотеке им делать нечего.
+# `hrom-2.0-ochki.adq` из списка убран (решение 0079): очки у имплантов
+# теперь книжные всегда, и файл стал побайтовой копией `hrom-2.0.adq`.
 FILES = ["chas-do-polunochi.xml",
-         "hrom-2.0.adq", "hrom-2.0-ochki.adq",
-         "oruzhie.eqp", "bronya.eqp", "granaty.eqp", "obvesy.eqp"]
+         "hrom-2.0.adq",
+         "oruzhie.eqp", "bronya.eqp", "granaty.eqp", "obvesy.eqp",
+         "programmy.eqp", "kompyutery.eqp"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--gist", default=GIST_ID, help="id гиста")

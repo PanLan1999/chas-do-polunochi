@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Генератор руководства «Хром 3.0» в формате .docx.
+"""Генератор руководства «Хром 2.0» в формате .docx.
 
 Вёрстка — под статью из журнала Pyramid: две колонки, врезки, широкие
 таблицы на всю полосу. Машинерия вёрстки живёт в скрипты/pyramid_layout.py.
@@ -39,7 +39,7 @@ C = WD_ALIGN_PARAGRAPH.CENTER
 para("ПРАВИЛА КАМПАНИИ  ·  GURPS 4e  ·  КАЛИФОРНИЯ, 2121",
      size=8.5, font=HEAD, color=GREY, bold=True, after=1, align=L)
 
-title = para("ХРОМ 3.0", size=44, font=HEAD, color=ACCENT, bold=True,
+title = para("ХРОМ 2.0", size=44, font=HEAD, color=ACCENT, bold=True,
              after=0, align=L, line=0.9)
 par_border(title, "bottom", size=24, color=HEX_ACCENT, space=4)
 
@@ -1187,5 +1187,5 @@ para(
 # ═════════════════════════════════════════════════════════════════════════════
 
 out = Path(__file__).resolve().parent.parent / "Хром-3.0-руководство.docx"
-finish(out, footer_text="ЧАС ДО ПОЛУНОЧИ  ·  ХРОМ 3.0  ·  ")
+finish(out, footer_text="ЧАС ДО ПОЛУНОЧИ  ·  ХРОМ 2.0  ·  ")
 print(f"OK: {out}")

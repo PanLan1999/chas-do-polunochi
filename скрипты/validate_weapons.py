@@ -132,11 +132,21 @@ SHOTGUN_MODEL = DATA.get("meta", {}).get("shotgun_model", "ultratech")
 # конвенционные. Поэтому сверка идёт не с книжным числом, а с книжным
 # числом, умноженным на множитель ETC. Гаусс и гирган не затрагиваются:
 # applies_to проверяется явно.
-_etc = DATA.get("meta", {}).get("etc_standard") or {}
-ETC_APPLIES = _etc.get("applies_to")
-ETC_DMG = _etc.get("damage_multiplier", 1.0) if ETC_APPLIES == "powder" else 1.0
-ETC_RANGE = _etc.get("range_multiplier", 1.0) if ETC_APPLIES == "powder" else 1.0
-ETC_COST = _etc.get("cost_multiplier", 1.0) if ETC_APPLIES == "powder" else 1.0
+# Схема meta сменилась вместе со сборкой каталога: раньше ETC описывался
+# блоком etc_standard с полем applies_to, теперь — блоком etc, а к чему он
+# применяется, видно по самому статблоку (у пороха есть prototype, у гаусса
+# нет). Старая схема читается тоже: тесты валидатора подсовывают копии
+# каталога, и ронять их на смене имени поля незачем.
+_meta = DATA.get("meta", {})
+_etc = _meta.get("etc") or _meta.get("etc_standard") or {}
+if _meta.get("etc_standard") and _meta["etc_standard"].get("applies_to") != "powder":
+    _etc = {}
+ETC_DMG = _etc.get("damage_multiplier", 1.0)
+ETC_RANGE = _etc.get("range_multiplier", 1.0)
+ETC_COST = _etc.get("cost_multiplier", 1.0)
+# Типы урона, к которым множитель ETC применяется. Книга: «1.5 times the
+# piercing damage» — у фугаса и гарпуна пробивать нечем.
+ETC_PIERCING = tuple(_etc.get("damage_applies_to") or ("pi--", "pi-", "pi", "pi+", "pi++"))
 
 problems = []
 PENDING = {}          # id ствола -> номер записи в решения/
@@ -208,6 +218,18 @@ def dmg_scale(text, factor):
     return f"{out} {m.group('type')}"
 
 
+def round_rng(v):
+    """То же округление дальности, что и в скрипты/derive_weapons.py:
+    до 5 ниже 100, до 10 ниже 1000, до 50 выше (решение 0040)."""
+    if v is None:
+        return None
+    if v < 100:
+        return int(round(v / 5.0) * 5)
+    if v < 1000:
+        return int(round(v / 10.0) * 10)
+    return int(round(v / 50.0) * 50)
+
+
 REQUIRED = ["id", "name", "family", "class", "tl", "dmg", "range", "weight", "cost"]
 
 # ---------- поштучные проверки ----------
@@ -253,7 +275,11 @@ for w in W:
                            f"все гирганы дают {GYROC_DMG}: урон несёт ракета, не ствол")
         continue
 
-    if cls == "shotgun":
+    if cls == "shotgun" and fam == "powder":
+        # Модель дробовика — про патрон 18.5mmPC, то есть про химический
+        # заряд. Гаусс-дробовик стреляет тем же калибром, но разгоняет его
+        # катушкой, и книжный профиль у него свой (8d pi++, без делителя):
+        # мерить его пороховой моделью — сравнивать разное.
         # Какая из двух моделей принята — записано в meta, а не выбрано здесь.
         # Решение 0009: кампания идёт по Ultra-Tech, один снаряд вместо картечи.
         if SHOTGUN_MODEL == "ultratech":
@@ -287,19 +313,76 @@ for w in W:
                            f"(у книжных дробовиков 4-5)")
         continue
 
+    # Отклонение, объявленное в данные/weapon_prototypes.yaml, — это приём
+    # соавтора, а не ошибка: сдвиг на кубик от книжного образца. Замечание
+    # остаётся видимым, но не считается расхождением с книгой.
+    dev = w.get("deviation")
+    dev_sev = "S2" if dev else "S1"
+    dev_tail = f" — объявлено: {dev}" if dev else ""
+
     # --- игольники: полоса, а не кривая
     if fam == "gauss" and (w.get("caliber_mm") or 99) <= NEEDLE_MAX_CAL:
         if d and not (NEEDLE_BAND[0] <= d["avg"] <= NEEDLE_BAND[1]):
-            bad("S1", wid,
+            bad(dev_sev, wid,
                 f"игольник {w.get('caliber_mm'):g}мм с уроном {d['avg']:.1f} — "
                 f"по книге игольники дают {NEEDLE_BAND[0]:.1f}…{NEEDLE_BAND[1]:.1f} "
-                f"({NEEDLE_SRC})")
+                f"({NEEDLE_SRC}){dev_tail}")
         continue
 
-    # --- порох: сверка с патроном, а не с кривой
-    # Урон задаёт патрон. Замер по 117 статблокам High-Tech: R^2 0.973 по
-    # патрону против 0.111 по калибру и 0.652 по весу оружия. 7.62x51mm —
-    # семь стволов от 7.8 до 61 фунта, урон у всех одинаковый.
+    # --- порох: сверка с прототипом
+    #
+    # Каталог собирается из книжных строк, поднятых до ETC (решение о смене
+    # правил генережки, `скрипты/derive_weapons.py`). Значит и проверять его
+    # надо по прототипу: совпадает ли арифметика ×1.5 / ×1.5 / ×2 с тем,
+    # что записано. Прежняя сверка шла с безгильзовой лесенкой ТУ9 из
+    # cartridges.yaml — она годилась, пока каталог на этой лесенке и стоял,
+    # но настоящие прототипы взяты из High-Tech, и патроны у них реальные.
+    #
+    # Книжные числа лежат в самом статблоке (блок prototype), поэтому
+    # проверка не требует папки books/ — в git она не коммитится.
+    proto = w.get("prototype")
+    if fam == "powder" and not proto and cls != "shotgun":
+        # Прототип у пороха обязателен: без него не с чем сверить ETC,
+        # и ствол снова начинает жить сам по себе — ровно то состояние,
+        # из которого каталог вытаскивали.
+        bad("S0", wid, "пороховой ствол без прототипа: не с чем сверить ETC "
+                       "(см. данные/weapon_prototypes.yaml)")
+    if fam == "powder" and proto:
+        want_cost = round((proto.get("cost") or 0) * ETC_COST)
+        if w.get("cost") != want_cost:
+            bad("S1", wid, f"цена ${w.get('cost')} — прототип «{proto.get('name')}» "
+                           f"стоит ${proto.get('cost'):g}, ETC удваивает: ждём ${want_cost}")
+
+        # У дробовика патрон свой: корпус книжный, снаряд — 18.5mmPC ТУ10
+        # (решение 0009). Его проверяет ветка выше, сюда он не доходит.
+        want_dmg = dmg_scale(proto.get("dmg"), ETC_DMG
+                             if (dmg_parse(proto.get("dmg")) or {}).get("type") in ETC_PIERCING
+                             else 1.0)
+        tweak = proto.get("tweak") or 0
+        if tweak:
+            m = DMG_RE.match(want_dmg)
+            if m:
+                dice = max(1, int(m.group("dice")) + tweak)
+                want_dmg = re.sub(r"^\d+d", f"{dice}d", want_dmg)
+        if (w.get("dmg") or "").strip() != want_dmg:
+            note = f", отклонение {tweak:+d}d объявлено" if tweak else ""
+            bad("S1", wid, f"урон '{w.get('dmg')}' — прототип «{proto.get('name')}» "
+                           f"даёт {proto.get('dmg')}, после ETC ждём {want_dmg}{note}")
+
+        if proto.get("rcl") is not None and str(w.get("rcl", "")).lstrip("-").isdigit():
+            if int(w["rcl"]) != int(proto["rcl"]):
+                bad("S1", wid, f"Rcl {w['rcl']} — у прототипа «{proto.get('name')}» "
+                               f"отдача {proto['rcl']:g}, а ETC её не двигает "
+                               f"(Ultra-Tech стр. 139: скорость растёт, отдача нет)")
+
+        pr = proto.get("range") or []
+        if isinstance(r, list) and len(r) == 2 and len(pr) == 2 and all(pr):
+            want_r = [round_rng(pr[0] * ETC_RANGE), round_rng(pr[1] * ETC_RANGE)]
+            if [int(x) for x in r] != want_r:
+                bad("S1", wid, f"дальность {r[0]:g}/{r[1]:g} — прототип даёт "
+                               f"{pr[0]:g}/{pr[1]:g}, после ETC ждём {want_r[0]}/{want_r[1]}")
+        continue
+
     if fam == "powder":
         cart = w.get("cartridge")
         if not cart:
@@ -367,10 +450,11 @@ for w in W:
     ratio = d["avg"] / pred
     tol = curve["tolerance"]
     if ratio > tol or ratio < 1 / tol:
-        bad("S1", wid,
+        bad(dev_sev, wid,
             f"урон {d['avg']:.1f} при калибре {cal:g} мм и весе {wt_g:g} — "
             f"кривая ускорителя даёт {pred:.1f} ({ratio:.2f}x при допуске "
-            f"{tol:.2f}x, R^2 {curve['r2']:.2f} на {curve['sample']} книжных)")
+            f"{tol:.2f}x, R^2 {curve['r2']:.2f} на {curve['sample']} книжных)"
+            f"{dev_tail}")
 
 # ---------- поля формы: ST, Bulk, Acc, цена, отдача, дальность ----------
 #
@@ -572,9 +656,15 @@ if FORM:
                                f"({awt/pred:.1f}x)")
 
         # --- отдача и дальность: свойства патрона
+        #
+        # Ствол с объявленным прототипом сюда не заходит: и отдача, и
+        # дальность у него взяты из книжной строки целиком, а книжное
+        # мы не двигаем. Assault Cannon печатает Rcl 2, и спорить с этим
+        # моделью, выведенной по лесенке безгильзовых, — значит править
+        # книгу под модель.
         cart = w.get("cartridge")
         spec = CARTS.get(cart) if cart else None
-        if spec and fam == "powder":
+        if spec and fam == "powder" and not w.get("prototype"):
             if spec.get("rcl") and str(w.get("rcl", "")).isdigit():
                 if int(w["rcl"]) != spec["rcl"]:
                     bad("S1", wid, f"Rcl {w['rcl']} при патроне {cart} — у этого "
@@ -592,20 +682,29 @@ for wid, names in seen.items():
     if len(names) > 1:
         bad("S0", wid, f"повторяющийся id, {len(names)} раза: {names}")
 
-# ---------- разброс внутри калибра ----------
-by_cal = {}
+# ---------- разброс внутри патрона ----------
+#
+# Группировать порох по калибру больше нельзя. Один диаметр канала носят
+# совершенно разные патроны: 7.62x25 Токарева, 7.62x51 NATO и подводный
+# 7.62x36 — это 4.5, 24.5 и 4.5 единицы урона при одном «7.62мм».
+# Разброс здесь ловится внутри ПАТРОНА, где он и означает ошибку;
+# у стволов с прототипом ключом служит книжный патрон прототипа.
+by_cart = {}
 for w in W:
-    c = w.get("caliber_mm")
     d = dmg_parse(w.get("dmg"))
     fam, cls = w.get("family"), w.get("class")
-    if c and d and cls not in ("shotgun",) and fam == "powder":
-        by_cal.setdefault((fam, cls, c), []).append((w["id"], d["avg"]))
-for (fam, cls, cal), items in sorted(by_cal.items()):
+    if not (d and fam == "powder") or cls == "shotgun":
+        continue
+    proto = w.get("prototype") or {}
+    key = proto.get("cartridge") or w.get("cartridge") or w.get("caliber_mm")
+    if key:
+        by_cart.setdefault((fam, cls, key), []).append((w["id"], d["avg"]))
+for (fam, cls, cart), items in sorted(by_cart.items(), key=lambda kv: str(kv[0])):
     if len(items) < 2:
         continue
     lo = min(items, key=lambda x: x[1]); hi = max(items, key=lambda x: x[1])
     if hi[1] / lo[1] > 1.5:
-        bad("S1", f"{fam}/{cls} {cal:g}мм",
+        bad("S1", f"{fam}/{cls} {cart}",
             f"разброс урона {lo[1]:.1f} ({lo[0]}) … {hi[1]:.1f} ({hi[0]}) — "
             f"в {hi[1]/lo[1]:.1f} раза, нужно обоснование в тексте")
 

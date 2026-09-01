@@ -35,11 +35,18 @@ except ImportError:
              "(на Ubuntu/Debian добавь --break-system-packages)")
 
 ROOT = Path(__file__).resolve().parent.parent
-IMPL_FILE = ROOT / "данные" / "implants.yaml"
 TRAIT_FILE = ROOT / "данные" / "traits.yaml"
 
+# Файл можно подменить аргументом: так тем же L1/L2 проверяется черновой
+# каталог (данные/implants_draft_*.yaml), не попадая при этом в канон.
+# Без аргумента поведение прежнее — проверяется данные/implants.yaml.
+_arg = [a for a in sys.argv[1:] if not a.startswith("-")]
+IMPL_FILE = Path(_arg[0]) if _arg else ROOT / "данные" / "implants.yaml"
+if not IMPL_FILE.is_absolute():
+    IMPL_FILE = (ROOT / IMPL_FILE) if not IMPL_FILE.exists() else IMPL_FILE
+
 if not IMPL_FILE.exists():
-    print("нет данные/implants.yaml — импланты ещё не перенесены")
+    print(f"нет файла {IMPL_FILE} — импланты ещё не перенесены")
     sys.exit(0)
 
 DATA = yaml.safe_load(IMPL_FILE.read_text(encoding="utf-8"))

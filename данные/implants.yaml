@@ -249,6 +249,9 @@ implants:
 
   - id: bio-sculpting
     name: "Bio-Sculpting"
+    name_ru: 'Биоскульптура'
+    desc_ru: 'Косметическая хирургия с полной перестройкой лица и тела. Двигает Внешность на три
+      ступени в любую сторону — хоть в красоту, хоть в уродство.'
     part: appearance
     category: социальный
     tl: 9
@@ -270,6 +273,9 @@ implants:
 
   - id: bioplast-module-mr-studd-ms-studd
     name: "Bioplast module “MR STUDD” & “MS STUDD”"
+    name_ru: 'Биопласт-модуль «MR STUDD» и «MS STUDD»'
+    desc_ru: 'Серийный биопластовый половой протез. Сверх прямого назначения даёт феноменальную
+      гибкость и способность растягиваться — узел собран из тех же полимеров, что и полискин.'
     part: appearance
     category: социальный
     tl: 10
@@ -292,6 +298,9 @@ implants:
 
   - id: fully-art-designed-body
     name: "Fully art-designed body"
+    name_ru: 'Тело авторского проекта'
+    desc_ru: 'Тело, перекроенное целиком по авторскому проекту. Внешность двигается от
+      Исключительной красоты до Ужасающей — вплоть до способности внушать Ужас.'
     part: appearance
     category: социальный
     tl: 10
@@ -324,6 +333,9 @@ implants:
 
   - id: pheromone-sprayer
     name: "Pheromone sprayer"
+    name_ru: 'Распылитель феромонов'
+    desc_ru: 'Железа-распылитель под кожей. Гонит коктейль феромонов на всех, кто дышит рядом:
+      чистое обаяние через нос, без единого слова.'
     part: appearance
     category: социальный
     tl: 10
@@ -354,6 +366,9 @@ implants:
 
   - id: reproduction-cycle-controller
     name: "Reproduction cycle controller"
+    name_ru: 'Контроллер репродуктивного цикла'
+    desc_ru: 'Управляемый контроллер репродуктивного цикла. Включает и выключает фертильность по
+      команде носителя.'
     part: appearance
     category: социальный
     tl: 10
@@ -371,6 +386,9 @@ implants:
 
   - id: sexmorph
     name: "Sexmorph"
+    name_ru: 'Секс-морф'
+    desc_ru: 'Перестраиваемый половой аппарат. Позволяет менять пол — обратимо и по желанию
+      носителя.'
     part: appearance
     category: социальный
     tl: 10
@@ -390,6 +408,8 @@ implants:
 
   - id: bionic-arm-or-hand
     name: "Bionic Arm or Hand"
+    desc_ru: 'Семейство протезов руки: от одной кисти до полной замены обеих. Общее у всех — сила
+      и броня железа взамен живой конечности.'
     part: arms
     category: телесный
     tl: 9
@@ -464,6 +484,9 @@ implants:
 
   - id: one-bionic-arm
     name: "One Bionic Arm"
+    name_ru: 'Рука (одна) бионическая'
+    desc_ru: 'Одна рука заменена бионикой целиком. Сильнее живой и держит удар, но упирается в
+      собственное плечо.'
     part: arms
     category: телесный
     tl: 9
@@ -690,6 +713,8 @@ implants:
 
   - id: servo-sbruya
     name: "СЕРВО-СБРУЯ"
+    desc_ru: 'Несущая рама с сервоприводами, вживлённая под мышцы корпуса. Сама ничего не
+      прибавляет: это шасси, крепление и разводка питания под тяжёлый хром конечностей.'
     part: arms
     category: телесный
     tl: 10
@@ -709,6 +734,8 @@ implants:
 
   - id: braintap
     name: "Braintap"
+    desc_ru: 'Семейство разъёмов для съёма ощущений: всё, что ты видишь и чувствуешь, уходит
+      наружу на запись.'
     part: brain
     category: нейро
     tl: 9
@@ -719,6 +746,9 @@ implants:
 
   - id: braintap-jack
     name: "Braintap Jack"
+    name_ru: 'Симстим-передатчик, разъём'
+    desc_ru: 'Затылочный разъём для съёма ощущений. Отдаёт наружу всё, что видишь и чувствуешь, —
+      пишет сэнси, но принимать не умеет.'
     part: brain
     category: нейро
     tl: 9
@@ -741,6 +771,8 @@ implants:
 
   - id: wireless-braintap
     name: "Wireless Braintap"
+    name_ru: 'Симстим-передатчик, беспроводной'
+    desc_ru: 'То же снятие ощущений, но без провода: шифрованный радиоканал малого радиуса.'
     part: brain
     category: нейро
     tl: 9
@@ -763,6 +795,8 @@ implants:
 
   - id: besprovodnoy-neyrodzhek
     name: "Беспроводной Нейроджек"
+    desc_ru: 'Нейроджек без кабеля. Шифрованный радиоканал короткой дистанции, работает в обе
+      стороны.'
     part: brain
     category: нейро
     tl: 9
@@ -789,6 +823,8 @@ implants:
 
   - id: besprovodnoy-sensi-dzhek
     name: "Беспроводной Сэнси-Джек"
+    desc_ru: 'Дешёвая беспроводная версия сэнси-джека: только чужие ощущения, ни данных, ни
+      управления.'
     part: brain
     category: нейро
     tl: 9
@@ -817,6 +853,8 @@ implants:
 
   - id: kompyuternyy-implantat-2
     name: "Компьютерный имплантат"
+    desc_ru: 'Крохотный компьютер в черепе с прямым выводом в сознание. Держит записанные данные
+      так же надёжно, как фотографическая память.'
     part: brain
     category: нейро
     tl: 9
@@ -840,6 +878,8 @@ implants:
 
   - id: neyrodzhek
     name: "Нейроджек"
+    desc_ru: 'Классический затылочный разъём под кабель. Через него идут и данные, и сэнси —
+      стандарт подключения к деке.'
     part: brain
     category: нейро
     tl: 9
@@ -863,6 +903,8 @@ implants:
 
   - id: neyrointerfeysnyy-implantat
     name: "Нейроинтерфейсный имплантат"
+    desc_ru: 'Семейство нейроразъёмов: прямое подключение мозга к технике — к деке, машине,
+      оружию, чужой голове.'
     part: brain
     category: нейро
     tl: 9
@@ -873,6 +915,8 @@ implants:
 
   - id: neyroterapevticheskiy-implantat
     name: "Нейротерапевтический имплантат"
+    desc_ru: 'Программируемый стимулятор, гасящий психическое расстройство. Недостаток остаётся в
+      карте, но не работает, пока имплант питается.'
     part: brain
     category: нейро
     tl: 9
@@ -898,6 +942,8 @@ implants:
 
   - id: psiho-implant
     name: "Психо-Имплант"
+    desc_ru: 'Черепной стимулятор, правящий характер: подавляет один умственный недостаток или,
+      наоборот, навязывает новый по заказу того, кто платил за операцию.'
     part: brain
     category: нейро
     tl: 9
@@ -920,6 +966,8 @@ implants:
 
   - id: skip-slot
     name: "СКИП-СЛОТ"
+    desc_ru: 'Слот под скип-чипы. Один разъём, до четырёх карт: навыки и чужие личности ставятся
+      как картриджи.'
     part: brain
     category: нейро
     tl: 9
@@ -944,6 +992,8 @@ implants:
 
   - id: sensi-dzhek
     name: "Сэнси-Джек"
+    desc_ru: 'Урезанный разъём, знающий только сэнси. Дешёвый вход в чужие ощущения без доступа к
+      сети.'
     part: brain
     category: нейро
     tl: 9
@@ -967,6 +1017,8 @@ implants:
 
   - id: chip-slot
     name: "Чип-Слот"
+    desc_ru: 'Гнездо под чип с навыком. Число слотов и вес чипа упираются в ТУ; ставится в любом
+      количестве и оттого считается переменным.'
     part: brain
     category: нейро
     tl: 9
@@ -990,6 +1042,9 @@ implants:
 
   - id: biological-operating-system-bos-implant
     name: "Biological Operating System (BOS) Implant"
+    name_ru: 'Био ОС'
+    desc_ru: 'Эндокринный автопилот. Держит обмен веществ ровным: сон короче и глубже, алкоголь
+      почти не берёт, похмелья нет вовсе.'
     part: brain
     category: нейро
     tl: 10
@@ -1015,6 +1070,9 @@ implants:
 
   - id: si-universal-translator
     name: "SI Universal Translator"
+    name_ru: 'Универсальный переводчик SI'
+    desc_ru: 'Переводчик, снимающий смысл прямо с чужой речи и подающий его тебе в голову.
+      Работает на любом языке и отвечает мысленной посылкой.'
     part: brain
     category: нейро
     tl: 10
@@ -1042,6 +1100,8 @@ implants:
 
   - id: kognitivnoe-uluchshenie
     name: "Когнитивное улучшение"
+    desc_ru: 'Конструктор мозговых надстроек: от прибавки к Интеллекту до эйдетической памяти,
+      чувства времени и счётной машины. Очки и цена — по тому, что выбрал.'
     part: brain
     category: нейро
     tl: 10
@@ -1063,6 +1123,8 @@ implants:
 
   - id: sensi-transiver
     name: "Сэнси Трансивер"
+    desc_ru: 'Семейство сэнси-трансиверов: приём и передача чужих ощущений, от дешёвого джека до
+      радиоканала.'
     part: brain
     category: нейро
     tl: 10
@@ -1073,6 +1135,9 @@ implants:
 
   - id: combine-battlefield-controller
     name: "Combine Battlefield Controller"
+    name_ru: 'Боевой полевой контроллер Combine'
+    desc_ru: 'Боевой тактический процессор. Разгоняет восприятие времени: инициатива и реакция как
+      у человека, живущего чуть быстрее остальных.'
     part: cns
     category: боевой
     tl: 9
@@ -1093,6 +1158,9 @@ implants:
 
   - id: gyrobalance
     name: "Gyrobalance"
+    name_ru: 'Гиробаланс'
+    desc_ru: 'Гироскопический вестибулярный блок. Идеальное равновесие: карниз, трос и палуба в
+      шторм перестают быть проблемой.'
     part: cns
     category: телесный
     tl: 9
@@ -1115,6 +1183,9 @@ implants:
 
   - id: painwall
     name: "Painwall"
+    name_ru: 'Болевой барьер'
+    desc_ru: 'Блокатор болевых трактов. Боль ты чувствуешь, но она перестаёт сбивать — высокий
+      болевой порог за деньги.'
     part: cns
     category: телесный
     tl: 9
@@ -1135,6 +1206,9 @@ implants:
 
   - id: accelerated-reflexes
     name: "Accelerated Reflexes"
+    name_ru: 'Ускоренные рефлексы'
+    desc_ru: 'Продублированный моторный тракт. Даёт лишнюю атаку в ход — самое дорогое, что вообще
+      ставится в нервную систему на ТУ10.'
     part: cns
     category: боевой
     tl: 10
@@ -1197,6 +1271,8 @@ implants:
 
   - id: arm-controller
     name: "Arm Controller"
+    name_ru: 'Контроллер рук'
+    desc_ru: 'Контроллер, уравнивающий полушария по моторике. Обе руки становятся ведущими.'
     part: cns
     category: телесный
     tl: 10
@@ -1217,6 +1293,9 @@ implants:
 
   - id: sandy
     name: "Sandy"
+    name_ru: 'Сэнди'
+    desc_ru: '«Сандевистан»: боевой ускоритель, разгоняющий носителя относительно окружающего
+      мира. Даёт лишнее действие в ход, но жжёт усталость и включается считанные разы в сутки.'
     part: cns
     category: боевой
     tl: 10
@@ -1262,6 +1341,9 @@ implants:
 
   - id: implant-radio
     name: "Implant Radio"
+    name_ru: 'Коммуникатор встроенный'
+    desc_ru: 'Вживлённая рация с шифрованием. Ближняя связь без гарнитуры и без единого внешнего
+      признака.'
     part: comms
     category: нейро
     tl: 9
@@ -1281,6 +1363,8 @@ implants:
 
   - id: implant-video-comm
     name: "Implant Video Comm"
+    name_ru: 'Видео-ком встроенный'
+    desc_ru: 'Видеосвязь под кожей: то же радио, но с картинкой в обе стороны.'
     part: comms
     category: нейро
     tl: 9
@@ -1303,7 +1387,9 @@ implants:
 
   - id: memory-flesh
     name: "Memory Flesh"
-    part: comms
+    name_ru: 'Запоминающая Плоть'
+    desc_ru: 'Запоминающая плоть: имплантаты из синтетической плоти. Кожа держит второй, записанный при установке облик и возвращается к нему по команде.'
+    part: skin
     category: социальный
     tl: 9
     source: {book: ultra-tech, page: 211}   # книжный статблок Memory Flesh
@@ -1325,6 +1411,9 @@ implants:
 
   - id: tactical-network-controller
     name: "Tactical Network Controller"
+    name_ru: 'Контроллер тактической сети'
+    desc_ru: 'Военный узел тактической сети. Шифрованный канал большой дальности и пакетная
+      передача в тысячу раз быстрее голосовой.'
     part: comms
     category: нейро
     tl: 9
@@ -1352,6 +1441,9 @@ implants:
 
   - id: boosted-reflexes
     name: "Boosted Reflexes"
+    name_ru: '«Ускоряемые» рефлексы'
+    desc_ru: 'Железы-ускорители, подстёгивающие нервную проводимость. Базовая Скорость вверх, но
+      каждый разгон стоит усталости.'
     part: endocrine
     category: боевой
     tl: 9
@@ -1367,7 +1459,7 @@ implants:
     # по 5) с ограничением -10%. Берём очки книги и единственный разбор,
     # который их воспроизводит.
     - trait: basic_speed
-      levels: 1
+      levels: 4
       mods: [costs_fatigue_2]
       points: 18
     # Решение 0056: ТУ кампании 10, и книжная оговорка «minor at TL10-12» действует.
@@ -1379,6 +1471,7 @@ implants:
 
   - id: radiation-absorber
     name: "Radiation absorber"
+    name_ru: 'Поглотитель радиации'
     part: endocrine
     category: телесный
     tl: 9
@@ -1401,6 +1494,7 @@ implants:
 
   - id: melatonin-controller-system
     name: "Melatonin controller system"
+    name_ru: 'Контроллер мелатонина'
     part: endocrine
     category: телесный
     tl: 10
@@ -1422,6 +1516,8 @@ implants:
 
   - id: cyberhair
     name: "Cyberhair"
+    desc_ru: 'Семейство киберволос: пряди-манипуляторы вместо волос. Различаются длиной, а с ней
+      досягаемостью и ценой.'
     part: hair
     category: социальный
     tl: 10
@@ -1432,6 +1528,9 @@ implants:
 
   - id: gorgona-crown
     name: "Gorgona Crown"
+    name_ru: 'Корона Горгоны'
+    desc_ru: '«Корона Горгоны»: шесть тонких прядей-манипуляторов вместо волос. Держат, подают,
+      застёгивают — но бить ими нельзя.'
     part: hair
     category: социальный
     tl: 10
@@ -1452,6 +1551,9 @@ implants:
 
   - id: knee-length-cyberhair
     name: "Knee-Length Cyberhair"
+    name_ru: 'Киберволосы, по колено'
+    desc_ru: 'Киберволосы до колена. Одна длинная прядь-манипулятор: дотягивается втрое дальше
+      руки, но слабая.'
     part: hair
     category: социальный
     tl: 10
@@ -1472,6 +1574,9 @@ implants:
 
   - id: shoulder-length-cyberhair
     name: "Shoulder-Length Cyberhair"
+    name_ru: 'Киберволосы, до плеч'
+    desc_ru: 'Киберволосы до плеч. Короткая прядь-манипулятор — подать, придержать, залезть в
+      чужой карман.'
     part: hair
     category: социальный
     tl: 10
@@ -1492,6 +1597,9 @@ implants:
 
   - id: waist-length-cyberhair
     name: "Waist-Length Cyberhair"
+    name_ru: 'Киберволосы, до талии'
+    desc_ru: 'Киберволосы до пояса. Прядь-манипулятор обычной досягаемости — средний вариант
+      семейства.'
     part: hair
     category: социальный
     tl: 10
@@ -1512,6 +1620,8 @@ implants:
 
   - id: vysokopodvizhnye-sustavy-i-svyazki-iz-nanovolokna-ne
     name: "Высокоподвижные суставы и связки из нановолокна + Нейропроцессоры"
+    desc_ru: 'Нановолоконные связки и суставы с нейропроцессорами. Поднимают Ловкость — до
+      удвоения исходной, по единице за операцию.'
     part: joints
     category: телесный
     tl: 10
@@ -1533,6 +1643,9 @@ implants:
 
   - id: bionic-leg
     name: "Bionic Leg"
+    name_ru: 'Нога (одна) бионическая'
+    desc_ru: 'Одна нога заменена бионикой целиком. Держит удар лучше живой; быстрее ходить не
+      станешь.'
     part: legs
     category: телесный
     tl: 9
@@ -1559,6 +1672,8 @@ implants:
 
   - id: nogi-dlya-podvodnyh-rabot
     name: "Ноги для подводных работ"
+    desc_ru: 'Ноги-ласты для подводных работ. В воде носитель идёт как амфибия, на суше — как
+      все.'
     part: legs
     category: телесный
     tl: 9
@@ -1571,7 +1686,7 @@ implants:
     - trait: amphibious
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 8
-    - trait: enhanced_move
+    - trait: enhanced_move_water
       levels: 1
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 15
@@ -1590,6 +1705,8 @@ implants:
 
   - id: rollery
     name: "Роллеры"
+    desc_ru: 'Ноги с убирающимися колёсами. На ровном покрытии дают скорость магистрального
+      класса, на бездорожье бесполезны.'
     part: legs
     category: телесный
     tl: 9
@@ -1600,7 +1717,7 @@ implants:
     lc: 4
     stats_raw: "((Увеличенное движение х3 (земля) (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%, Магистральный -50%, Колесный-20%) [3]), ((Базовая движение +1 (Временные недостатки, электрический, -20%; Требует обслуживания, 1 человек, еженедельно, -5%) [4]), DR 2 (Ноги, -20%) [8], Безногий (Смягчение, -70%) [-9] Итого: 6 очков. Цена $ 17,000 КЛ 4 Примечания: За 50% цены Пары Кибер-ног вы можете приобрести сменные ноги ниже колена, лишающие вас скорости, но позволяющие обходится без колеса."
     traits:
-    - trait: enhanced_move
+    - trait: enhanced_move_ground
       levels: 3
       # Решение 0051. Сумма ограничений упирается в книжный потолок:
       # B101 — «Modifiers can never reduce cost by more than 80%...
@@ -1628,6 +1745,9 @@ implants:
 
   - id: tsonda-ika-legs
     name: "Tsonda IKA Legs"
+    name_ru: 'Ноги Tsonda IKA'
+    desc_ru: 'Ноги Tsonda IKA: стопы работают второй парой рук — хватают, тянутся, гнутся вдвое
+      против человеческого.'
     part: legs
     category: телесный
     tl: 10
@@ -1662,6 +1782,8 @@ implants:
 
   - id: begovye-pruzhiny
     name: "Беговые Пружины"
+    desc_ru: 'Ноги-пружины бегового профиля. Прибавляют ход, удвоенный прыжок и гибкость — самая
+      тяжёлая по Нагрузке пара ног в каталоге.'
     part: legs
     category: телесный
     tl: 10
@@ -1677,7 +1799,7 @@ implants:
     - trait: flexibility
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 4
-    - trait: enhanced_move
+    - trait: enhanced_move_ground
       levels: 2
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 30
@@ -1765,7 +1887,7 @@ implants:
       levels: 2
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 15
-    - trait: enhanced_move
+    - trait: enhanced_move_ground
       levels: 2
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 30
@@ -1810,6 +1932,8 @@ implants:
 
   - id: nogi-obezyany
     name: "Ноги обезьяны"
+    desc_ru: 'Обезьяньи ноги: цепкие стопы-манипуляторы, прыжок и лазание. По стене поднимаешься
+      быстрее, чем по лестнице.'
     part: legs
     category: телесный
     tl: 10
@@ -1848,6 +1972,8 @@ implants:
 
   - id: bionic-voicebox
     name: "Bionic Voicebox"
+    desc_ru: 'Семейство голосовых протезов: от простого синтезатора речи до скремблера,
+      подделывающего чужие голоса.'
     part: mouth
     category: социальный
     tl: 9
@@ -1858,30 +1984,40 @@ implants:
 
   - id: cybervoder
     name: "Cybervoder"
+    name_ru: 'Голосовой кибер-синтезатор'
+    desc_ru: 'Синтезатор речи вместо гортани. Голос механический, но говорить снова можно.'
     part: mouth
     category: социальный
     tl: 9
     source: {book: ultra-tech, page: 210}   # книжный статблок Cybervoder
-    points: -3
-    brackets: [-3]
+    points: -4
+    brackets: [-4]
     cost: 1000
     lc: 4
     surgery: {level: minor, count: 1}
     install: 1000
     cost_total: 2000
     stats_raw: "Cannot Speak (Mitigator, -70%) [-3]. -3 points. Availability: Minor procedure. $1,000. LC4."
+    # Решение 0066. Статблок Ultra-Tech печатает Cannot Speak
+    # (Mitigator, -70%) как [-3], а это сходится только с базой -10.
+    # B125 даёт черте -15, и -15 x 0,30 = -4,5 -> [-4]. Книга черты
+    # старше книжного статблока, поэтому итог у нас на очко ниже.
+    homebrew_deviation: "0066"
     traits:
     - trait: cannot_speak
       mods: [mitigator_70]
-      points: -3
+      points: -4
 
   - id: scramble
     name: "Scramble"
+    name_ru: 'Скремблер'
+    desc_ru: 'Скремблер гортани. Подделывает чужие голоса и звуки и бьёт голосом сквозь шум —
+      своим голосом говорить уже нельзя.'
     part: mouth
     category: социальный
     tl: 9
-    points: 14
-    brackets: [8, 8, 1, -3]
+    points: 13
+    brackets: [8, 8, 1, -4]
     cost: 14000
     lc: 3
     surgery: {level: minor, count: 1}
@@ -1899,15 +2035,18 @@ implants:
       points: 1
     - trait: cannot_speak
       mods: [mitigator_70]
-      points: -3
+      points: -4
 
   - id: advanced-scramble
     name: "Advanced Scramble"
+    name_ru: 'Скремблер улучшенный'
+    desc_ru: 'Скремблер с расширенным диапазоном: сверх подделки голосов даёт инфразвук и
+      ультразвук — речь, которую не слышит никто, кроме такого же импланта.'
     part: mouth
     category: социальный
     tl: 10
-    points: 30
-    brackets: [8, 8, 8, 8, 1, -3]
+    points: 29
+    brackets: [8, 8, 8, 8, 1, -4]
     cost: 15000
     lc: 3
     surgery: {level: minor, count: 1}
@@ -1931,26 +2070,33 @@ implants:
       points: 1
     - trait: cannot_speak
       mods: [mitigator_70]
-      points: -3
+      points: -4
 
   - id: silvertongue-implant
     name: "Silvertongue Implant"
+    name_ru: '«Сладкий голосок», кибер-синтезатор'
+    desc_ru: 'Настроенная гортань. Голос становится тем самым, которому верят и подчиняются.'
     part: mouth
     category: социальный
     tl: 10
     source: {book: ultra-tech, page: 210}   # книжный статблок Silvertongue Implant
-    points: 5
-    brackets: [-3, 8]
+    points: 4
+    brackets: [-4, 8]
     cost: 5000
     lc: 4
     surgery: {level: minor, count: 1}
     install: 1000
     cost_total: 6000
     stats_raw: "Cannot Speak (Mitigator, -70%) [-3]; Voice (Temporary Disadvantage, Electrical, -20%) [8]. 5 points. Availability: Minor procedure. $5,000. LC4."
+    # Решение 0066. Статблок Ultra-Tech печатает Cannot Speak
+    # (Mitigator, -70%) как [-3], а это сходится только с базой -10.
+    # B125 даёт черте -15, и -15 x 0,30 = -4,5 -> [-4]. Книга черты
+    # старше книжного статблока, поэтому итог у нас на очко ниже.
+    homebrew_deviation: "0066"
     traits:
     - trait: cannot_speak
       mods: [mitigator_70]
-      points: -3
+      points: -4
     - trait: voice
       mods: [temp_disadv_electrical]
       points: 8
@@ -1971,8 +2117,8 @@ implants:
     # Scramble того же автора: Мимикрия 10 (B68) x 0,80 = [8].
     # «Память на звуки» снята и как невнятная, и как лишняя: способность
     # хранить запись уже оплачена отдельной скобкой Фотографической памяти.
-    points: 19
-    brackets: [8, 5, 8, 1, -3]
+    points: 18
+    brackets: [8, 5, 8, 1, -4]
     traits:
     - trait: mimicry
       mods: [temp_disadv_electrical]
@@ -1990,7 +2136,7 @@ implants:
       points: 1
     - trait: cannot_speak
       mods: [mitigator_70]
-      points: -3
+      points: -4
     # Решение 0057: своей прозы у записи не было вовсе, в библиотеку
     # уходил голый статблок. Описание сочинено нами.
     desc_ru: "Голосовой синтезатор с памятью на всё услышанное. Повторит чужой голос, звук выстрела или тишину в переулке — в точности как слышал."
@@ -1998,6 +2144,9 @@ implants:
 
   - id: taste-boost
     name: "Taste Boost"
+    name_ru: 'Усилитель вкуса'
+    desc_ru: 'Вкусовой анализатор на языке. Различает состав по глотку — от сорта вина до яда в
+      нём.'
     part: mouth
     category: сенсорный
     tl: 10
@@ -2015,6 +2164,8 @@ implants:
 
   - id: sintmyshcy
     name: "Синтмышцы"
+    desc_ru: 'Синтетические мышечные волокна, вплетённые в живые. Поднимают Силу — до удвоения
+      исходной, по единице за операцию.'
     part: muscles
     category: телесный
     tl: 10
@@ -2033,6 +2184,8 @@ implants:
 
   - id: filter-implant
     name: "Filter Implant"
+    name_ru: 'Фильтрующий имплант'
+    desc_ru: 'Фильтр в бронхах. Отсекает дым, пыль и боевую химию из вдыхаемого воздуха.'
     part: organs
     category: телесный
     tl: 9
@@ -2051,6 +2204,7 @@ implants:
 
   - id: kidney-blood-cleaner
     name: "Kidney Blood Cleaner"
+    name_ru: 'Почечный очиститель крови'
     part: organs
     category: телесный
     tl: 9
@@ -2087,6 +2241,9 @@ implants:
 
   - id: boosted-heart
     name: "Boosted Heart"
+    name_ru: '«Разгоняемое» сердце'
+    desc_ru: 'Форсированное сердце. Гонит кровь быстрее: Базовая Скорость вверх, инфаркт
+      исключён.'
     part: organs
     category: телесный
     tl: 10
@@ -2101,7 +2258,7 @@ implants:
     stats_raw: "Basic Speed +1 (Costs Fatigue 1, -5%; Temporary Disadvantage, Electrical, -20%) [15]; Immunity to Heart Attack (Temporary Disadvantage, Electrical, -20%) [4]. 19 points. Availability: Major procedure (minor at TL11-12). $10,000. LC4"
     traits:
     - trait: basic_speed
-      levels: 1
+      levels: 4
       mods: [temp_disadv_electrical, costs_fatigue_1]
       points: 15
     - trait: immunity_to_heart_attack
@@ -2110,6 +2267,9 @@ implants:
 
   - id: decentralized-heart
     name: "Decentralized heart"
+    name_ru: 'Децентрализованное сердце'
+    desc_ru: 'Сердце, разнесённое на несколько насосов по грудной клетке. Прицельно в сердце уже
+      не попасть.'
     part: organs
     category: телесный
     tl: 10
@@ -2136,6 +2296,9 @@ implants:
 
   - id: endure-lungs
     name: "Endure lungs"
+    name_ru: 'Лёгкие выносливости'
+    desc_ru: 'Лёгкие с увеличенным резервом и фильтром. Задержка дыхания впятеро дольше
+      человеческой.'
     part: organs
     category: телесный
     tl: 10
@@ -2158,6 +2321,9 @@ implants:
 
   - id: gastrointestinal-isolation-package
     name: "Gastrointestinal Isolation Package"
+    name_ru: 'Изоляция желудочно-кишечного тракта'
+    desc_ru: 'Изолированный желудочно-кишечный тракт. Переваривает что угодно органическое, не
+      отравляясь.'
     part: organs
     category: телесный
     tl: 10
@@ -2194,6 +2360,8 @@ implants:
 
   - id: gill-implant
     name: "Gill Implant"
+    name_ru: 'Жаберный имплант'
+    desc_ru: 'Жабры. Пока есть вода, дышать воздухом не нужно вовсе.'
     part: organs
     category: телесный
     tl: 10
@@ -2213,6 +2381,8 @@ implants:
 
   - id: intestinal-recycler
     name: "Intestinal Recycler"
+    name_ru: 'Кишечный рециркулятор'
+    desc_ru: 'Кишечный рециклер. Еды и воды нужно вдвое меньше обычного.'
     part: organs
     category: телесный
     tl: 10
@@ -2232,6 +2402,9 @@ implants:
 
   - id: liver-toxin-controller
     name: "Liver toxin controller"
+    name_ru: 'Печёночный контроллер токсинов'
+    desc_ru: 'Печёночный контроллер токсинов. Яд, алкоголь и наркотики берут заметно хуже,
+      похмелья нет.'
     part: organs
     category: телесный
     tl: 10
@@ -2255,6 +2428,9 @@ implants:
 
   - id: oxygen-recycler
     name: "Oxygen Recycler"
+    name_ru: 'Кислородный рециркулятор'
+    desc_ru: 'Замкнутый кислородный контур. Дышать не нужно — ни под водой, ни в дыму, ни в
+      вакууме.'
     part: organs
     category: телесный
     tl: 10
@@ -2277,6 +2453,9 @@ implants:
 
   - id: stomach-digestive-convector
     name: "Stomach digestive convector"
+    name_ru: 'Желудочный конвектор'
+    desc_ru: 'Желудочный конвектор. Ест что угодно, усваивает вдвое экономнее и не оставляет
+      следов, по которым берут пробу.'
     part: organs
     category: телесный
     tl: 10
@@ -2324,6 +2503,8 @@ implants:
 
   - id: tetravalle-oxys
     name: "Tetravalle Oxys"
+    desc_ru: 'Дыхательный комплекс Tetravalle: полная автономия от воздуха, фильтр на входе и
+      бесшумное дыхание.'
     part: organs
     category: телесный
     tl: 10
@@ -2353,6 +2534,9 @@ implants:
 
   - id: turbo-lungs
     name: "Turbo lungs"
+    name_ru: 'Турболёгкие'
+    desc_ru: 'Турбированные лёгкие. Фильтруют воздух и держат нагрузку — бег и плавание почти не
+      выматывают.'
     part: organs
     category: телесный
     tl: 10
@@ -2374,6 +2558,8 @@ implants:
 
   - id: s-ur-du-marathonien
     name: "Сœur du marathonien"
+    desc_ru: '«Сердце марафонца»: выносливость спортсмена высшего разряда и полная защита от
+      инфаркта.'
     part: organs
     category: телесный
     tl: 10
@@ -2395,6 +2581,8 @@ implants:
 
   - id: einziger-doppelherz
     name: "EINZIGER Doppelherz"
+    desc_ru: 'Второе сердце EINZIGER. Не даёт умереть, когда первое уже встало, — но не спасает от
+      раны в голову.'
     part: organs
     category: телесный
     tl: 11
@@ -2477,6 +2665,8 @@ implants:
 
   - id: advanced-bionic-ears
     name: "Advanced Bionic Ears"
+    name_ru: 'Уши улучшенные бионические'
+    desc_ru: 'Продвинутые бионические уши. Разбирают звук по составу и глушат себя при взрыве.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2501,6 +2691,8 @@ implants:
 
   - id: bionic-ear
     name: "Bionic Ear"
+    name_ru: 'Ухо бионическое'
+    desc_ru: 'Слуховой протез на одно ухо. Возвращает тугоухому нормальный слух, не больше.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2520,6 +2712,8 @@ implants:
 
   - id: bionic-ears
     name: "Bionic Ears"
+    name_ru: 'Уши бионические'
+    desc_ru: 'Пара слуховых протезов. Слух обычный, зато контузию от грохота уже не поймать.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2541,6 +2735,8 @@ implants:
 
   - id: bionic-eyes
     name: "Bionic Eyes"
+    desc_ru: 'Семейство бионических глаз: камера вместо глаза. Ночное зрение, телескоп и
+      видеовывод — общая база, дальше отличия по числу глаз и спектру.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2551,6 +2747,8 @@ implants:
 
   - id: ears
     name: "Ears"
+    desc_ru: 'Семейство слуховых протезов: от возврата обычного слуха до разбора звука по
+      составу.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2561,6 +2759,8 @@ implants:
 
   - id: lars
     name: "LARS"
+    desc_ru: 'Лазерный дальномер-целеуказатель в глазнице. Меряет дистанцию и подсвечивает цель;
+      видеть в темноте не помогает.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2581,6 +2781,9 @@ implants:
 
   - id: one-bionic-eye
     name: "One Bionic Eye"
+    name_ru: 'Глаз (один) бионический'
+    desc_ru: 'Один глаз заменён камерой. Ночное зрение, телескоп и видеовывод — ценой потерянного
+      объёмного зрения.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2616,6 +2819,9 @@ implants:
 
   - id: sound-controller
     name: "Sound Controller"
+    name_ru: 'Звуковой контроллер'
+    desc_ru: 'Слуховой контроллер. Раздвигает диапазон в инфразвук и ультразвук и обостряет
+      обычный слух.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2646,13 +2852,16 @@ implants:
     - trait: ultrahearing
       mods: [temp_disadv_electrical]
       points: 4
-    - trait: acute_senses
+    - trait: acute_hearing
       levels: 3
       mods: [temp_disadv_electrical]
       points: 5
 
   - id: two-bionic-eyes
     name: "Two Bionic Eyes"
+    name_ru: 'Глаза бионические'
+    desc_ru: 'Оба глаза заменены камерами. Ночное зрение, телескоп, защита от вспышки и вывод
+      картинки на запись.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2689,6 +2898,9 @@ implants:
 
   - id: wide-angle-advansed-optical-system
     name: "Wide-angle advanced optical system"
+    name_ru: 'Оптика широкоугольная улучшенная'
+    desc_ru: 'Широкоугольная оптика: тот же набор бионических глаз плюс обзор почти по кругу.
+      Плата — заметность: в такую голову легче попасть.'
     part: senses
     category: сенсорный
     tl: 9
@@ -2727,6 +2939,8 @@ implants:
 
   - id: advansed-smell-sensors
     name: "Advanced smell sensors"
+    name_ru: 'Сенсоры запаха улучшенные'
+    desc_ru: 'Сенсоры запаха в носовой полости. Обоняние обостряется вчетверо.'
     part: senses
     category: сенсорный
     tl: 10
@@ -2737,7 +2951,7 @@ implants:
     install: 1000
     stats_raw: "(Обостренное чувство 4 (Обоняние) (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\год -1%) [6]) 6 очков. КЛ4. Доступность 1 небольшая операция."
     traits:
-    - trait: acute_senses
+    - trait: acute_taste_smell
       levels: 4
       mods: [temp_disadv_electrical, maintenance_1p_monthly]
       points: 6
@@ -2751,6 +2965,9 @@ implants:
 
   - id: dog-nose
     name: "Dog Nose"
+    name_ru: 'Собачий нос'
+    desc_ru: '«Собачий нос»: обоняние различает состав, а не просто силу запаха. По следу идёшь
+      как гончая.'
     part: senses
     category: сенсорный
     tl: 10
@@ -2774,6 +2991,8 @@ implants:
 
   - id: hawon-ultrasenses-module
     name: "HAWON ULTRASENSES Module"
+    desc_ru: 'Модуль HAWON ULTRASENSES. Различающее обоняние, настроенное на человеческую химию:
+      по запаху читаются эмоции собеседника.'
     part: senses
     category: сенсорный
     tl: 10
@@ -2798,6 +3017,9 @@ implants:
 
   - id: spider-eyes
     name: "Spider Eyes"
+    name_ru: 'Паучьи глаза'
+    desc_ru: '«Паучьи глаза»: фасеточная россыпь камер даёт полный круговой обзор. Со спины к тебе
+      не подойдут.'
     part: senses
     category: сенсорный
     tl: 10
@@ -2836,6 +3058,9 @@ implants:
 
   - id: thermal-imaging-eyes
     name: "Thermal Imaging Eyes"
+    name_ru: 'Глаза-тепловизоры'
+    desc_ru: 'Тепловизорные глаза. Видят тепло сквозь дым и темноту; обычного цветного зрения у
+      них нет.'
     part: senses
     category: сенсорный
     tl: 10
@@ -2867,6 +3092,9 @@ implants:
 
   - id: vibrosense-transducer
     name: "Vibrosense transducer"
+    name_ru: 'Виброчувствительный датчик'
+    desc_ru: 'Виброчувствительный датчик. Читает колебания пола, воды и воздуха — работает и в
+      полной темноте.'
     part: senses
     category: сенсорный
     tl: 10
@@ -2888,6 +3116,9 @@ implants:
 
   - id: hyperspectral-eyes
     name: "Hyperspectral Eyes"
+    name_ru: 'Глаза многодиапазонные'
+    desc_ru: 'Гиперспектральные глаза ТУ11. Видят весь диапазон разом, от инфракрасного до
+      ультрафиолета, включая метки и покрытия, невидимые обычной оптике.'
     part: senses
     category: сенсорный
     tl: 11
@@ -2919,6 +3150,8 @@ implants:
 
   - id: armaham-combatant
     name: "Armaham Combatant"
+    desc_ru: 'Скелетный усилитель Armaham Combatant. Прибавляет подъёмную и ударную силу, не
+      трогая ловкость.'
     part: skeleton
     category: телесный
     tl: 9
@@ -2944,6 +3177,8 @@ implants:
 
   - id: tescler-bob
     name: "Tescler Bob"
+    desc_ru: 'Tescler Bob: дешёвая рама под погрузочные работы. Только подъёмная сила — бить
+      сильнее не станешь.'
     part: skeleton
     category: телесный
     tl: 9
@@ -2969,6 +3204,8 @@ implants:
 
   - id: implantiruemyy-ekzoskelet
     name: "Имплантируемый Экзоскелет"
+    desc_ru: 'Семейство скелетных рам: усиление костей изнутри. Дают броню черепа, живучесть и
+      силу — по цене радикальной операции.'
     part: skeleton
     category: телесный
     tl: 9
@@ -2979,6 +3216,8 @@ implants:
 
   - id: mercel-sceletal-frame
     name: "MERCEL SCELETAL FRAME"
+    desc_ru: 'Военная скелетная рама MERCEL. Бронированный череп, прибавка живучести и ускоренное
+      заживление — каркас для тех, кого будут ломать.'
     part: skeleton
     category: телесный
     tl: 10
@@ -3012,6 +3251,8 @@ implants:
 
   - id: tetracortex
     name: "TETRACORTEX"
+    desc_ru: 'TETRACORTEX: военный скелет с перегрузочной подвеской. Держит удар и держит
+      перегрузки — рассчитан на десант и высокоскоростной транспорт.'
     part: skeleton
     category: телесный
     tl: 10
@@ -3046,6 +3287,8 @@ implants:
 
   - id: tescler-terminator
     name: "Tescler TERMINATOR"
+    desc_ru: 'Tescler TERMINATOR: промышленный экзоскелет внутри тела. Чудовищная сила и броня, но
+      без внешнего питания носитель парализован.'
     part: skeleton
     category: телесный
     tl: 10
@@ -3087,6 +3330,7 @@ implants:
 
   - id: ximei-w-d
     name: "XIMEI Wúdí"
+    desc_ru: 'XIMEI Wúdí: дешёвая ударная рама. Бьёшь заметно сильнее, поднимаешь ненамного.'
     part: skeleton
     category: телесный
     tl: 10
@@ -3112,6 +3356,8 @@ implants:
 
   - id: usilennyy-skelet
     name: "Усиленный Скелет"
+    desc_ru: 'Усиленный скелет: кости в композитной оплётке. Череп бронирован, тело держит удар,
+      живучесть выше.'
     part: skeleton
     category: телесный
     tl: 10
@@ -3139,6 +3385,8 @@ implants:
 
   - id: tsonda-genesys
     name: "TSONDA GENESYS"
+    desc_ru: 'TSONDA GENESYS, ТУ11: скелет следующего поколения. Броня вдвое против обычной
+      усиленной рамы, ускоренное заживление и прибавка ловкости.'
     part: skeleton
     category: телесный
     tl: 11
@@ -3172,6 +3420,7 @@ implants:
 
   - id: sverhplotnyy-skelet
     name: "Сверхплотный скелет"
+    desc_ru: 'Сверхплотный скелет ТУ11. Та же схема, что у усиленного, но вдвое прочнее.'
     part: skeleton
     category: телесный
     tl: 11
@@ -3198,32 +3447,10 @@ implants:
       dr_types: [cr]   # решение 0060: типы прочитаны из прозы
       points: 20
 
-  - id: zapominayuschaya-plot
-    name: "Запоминающая Плоть"
-    part: skin
-    category: социальный
-    tl: 9
-    brackets: [5]
-    cost: 20000
-    lc: 3
-    stats_raw: "Альтернативная форма (косметическая -50%, Временный недостаток, электрическая -20%) [5]. 5 баллов. Доступность: Радикальная процедура (основная при TL10-12). $20,000. LC3. Если у пациента уже есть биопластическая кожа (стр. 212), это незначительная процедура."
-    points: 5   # из разбора статблока
-    traits:
-    - trait: alternate_form
-      mods: [cosmetic_alt_form, temp_disadv_electrical]
-      points: 5
-    # Решение 0055. Тип операции перенесён из прозы.
-    # проза: «Радикальная процедура»
-    price_basis: "книжная цена: Memory Flesh, UT211 — 5 очков за $20 000. Дорого потому, что платят за синтетическую плоть, а не за очки"
-    # Решение 0056: ТУ кампании 10, и книжная оговорка «major at TL10-12» действует.
-    # Базовый уровень книги — «radical», он сохранён ниже в surgery_book_base.
-    surgery: {level: major, count: 1}
-    surgery_book_base: radical
-    install: 10000
-    cost_total: 30000
-
   - id: podkozhnaya-bronya
     name: "Подкожная броня"
+    desc_ru: 'Подкожная броня: слой композита под дермой. Дёшево держит нож и пулю, снаружи почти
+      не заметна.'
     part: skin
     category: телесный
     tl: 9
@@ -3258,6 +3485,8 @@ implants:
 
   - id: defense-skin-liquid-spines
     name: "Defense Skin Liquid Spines"
+    name_ru: 'Кожа с жидкими шипами'
+    desc_ru: 'Кожа с жидкими шипами. При ударе выбрасывает иглы — кто схватил, тот и порезался.'
     part: skin
     category: боевой
     tl: 10
@@ -3276,6 +3505,8 @@ implants:
 
   - id: bioplastovaya-kozha
     name: "Биопластовая кожа"
+    desc_ru: 'Биопластовая кожа. Держит огонь и укол лучше подкожной брони и служит основой для
+      всей остальной кожной техники.'
     part: skin
     category: телесный
     tl: 10
@@ -3301,6 +3532,8 @@ implants:
 
   - id: variskin
     name: "Варискин"
+    desc_ru: 'Варискин: кожа-хамелеон с управляемым рисунком. Подстраивается под фон, а заодно
+      работает экраном.'
     part: skin
     category: телесный
     tl: 10
@@ -3325,6 +3558,8 @@ implants:
 
   - id: nanovoloknistaya-podkozhnaya-bronya
     name: "Нановолокнистая Подкожная Броня"
+    desc_ru: 'Нановолоконная подкожная броня. Тот же слой, что у обычной, но плотнее в полтора
+      раза; на ощупь не отличается от кожи.'
     part: skin
     category: телесный
     tl: 10
@@ -3350,6 +3585,8 @@ implants:
 
   - id: poliskin
     name: "Полискин"
+    desc_ru: 'Семейство полискина: кожа, которая держит и меняет заданный облик. Лицо или всё тело
+      — на выбор.'
     part: skin
     category: социальный
     tl: 10
@@ -3360,6 +3597,8 @@ implants:
 
   - id: poliskinovoe-lico
     name: "Полискиновое лицо"
+    desc_ru: 'Полискиновое лицо. Черты перекраиваются под чужие — лицо становится сменным, тело
+      остаётся своим.'
     part: skin
     category: социальный
     tl: 10
@@ -3379,6 +3618,8 @@ implants:
 
   - id: poliskinovoe-telo
     name: "Полискиновое тело"
+    desc_ru: 'Полискин на всё тело. Внешность меняется целиком, вплоть до сложения и роста в
+      разумных пределах.'
     part: skin
     category: социальный
     tl: 10
@@ -3398,6 +3639,8 @@ implants:
 
   - id: slikskin
     name: "Сликскин"
+    desc_ru: 'Сликскин: кожа с постоянным микровыделением смазки. Из захвата выскальзываешь,
+      наручники сползают.'
     part: skin
     category: телесный
     tl: 10
@@ -3419,6 +3662,7 @@ implants:
 
   - id: monokrizovaya-podkozhnaya-bronya
     name: "Монокризовая Подкожная Броня"
+    desc_ru: 'Монокризовая подкожная броня ТУ11. Лучшая пассивная защита кожи во всём каталоге.'
     part: skin
     category: телесный
     tl: 11
@@ -3451,29 +3695,33 @@ implants:
     name_ru: "Ручная бензопила"
     part: weapons
     category: боевой
-    tl: 9
+    # ТУ поднято с 9 до 10 решением 0083: вибро-полотно это ТУ10
+    # (Ultra-Tech стр. 163). Суперфайн ТУ9 на ТУ10 не режет ничего.
+    tl: 10
     homebrew: true
     decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_cutting
-      mods: [striker_long_1sm, armor_divisor_2, striker_cannot_parry,
+      mods: [striker_long_1sm, armor_divisor_3, striker_cannot_parry,
              switchable, temp_disadv_electrical, maintenance_1p_weekly]
-      points: 14
-    points: 14
+      points: 18
+    points: 18
     melee:
       chassis: blade
       form: forearm
-      material: superfine
+      material: vibro
       damage_type: cut
       reach: "C,1"
       parry: "нет"
       skill: "Короткий меч"
       skill_alt: "Драка"
-    cost: 11400
-    lc: 4
+    cost: 14600
+    # КЛ снижен с 4 до 3 вместе с материалом: вибро идёт КЛ3
+    # (meta.melee.materials, Ultra-Tech стр. 163).
+    lc: 3
     surgery: {level: minor, count: 1}
     install: 1000
-    cost_total: 12400
+    cost_total: 15600
     desc_ru: >
       Уличная поделка из спасательного или лесорубного комплекта: полотно
       с цепью выкидывается из предплечья. Парировать ей нельзя — цепь вяжет
@@ -3566,29 +3814,30 @@ implants:
     name_ru: "Клинки богомола"
     part: weapons
     category: боевой
-    tl: 9
+    # ТУ поднято с 9 до 10 решением 0083 вместе с материалом.
+    tl: 10
     homebrew: true
     decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_cutting
-      mods: [striker_long_1sm, armor_divisor_2, switchable,
+      mods: [striker_long_1sm, armor_divisor_3, switchable,
              temp_disadv_electrical, maintenance_1p_weekly]
-      points: 17
-    points: 17
+      points: 20
+    points: 20
     melee:
       chassis: blade
       form: forearm
-      material: superfine
+      material: vibro
       damage_type: cut
       reach: "C,1"
       parry: "да"
       skill: "Короткий меч"
       skill_alt: "Нож"
-    cost: 13800
+    cost: 16200
     lc: 3
     surgery: {level: major, count: 1}
     install: 10000
-    cost_total: 23800
+    cost_total: 26200
     desc_ru: >
       Складные клинки-рычаги в предплечьях: раскрываются наружу и удлиняют
       руку на ярд. Стильно и, что важнее, ими можно защищаться.
@@ -3596,6 +3845,9 @@ implants:
 
   - id: smoke-launching-system
     name: "Smoke Launching System"
+    name_ru: 'Дымовая система'
+    desc_ru: 'Дымовая система в грудной клетке. Выбрасывает облако, которое и слепит, и душит
+      кашлем.'
     part: weapons
     category: боевой
     tl: 9
@@ -3625,6 +3877,9 @@ implants:
 
   - id: stinger
     name: "Stinger"
+    name_ru: 'Жало'
+    desc_ru: '«Жало»: инъектор в кисти. Втыкает шприц-ампулу тому, кого держишь; сами ампулы
+      покупаются отдельно.'
     part: weapons
     category: боевой
     tl: 9
@@ -3693,6 +3948,8 @@ implants:
 
   - id: bionicheskoe-vzhivlennoe-oruzhie
     name: "Бионическое вживленное оружие"
+    desc_ru: 'Ствольная точка в бионической руке. Само оружие в цену не входит — это только
+      крепление и подача.'
     part: weapons
     category: боевой
     tl: 9
@@ -3714,6 +3971,8 @@ implants:
 
   - id: vstroennoe-oruzhie
     name: "Встроенное оружие"
+    desc_ru: 'Семейство встроенного оружия: всё, что выдвигается, выстреливает или бьёт током
+      прямо из тела.'
     part: weapons
     category: боевой
     tl: 9
@@ -3724,6 +3983,8 @@ implants:
 
   - id: implantirovannaya-bomba
     name: "Имплантированная бомба"
+    desc_ru: 'Заряд, вшитый в тело. Ставится не тебе на пользу, а тому, кто держит взрыватель, — и
+      часто идёт в паре с недостатком Служба.'
     part: weapons
     category: боевой
     tl: 9
@@ -3761,7 +4022,15 @@ implants:
       variant: one_skill
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 4
-    points: 38
+    # Ступень «улучшенной версии», решение 0082. Ударная сила покупает
+    # КУБИКИ, а на кубиках висят и +1 ударника, и +2 Карате, и +1
+    # Всеатаки — один уровень Силы стоит вчетверо больше, чем плоская
+    # прибавка к урону. Basic Set стр. 88, 5 очков за уровень.
+    - trait: striking_st
+      levels: 4
+      mods: [access_only_implant, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 11
+    points: 49
     melee:
       chassis: blade
       form: long
@@ -3771,14 +4040,15 @@ implants:
       parry: "да, +1 от встроенного стабилизатора"
       skill: "Меч"
       skill_alt: "Короткий меч"
-    cost: 30900
+    cost: 39800
     lc: 2
     surgery: {level: major, count: 1}
     install: 10000
-    cost_total: 40900
+    cost_total: 49800
     desc_ru: >
       Военная гордость «Армахам»: два длинных рычага с монокромкой, режущих
-      сталь, плюс контур стабилизации, который держит клинок в защите.
+      сталь, плюс контур стабилизации, который держит клинок в защите,
+      и силовой привод, который вкладывает в замах не твою руку, а мотор.
       Достаёт на два ярда.
     was_ru: "70 очков, $50 000, «Очень длинные когти» + пронзающая атака 3к с делителем (10)"
     fixed_ru: >
@@ -3799,7 +4069,15 @@ implants:
       mods: [striker_long_1sm, armor_divisor_10, switchable,
              temp_disadv_electrical, maintenance_1p_weekly]
       points: 27
-    points: 27
+    # Ступень «улучшенной версии», решение 0082. Ударная сила покупает
+    # КУБИКИ, а на кубиках висят и +1 ударника, и +2 Карате, и +1
+    # Всеатаки — один уровень Силы стоит вчетверо больше, чем плоская
+    # прибавка к урону. Basic Set стр. 88, 5 очков за уровень.
+    - trait: striking_st
+      levels: 4
+      mods: [access_only_implant, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 11
+    points: 38
     melee:
       chassis: blade
       form: forearm
@@ -3809,14 +4087,15 @@ implants:
       parry: "да"
       skill: "Короткий меч"
       skill_alt: "Нож"
-    cost: 21900
+    cost: 30900
     lc: 3
     surgery: {level: major, count: 1}
     install: 10000
-    cost_total: 31900
+    cost_total: 40900
     desc_ru: >
-      Те же складные рычаги, но с монокромкой: тот же замах, вчетверо злее
-      против брони.
+      Те же складные рычаги, но с монокромкой и силовым приводом в плече:
+      тот же замах бьёт вчетверо злее против брони и вдвое тяжелее сам
+      по себе.
     was_ru: "31 очко, $15 000, «Очень длинные когти» + пронзающая атака 1к с делителем (10)"
 
   # перестроен на шасси «Кулак» — решение 0030
@@ -3938,7 +4217,15 @@ implants:
       mods: [follow_up_natural, takes_recharge_5s,
              temp_disadv_electrical, maintenance_1p_weekly]
       points: 26
-    points: 45
+    # Ступень «улучшенной версии», решение 0082. Ударная сила покупает
+    # КУБИКИ, а на кубиках висят и +1 ударника, и +2 Карате, и +1
+    # Всеатаки — один уровень Силы стоит вчетверо больше, чем плоская
+    # прибавка к урону. Basic Set стр. 88, 5 очков за уровень.
+    - trait: striking_st
+      levels: 4
+      mods: [access_only_implant, temp_disadv_electrical, maintenance_1p_weekly]
+      points: 11
+    points: 56
     melee:
       chassis: blade
       form: knuckle
@@ -3951,11 +4238,11 @@ implants:
       layer_delivery: follow_up
       layer_effect: "ЗД−4, электрическое оглушение"
       layer_carrier: striker_impaling
-    cost: 36500
+    cost: 45500
     lc: 2
     surgery: {level: major, count: 1}
     install: 10000
-    cost_total: 46500
+    cost_total: 55500
     desc_ru: >
       Те же шипы, но они ещё и электроды. Разряд идёт по клинку: пробил
       броню — ток входит в тело напрямую, и никакая броня его уже
@@ -4077,6 +4364,9 @@ implants:
 
   - id: nanodart-launcher
     name: "Nanodart launcher"
+    name_ru: 'Метатель нанодротиков'
+    desc_ru: 'Метатель нанодротиков. Брони не пробьёт, но донесёт кристаллический транквилизатор:
+      царапина — и цель валится.'
     part: weapons
     category: боевой
     tl: 10
@@ -4176,6 +4466,9 @@ implants:
 
   - id: perturbator
     name: "Perturbator"
+    name_ru: 'Пертурбатор'
+    desc_ru: '«Пертурбатор»: направленный звуковой удар. Вырубает без единой раны, если между вами
+      есть воздух или вода.'
     part: weapons
     category: боевой
     tl: 10
@@ -4207,26 +4500,26 @@ implants:
     decision: "0030"   # рукопашное шасси, решение 0030
     traits:
     - trait: striker_impaling
-      mods: [armor_divisor_2, switchable,
+      mods: [armor_divisor_3, switchable,
              temp_disadv_electrical, maintenance_1p_weekly]
-      points: 11
-    points: 11
+      points: 15
+    points: 15
     melee:
       chassis: blade
       form: knuckle
-      material: superfine
+      material: vibro
       damage_type: imp
       reach: "C"
       parry: "да"
       skill: "Драка"
       skill_alt: "Нож"
-    cost: 8900
+    cost: 12200
     lc: 3
     surgery: {level: major, count: 1}
     install: 10000
-    cost_total: 18900
+    cost_total: 22200
     desc_ru: >
-      Два суперфайновых шипа выходят из промежутков между костяшками каждой
+      Два вибрирующих шипа выходят из промежутков между костяшками каждой
       кисти. Коротко, тихо и точно в шов бронежилета.
     was_ru: "28 очков, $50 000, «Длинные когти» + пронзающая атака 1к с делителем (10)"
     fixed_ru: >
@@ -4281,6 +4574,9 @@ implants:
 
   - id: ripsnake
     name: "Ripsnake"
+    name_ru: 'Змея-убийца'
+    desc_ru: '«Рипснейк»: длинное жало на выдвижном приводе. Достаёт на две дистанции дальше руки
+      и даёт лишнюю атаку — но парировать им нельзя.'
     part: weapons
     category: боевой
     tl: 10
@@ -4299,12 +4595,15 @@ implants:
       levels: 1
       mods: [access_ripsnake_only]
       points: 20
-    - trait: impaling_striker
+    - trait: striker_impaling
       mods: [cannot_parry, striker_long_1, temp_disadv_electrical]
       points: 12
 
   - id: sonic-shuriken-launch-system
     name: "Sonic Shuriken launch system"
+    name_ru: 'Метатель звуковых сюрикенов'
+    desc_ru: 'Метатель звуковых сюрикенов. Один заряд, зато режет броню как бумагу и работает
+      тихо.'
     part: weapons
     category: боевой
     tl: 10
@@ -4325,6 +4624,9 @@ implants:
 
   - id: thunderclap-inductor
     name: "Thunderclap Inductor"
+    name_ru: 'Индуктор «Громовой раскат»'
+    desc_ru: '«Громовой раскат»: акустический разряд по кругу. Оглушает и глушит всех в восьми
+      ярдах, своих в том числе.'
     part: weapons
     category: боевой
     tl: 10
@@ -4399,6 +4701,7 @@ implants:
 
   - id: voice-of-doom
     name: "Voice of Doom"
+    name_ru: 'Голос рока'
     part: weapons
     category: боевой
     tl: 10
@@ -4435,6 +4738,8 @@ implants:
 
   - id: zero-field
     name: "ZERO-FIELD"
+    desc_ru: 'ZERO-FIELD: генератор глушения. Гасит радар, радио, соту, нейросвязь и телевидение в
+      радиусе восьми ярдов — вместе с твоей собственной связью.'
     part: weapons
     category: боевой
     tl: 10

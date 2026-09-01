@@ -188,6 +188,23 @@ def one_formula(mode):
     return f"{s} {TYPE_RU.get(mode['dtype'], mode['dtype'] or '')}".strip()
 
 
+def own_st(p):
+    """Своя Сила импланта — то, что он прибавляет к силе владельца.
+
+    Решение 0082. Без этой приписки две записи каталога печатались
+    одинаковой строкой «thr, +1/кубик (10) реж.», хотя у улучшенной
+    внутри стоит Ударная сила +4, и урон у неё на два кубика больше.
+    Разницу было видно только в таблице «Тот же хром при разной силе»,
+    то есть через экран прокрутки от самой записи.
+    """
+    bits = []
+    if p["arm_st"]:
+        bits.append(f"+{p['arm_st']} Силы рук")
+    if p["striking_st"]:
+        bits.append(f"+{p['striking_st']} Ударной силы")
+    return ", ".join(bits)
+
+
 def formula(p):
     """Формула урона без подстановки силы — для колонки таблицы."""
     if p["chassis"] == "contact":
@@ -196,7 +213,9 @@ def formula(p):
         return p["fixed"]
     if not p["modes"]:
         return "—"
-    return " / ".join(one_formula(md) for md in p["modes"])
+    base = " / ".join(one_formula(md) for md in p["modes"])
+    extra = own_st(p)
+    return f"{base}; {extra}" if extra else base
 
 
 def money(v):

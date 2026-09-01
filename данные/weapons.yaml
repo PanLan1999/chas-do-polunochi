@@ -1,1769 +1,4779 @@
 # Статблоки оружия — единственный источник истины по цифрам.
-# Таблицы в правила/01-oruzhie.md генерируются отсюда: скрипты/render_weapons.py
 #
-# ПЕРЕНЕСЕНО ПОЛНОСТЬЮ: все 86 статблоков из правила/01-oruzhie.md.
-# Перенос сделан скриптом, а не руками, — 86 строк вручную это свои
-# ошибки поверх авторских. Значения перенесены как есть, включая заведомо
-# неверные: тихо чинить нельзя, расхождения ловит валидатор.
+# СОБИРАЕТСЯ СКРИПТОМ `скрипты/derive_weapons.py` из `данные/weapon_prototypes.yaml`.
+# Руками пороховую часть не править: правь прототип и пересобирай.
 #
-# Семейства живут по разным законам и проверяются по-разному:
-#   powder  — пороховое, кривая по калибру (пистолеты) или весу (винтовки)
-#   gauss   — своя кривая по весу, выведена из Ultra-Tech стр. 142-143
-#   gyroc   — кривой нет: урон несёт ракета, все гирганы Ultra-Tech стр. 145
-#             дают 6d pi++ независимо от размера пусковой
-#   shotgun — кривой нет: множественные снаряды, профиль берётся из книги
-#             целиком (Basic Set стр. 279)
+# Пороховой ствол здесь — это книжная запись, поднятая до ETC:
+# урон и дальность в полтора раза, цена вдвое (Ultra-Tech стр. 139).
+# Книжные числа прототипа лежат рядом, в блоке `prototype`, чтобы
+# арифметику можно было проверить, не открывая PDF.
 #
-# Поля по формату GURPS 4e. Строковые поля (acc, rof, st, bulk, rcl)
-# сохранены как в источнике: там встречаются †, B, M, «+», «1/5», «5+2».
+# Гаусс, рельсотроны и гирганы собраны иначе и скриптом не трогаются:
+# у соавтора это дословные копии Ultra-Tech, а ETC к электромагнитному
+# метанию неприменим — там нет химического заряда, который он разгоняет.
+#
+# Разбор того, как каталог собран, — `аудит/otchet-gipoteza-etc.md`.
 
 meta:
   campaign_tl: 10
-  # Правовой режим кампании мягче книжного на одну ступень: «Законы
-  # о самообороне и персональном оружии либерализованы в большинстве
-  # стран мира». Поэтому ПП здесь LC3, а не книжный LC2. Сдвиг объявлен
-  # один раз здесь, а не пятнадцатью правками в статблоках.
-  lc_shift: 1
-  # Модель дробовика: ultratech — один снаряд 4d+4 pi++, дальность 100/500;
-  # basic — картечь 1d+1 pi с RoF x9. Принято решением 0009.
-  shotgun_model: ultratech
-  # Стандарт рынка ТУ10 — ETC. Каталог хранит ETC-версии: урон и дальность
-  # в 1.5 раза выше книжного конвенционного ствола, цена вдвое (Ultra-Tech
-  # стр. 139). Простая, не-ETC версия покупается по обратным множителям —
-  # см. `conventional` в данные/ammo.yaml. Принято решением 0040.
-  # Гаусс и гирган к ETC отношения не имеют: у них другое метание.
-  etc_standard:
-    applies_to: powder
+  etc:
     damage_multiplier: 1.5
     range_multiplier: 1.5
     cost_multiplier: 2
-    source: {book: ultra-tech, page: 139}
-  notes: >
-    Всё оружие ТУ9+ несёт бесплатную смартган-электронику (лазерный целеуказатель,
-    HUD, распознающая рукоять, диагностический компьютер, крошечный компьютер),
-    запитанную батареей B, включённую в базовый вес. Уличная версия без
-    электроники — минус 20% цены. См. решения/0002.
-
-
-
-
-
-
-
+    damage_applies_to:
+    - pi-
+    - pi
+    - pi+
+    - pi++
+    source:
+      book: Ultra-Tech
+      page: 139
+  lc_shift: 1
+  shotgun_round:
+    dmg: 4d+4 pi++
+    dmg_pistol: 4d pi++
+    range:
+    - 100
+    - 500
+    rcl: 4
+    rcl_pistol: 5
 weapons:
-  - id: armaham-10mm
-    name: "Armaham 10mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [270, 3000]
-    weight: [2.5, 0.7]
-    rof: "3"
-    shots: "20+1"
-    st: "10"
-    bulk: "-3"
-    rcl: "3"
-    cost: 2160
-    lc: 3
-
-  - id: chiparm-solovev
-    name: "CHIPARM SOLOVEV"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [270, 3000]
-    weight: [2.5, 0.8]
-    rof: "3"
-    shots: "18(3)"
-    st: "10"
-    bulk: "-4"
-    rcl: "3"
-    cost: 1198
-    lc: 3
-
-  - id: volia-pdw-9mm
-    name: "VOLIA PDW 9mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 9
-    cartridge: "9mmCLP"
-    barrel: "short"
-    dmg: "4d pi+"
-    acc: "2"
-    range: [210, 2500]
-    weight: [1.9, 0.13]
-    rof: "3"
-    shots: "6+1(3)"
-    st: "8"
-    bulk: "-1"
-    rcl: "3"
-    cost: 1900
-    lc: 3
-    note: "укороченный PDW-пистолет, 1.9 фунта, 6 патронов"
-
-  - id: armaham-magnum-classic-rhino-357m
-    name: "Armaham Magnum Classic Rhino .357"
-    family: "powder"
-    class: "pistol"
+- id: armaham-10mm
+  name: Armaham 10mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 10mmCLP
+  caliber_mm: 10
+  dmg: 4d+2 pi+
+  acc: '2'
+  range:
+  - 270
+  - 3000
+  weight:
+  - 2.5
+  - 0.7
+  rof: '3'
+  shots: 20+1(3)
+  st: '10'
+  bulk: '-2'
+  rcl: '3'
+  cost: 1080
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Heavy Pistol
+    cartridge: 10mmCLP
     tl: 9
-    caliber_mm: 9.1
-    cartridge: ".357 Magnum"
-    barrel: "full"
-    dmg: "4d+2 pi"
-    acc: "2"
-    range: [350, 3900]
-    weight: [3, 1]
-    rof: "3"
-    shots: "5(3)"
-    st: "12"
-    bulk: "-2"
-    rcl: "4"
-    cost: 4000
-    lc: 3
-    note: "ретро-ствол на реальном боеприпасе"
-
-  - id: h-k-usp-ng4-9mm
-    name: "H&K USP NG4 9mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 9
-    cartridge: "9mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [260, 3000]
-    weight: [2.3, 0.29]
-    rof: "3"
-    shots: "13+1(3)"
-    st: "9"
-    bulk: "-2"
-    rcl: "3"
-    cost: 3080
-    lc: 3
-
-  - id: fn-valag-10mm
-    name: "FN-Valag 10mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 (2) pi"
-    acc: "2"
-    range: [260, 4050]
-    weight: [1.7, 0.4]
-    rof: "3"
-    shots: "20+1(3)"
-    st: "8"
-    bulk: "-2"
-    rcl: "3"
-    cost: 3600
-    lc: 3
-
-  - id: sig-millenium-9mm
-    name: "SIG Millenium 9mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 9
-    cartridge: "9mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi"
-    acc: "2"
-    range: [260, 3000]
-    weight: [2.4, 0.6]
-    rof: "3"
-    shots: "15+1"
-    st: "9"
-    bulk: "-2"
-    rcl: "3"
-    cost: 3360
-    lc: 3
-
-  - id: glock-m2121-9mm
-    name: "Glock M2121 9mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 9
-    cartridge: "9mmCLP"
-    barrel: "short"
-    dmg: "4d pi"
-    acc: "2"
-    range: [210, 2500]
-    weight: [1.9, 0.6]
-    rof: "3"
-    shots: "17+1"
-    st: "8"
-    bulk: "-2"
-    rcl: "3"
-    cost: 2400
-    lc: 3
-    note: "компактная рамка, 1.9 фунта"
-
-  - id: volia-freelancer-10mm
-    name: "VOLIA Freelancer 10mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [270, 3000]
-    weight: [4.6, 0.31]
-    rof: "3"
-    shots: "10+1"
-    st: "12"
-    bulk: "-4"
-    rcl: "3"
-    cost: 5000
-    lc: 3
-
-  - id: phoenix-arm-nomad-10mm
-    name: "Phoenix Arm. Nomad 10mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [270, 3000]
-    weight: [4.6, 0.21]
-    rof: "3"
-    shots: "7+1"
-    st: "12"
-    bulk: "-4"
-    rcl: "3"
-    cost: 5200
-    lc: 3
-
-  - id: r-sh-22-vityas-12-7mm
-    name: "R-SH 22 VItyas 12,7mm"
-    family: "powder"
-    class: "hand_cannon"
-    tl: 10
-    caliber_mm: 12.7
-    cartridge: "12.7mmCLP"
-    barrel: "full"
-    dmg: "5d+2 pi+"
-    acc: "2"
-    range: [320, 3700]
-    weight: [4.6, 0.6]
-    rof: "3"
-    shots: "5"
-    st: "13"
-    bulk: "-4"
-    rcl: "4"
-    cost: 7200
-    lc: 3
-    note: "ручная пушка: крупнейший пистолетный заряд, решение 0005"
-
-  - id: pdw-colonist-44s
-    name: "PDW Colonist 44s"
-    family: "powder"
-    class: "rifle"
-    tl: 11
-    caliber_mm: 5
-    cartridge: "5mmCL"
-    barrel: "full"
-    dmg: "5d+1 pi+"
-    acc: "2"
-    range: [560, 3600]
-    weight: [2.5, 0.05]
-    rof: "3"
-    shots: "10+1"
-    st: "10"
-    bulk: "-3"
-    rcl: "2"
-    cost: 6400
-    lc: 2
-
-  - id: cobra-dvi-7-mm
-    name: "Cobra DVI 7 mm*"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 7
-    cartridge: "7mmCLP"
-    barrel: "short"
-    dmg: "4d-2 pi"
-    acc: "2"
-    range: [170, 2000]
-    weight: [1.9, 0.07]
-    rof: "3"
-    shots: "7+1"
-    st: "8"
-    bulk: "-1"
-    rcl: "2"
-    cost: 3360
-    lc: 3
-    note: "разборный компакт, 1.9 фунта"
-
-  - id: armacham-back-up-9mm
-    name: "Armacham BACK UP 9mm"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 9
-    cartridge: "9mmCLP"
-    barrel: "holdout"
-    dmg: "4d-2 pi+"
-    acc: "1"
-    range: [160, 1800]
-    weight: [1.4, 0.11]
-    rof: "3"
-    shots: "5+1"
-    st: "8"
-    bulk: "-1"
-    rcl: "3"
-    cost: 4000
-    lc: 3
-    note: "компакт для скрытого ношения, 1.4 фунта, Acc 1"
-
-  - id: lorcin-l-125-girly
-    name: "Lorcin L-125 Girly"
-    family: "powder"
-    class: "pistol"
-    tl: 9
-    caliber_mm: 6.35
-    cartridge: ".25 ACP"
-    barrel: "holdout"
-    dmg: "1d pi-"
-    acc: "0"
-    range: [200, 2150]
-    weight: [0.9, 0.2]
-    rof: "3"
-    shots: "6+1"
-    st: "5"
-    bulk: "-1"
-    rcl: "2"
+    dmg: 3d pi+
+    range:
+    - 180
+    - 2000
+    cost: 540
+    rcl: 3
+    etc: true
+- id: chiparm-solovev
+  name: CHIPARM SOLOVEV
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 9x21mm
+  caliber_mm: 9
+  dmg: 4d-1 (2) pi-
+  acc: '2'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 2.9
+  - 0.7
+  rof: '3'
+  shots: 18+1(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 900
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: TsNIITochMash SPS
+    cartridge: 9x21mm
+    tl: 8
+    dmg: 3d-2(2) pi-
+    range:
+    - 160
+    - 1800
+    cost: 450
+    rcl: 2
+    etc: true
+  note: восемнадцать патронов и штатный делитель брони (2) — соавтор писал русский самозарядный
+- id: volia-pdw-9mm
+  name: VOLIA PDW 9mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .40S&W
+  caliber_mm: 10.16
+  dmg: 4d-2 pi+
+  acc: '1'
+  range:
+  - 210
+  - 2400
+  weight:
+  - 1.9
+  - 0.4
+  rof: '3'
+  shots: 6+1(3)
+  st: '8'
+  bulk: '-1'
+  rcl: '2'
+  cost: 1440
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Kahr K40
+    cartridge: .40S&W
+    tl: 8
+    dmg: 2d+1 pi+
+    range:
+    - 140
+    - 1600
+    cost: 720
+    rcl: 2
+    etc: true
+  note: укороченный PDW-пистолет, 1.9 фунта, 6 патронов
+- id: armaham-magnum-classic-rhino-357m
+  name: Armaham Magnum Classic Rhino .357
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .357Magnum
+  caliber_mm: 9.07
+  dmg: 5d+2 pi
+  acc: '2'
+  range:
+  - 280
+  - 3150
+  weight:
+  - 3
+  - 0.2
+  rof: '3'
+  shots: 6(3)
+  st: '10'
+  bulk: '-2'
+  rcl: '3'
+  cost: 1200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: S&W Model 27
+    cartridge: .357Magnum
+    tl: 6
+    dmg: 3d pi
+    range:
+    - 190
+    - 2100
     cost: 600
-    lc: 3
-    note: "ретро-ствол на реальном боеприпасе; карманный дешёвый, ST 5, 0.9 фунта"
-
-  - id: armaham-center-contender-11mm
-    name: "Armaham Center Contender 11мм"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 11
-    cartridge: "11mmCLP"
-    barrel: "long"
-    dmg: "5d+1 pi"
-    acc: "3"
-    range: [330, 3900]
-    weight: [3.5, 0.026]
-    rof: "1"
-    shots: "1(3)"
-    st: "11"
-    bulk: "-3"
-    rcl: "3"
-    cost: 3120
-    lc: 3
-    note: "однозарядный спортивный, ствол 420 ярдов 1/2D, Acc 3"
-
-  - id: pardino-sp-hi-tech-10mm
-    name: "Pardino SP HI-TECH 10мм"
-    family: "powder"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "long"
-    dmg: "5d pi+"
-    acc: "3"
-    range: [320, 3500]
-    weight: [2.8, 0.18]
-    rof: "2"
-    shots: "6+1"
-    st: "10"
-    bulk: "-4"
-    rcl: "3"
-    cost: 7740
-    lc: 3
-    note: "матчевый пистолет, Acc 3"
-
-  - id: aesir-brazilla-12mm
-    name: "AESIR BRAZILLA 12mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 10
-    caliber_mm: 12
-    cartridge: "18.5mmPC"
-    dmg: "6d pi++"
-    acc: "2"
-    range: [150, 750]
-    weight: [4.6, 0.6]
-    rof: "2"
-    shots: "4+1(2)"
-    st: "13"
-    bulk: "-4"
-    rcl: "5"
-    cost: 2000
-    lc: 3
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: safety-r-msb-56-12mm
-    name: "SAFETY R-MSB-56 12mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 10
-    caliber_mm: 12
-    cartridge: "18.5mmPC"
-    dmg: "8d-1 pi++"
-    acc: "3"
-    range: [150, 750]
-    weight: [5, 0.2]
-    rof: "3"
-    shots: "5+1(3)"
-    st: "12"
-    bulk: "-4"
-    rcl: "4"
-    cost: 3200
-    lc: 2
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: armaham-cyclone-smg-10mm
-    name: "Armaham Cyclone SMG 10mm"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "short"
-    dmg: "4d pi+"
-    acc: "2"
-    range: [220, 2500]
-    weight: [3, 1.0]
-    rof: "8"
-    shots: "30+1(3)"
-    st: "10"
-    bulk: "-3"
-    rcl: "3"
-    cost: 3000
-    lc: 3
-    note: "ПП"
-
-  - id: volia-escadron-5mm-smg
-    name: "VOLIA ESCADRON PDW 5мм"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 5
-    cartridge: "5mmCL"
-    barrel: "short"
-    dmg: "5d pi-"
-    acc: "4"
-    range: [470, 3000]
-    weight: [4.5, 1]
-    rof: "10"
-    shots: "100+1(5)"
-    st: "9+"
-    bulk: "-4"
-    rcl: "2"
-    cost: 4000
-    lc: 3
-    note: "PDW винтовочного патрона: Max 4500, есть пулемётная версия; PDW, укороченный"
-
-  - id: aec-10c-10mm
-    name: "AEC 10C  10mm"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "short"
-    dmg: "4d pi+"
-    acc: "4"
-    range: [220, 2500]
-    weight: [5, 1]
-    rof: "10"
-    shots: "40+1 (3)"
-    st: "9+"
-    bulk: "-3"
-    rcl: "3"
-    cost: 6300
-    lc: 3
-    note: "ПП/карабин, 5 фунтов"
-
-  - id: fn-ccg-9mm
-    name: "FN - CCG 9mm"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 9
-    cartridge: "9mmCLP"
-    barrel: "short"
-    dmg: "4d (2) pi-"
-    acc: "3"
-    range: [210, 2500]
-    weight: [4.8, 0.73]
-    rof: "15"
-    shots: "30+1(3)"
-    st: "8†"
-    bulk: "-4"
-    rcl: "3"
-    cost: 6000
-    lc: 3
-    note: "компактный ПП"
-
-  - id: tecsler-sqs-8mm
-    name: "TECSLER SQС 8мм"
-    family: "powder"
-    class: "smg"
+    rcl: 3
+    etc: true
+    tweak: 1
+  note: соавтор снял форму с Magnum Pistol 15mmCLP, но назвал .357 револьвером; имя перевесило
+- id: h-k-usp-ng4-9mm
+  name: H&K USP NG4
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .40S&W
+  caliber_mm: 10.16
+  dmg: 3d+3 pi+
+  acc: '2'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 2.3
+  - 0.6
+  rof: '3'
+  shots: 13+1(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1540
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K USP
+    cartridge: .40S&W
+    tl: 8
+    dmg: 2d+2 pi+
+    range:
+    - 160
+    - 1800
+    cost: 770
+    rcl: 2
+    etc: true
+- id: fn-valag-10mm
+  name: FN-Valag 10mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 5.7x28mm
+  caliber_mm: 5.7
+  dmg: 3d+3 (2) pi-
+  acc: '2'
+  range:
+  - 260
+  - 2550
+  weight:
+  - 1.7
+  - 0.4
+  rof: '3'
+  shots: 20+1(3)
+  st: '8'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1500
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: FN Five-seveN
+    cartridge: 5.7x28mm
+    tl: 8
+    dmg: 2d+2(2) pi-
+    range:
+    - 170
+    - 1700
+    cost: 750
+    rcl: 2
+    etc: true
+- id: sig-millenium-9mm
+  name: SIG Millenium
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d+3 pi
+  acc: '2'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 2.4
+  - 0.6
+  rof: '3'
+  shots: 15+1(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1680
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: SIG-Sauer P226
+    cartridge: 9x19mm
+    tl: 8
+    dmg: 2d+2 pi
+    range:
+    - 160
+    - 1800
+    cost: 840
+    rcl: 2
+    etc: true
+- id: glock-m2121-9mm
+  name: Glock M2121
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d+3 pi
+  acc: '2'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 1.9
+  - 0.6
+  rof: '3'
+  shots: 17+1(3)
+  st: '8'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Glock 17
+    cartridge: 9x19mm
+    tl: 8
+    dmg: 2d+2 pi
+    range:
+    - 160
+    - 1800
+    cost: 600
+    rcl: 2
+    etc: true
+  note: 'эталон гипотезы: у соавтора совпало каждое поле'
+- id: volia-freelancer-10mm
+  name: VOLIA Freelancer 10mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 15mmCLP
+  caliber_mm: 15
+  dmg: 7d-2 pi++
+  acc: '2'
+  range:
+  - 350
+  - 3900
+  weight:
+  - 3
+  - 1
+  rof: '3'
+  shots: 9+1(3)
+  st: '11'
+  bulk: '-3'
+  rcl: '4'
+  cost: 1740
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Magnum Pistol
+    cartridge: 15mmCLP
     tl: 9
-    caliber_mm: 8
-    cartridge: "8mmCLP"
-    barrel: "short"
-    dmg: "4d-2 pi"
-    acc: "3"
-    range: [180, 2100]
-    weight: [4.4, 0.55]
-    rof: "18"
-    shots: "32+1(3)"
-    st: "8†"
-    bulk: "-3"
-    rcl: "2"
-    cost: 6400
-    lc: 3
-    note: "ПП"
-
-  - id: miao-8mm
-    name: "MIAO 8мм"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCLP"
-    barrel: "short"
-    dmg: "4d-2 (2) pi-"
-    acc: "2"
-    range: [180, 2100]
-    weight: [3.8, 0.51]
-    rof: "15"
-    shots: "30+1(3)"
-    st: "7†"
-    bulk: "-2"
-    rcl: "2"
-    cost: 5400
-    lc: 2
-    note: "ПП"
-
-  - id: tetravalle-g99-9mm
-    name: "Tetravalle G99 9мм"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 9
-    cartridge: "9mmCLP"
-    barrel: "short"
-    dmg: "4d (2) pi-"
-    acc: "4"
-    range: [210, 2500]
-    weight: [6.6, 1]
-    rof: "16"
-    shots: "50+1(5)"
-    st: "8†"
-    bulk: "-3"
-    rcl: "3"
-    cost: 6600
-    lc: 3
-    note: "ПП"
-
-  - id: ak-2047-flatline-8mm
-    name: "AK 2047 Flatline 8мм"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "full"
-    dmg: "10d-2 pi+"
-    acc: "3"
-    range: [990, 6300]
-    weight: [8, 0.65]
-    rof: "10"
-    shots: "30+1(3)"
-    st: "10†"
-    bulk: "-4"
-    rcl: "2"
-    cost: 7200
-    lc: 3
-
-  - id: rg-62-2100-svo-5mm
-    name: "RG-62 2100 SVO 5мм"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 5
-    cartridge: "5mmCL"
-    barrel: "full"
-    dmg: "5d+1 pi+"
-    acc: "4"
-    range: [560, 3600]
-    weight: [7, 0.16]
-    rof: "11"
-    shots: "30+1(3)"
-    st: "9†"
-    bulk: "-4"
-    rcl: "2"
-    cost: 6400
-    lc: 3
-
-  - id: armaham-patriot-5mm
-    name: "Armaham Patriot 5мм"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 5
-    cartridge: "5mmCL"
-    barrel: "short"
-    dmg: "5d pi+"
-    acc: "4"
-    range: [470, 3000]
-    weight: [8, 0.16]
-    rof: "15"
-    shots: "30+1(3)"
-    st: "9†"
-    bulk: "-4"
-    rcl: "2"
-    cost: 3800
-    lc: 3
-    note: "укороченная штурмовая, дальность 750"
-
-  - id: armaham-fn-evo-8mm
-    name: "Armaham FN EVO 8мм"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "full"
-    dmg: "10d-2 pi++"
-    acc: "4"
-    range: [990, 6300]
-    weight: [8.8, 0.43]
-    rof: "9"
-    shots: "20+1(3)"
-    st: "10†"
-    bulk: "-5*"
-    rcl: "2"
-    cost: 7600
-    lc: 3
-
-  - id: tex-zayin-8mm
-    name: "TEX Zayin 8мм"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "full"
-    dmg: "10d-2 pi+"
-    acc: "5+2"
-    range: [990, 6300]
-    weight: [11.2, 1]
-    rof: "13"
-    shots: "30+1(3)"
-    st: "9†"
-    bulk: "-5"
-    rcl: "2"
-    cost: 6000
-    lc: 3
-
-  - id: h-k-g301-5mm
-    name: "H&K G301 5мм"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 5
-    cartridge: "5mmCL"
-    barrel: "full"
-    dmg: "5d+1 pi+"
-    acc: "5+1"
-    range: [560, 3600]
-    weight: [9, 0.16]
-    rof: "12"
-    shots: "30+1(3)"
-    st: "9†"
-    bulk: "-5*"
-    rcl: "2"
-    cost: 4400
-    lc: 3
-
-  - id: qbz-tactic-5mm
-    name: "QBZ Tactic 5mm"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 5
-    cartridge: "5mmCL"
-    barrel: "full"
-    dmg: "5d+1 pi+"
-    acc: "5"
-    range: [560, 3600]
-    weight: [9.2, 0.16]
-    rof: "11"
-    shots: "30+1(3)"
-    st: "9†"
-    bulk: "-4"
-    rcl: "2"
-    cost: 3000
-    lc: 3
-
-  - id: armaham-m1-fundator-8mm
-    name: "Armaham M1 Fundator 8мм"
-    family: "powder"
-    class: "rifle"
-    tl: 9
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "long"
-    dmg: "10d+2 pi+"
-    acc: "4"
-    range: [1150, 7400]
-    weight: [10, 0.43]
-    rof: "3"
-    shots: "20+1 (3)"
-    st: "15+"
-    bulk: "-4"
-    rcl: "2"
-    cost: 12800
-    lc: 3
-    note: "самозарядная винтовка ТУ9, дальность 2000"
-
-  - id: phoenix-arm-repeater-10mm
-    name: "Phoenix Arm. Repeater 10мм"
-    family: "powder"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLR"
-    barrel: "long"
-    dmg: "15d pi+"
-    acc: "4"
-    range: [2250, 19050]
-    weight: [12, 0.76]
-    rof: "3"
-    shots: "12+1 (3)"
-    st: "15+"
-    bulk: "-4"
-    rcl: "3"
-    cost: 20000
-    lc: 3
-    note: "тяжёлая самозарядная под магнум-заряд, книжный Storm Rifle; тяжёлая самозарядная, 12 фунтов"
-
-  - id: taiga-export-12mm
-    name: "Taiga Export 12мм"
-    family: "powder"
-    class: "rifle"
-    role: "sniper"
-    tl: 10
-    caliber_mm: 12
-    cartridge: "12mmCL"
-    barrel: "long"
-    dmg: "17d+1 pi+"
-    acc: "6"
-    range: [1950, 12450]
-    weight: [18, 0.59]
-    rof: "1"
-    shots: "8+1(3)"
-    st: "18+"
-    bulk: "-6"
-    rcl: "3"
-    cost: 32000
-    lc: 3
-    note: "тяжёлая снайперская 12мм, Acc 6"
-
-  - id: armaham-peacemaker-12mm
-    name: "Armaham Peacemaker 12mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 10
-    caliber_mm: 12
-    cartridge: "18.5mmPC"
-    dmg: "8d-1 pi++"
-    acc: "3"
-    range: [150, 750]
-    weight: [7.6, 0.6]
-    rof: "3"
-    shots: "5+1(2i)"
-    st: "10†"
-    bulk: "-6"
-    rcl: "4"
-    cost: 2400
-    lc: 3
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: armaham-m7-super-12mm
-    name: "Armaham M7 Super 12mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 9
-    caliber_mm: 12
-    cartridge: "18.5mmPC"
-    dmg: "8d-1 pi++"
-    acc: "3"
-    range: [150, 750]
-    weight: [8.2, 0.8]
-    rof: "3"
-    shots: "10+1(2i)"
-    st: "10†"
-    bulk: "-5"
-    rcl: "4"
-    cost: 4000
-    lc: 3
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: armaham-tunder-15mm
-    name: "Armaham TUNDER 15mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 10
-    caliber_mm: 15
-    cartridge: "18.5mmPC"
-    dmg: "8d-1 pi++"
-    acc: "3"
-    range: [150, 750]
-    weight: [13, 2]
-    rof: "5"
-    shots: "20+1(2i)"
-    st: "11†"
-    bulk: "-6"
-    rcl: "4"
-    cost: 3800
-    lc: 3
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: volia-bullhouse-12mm
-    name: "VOLIA Bullhouse 12mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 10
-    caliber_mm: 12
-    cartridge: "18.5mmPC"
-    dmg: "8d-1 pi++"
-    acc: "3"
-    range: [150, 750]
-    weight: [6.6, 1.6]
-    rof: "3"
-    shots: "16+1(2i)"
-    st: "10†"
-    bulk: "-4"
-    rcl: "4"
-    cost: 4400
-    lc: 3
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: hawon-ultras-15mm
-    name: "HAWON ULTRAS 15mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 10
-    caliber_mm: 15
-    cartridge: "18.5mmPC"
-    dmg: "8d-1 pi++"
-    acc: "3"
-    range: [150, 750]
-    weight: [14.2, 2]
-    rof: "6"
-    shots: "10+1(3)"
-    st: "11†"
-    bulk: "-5"
-    rcl: "4"
-    cost: 5200
-    lc: 3
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: ak-orkestra-12mm
-    name: "AK Orkestra 12mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 9
-    caliber_mm: 12
-    cartridge: "18.5mmPC"
-    dmg: "8d-1 pi++"
-    acc: "3"
-    range: [150, 750]
-    weight: [12.2, 2]
-    rof: "5"
-    shots: "30+1(3)"
-    st: "11†"
-    bulk: "-5"
-    rcl: "4"
-    cost: 7000
-    lc: 3
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: eve-mumbai-20mm
-    name: "EVE MUMBAI 20mm"
-    family: "powder"
-    class: "shotgun"
-    tl: 10
-    caliber_mm: 20
-    cartridge: "18.5mmPC"
-    dmg: "8d-1 pi++"
-    acc: "3"
-    range: [150, 750]
-    weight: [14.2, 2]
-    rof: "8"
-    shots: "30+1(3)"
-    st: "12†"
-    bulk: "-5"
-    rcl: "4"
-    cost: 9200
-    lc: 3
-    ammo_options: ["shotshell", "APHC", "HP"]
-    note: "базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250"
-
-  - id: armaham-tac-505-8mm
-    name: "Armaham TAC 505 8мм"
-    family: "powder"
-    class: "rifle"
-    role: "sniper"
-    tl: 9
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "long"
-    dmg: "10d+2 pi"
-    acc: "6+3"
-    range: [1150, 7400]
-    weight: [20.1, 0.11]
-    rof: "3"
-    shots: "5+1(3)"
-    st: "10B†"
-    bulk: "-7"
-    rcl: "2"
-    cost: 23200
-    lc: 3
-    note: "снайперская, Acc 6+3, сошки"
-
-  - id: armaham-carber-15mm
-    name: "Armaham Carber 15мм"
-    family: "powder"
-    class: "rifle"
-    role: "sniper"
-    tl: 9
-    caliber_mm: 15
-    cartridge: "15mmCL"
-    barrel: "long"
-    dmg: "24d+3 pi+"
-    acc: "6+3"
-    range: [3500, 15900]
-    weight: [30, 1.06]
-    rof: "3"
-    shots: "5+1(3)"
-    st: "12B†"
-    bulk: "-6"
-    rcl: "4"
-    cost: 40000
-    lc: 2
-    note: "противоматериальная, 30 фунтов"
-
-  - id: arisaka-genesis-8mm
-    name: "Arisaka Genesis 8мм"
-    family: "powder"
-    class: "rifle"
-    role: "sniper"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "long"
-    dmg: "10d+2 pi"
-    acc: "5+2"
-    range: [1150, 7400]
-    weight: [15.6, 0.43]
-    rof: "3"
-    shots: "20+1(3)"
-    st: "11B†"
-    bulk: "-6*"
-    rcl: "2"
-    cost: 20400
-    lc: 2
-    note: "снайперская самозарядная"
-
-  - id: tetra-awm-21-8mm
-    name: "Tetra AWM 21 8мм"
-    family: "powder"
-    class: "rifle"
-    role: "sniper"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "long"
-    dmg: "10d+2 pi+"
-    acc: "6+3"
-    range: [1150, 7400]
-    weight: [15, 0.22]
-    rof: "1"
-    shots: "10+1(3)"
-    st: "11B†"
-    bulk: "-6"
-    rcl: "2"
-    cost: 18800
-    lc: 3
-    note: "снайперская болтовая, RoF 1"
-
-  - id: h-k-tsu
-    name: "H&K TSU"
-    family: "powder"
-    class: "rifle"
-    role: "sniper"
-    tl: 11
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "long"
-    dmg: "10d+2 pi"
-    acc: "6+3"
-    range: [1150, 7400]
-    weight: [18.5, 0.11]
-    rof: "4"
-    shots: "5+1(3)"
-    st: "10†"
-    bulk: "-6"
-    rcl: "2"
-    cost: 36400
-    lc: 2
-    note: "снайперская ТУ11"
-
-  - id: lobanov-akula-500
-    name: "Lobanov AKULA 500"
-    family: "powder"
-    class: "rifle"
-    role: "sniper"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "long"
-    dmg: "10d+2 pi+"
-    acc: "5+2"
-    range: [1150, 7400]
-    weight: [10.1, 0.22]
-    rof: "3"
-    shots: "10+1(3)"
-    st: "10B†"
-    bulk: "-5"
-    rcl: "2"
-    cost: 18000
-    lc: 3
-    note: "снайперская"
-
-  - id: volia-escadron-5mm-lmg
-    name: "VOLIA ESCADRON LSW 5мм"
-    family: "powder"
-    class: "lmg"
-    tl: 10
-    caliber_mm: 5
-    cartridge: "5mmCL"
-    barrel: "full"
-    dmg: "5d+1 pi-"
-    acc: "5"
-    range: [560, 3600]
-    weight: [6, 1]
-    rof: "10"
-    shots: "140+1(5)"
-    st: "9B†"
-    bulk: "-4"
-    rcl: "2"
-    cost: 7200
-    lc: 2
-
-  - id: armaham-minimi-5mm
-    name: "Armaham MINIMI 5мм"
-    family: "powder"
-    class: "lmg"
-    tl: 10
-    caliber_mm: 5
-    cartridge: "5mmCL"
-    barrel: "full"
-    dmg: "5d+1 pi"
-    acc: "5"
-    range: [560, 3600]
-    weight: [10, 2]
-    rof: "20!"
-    shots: "200 (5)"
-    st: "15+"
-    bulk: "-4"
-    rcl: "2"
-    cost: 9600
-    lc: 2
-
-  - id: armaham-gear-m101-8mm
-    name: "Armaham GEAR M101 8мм"
-    family: "powder"
-    class: "lmg"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "full"
-    dmg: "10d-2 pi+"
-    acc: "5"
-    range: [990, 6300]
-    weight: [15, 4]
-    rof: "20"
-    shots: "200 (5)"
-    st: "9B+"
-    bulk: "-5"
-    rcl: "2"
-    cost: 12000
-    lc: 2
-
-  - id: qbz-do-fang-8mm
-    name: "QBZ DO-FANG 8мм"
-    family: "powder"
-    class: "lmg"
-    tl: 9
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "full"
-    dmg: "10d-2 pi"
-    acc: "5"
-    range: [990, 6300]
-    weight: [28.4, 2.17]
-    rof: "11!"
-    shots: "100(5"
-    st: "11B†"
-    bulk: "-7"
-    rcl: "2"
-    cost: 15000
-    lc: 2
-
-  - id: rpk-2100-8mm
-    name: "RPK 2100 8мм"
-    family: "powder"
-    class: "lmg"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "full"
-    dmg: "10d-2 pi+"
-    acc: "5"
-    range: [990, 6300]
-    weight: [25.3, 2.17]
-    rof: "12!"
-    shots: "100(5)"
-    st: "12B†"
-    bulk: "-6"
-    rcl: "2"
-    cost: 32000
-    lc: 2
-
-  - id: h-k-mg-21-8mm
-    name: "H&K MG 21 8мм"
-    family: "powder"
-    class: "lmg"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "full"
-    dmg: "10d-2 pi"
-    acc: "5"
-    range: [990, 6300]
-    weight: [26.8, 2.17]
-    rof: "9"
-    shots: "100(5)"
-    st: "11B†"
-    bulk: "-6"
-    rcl: "2"
-    cost: 23200
-    lc: 2
-
-  - id: armaham-ultrasaw-8mm
-    name: "Armaham ULTRASAW 8mm гатлинг"
-    family: "powder"
-    class: "gatling"
-    tl: 10
-    caliber_mm: 8
-    cartridge: "8mmCL"
-    barrel: "full"
-    dmg: "10d-2 pi"
-    acc: "4"
-    range: [990, 6300]
-    weight: [28, 10]
-    rof: "40"
-    shots: "400(5)"
-    st: "15M"
-    bulk: "-7"
-    rcl: "2"
-    cost: 40000
-    lc: 1
-
-  - id: armaham-superhornet-12mm
-    name: "Armaham SUPERHORNET 12mm"
-    family: "powder"
-    class: "lmg"
-    tl: 10
-    caliber_mm: 12
-    cartridge: "12mmCL"
-    barrel: "full"
-    dmg: "15d+3 pi"
-    acc: "5"
-    range: [1650, 10600]
-    weight: [33, 29.3]
-    rof: "20"
-    shots: "400(5)"
-    st: "19M"
-    bulk: "-7"
-    rcl: "3"
-    cost: 56000
-    lc: 1
-
-  - id: armaham-autocannon-25mm
-    name: "Armaham AUTOCANNON 25mm"
-    family: "powder"
-    class: "autocannon"
-    tl: 10
-    caliber_mm: 25
-    cartridge: "25mmCL"
-    barrel: "full"
-    dmg: "40d-1 pi++"
-    acc: "4"
-    range: [1050, 12750]
-    weight: [75, 36.04]
-    rof: "8"
-    shots: "34(5)"
-    st: "24M"
-    bulk: "-8"
-    rcl: "4"
-    cost: 70000
-    lc: 1
-
-  - id: armaham-defender-4mm
-    name: "Armaham Defender 4mm"
-    family: "gauss"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 4
-    dmg: "3d (3) pi-"
-    acc: "3"
-    range: [500, 2100]
-    weight: [2, 0.5]
-    rof: "3"
-    shots: "40(3)"
-    st: "9"
-    bulk: "-2"
-    rcl: "2"
-    cost: 1700
-    lc: 3
-
-  - id: fn-orage-4mm
-    name: "FN ORAGE 4mm"
-    family: "gauss"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 4
-    dmg: "3d (3) pi-"
-    acc: "3"
-    range: [600, 2200]
-    weight: [2, 0.5]
-    rof: "3"
-    shots: "40(3)"
-    st: "9"
-    bulk: "-2"
-    rcl: "2"
-    cost: 2200
-    lc: 3
-
-  - id: qbz-sh-ng-chu-ng-4mm
-    name: "QBZ Сhōng-chuáng 4mm"
-    family: "gauss"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 4
-    dmg: "3d (3) pi-"
-    acc: "3"
-    range: [500, 2100]
-    weight: [2, 0.5]
-    rof: "3"
-    shots: "40(3)"
-    st: "9"
-    bulk: "-2"
-    rcl: "2"
-    cost: 2000
-    lc: 3
-
-  - id: tex-vz-2mm
-    name: "TEX VZ 2mm"
-    family: "gauss"
-    class: "pistol"
-    tl: 10
-    caliber_mm: 2
-    dmg: "1d (3) pi-"
-    acc: "1"
-    range: [100, 300]
-    weight: [0.1, 0.3]
-    rof: "4"
-    shots: "25(3)"
-    st: "3"
-    bulk: "-1"
-    rcl: "2"
+    dmg: 4d+1 pi++
+    range:
+    - 235
+    - 2600
+    cost: 870
+    rcl: 4
+    etc: true
+- id: phoenix-arm-nomad-10mm
+  name: Phoenix Arm. Nomad 10mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .50AE
+  caliber_mm: 12.7
+  dmg: 6d pi+
+  acc: '2'
+  range:
+  - 330
+  - 3750
+  weight:
+  - 4.6
+  - 0.6
+  rof: '3'
+  shots: 7+1(3)
+  st: '12'
+  bulk: '-4'
+  rcl: '4'
+  cost: 2500
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: IMI Desert Eagle
+    cartridge: .50AE
+    tl: 8
+    dmg: 4d pi+
+    range:
+    - 220
+    - 2500
+    cost: 1250
+    rcl: 4
+    etc: true
+- id: r-sh-22-vityas-12-7mm
+  name: R-SH 22 VItyas 12,7mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .454Casull
+  caliber_mm: 11.53
+  dmg: 8d pi+
+  acc: '2'
+  range:
+  - 320
+  - 3450
+  weight:
+  - 3.6
+  - 0.4
+  rof: '3'
+  shots: 6(3)
+  st: '12'
+  bulk: '-3'
+  rcl: '5'
+  cost: 1500
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Ruger Super Redhawk
+    cartridge: .454Casull
+    tl: 8
+    dmg: 5d-1 pi+
+    range:
+    - 210
+    - 2300
+    cost: 750
+    rcl: 5
+    etc: true
+    tweak: 1
+  note: решение 0005 уводило Витязя в «ручные пушки»; на сайте такого класса нет, вернулся в пистолеты
+- id: pdw-colonist-44s
+  name: PDW Colonist 44s
+  family: powder
+  class: pistol
+  tl: 11
+  cartridge: .44Magnum
+  caliber_mm: 11.18
+  dmg: 5d+1 pi+
+  acc: '2'
+  range:
+  - 320
+  - 3450
+  weight:
+  - 3.3
+  - 0.3
+  rof: '3'
+  shots: 6(3)
+  st: '11'
+  bulk: '-3'
+  rcl: '4'
+  cost: 1600
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: S&W Model 29
+    cartridge: .44Magnum
+    tl: 7
+    dmg: 3d+2 pi+
+    range:
+    - 210
+    - 2300
     cost: 800
-    lc: 3
-
-  - id: phoenix-arm-railman-12mm
-    name: "Phoenix Arm Railman 12мм"
-    family: "gauss"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 12
-    dmg: "14d+2 pi++"
-    acc: "1"
-    range: [800, 3200]
-    weight: [12, 0.5]
-    rof: "6"
-    shots: "6(4)"
-    st: "12†"
-    bulk: "-5"
-    rcl: "3"
-    cost: 5000
-    lc: 3
-
-  - id: armaham-commander-4mm
-    name: "Armaham Commander 4mm"
-    family: "gauss"
-    class: "smg"
-    tl: 10
-    caliber_mm: 4
-    dmg: "3d (3) pi-"
-    acc: "3"
-    range: [500, 2100]
-    weight: [3, 0.5]
-    rof: "20"
-    shots: "40(3)"
-    st: "9"
-    bulk: "-2"
-    rcl: "2"
-    cost: 1700
-    lc: 2
-
-  - id: fn-quadra-4mm
-    name: "FN - Quadra 4mm"
-    family: "gauss"
-    class: "smg"
-    tl: 10
-    caliber_mm: 4
-    dmg: "4d(4) pi-"
-    acc: "4"
-    range: [700, 3000]
-    weight: [4, 1]
-    rof: "20"
-    shots: "40(3)"
-    st: "10"
-    bulk: "-4"
-    rcl: "2"
-    cost: 6000
-    lc: 2
-
-  - id: h-k-volt-4mm
-    name: "H&K VOLT 4mm"
-    family: "gauss"
-    class: "smg"
-    tl: 10
-    caliber_mm: 4
-    dmg: "4d (3) pi-"
-    acc: "4"
-    range: [800, 2700]
-    weight: [3, 1]
-    rof: "12"
-    shots: "36(2)"
-    st: "10"
-    bulk: "-4"
-    rcl: "2"
-    cost: 4200
-    lc: 2
-
-  - id: tetra-pdw-4mm
-    name: "Tetra PDW 4mm"
-    family: "gauss"
-    class: "smg"
-    tl: 10
-    caliber_mm: 4
-    dmg: "4d (3) pi-"
-    acc: "6+1"
-    range: [700, 2900]
-    weight: [4.6, 0.4]
-    rof: "16"
-    shots: "80(3)"
-    st: "7†"
-    bulk: "-3"
-    rcl: "2"
-    cost: 3600
-    lc: 2
-
-  - id: tex-zion-2mm
-    name: "TEX Zion 2mm"
-    family: "gauss"
-    class: "smg"
-    tl: 10
-    caliber_mm: 2
-    dmg: "2d (3) pi-"
-    acc: "3"
-    range: [100, 300]
-    weight: [1.5, 0.4]
-    rof: "12"
-    shots: "100(3)"
-    st: "7†"
-    bulk: "-2"
-    rcl: "2"
-    cost: 2000
-    lc: 2
-
-  - id: armaham-storm-4mm
-    name: "Armaham STORM 4mm"
-    family: "gauss"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 4
-    dmg: "6d+2 (3) pi-"
-    acc: "7+2"
-    range: [1200, 4800]
-    weight: [8.5, 1.4]
-    rof: "12"
-    shots: "60(3)"
-    st: "10†"
-    bulk: "-4"
-    rcl: "2"
-    cost: 7100
-    lc: 2
-
-  - id: armaham-nailgun-7mm
-    name: "Armaham NAILGUN 7mm"
-    family: "gauss"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 7
-    dmg: "6d+2 (2) pi"
-    acc: "3"
-    range: [400, 2000]
-    weight: [9, 1.5]
-    rof: "10"
-    shots: "20(3)"
-    st: "10†"
-    bulk: "-4"
-    rcl: "2"
-    cost: 8000
-    lc: 2
-
-  - id: dell-axxes-4mm
-    name: "DELL AXXES 4mm"
-    family: "gauss"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 4
-    dmg: "6d+3 (3) pi"
-    acc: "3"
-    range: [600, 2400]
-    weight: [10, 2]
-    rof: "12"
-    shots: "36(3)"
-    st: "12†"
-    bulk: "-5"
-    rcl: "3"
-    cost: 8000
-    lc: 2
-
-  - id: tescler-havoc-7mm
-    name: "TESCLER HAVOC 7mm"
-    family: "gauss"
-    class: "rifle"
-    tl: 11
-    caliber_mm: 7
-    dmg: "8d (2) pi"
-    acc: "4"
-    range: [400, 2000]
-    weight: [10, 2]
-    rof: "15"
-    shots: "36(3)"
-    st: "11†"
-    bulk: "-5"
-    rcl: "3"
-    cost: 9000
-    lc: 1
-
-  - id: tex-harmattan-3mm
-    name: "TEX Harmattan 3mm"
-    family: "gauss"
-    class: "rifle"
-    tl: 10
-    caliber_mm: 3
-    dmg: "2d+1 (3) pi-"
-    acc: "4"
-    range: [500, 2000]
-    weight: [6, 1]
-    rof: "12"
-    shots: "100(3)"
-    st: "8†"
-    bulk: "-3"
-    rcl: "2"
-    cost: 3100
-    lc: 2
-
-  - id: armaham-r85-7mm
-    name: "Armaham R85 7mm"
-    family: "gauss"
-    class: "rifle"
-    role: "sniper"
+    rcl: 4
+    etc: true
+- id: cobra-dvi-7-mm
+  name: Cobra DVI 7 mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .32ACP
+  caliber_mm: 8.13
+  dmg: 2d+2 pi-
+  acc: '1'
+  range:
+  - 180
+  - 1950
+  weight:
+  - 1.7
+  - 0.2
+  rof: '3'
+  shots: 7+1(3)
+  st: '7'
+  bulk: '-1'
+  rcl: '2'
+  cost: 960
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Walther PPK
+    cartridge: .32ACP
+    tl: 6
+    dmg: 2d-1 pi-
+    range:
+    - 120
+    - 1300
+    cost: 480
+    rcl: 2
+    etc: true
+  note: разборный компакт, 1.9 фунта
+- id: armacham-back-up-9mm
+  name: Armacham BACK UP 9mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .380ACP
+  caliber_mm: 9.65
+  dmg: 2d+2 pi
+  acc: '1'
+  range:
+  - 160
+  - 1800
+  weight:
+  - 1.4
+  - 0.3
+  rof: '3'
+  shots: 5+1(3)
+  st: '8'
+  bulk: '-1'
+  rcl: '2'
+  cost: 700
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: AMT Back Up
+    cartridge: .380ACP
+    tl: 7
+    dmg: 2d-1 pi
+    range:
+    - 110
+    - 1200
+    cost: 350
+    rcl: 2
+    etc: true
+  note: компакт для скрытого ношения, 1.4 фунта, Acc 1
+- id: lorcin-l-125-girly
+  name: Lorcin L-125 Girly
+  family: powder
+  class: pistol
+  tl: 9
+  cartridge: .25ACP
+  caliber_mm: 6.35
+  dmg: 1d+2 pi-
+  acc: '0'
+  range:
+  - 140
+  - 1400
+  weight:
+  - 0.9
+  - 0.2
+  rof: '3'
+  shots: 6+1(3)
+  st: '5'
+  bulk: '-1'
+  rcl: '2'
+  cost: 160
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Lorcin L-25
+    cartridge: .25ACP
+    tl: 8
+    dmg: 1d pi-
+    range:
+    - 90
+    - 950
+    cost: 80
+    rcl: 2
+    etc: true
+  note: ретро-ствол на реальном боеприпасе; карманный дешёвый, ST 5, 0.9 фунта
+- id: armaham-center-contender-11mm
+  name: Armaham Center Contender 11мм
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .223Remington
+  caliber_mm: 5.66
+  dmg: 6d pi
+  acc: '3'
+  range:
+  - 630
+  - 3900
+  weight:
+  - 3.5
+  - 0.026
+  rof: '1'
+  shots: 1(3)
+  st: '11'
+  bulk: '-3'
+  rcl: '3'
+  cost: 1120
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: T/C Contender
+    cartridge: .223Remington
+    tl: 7
+    dmg: 4d pi
+    range:
+    - 420
+    - 2600
+    cost: 560
+    rcl: 3
+    etc: true
+  note: однозарядный спортивный, ствол 420 ярдов 1/2D, Acc 3
+- id: pardino-sp-hi-tech-10mm
+  name: Pardino SP HI-TECH
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .45ACP
+  caliber_mm: 11.43
+  dmg: 3d pi+
+  acc: '2'
+  range:
+  - 220
+  - 2400
+  weight:
+  - 2.8
+  - 0.5
+  rof: '3'
+  shots: 7+1(3)
+  st: '10'
+  bulk: '-2'
+  rcl: '3'
+  cost: 1700
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Colt Government
+    cartridge: .45ACP
+    tl: 6
+    dmg: 2d pi+
+    range:
+    - 150
+    - 1600
+    cost: 850
+    rcl: 3
+    etc: true
+  note: матчевый пистолет, Acc 3
+- id: armaham-mr-smarty-10mm
+  name: Armaham Mr.Smarty
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d+3 pi
+  acc: '1'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 2.5
+  - 0.7
+  rof: '3'
+  shots: 18+1(3)
+  st: '8'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1100
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K VP70
+    cartridge: 9x19mm
+    tl: 7
+    dmg: 2d+2 pi
+    range:
+    - 160
+    - 1800
+    cost: 550
+    rcl: 2
+    etc: true
+  smart: true
+- id: arisaka-tsuba-10mm
+  name: Arisaka Tsuba
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 7.5mmCLP
+  caliber_mm: 7.5
+  dmg: 3d+3 pi-
+  acc: '2'
+  range:
+  - 220
+  - 2850
+  weight:
+  - 2
+  - 0.5
+  rof: '3'
+  shots: 30+1(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 900
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Medium Pistol
+    cartridge: 7.5mmCLP
     tl: 9
-    caliber_mm: 7
-    dmg: "6d x2 (3) pi"
-    acc: "7+3"
-    range: [2400, 10000]
-    weight: [20, 1.4]
-    rof: "1"
-    shots: "30(3)"
-    st: "11B†"
-    bulk: "-6"
-    rcl: "2"
-    cost: 18000
-    lc: 1
-
-  - id: armaham-take-2-10mm
-    name: "Armaham Take-2 10mm"
-    family: "gauss"
-    class: "rifle"
-    role: "sniper"
-    tl: 10
-    caliber_mm: 10
-    dmg: "5d x3 (3) pi+"
-    acc: "4+2"
-    range: [3000, 12000]
-    weight: [20, 1.5]
-    rof: "3"
-    shots: "25(3)"
-    st: "10†"
-    bulk: "-6"
-    rcl: "2"
-    cost: 18000
-    lc: 1
-
-  - id: tetravalle-linear-particle-accelerator-20mm
-    name: "Tetravalle Linear particle accelerator 20мм"
-    family: "gauss"
-    class: "rifle"
-    role: "sniper"
-    tl: 10
-    caliber_mm: 20
-    dmg: "6d x5 (3) pi-"
-    acc: "6+3"
-    range: [8000, 29000]
-    weight: [32, 4]
-    rof: "1"
-    shots: "6(5)"
-    st: "11B†"
-    bulk: "-8"
-    rcl: "2"
-    cost: 100000
-    lc: 1
-
-  - id: armaham-devotion-m85-4mm
-    name: "Armaham Devotion M85 4mm"
-    family: "gauss"
-    class: "lmg"
-    tl: 10
-    caliber_mm: 4
-    dmg: "6d+2 (3) pi-"
-    acc: "7+2"
-    range: [1200, 4800]
-    weight: [20, 7]
-    rof: "20"
-    shots: "300 (4)"
-    st: "12B†"
-    bulk: "-5"
-    rcl: "2"
-    cost: 13000
-    lc: 2
-
-  - id: tex-za-am-ha-el-4mm
-    name: "TEX Za'am Ha'el 4mm"
-    family: "gauss"
-    class: "gatling"
-    tl: 10
-    caliber_mm: 4
-    dmg: "6d+3 (3) pi-"
-    acc: "7+3"
-    range: [2200, 8800]
-    weight: [32, 8]
-    rof: "60"
-    shots: "600(5)"
-    st: "12†"
-    bulk: "-6"
-    rcl: "2"
-    cost: 30000
-    lc: 1
-
-  - id: armaham-exxtreme-15mm
-    name: "ARMAHAM EXXTREME 15мм"
-    family: "gyroc"
-    class: "pistol"
+    dmg: 2d+2 pi-
+    range:
+    - 150
+    - 1900
+    cost: 450
+    rcl: 2
+    etc: true
+  smart: true
+- id: lobanov-piton-357
+  name: Lobanov PITON 357
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .357Magnum
+  caliber_mm: 9.07
+  dmg: 4d+2 pi
+  acc: '2'
+  range:
+  - 280
+  - 3150
+  weight:
+  - 2.9
+  - 0.2
+  rof: '3'
+  shots: 6(3)
+  st: '10'
+  bulk: '-2'
+  rcl: '3'
+  cost: 1700
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Colt Python
+    cartridge: .357Magnum
+    tl: 7
+    dmg: 3d pi
+    range:
+    - 190
+    - 2100
+    cost: 850
+    rcl: 3
+    etc: true
+- id: aesir-bandeira-357
+  name: AESIR BANDEIRA 357
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .357Magnum
+  caliber_mm: 9.07
+  dmg: 4d+2 pi
+  acc: '2'
+  range:
+  - 280
+  - 3150
+  weight:
+  - 3
+  - 0.3
+  rof: '3'
+  shots: 8(3)
+  st: '10'
+  bulk: '-2'
+  rcl: '3'
+  cost: 1140
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Taurus Mod 608
+    cartridge: .357Magnum
+    tl: 8
+    dmg: 3d pi
+    range:
+    - 190
+    - 2100
+    cost: 570
+    rcl: 3
+    etc: true
+- id: safety-postovoy-9mm
+  name: SAFETY POSTOVOY 9mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .38Special
+  caliber_mm: 9.65
+  dmg: 3d pi
+  acc: '2'
+  range:
+  - 160
+  - 1800
+  weight:
+  - 2
+  - 0.2
+  rof: '3'
+  shots: 6(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1000
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: S&W Model 10 M&P
+    cartridge: .38Special
+    tl: 6
+    dmg: 2d pi
+    range:
+    - 110
+    - 1200
+    cost: 500
+    rcl: 2
+    etc: true
+- id: cobra-iznanka-9mm
+  name: Cobra IZNANKA 9mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .38Special
+  caliber_mm: 9.65
+  dmg: 2d+2 pi
+  acc: '1'
+  range:
+  - 140
+  - 1500
+  weight:
+  - 1.2
+  - 0.17
+  rof: '3'
+  shots: 5(3)
+  st: '9'
+  bulk: '-1'
+  rcl: '2'
+  cost: 700
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Charter Arms Undercover
+    cartridge: .38Special
+    tl: 7
+    dmg: 2d-1 pi
+    range:
+    - 90
+    - 1000
+    cost: 350
+    rcl: 2
+    etc: true
+- id: hawon-sipai-11mm
+  name: HAWON SIPAI 11mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .455Webley
+  caliber_mm: 11.56
+  dmg: 2d+2 pi+
+  acc: '2'
+  range:
+  - 180
+  - 1950
+  weight:
+  - 2.7
+  - 0.3
+  rof: '3'
+  shots: 6(3)
+  st: '10'
+  bulk: '-2'
+  rcl: '3'
+  cost: 600
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Webley Mk VI
+    cartridge: .455Webley
+    tl: 6
+    dmg: 2d-1 pi+
+    range:
+    - 120
+    - 1300
+    cost: 300
+    rcl: 3
+    etc: true
+- id: phoenix-arm-frontera-11mm
+  name: Phoenix Arm. FRONTERA 11mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .45LongColt
+  caliber_mm: 11.43
+  dmg: 4d-1 pi+
+  acc: '2'
+  range:
+  - 180
+  - 1950
+  weight:
+  - 3
+  - 0.3
+  rof: '1'
+  shots: 6(3)
+  st: '11'
+  bulk: '-2'
+  rcl: '4'
+  cost: 1000
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Colt M1873 SAA
+    cartridge: .45LongColt
+    tl: 5
+    dmg: 3d-2 pi+
+    range:
+    - 120
+    - 1300
+    cost: 500
+    rcl: 4
+    etc: true
+- id: tex-ruah-7mm
+  name: TEX RUAH 7mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 7.5mmCLP
+  caliber_mm: 7.5
+  dmg: 3d pi-
+  acc: '1'
+  range:
+  - 150
+  - 1800
+  weight:
+  - 1
+  - 0.2
+  rof: '3'
+  shots: 18+1(3)
+  st: '6'
+  bulk: '-1'
+  rcl: '2'
+  cost: 480
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Holdout Pistol
+    cartridge: 7.5mmCLP
     tl: 9
-    caliber_mm: 15
-    dmg: "6d pi++"
-    acc: "1"
-    range: [1900]
-    weight: [1, 0.4]
-    rof: "3"
-    shots: "4(3i)"
-    st: "9"
-    bulk: "-2"
-    rcl: "1"
+    dmg: 2d pi-
+    range:
+    - 100
+    - 1200
+    cost: 240
+    rcl: 2
+    etc: true
+- id: fn-piccolo-6mm
+  name: FN PICCOLO 6mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: .25ACP
+  caliber_mm: 6.35
+  dmg: 1d+2 pi-
+  acc: '0'
+  range:
+  - 140
+  - 1400
+  weight:
+  - 0.8
+  - 0.2
+  rof: '3'
+  shots: 6+1(3)
+  st: '7'
+  bulk: '-1'
+  rcl: '2'
+  cost: 320
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: FN-Browning Mle 1906
+    cartridge: .25ACP
+    tl: 6
+    dmg: 1d pi-
+    range:
+    - 90
+    - 950
+    cost: 160
+    rcl: 2
+    etc: true
+- id: tetravalle-vendetta-92-9mm
+  name: Tetravalle VENDETTA 92 9mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d+3 pi
+  acc: '2'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 2.8
+  - 0.5
+  rof: '3'
+  shots: 15+1(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1400
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Beretta Mod 92
+    cartridge: 9x19mm
+    tl: 7
+    dmg: 2d+2 pi
+    range:
+    - 160
+    - 1800
+    cost: 700
+    rcl: 2
+    etc: true
+- id: volia-mayak-9mm
+  name: VOLIA MAYAK 9mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 9x18mm
+  caliber_mm: 9
+  dmg: 3d pi
+  acc: '2'
+  range:
+  - 160
+  - 1800
+  weight:
+  - 1.8
+  - 0.3
+  rof: '3'
+  shots: 8+1(3)
+  st: '8'
+  bulk: '-2'
+  rcl: '2'
+  cost: 500
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Izhmekh PM
+    cartridge: 9x18mm
+    tl: 7
+    dmg: 2d pi
+    range:
+    - 110
+    - 1200
+    cost: 250
+    rcl: 2
+    etc: true
+- id: h-k-nereida-p14
+  name: H&K NEREIDA P-14
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 7.62x36mm
+  caliber_mm: 7.62
+  dmg: 1d+1 imp
+  acc: '1'
+  range:
+  - 600
+  - 2550
+  weight:
+  - 2.6
+  - 1.1
+  rof: '3'
+  shots: 5(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 3000
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K P11
+    cartridge: 7.62x36mm
+    tl: 7
+    dmg: 1d+1 imp
+    range:
+    - 400
+    - 1700
+    cost: 1500
+    rcl: 2
+    etc: true
+    damage_unscaled: true
+  note: подводный гарпунный; урон imp, не пробивающий — ETC даёт ему дальность и цену, но не урон
+- id: lobanov-kortik-3
+  name: Lobanov KORTIK-3
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: 7.62x42mm
+  caliber_mm: 7.62
+  dmg: 4d-2 pi-
+  acc: '0'
+  range:
+  - 160
+  - 1800
+  weight:
+  - 1.4
+  - 0.053
+  rof: '1'
+  shots: 1(3)
+  st: '8'
+  bulk: '-2'
+  rcl: '3'
+  cost: 200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: TsNIITochMash NRS-2
+    cartridge: 7.62x42mm
+    tl: 8
+    dmg: 2d+1 pi-
+    range:
+    - 110
+    - 1200
+    cost: 100
+    rcl: 3
+    etc: true
+- id: aesir-ladon-12mm
+  name: AESIR LADON 12mm
+  family: powder
+  class: pistol
+  tl: 10
+  cartridge: null
+  caliber_mm: null
+  dmg: 1d+2 pi
+  acc: '1'
+  range:
+  - 50
+  - 1050
+  weight:
+  - 1.4
+  - 0.11
+  rof: '1'
+  shots: 1(3)
+  st: '11'
+  bulk: '-2'
+  rcl: '1'
+  cost: 200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Condor AM-402, 12G 2.75”
+    cartridge: null
+    tl: 8
+    dmg: 1d pi
+    range:
+    - 35
+    - 700
+    cost: 100
+    rcl: 1
+    etc: true
+- id: armaham-cyclone-smg-10mm
+  name: Armaham Cyclone SMG
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 10mmCLP
+  caliber_mm: 10
+  dmg: 4d+2 pi+
+  acc: '2'
+  range:
+  - 270
+  - 3000
+  weight:
+  - 3
+  - 1
+  rof: '10'
+  shots: 30+1(3)
+  st: '10'
+  bulk: '-2'
+  rcl: '3'
+  cost: 1500
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Machine Pistol
+    cartridge: 10mmCLP
+    tl: 9
+    dmg: 3d pi+
+    range:
+    - 180
+    - 2000
+    cost: 750
+    rcl: 3
+    etc: true
+  note: ПП
+- id: volia-escadron-5mm-smg
+  name: VOLIA ESCADRON PDW
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 5.7mmCL
+  caliber_mm: 5.7
+  dmg: 6d pi-
+  acc: '4'
+  range:
+  - 520
+  - 4500
+  weight:
+  - 4.5
+  - 1
+  rof: '10'
+  shots: 100+1(3)
+  st: 9†
+  bulk: '-3'
+  rcl: '2'
+  cost: 2000
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Personal Defense Weapon
+    cartridge: 5.7mmCL
+    tl: 9
+    dmg: 4d pi-
+    range:
+    - 350
+    - 3000
+    cost: 1000
+    rcl: 2
+    etc: true
+  note: 'PDW винтовочного патрона: Max 4500, есть пулемётная версия; PDW, укороченный'
+- id: aec-10c-10mm
+  name: AEC 10C
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: .45ACP
+  caliber_mm: 11.43
+  dmg: 4d-2 pi+
+  acc: '3'
+  range:
+  - 240
+  - 2550
+  weight:
+  - 6.5
+  - 1.6
+  rof: '10'
+  shots: 25+1(3)
+  st: 8†
+  bulk: '-4'
+  rcl: '2'
+  cost: 1800
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K UMP
+    cartridge: .45ACP
+    tl: 8
+    dmg: 2d+1 pi+
+    range:
+    - 160
+    - 1700
+    cost: 900
+    rcl: 2
+    etc: true
+  note: ПП/карабин, 5 фунтов
+- id: fn-ccg-9mm
+  name: FN-CCG 9mm
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x21mm
+  caliber_mm: 9
+  dmg: 4d (2) pi-
+  acc: '3'
+  range:
+  - 260
+  - 2700
+  weight:
+  - 4.8
+  - 1.2
+  rof: '15'
+  shots: 30+1(3)
+  st: 8†
+  bulk: '-4'
+  rcl: '2'
+  cost: 1500
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: TsNIITochMash SR-2 Veresk
+    cartridge: 9x21mm
+    tl: 8
+    dmg: 3d-1(2) pi-
+    range:
+    - 170
+    - 1800
+    cost: 750
+    rcl: 2
+    etc: true
+  note: компактный ПП
+- id: tecsler-sqs-8mm
+  name: TECSLER SQС
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 4.6x30mm
+  caliber_mm: 4.6
+  dmg: 7d-2 pi-
+  acc: '4'
+  range:
+  - 270
+  - 2850
+  weight:
+  - 4.4
+  - 0.5
+  rof: '15'
+  shots: 20+1(3)
+  st: 7†
+  bulk: '-3'
+  rcl: '2'
+  cost: 3000
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K MP7A1
+    cartridge: 4.6x30mm
+    tl: 8
+    dmg: 4d+1 pi-
+    range:
+    - 180
+    - 1900
+    cost: 1500
+    rcl: 2
+    etc: true
+  note: ПП
+- id: miao-8mm
+  name: MIAO 8мм
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d+3 pi
+  acc: '2'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 3.8
+  - 1
+  rof: '15'
+  shots: 30+1(3)
+  st: 8†
+  bulk: '-2'
+  rcl: '2'
+  cost: 2400
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Steyr TMP
+    cartridge: 9x19mm
+    tl: 8
+    dmg: 2d+2 pi
+    range:
+    - 160
+    - 1800
     cost: 1200
-    lc: 3
-
-  - id: baec-bulldog
-    name: "BAEC BULLDOG"
-    family: "gyroc"
-    class: "pistol"
-    tl: 10
-    caliber_mm: null
-    dmg: "6d pi++"
-    acc: "1"
-    range: [1900]
-    weight: [1.5, 0.5]
-    rof: "2"
-    shots: "6(3)"
-    st: "10"
-    bulk: "-3"
-    rcl: "1"
-    cost: 3200
-    lc: 3
-
-  - id: armaham-yankee-15mm
-    name: "ARMAHAM Yankee 15мм"
-    family: "gyroc"
-    class: "rifle"
+    rcl: 2
+    etc: true
+  note: ПП
+- id: tetravalle-g99-9mm
+  name: Tetravalle G99 9мм
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 5.7x28mm
+  caliber_mm: 5.7
+  dmg: 4d (2) pi-
+  acc: '4'
+  range:
+  - 270
+  - 2850
+  weight:
+  - 6.6
+  - 1
+  rof: '15'
+  shots: 50+1(3)
+  st: 8†
+  bulk: '-3'
+  rcl: '2'
+  cost: 3300
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: FN P90
+    cartridge: 5.7x28mm
+    tl: 8
+    dmg: 3d-1(2) pi-
+    range:
+    - 180
+    - 1900
+    cost: 1650
+    rcl: 2
+    etc: true
+  note: ПП
+- id: armaham-ms-smarty-10mm
+  name: Armaham Ms.Smarty
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d+3 pi
+  acc: '2'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 4.5
+  - 1.4
+  rof: '3'
+  shots: 36(3)
+  st: '10'
+  bulk: '-4'
+  rcl: '2'
+  cost: 700
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Intratec TEC-9
+    cartridge: 9x19mm
+    tl: 8
+    dmg: 2d+2 pi
+    range:
+    - 160
+    - 1800
+    cost: 350
+    rcl: 2
+    etc: true
+  smart: true
+- id: hawon-khan-10mm
+  name: HAWON KHAN
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x18mm
+  caliber_mm: 9
+  dmg: 3d pi
+  acc: '3'
+  range:
+  - 180
+  - 1950
+  weight:
+  - 7.4
+  - 2.25
+  rof: '11'
+  shots: 64(3)
+  st: 8†
+  bulk: '-4'
+  rcl: '2'
+  cost: 900
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Izhmash PP-19 Bizon-2
+    cartridge: 9x18mm
+    tl: 8
+    dmg: 2d pi
+    range:
+    - 120
+    - 1300
+    cost: 450
+    rcl: 2
+    etc: true
+  smart: true
+- id: h-k-kaskad-9mm
+  name: H&K KASKAD 9mm
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 4d pi
+  acc: '4'
+  range:
+  - 260
+  - 2850
+  weight:
+  - 7.5
+  - 1.2
+  rof: '13'
+  shots: 30+1(3)
+  st: 8†
+  bulk: '-4'
+  rcl: '2'
+  cost: 3000
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K MP5A3
+    cartridge: 9x19mm
+    tl: 7
+    dmg: 3d-1 pi
+    range:
+    - 170
+    - 1900
+    cost: 1500
+    rcl: 2
+    etc: true
+- id: h-k-kaskad-sd-shepot-9mm
+  name: H&K KASKAD-SD ШЁПОТ 9mm
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d pi
+  acc: '4'
+  range:
+  - 180
+  - 2100
+  weight:
+  - 8.7
+  - 1.2
+  rof: '13'
+  shots: 30+1(3)
+  st: 8†
+  bulk: '-4'
+  rcl: '2'
+  cost: 4800
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K MP5SD3
+    cartridge: 9x19mm
+    tl: 7
+    dmg: 2d pi
+    range:
+    - 120
+    - 1400
+    cost: 2400
+    rcl: 2
+    etc: true
+  note: 'интегральный глушитель: книга платит за него уроном и дальностью'
+- id: h-k-kaskad-k-kurz-9mm
+  name: H&K KASKAD-K KURZ 9mm
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d+3 pi
+  acc: '2'
+  range:
+  - 240
+  - 2700
+  weight:
+  - 5.6
+  - 1.2
+  rof: '15'
+  shots: 30+1(3)
+  st: 9†
+  bulk: '-3'
+  rcl: '2'
+  cost: 2800
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K MP5K
+    cartridge: 9x19mm
+    tl: 7
+    dmg: 2d+2 pi
+    range:
+    - 160
+    - 1800
+    cost: 1400
+    rcl: 2
+    etc: true
+- id: aesir-uzel-21-9mm
+  name: AESIR UZEL-21 9mm
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 4d pi
+  acc: '3'
+  range:
+  - 260
+  - 2850
+  weight:
+  - 8.8
+  - 1.1
+  rof: '10'
+  shots: 25(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 1200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: IMI Uzi
+    cartridge: 9x19mm
+    tl: 7
+    dmg: 3d-1 pi
+    range:
+    - 170
+    - 1900
+    cost: 600
+    rcl: 2
+    etc: true
+- id: aec-ingvar-m10-9mm
+  name: AEC INGVAR M10 9mm
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: 9x19mm
+  caliber_mm: 9
+  dmg: 3d+3 pi
+  acc: '3'
+  range:
+  - 200
+  - 2100
+  weight:
+  - 7.5
+  - 1.3
+  rof: '18'
+  shots: 32(3)
+  st: 8†
+  bulk: '-3'
+  rcl: '2'
+  cost: 850
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: MAC-Ingram M10
+    cartridge: 9x19mm
+    tl: 7
+    dmg: 2d+2 pi
+    range:
+    - 130
+    - 1400
+    cost: 425
+    rcl: 2
+    etc: true
+- id: tescler-zhalo-8mm
+  name: TESCLER ZHALO 8mm
+  family: powder
+  class: smg
+  tl: 10
+  cartridge: .32ACP
+  caliber_mm: 8.13
+  dmg: 2d+2 pi-
+  acc: '2'
+  range:
+  - 140
+  - 1500
+  weight:
+  - 3.7
+  - 0.9
+  rof: '14'
+  shots: 20(3)
+  st: 7†
+  bulk: '-3'
+  rcl: '2'
+  cost: 700
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: CZ Sa vz. 61 Skorpion
+    cartridge: .32ACP
+    tl: 7
+    dmg: 2d-1 pi-
+    range:
+    - 90
+    - 1000
+    cost: 350
+    rcl: 2
+    etc: true
+- id: ak-2047-flatline-8mm
+  name: AK 2047 Flatline 8мм
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 10mmCL
+  caliber_mm: 10
+  dmg: 10d+2 pi+
+  acc: '4'
+  range:
+  - 1050
+  - 3150
+  weight:
+  - 8
+  - 2
+  rof: '10'
+  shots: 50+1(3)
+  st: 10†
+  bulk: '-4'
+  rcl: '3'
+  cost: 3600
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Storm Carbine
+    cartridge: 10mmCL
     tl: 9
-    caliber_mm: 15
-    dmg: "6d pi++"
-    acc: "2"
-    range: [1900]
-    weight: [4, 1]
-    rof: "3"
-    shots: "10(3)"
-    st: "7†"
-    bulk: "-4"
-    rcl: "1"
-    cost: 2000
-    lc: 2
-
-  - id: armaham-m20-chainsaw-15mm
-    name: "ARMAHAM M20 “CHAINSAW” 15мм"
-    family: "gyroc"
-    class: "lmg"
-    tl: 10
-    caliber_mm: 15
-    dmg: "6d pi++"
-    acc: "5"
-    range: [1900]
-    weight: [12, 3]
-    rof: "12"
-    shots: "60(4)"
-    st: "10†"
-    bulk: "-4"
-    rcl: "1"
-    cost: 6400
-    lc: 2
-
-  - id: armaham-mr-smarty-10mm
-    name: "Armaham Mr.Smarty 10mm"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [270, 3000]
-    weight: [2, 0.7]
-    rof: "8"
-    shots: "20+1 (2)"
-    st: "9"
-    bulk: "-2"
-    rcl: "3"
-    cost: 6800
-    lc: 3
-
-  - id: arisaka-tsuba-10mm
-    name: "Arisaka Tsuba 10mm"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [270, 3000]
-    weight: [2, 0.5]
-    rof: "8"
-    shots: "17+1(2)"
-    st: "8"
-    bulk: "-2"
-    rcl: "3"
+    dmg: 7d pi+
+    range:
+    - 700
+    - 2100
+    cost: 1800
+    rcl: 3
+    etc: true
+- id: rg-62-2100-svo-5mm
+  name: RG-62 2100 SVO 5мм
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 7mmCL
+  caliber_mm: 7
+  dmg: 9d pi
+  acc: '4'
+  range:
+  - 1050
+  - 6000
+  weight:
+  - 7
+  - 1.5
+  rof: '15'
+  shots: 50+1(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 3200
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Assault Carbine
+    cartridge: 7mmCL
+    tl: 9
+    dmg: 6d pi
+    range:
+    - 700
+    - 4000
+    cost: 1600
+    rcl: 2
+    etc: true
+- id: armaham-patriot-5mm
+  name: Armaham Patriot 5мм
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 5.56x45mm
+  caliber_mm: 5.56
+  dmg: 6d+3 pi
+  acc: '4'
+  range:
+  - 1100
+  - 4350
+  weight:
+  - 7.3
+  - 1
+  rof: '15'
+  shots: 30+1(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 1900
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Colt M4A1
+    cartridge: 5.56x45mm
+    tl: 8
+    dmg: 4d+2 pi
+    range:
+    - 750
+    - 2900
+    cost: 950
+    rcl: 2
+    etc: true
+  note: укороченная штурмовая, дальность 750
+- id: armaham-fn-evo-8mm
+  name: Armaham FN EVO 8мм
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 7.62x51mm
+  caliber_mm: 7.62
+  dmg: 11d+2 pi
+  acc: '5'
+  range:
+  - 1500
+  - 6300
+  weight:
+  - 11
+  - 1.7
+  rof: '11'
+  shots: 20+1(3)
+  st: 10†
+  bulk: '-6'
+  rcl: '3'
+  cost: 2400
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: FN FAL
+    cartridge: 7.62x51mm
+    tl: 7
+    dmg: 7d pi
+    range:
+    - 1000
+    - 4200
+    cost: 1200
+    rcl: 3
+    etc: true
+    tweak: 1
+- id: tex-zayin-8mm
+  name: TEX Zayin 8мм
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 7.62x51mm
+  caliber_mm: 7.62
+  dmg: 9d+3 pi
+  acc: '5'
+  range:
+  - 1300
+  - 5600
+  weight:
+  - 11.4
+  - 1.7
+  rof: '10'
+  shots: 20+1(3)
+  st: 10†
+  bulk: '-5'
+  rcl: '3'
+  cost: 3000
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K G3A3
+    cartridge: 7.62x51mm
+    tl: 7
+    dmg: 6d+2 pi
+    range:
+    - 850
+    - 3750
+    cost: 1500
+    rcl: 3
+    etc: true
+- id: h-k-g301-5mm
+  name: H&K G301
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 5.56x45mm
+  caliber_mm: 5.56
+  dmg: 7d+2 pi
+  acc: 5+1
+  range:
+  - 1200
+  - 5250
+  weight:
+  - 9
+  - 1.1
+  rof: '12'
+  shots: 30+1(3)
+  st: 9†
+  bulk: '-5'
+  rcl: '2'
+  cost: 2200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K G36
+    cartridge: 5.56x45mm
+    tl: 8
+    dmg: 5d pi
+    range:
+    - 800
+    - 3500
+    cost: 1100
+    rcl: 2
+    etc: true
+- id: qbz-tactic-5mm
+  name: QBZ Tactic 5мм
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 5.8x42mm
+  caliber_mm: 5.8
+  dmg: 7d+2 pi
+  acc: '5'
+  range:
+  - 1200
+  - 5400
+  weight:
+  - 8.6
+  - 1.4
+  rof: '11'
+  shots: 30+1(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 950
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: NORINCO QBZ95
+    cartridge: 5.8x42mm
+    tl: 8
+    dmg: 5d pi
+    range:
+    - 800
+    - 3600
+    cost: 475
+    rcl: 2
+    etc: true
+- id: armaham-m1-fundator-8mm
+  name: Armaham M1 Fundator
+  family: powder
+  class: rifle
+  tl: 9
+  cartridge: 10mmCLR
+  caliber_mm: 10
+  dmg: 13d+2 pi+
+  acc: '5'
+  range:
+  - 1950
+  - 8700
+  weight:
+  - 10
+  - 1.2
+  rof: '3'
+  shots: 12+1(3)
+  st: 10†
+  bulk: '-5'
+  rcl: '3'
+  cost: 5400
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Storm Rifle
+    cartridge: 10mmCLR
+    tl: 9
+    dmg: 9d pi+
+    range:
+    - 1300
+    - 5800
+    cost: 2700
+    rcl: 3
+    etc: true
+  note: самозарядная винтовка ТУ9, дальность 2000
+- id: phoenix-arm-repeater-10mm
+  name: Phoenix Arm. Repeater
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: .300WM
+  caliber_mm: 7.62
+  dmg: 13d-2 pi
+  acc: '5'
+  range:
+  - 2400
+  - 9900
+  weight:
+  - 8.8
+  - 0.4
+  rof: '3'
+  shots: 4+1(3)
+  st: 10†
+  bulk: '-6'
+  rcl: '4'
+  cost: 1780
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: FN BAR Magnum
+    cartridge: .300WM
+    tl: 7
+    dmg: 8d+1 pi
+    range:
+    - 1600
+    - 6600
+    cost: 890
+    rcl: 4
+    etc: true
+  note: тяжёлая самозарядная под магнум-заряд, книжный Storm Rifle; тяжёлая самозарядная, 12 фунтов
+- id: taiga-export-12mm
+  name: Taiga Export
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: .600NE
+  caliber_mm: 15.24
+  dmg: 7d+2 x2 pi++
+  acc: '5'
+  range:
+  - 1200
+  - 6900
+  weight:
+  - 16.4
+  - 0.4
+  rof: '1'
+  shots: 2(3)
+  st: 14†
+  bulk: '-7'
+  rcl: '7'
+  cost: 19000
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&H Royal Double-Express
+    cartridge: .600NE
+    tl: 6
+    dmg: 5dx2 pi++
+    range:
+    - 800
+    - 4600
+    cost: 9500
+    rcl: 7
+    etc: true
+  note: «Экспорт» — охотничий штуцер под слоновий патрон; отдача книжная и зверская
+  role: sniper
+- id: armaham-tac-505-8mm
+  name: Armaham TAC 505 8мм
+  family: powder
+  class: rifle
+  tl: 9
+  cartridge: .50Browning
+  caliber_mm: 12.7
+  dmg: 9d x2 pi+
+  acc: 6+3
+  range:
+  - 2550
+  - 9750
+  weight:
+  - 35
+  - 4.4
+  rof: '1'
+  shots: 10+1(3)
+  st: 13B†
+  bulk: '-7'
+  rcl: '3'
+  cost: 15550
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Barrett M82A1
+    cartridge: .50Browning
+    tl: 8
+    dmg: 6dx2 pi+
+    range:
+    - 1700
+    - 6500
+    cost: 7775
+    rcl: 3
+    etc: true
+  note: снайперская, Acc 6+3, сошки
+  role: sniper
+- id: armaham-carber-15mm
+  name: Armaham Carber 15мм
+  family: powder
+  class: rifle
+  tl: 9
+  cartridge: 15mmCL
+  caliber_mm: 15
+  dmg: 22d+2 pi++
+  acc: 6+3
+  range:
+  - 3000
+  - 13500
+  weight:
+  - 30
+  - 2
+  rof: '3'
+  shots: 10(3)
+  st: 12B†
+  bulk: '-6'
+  rcl: '4'
+  cost: 16000
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Anti-Materiel Rifle
+    cartridge: 15mmCL
+    tl: 9
+    dmg: 15d pi++
+    range:
+    - 2000
+    - 9000
     cost: 8000
-    lc: 3
-
-  - id: armaham-ms-smarty-10mm
-    name: "Armaham Ms.Smarty 10mm"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [270, 3000]
-    weight: [2, 0.7]
-    rof: "12"
-    shots: "35+1(2)"
-    st: "9"
-    bulk: "-3"
-    rcl: "3"
-    cost: 6800
-    lc: 3
-
-  - id: hawon-khan-10mm
-    name: "HAWON KHAN 10mm"
-    family: "powder"
-    class: "smg"
-    tl: 10
-    caliber_mm: 10
-    cartridge: "10mmCLP"
-    barrel: "full"
-    dmg: "4d+2 pi+"
-    acc: "2"
-    range: [270, 3000]
-    weight: [2, 1]
-    rof: "15"
-    shots: "60(2)"
-    st: "10"
-    bulk: "-3"
-    rcl: "3"
-    cost: 8400
-    lc: 3
+    rcl: 4
+    etc: true
+  note: противоматериальная, 30 фунтов
+  role: sniper
+- id: arisaka-genesis-8mm
+  name: Arisaka Genesis 8мм
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 7.62x51mm
+  caliber_mm: 7.62
+  dmg: 10d+2 pi
+  acc: '5'
+  range:
+  - 1500
+  - 6300
+  weight:
+  - 10.9
+  - 1.6
+  rof: '12'
+  shots: 20+1(3)
+  st: 10†
+  bulk: '-5'
+  rcl: '3'
+  cost: 1200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Springfield M14
+    cartridge: 7.62x51mm
+    tl: 7
+    dmg: 7d pi
+    range:
+    - 1000
+    - 4200
+    cost: 600
+    rcl: 3
+    etc: true
+  note: снайперская самозарядная
+  role: sniper
+- id: tetra-awm-21-8mm
+  name: Tetra AWM 21 8мм
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 7.62x51mm
+  caliber_mm: 7.62
+  dmg: 10d+2 pi
+  acc: 6+3
+  range:
+  - 1500
+  - 6300
+  weight:
+  - 15
+  - 1
+  rof: '1'
+  shots: 10+1(3)
+  st: 11B†
+  bulk: '-6'
+  rcl: '3'
+  cost: 9400
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: AI AW
+    cartridge: 7.62x51mm
+    tl: 8
+    dmg: 7d pi
+    range:
+    - 1000
+    - 4200
+    cost: 4700
+    rcl: 3
+    etc: true
+  note: снайперская болтовая, RoF 1
+  role: sniper
+- id: h-k-tsu
+  name: H&K TSU
+  family: powder
+  class: rifle
+  tl: 11
+  cartridge: 7.62x51mm
+  caliber_mm: 7.62
+  dmg: 10d+2 pi
+  acc: '5'
+  range:
+  - 1500
+  - 6300
+  weight:
+  - 7.8
+  - 0.3
+  rof: '1'
+  shots: 5(3)
+  st: 11†
+  bulk: '-5'
+  rcl: '4'
+  cost: 900
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Remington Model 700
+    cartridge: 7.62x51mm
+    tl: 7
+    dmg: 7d pi
+    range:
+    - 1000
+    - 4200
+    cost: 450
+    rcl: 4
+    etc: true
+  note: снайперская ТУ11
+  role: sniper
+- id: lobanov-akula-500
+  name: Lobanov AKULA 500
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: null
+  caliber_mm: null
+  dmg: 10d+2 pi
+  acc: 5+2
+  range:
+  - 1500
+  - 6300
+  weight:
+  - 10.1
+  - 0.7
+  rof: '3'
+  shots: 10+1(3)
+  st: 10†
+  bulk: '-6'
+  rcl: '3'
+  cost: 1800
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Izhmash SVD, 7.62x54mmR
+    cartridge: null
+    tl: 7
+    dmg: 7d pi
+    range:
+    - 1000
+    - 4200
+    cost: 900
+    rcl: 3
+    etc: true
+  note: снайперская
+  role: sniper
+- id: volia-nasledie-8mm
+  name: VOLIA НАСЛЕДИЕ 8mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 7.62x39mm
+  caliber_mm: 7.62
+  dmg: 8d pi
+  acc: '4'
+  range:
+  - 750
+  - 4650
+  weight:
+  - 11.3
+  - 1.8
+  rof: '10'
+  shots: 30(3)
+  st: 9†
+  bulk: '-5'
+  rcl: '2'
+  cost: 900
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Izhmash AK-47
+    cartridge: 7.62x39mm
+    tl: 7
+    dmg: 5d+1 pi
+    range:
+    - 500
+    - 3100
+    cost: 450
+    rcl: 2
+    etc: true
+- id: volia-nasledie-74-5mm
+  name: VOLIA НАСЛЕДИЕ-74 5mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 5.45x39mm
+  caliber_mm: 5.45
+  dmg: 6d+3 pi
+  acc: '4'
+  range:
+  - 660
+  - 4500
+  weight:
+  - 9.1
+  - 1.2
+  rof: '11'
+  shots: 30+1(3)
+  st: 9†
+  bulk: '-5'
+  rcl: '2'
+  cost: 800
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Izhmash AK-74
+    cartridge: 5.45x39mm
+    tl: 7
+    dmg: 4d+2 pi
+    range:
+    - 440
+    - 3000
+    cost: 400
+    rcl: 2
+    etc: true
+- id: armaham-retrograd-5mm
+  name: Armaham RETROGRAD 5mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: .223Remington
+  caliber_mm: 5.66
+  dmg: 7d+2 pi
+  acc: '5'
+  range:
+  - 750
+  - 4800
+  weight:
+  - 7.2
+  - 0.7
+  rof: '13'
+  shots: 20+1(3)
+  st: 8†
+  bulk: '-5'
+  rcl: '2'
+  cost: 1100
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Colt M16A1
+    cartridge: .223Remington
+    tl: 7
+    dmg: 5d pi
+    range:
+    - 500
+    - 3200
+    cost: 550
+    rcl: 2
+    etc: true
+- id: phoenix-arm-ranchero-5mm
+  name: Phoenix Arm. RANCHERO 5mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: .223Remington
+  caliber_mm: 5.66
+  dmg: 7d+2 pi
+  acc: '5'
+  range:
+  - 750
+  - 4800
+  weight:
+  - 7.5
+  - 0.9
+  rof: '3'
+  shots: 20+1(3)
+  st: 8†
+  bulk: '-5'
+  rcl: '2'
+  cost: 1310
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Ruger Mini-14
+    cartridge: .223Remington
+    tl: 7
+    dmg: 5d pi
+    range:
+    - 500
+    - 3200
+    cost: 655
+    rcl: 2
+    etc: true
+- id: tex-karmel-arm-5mm
+  name: TEX KARMEL ARM 5mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: .223Remington
+  caliber_mm: 5.66
+  dmg: 7d pi
+  acc: '4'
+  range:
+  - 720
+  - 4500
+  weight:
+  - 11.3
+  - 1.8
+  rof: '11'
+  shots: 35+1(3)
+  st: 9†
+  bulk: '-5'
+  rcl: '2'
+  cost: 2200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: IMI Galil ARM
+    cartridge: .223Remington
+    tl: 7
+    dmg: 5d-1 pi
+    range:
+    - 480
+    - 3000
+    cost: 1100
+    rcl: 2
+    etc: true
+- id: hawon-albion-5mm
+  name: HAWON ALBION 5mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 5.56x45mm
+  caliber_mm: 5.56
+  dmg: 7d+2 pi
+  acc: 5+2
+  range:
+  - 1200
+  - 5250
+  weight:
+  - 11.2
+  - 1
+  rof: '13'
+  shots: 30+1(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 2600
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Enfield L85A1
+    cartridge: 5.56x45mm
+    tl: 8
+    dmg: 5d pi
+    range:
+    - 800
+    - 3500
+    cost: 1300
+    rcl: 2
+    etc: true
+- id: tetra-augur-x-5mm
+  name: Tetra AUGUR-X 5mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 5.56x45mm
+  caliber_mm: 5.56
+  dmg: 7d+2 pi
+  acc: '5'
+  range:
+  - 1200
+  - 5250
+  weight:
+  - 9
+  - 1.1
+  rof: '11'
+  shots: 30+1(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 2500
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Steyr AUG A1
+    cartridge: 5.56x45mm
+    tl: 8
+    dmg: 5d pi
+    range:
+    - 800
+    - 3500
+    cost: 1250
+    rcl: 2
+    etc: true
+- id: h-k-g311-bezgilza-5mm
+  name: H&K G-311 БЕЗГИЛЬЗА 5mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 4.73x33mm
+  caliber_mm: 4.73
+  dmg: 6d+3 pi
+  acc: '5'
+  range:
+  - 750
+  - 4500
+  weight:
+  - 9.3
+  - 1
+  rof: '9'
+  shots: 45+1(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 4200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K G11
+    cartridge: 4.73x33mm
+    tl: 8
+    dmg: 4d+2 pi
+    range:
+    - 500
+    - 3000
+    cost: 2100
+    rcl: 2
+    etc: true
+- id: lobanov-tishina-vl9
+  name: Lobanov ТИШИНА VL-9
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 9x39mm
+  caliber_mm: 9
+  dmg: 4d+2 (2) pi-
+  acc: '4'
+  range:
+  - 600
+  - 2550
+  weight:
+  - 7
+  - 1.4
+  rof: '13'
+  shots: 20+1(3)
+  st: 8†
+  bulk: '-5'
+  rcl: '2'
+  cost: 1500
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: TsNIITochMash AS Val
+    cartridge: 9x39mm
+    tl: 8
+    dmg: 3d(2) pi-
+    range:
+    - 400
+    - 1700
+    cost: 750
+    rcl: 2
+    etc: true
+  note: 'дозвуковой с делителем брони (2): книжная плата за тишину — короткая дальность'
+- id: lobanov-glubina-ap6
+  name: Lobanov ГЛУБИНА AP-6
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 5.66x39mm
+  caliber_mm: 5.66
+  dmg: 5d imp
+  acc: '2'
+  range:
+  - 1100
+  - 4800
+  weight:
+  - 8.2
+  - 2.8
+  rof: '10'
+  shots: 26+1(3)
+  st: 9†
+  bulk: '-5'
+  rcl: '3'
+  cost: 1500
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: TsNIITochMash APS
+    cartridge: 5.66x39mm
+    tl: 7
+    dmg: 5d imp
+    range:
+    - 750
+    - 3200
+    cost: 750
+    rcl: 3
+    etc: true
+    damage_unscaled: true
+  note: подводный автомат; урон imp, ETC ему урона не добавляет
+- id: taiga-promysel-7mm
+  name: Taiga PROMYSEL 7mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 7mmCL
+  caliber_mm: 7
+  dmg: 10d-2 pi
+  acc: '5'
+  range:
+  - 1100
+  - 6300
+  weight:
+  - 7
+  - 0.3
+  rof: '3'
+  shots: 10+1(3)
+  st: 9†
+  bulk: '-5'
+  rcl: '2'
+  cost: 1600
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Hunting Rifle
+    cartridge: 7mmCL
+    tl: 9
+    dmg: 6d+1 pi
+    range:
+    - 750
+    - 4200
+    cost: 800
+    rcl: 2
+    etc: true
+- id: armaham-ballast-25mm
+  name: Armaham BALLAST 25mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: 25mmCL
+  caliber_mm: 25
+  dmg: 15d pi++
+  acc: '4'
+  range:
+  - 1050
+  - 12750
+  weight:
+  - 38
+  - 10
+  rof: '3'
+  shots: 8+1(3)
+  st: 12B†
+  bulk: '-6'
+  rcl: '4'
+  cost: 16000
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Payload Rifle
+    cartridge: 25mmCL
+    tl: 9
+    dmg: 10d pi++
+    range:
+    - 700
+    - 8500
+    cost: 8000
+    rcl: 4
+    etc: true
+- id: arisaka-sanpachi-6mm
+  name: Arisaka SANPACHI 6mm
+  family: powder
+  class: rifle
+  tl: 10
+  cartridge: null
+  caliber_mm: null
+  dmg: 9d pi
+  acc: '5'
+  range:
+  - 900
+  - 4800
+  weight:
+  - 9.4
+  - 0.3
+  rof: '1'
+  shots: 5(3)
+  st: 10†
+  bulk: '-6'
+  rcl: '3'
+  cost: 1400
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Arisaka Meiji 38 Shiki, 6.5x50mmSR
+    cartridge: null
+    tl: 6
+    dmg: 6d pi
+    range:
+    - 600
+    - 3200
+    cost: 700
+    rcl: 3
+    etc: true
+- id: aesir-brazilla-12mm
+  name: AESIR BRAZILLA 12mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 6d pi++
+  acc: '1'
+  range:
+  - 150
+  - 750
+  weight:
+  - 4
+  - 0.7
+  rof: '3'
+  shots: 5+1
+  st: '10'
+  bulk: '-3'
+  rcl: '5'
+  cost: 660
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Shotgun Pistol
+    cartridge: 18.5mmPC
+    tl: 9
+    dmg: 4d pi++
+    range:
+    - 100
+    - 500
+    cost: 330
+    rcl: 5
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: safety-r-msb-56-12mm
+  name: SAFETY R-MSB-56 12mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '2'
+  range:
+  - 150
+  - 750
+  weight:
+  - 5
+  - 0.2
+  rof: '2'
+  shots: '2'
+  st: 9†
+  bulk: '-3'
+  rcl: '4'
+  cost: 800
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Ithaca Auto & Burglar, 20G 2.5”
+    cartridge: null
+    tl: 6
+    dmg: 1d pi
+    range:
+    - 40
+    - 800
+    cost: 400
+    rcl: 1
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: armaham-peacemaker-12mm
+  name: Armaham Peacemaker 12mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 7.6
+  - 0.6
+  rof: '2'
+  shots: 5+1
+  st: 10†
+  bulk: '-6'
+  rcl: '4'
+  cost: 660
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Remington Model 870, 12G 2.75”
+    cartridge: null
+    tl: 7
+    dmg: 1d+1 pi
+    range:
+    - 40
+    - 800
+    cost: 330
+    rcl: 1
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: armaham-m7-super-12mm
+  name: Armaham M7 Super 12mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 8.2
+  - 0.8
+  rof: '3'
+  shots: 7+1
+  st: 10†
+  bulk: '-5'
+  rcl: '4'
+  cost: 2000
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Benelli M1 Super 90, 12G 3”
+    cartridge: null
+    tl: 8
+    dmg: 1d+1 pi
+    range:
+    - 40
+    - 800
+    cost: 1000
+    rcl: 1
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: armaham-tunder-15mm
+  name: Armaham TUNDER 15mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 10.6
+  - 1.3
+  rof: '3'
+  shots: '12'
+  st: 11†
+  bulk: '-5'
+  rcl: '4'
+  cost: 1200
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Armsel Striker, 12G 2.75”
+    cartridge: null
+    tl: 8
+    dmg: 1d+1 pi
+    range:
+    - 40
+    - 800
+    cost: 600
+    rcl: 1
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: volia-bullhouse-12mm
+  name: VOLIA Bullhouse 12mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 7
+  - 0.4
+  rof: '2'
+  shots: 4+1
+  st: 10†
+  bulk: '-6'
+  rcl: '4'
+  cost: 900
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Ithaca Model 37 Featherlight, 12G 2.75”
+    cartridge: null
+    tl: 6
+    dmg: 1d+1 pi
+    range:
+    - 40
+    - 800
+    cost: 450
+    rcl: 1
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: hawon-ultras-15mm
+  name: HAWON ULTRAS 15mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 14.2
+  - 2.1
+  rof: '6'
+  shots: 10+1
+  st: 11†
+  bulk: '-5'
+  rcl: '4'
+  cost: 2600
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Daewoo USAS-12, 12G 2.75”
+    cartridge: null
+    tl: 8
+    dmg: 1d+1 pi
+    range:
+    - 40
+    - 800
+    cost: 1300
+    rcl: 1
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: ak-orkestra-12mm
+  name: AK Orkestra 12mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 9.8
+  - 0.8
+  rof: '3'
+  shots: 7+1
+  st: 10†
+  bulk: '-5'
+  rcl: '4'
+  cost: 1900
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Franchi SPAS-12, 12G 2.75”
+    cartridge: null
+    tl: 7
+    dmg: 1d+1 pi
+    range:
+    - 40
+    - 800
+    cost: 950
+    rcl: 1
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: eve-mumbai-20mm
+  name: EVE MUMBAI 20mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 10
+  - 1.5
+  rof: '10'
+  shots: 10+1
+  st: 11†
+  bulk: '-5'
+  rcl: '4'
+  cost: 1600
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Close Assault Weapon
+    cartridge: 18.5mmPC
+    tl: 9
+    dmg: 4d+4 pi++
+    range:
+    - 100
+    - 500
+    cost: 800
+    rcl: 4
+    etc: true
+  note: базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9,
+    Rcl 1, дальность 50/250
+  ammo_options:
+  - shotshell
+  - APHC
+  - HP
+- id: phoenix-arm-okop-12mm
+  name: Phoenix Arm. OKOP 12mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 8.6
+  - 0.6
+  rof: '2'
+  shots: 5+1
+  st: 11†
+  bulk: '-6'
+  rcl: '4'
+  cost: 1100
+  lc: 3
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Winchester Model 1897, 12G 2.75”
+    cartridge: null
+    tl: 6
+    dmg: 1d+1 pi
+    range:
+    - 40
+    - 800
+    cost: 550
+    rcl: 1
+    etc: true
+- id: volia-obyvatel-18mm
+  name: VOLIA OBYVATEL 18mm
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 8d-1 pi++
+  acc: '3'
+  range:
+  - 150
+  - 750
+  weight:
+  - 6
+  - 0.75
+  rof: '3'
+  shots: 5+1
+  st: 10†
+  bulk: '-5'
+  rcl: '4'
+  cost: 900
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Civilian Shotgun
+    cartridge: 18.5mmPC
+    tl: 9
+    dmg: 4d+4 pi++
+    range:
+    - 100
+    - 500
+    cost: 450
+    rcl: 4
+    etc: true
+- id: armaham-ub-18
+  name: Armaham UB-18 подствольный
+  family: powder
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mmPC
+  caliber_mm: 18.5
+  dmg: 6d pi++
+  acc: '2'
+  range:
+  - 150
+  - 750
+  weight:
+  - 1.5
+  - 0.75
+  rof: '2'
+  shots: 5+1
+  st: 10†
+  bulk: null
+  rcl: '5'
+  cost: 600
+  lc: 3
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Underbarrel Shotgun
+    cartridge: 18.5mmPC
+    tl: 9
+    dmg: 4d+4 pi++
+    range:
+    - 100
+    - 500
+    cost: 300
+    rcl: 4
+    etc: true
+- id: volia-escadron-5mm-lmg
+  name: VOLIA ESCADRON LSW
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: 5.7mmCL
+  caliber_mm: 5.7
+  dmg: 6d pi-
+  acc: '4'
+  range:
+  - 520
+  - 4500
+  weight:
+  - 10
+  - 2
+  rof: '40'
+  shots: 200(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 4800
+  lc: 2
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Gatling Carbine
+    cartridge: 5.7mmCL
+    tl: 9
+    dmg: 4d pi-
+    range:
+    - 350
+    - 3000
+    cost: 2400
+    rcl: 2
+    etc: true
+- id: armaham-minimi-5mm
+  name: Armaham MINIMI 5mm
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: 5.56x45mm
+  caliber_mm: 5.56
+  dmg: 7d+2 pi
+  acc: '5'
+  range:
+  - 1200
+  - 5250
+  weight:
+  - 22.6
+  - 7
+  rof: 12!
+  shots: 200(3)
+  st: 11B†
+  bulk: '-6'
+  rcl: '2'
+  cost: 6600
+  lc: 2
+  prototype:
+    book: High-Tech Weapon Tables
+    name: FN MINIMI
+    cartridge: 5.56x45mm
+    tl: 8
+    dmg: 5d pi
+    range:
+    - 800
+    - 3500
+    cost: 3300
+    rcl: 2
+    etc: true
+- id: armaham-gear-m101-8mm
+  name: Armaham GEAR M-101 8mm
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: 7mmCL
+  caliber_mm: 7
+  dmg: 9d pi
+  acc: '5'
+  range:
+  - 1050
+  - 6000
+  weight:
+  - 15
+  - 5
+  rof: '15'
+  shots: 200(3)
+  st: 9B†
+  bulk: '-5'
+  rcl: '2'
+  cost: 6000
+  lc: 2
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Light Support Weapon
+    cartridge: 7mmCL
+    tl: 9
+    dmg: 6d pi
+    range:
+    - 700
+    - 4000
+    cost: 3000
+    rcl: 2
+    etc: true
+- id: qbz-do-fang-8mm
+  name: QBZ DO-FANG 8mm
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: null
+  caliber_mm: null
+  dmg: 11d pi
+  acc: '5'
+  range:
+  - 1650
+  - 7200
+  weight:
+  - 28.4
+  - 8.6
+  rof: 11!
+  shots: 100(3)
+  st: 11B†
+  bulk: '-7'
+  rcl: '2'
+  cost: 5000
+  lc: 2
+  prototype:
+    book: High-Tech Weapon Tables
+    name: KMZ PK, 7.62x54mmR
+    cartridge: null
+    tl: 7
+    dmg: 7d+1 pi
+    range:
+    - 1100
+    - 4800
+    cost: 2500
+    rcl: 2
+    etc: true
+- id: rpk-2100-8mm
+  name: RPK 2100 8mm
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: 7.62x39mm
+  caliber_mm: 7.62
+  dmg: 9d pi
+  acc: '5'
+  range:
+  - 900
+  - 5850
+  weight:
+  - 16.3
+  - 5.3
+  rof: 11!
+  shots: 100(3)
+  st: 10B†
+  bulk: '-6'
+  rcl: '2'
+  cost: 3000
+  lc: 2
+  prototype:
+    book: High-Tech Weapon Tables
+    name: ZiD RPD
+    cartridge: 7.62x39mm
+    tl: 7
+    dmg: 6d pi
+    range:
+    - 600
+    - 3900
+    cost: 1500
+    rcl: 2
+    etc: true
+- id: h-k-mg-21-8mm
+  name: H&K MG 21
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: 7.62x51mm
+  caliber_mm: 7.62
+  dmg: 9d+3 pi
+  acc: '5'
+  range:
+  - 1350
+  - 5600
+  weight:
+  - 26.2
+  - 7.9
+  rof: '13'
+  shots: 100(3)
+  st: 11B†
+  bulk: '-6'
+  rcl: '2'
+  cost: 11600
+  lc: 2
+  prototype:
+    book: High-Tech Weapon Tables
+    name: H&K HK21A1
+    cartridge: 7.62x51mm
+    tl: 7
+    dmg: 6d+2 pi
+    range:
+    - 900
+    - 3750
+    cost: 5800
+    rcl: 2
+    etc: true
+- id: armaham-superhornet-12mm
+  name: Armaham SUPERHORNET
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: 7mmCL
+  caliber_mm: 7
+  dmg: 9d pi
+  acc: '5'
+  range:
+  - 1050
+  - 6000
+  weight:
+  - 33
+  - 10
+  rof: '100'
+  shots: 400(3)
+  st: 15M
+  bulk: '-7'
+  rcl: '2'
+  cost: 28000
+  lc: 1
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Minigun
+    cartridge: 7mmCL
+    tl: 9
+    dmg: 6d pi
+    range:
+    - 700
+    - 4000
+    cost: 14000
+    rcl: 2
+    etc: true
+- id: armaham-ultrasaw-8mm
+  name: Armaham ULTRASAW 8mm гатлинг
+  family: powder
+  class: gatling
+  tl: 10
+  cartridge: 7.62x51mm
+  caliber_mm: 7.62
+  dmg: 10d+2 pi
+  acc: '5'
+  range:
+  - 1500
+  - 6300
+  weight:
+  - 61
+  - 322
+  rof: 33!
+  shots: 4500(3)
+  st: 20M
+  bulk: '-7'
+  rcl: '2'
+  cost: 40000
+  lc: 1
+  prototype:
+    book: High-Tech Weapon Tables
+    name: GE M134
+    cartridge: 7.62x51mm
+    tl: 7
+    dmg: 7d pi
+    range:
+    - 1000
+    - 4200
+    cost: 20000
+    rcl: 2
+    etc: true
+- id: armaham-autocannon-25mm
+  name: Armaham AUTOCANNON
+  family: powder
+  class: autocannon
+  tl: 10
+  cartridge: 25mmCL
+  caliber_mm: 25
+  dmg: 15d pi++
+  acc: '4'
+  range:
+  - 1050
+  - 12750
+  weight:
+  - 40
+  - 12
+  rof: '8'
+  shots: 34(3)
+  st: 20M
+  bulk: '-8'
+  rcl: '2'
+  cost: 34000
+  lc: 1
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Assault Cannon
+    cartridge: 25mmCL
+    tl: 9
+    dmg: 10d pi++
+    range:
+    - 700
+    - 8500
+    cost: 17000
+    rcl: 2
+    etc: true
+- id: fn-magnat-8mm
+  name: FN MAGNAT 8mm
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: 7.62x51mm
+  caliber_mm: 7.62
+  dmg: 10d+2 pi
+  acc: '5'
+  range:
+  - 1500
+  - 6300
+  weight:
+  - 30.5
+  - 6.6
+  rof: 12!
+  shots: 100(3)
+  st: 12B†
+  bulk: '-7'
+  rcl: '2'
+  cost: 13800
+  lc: 2
+  prototype:
+    book: High-Tech Weapon Tables
+    name: FN MAG
+    cartridge: 7.62x51mm
+    tl: 7
+    dmg: 7d pi
+    range:
+    - 1000
+    - 4200
+    cost: 6900
+    rcl: 2
+    etc: true
+- id: eve-kosa-8mm
+  name: EVE KOSA 8mm
+  family: powder
+  class: lmg
+  tl: 10
+  cartridge: 7.92x57mm
+  caliber_mm: 7.92
+  dmg: 10d pi
+  acc: '5'
+  range:
+  - 1650
+  - 6600
+  weight:
+  - 30.5
+  - 5
+  rof: 20!
+  shots: 50(3)
+  st: 12B†
+  bulk: '-7'
+  rcl: '2'
+  cost: 6800
+  lc: 2
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Rheinmetall MG42
+    cartridge: 7.92x57mm
+    tl: 7
+    dmg: 7d-1 pi
+    range:
+    - 1100
+    - 4400
+    cost: 3400
+    rcl: 2
+    etc: true
+- id: armaham-staruha-12-7mm
+  name: Armaham STARUHA 12,7mm
+  family: powder
+  class: gatling
+  tl: 10
+  cartridge: .50Browning
+  caliber_mm: 12.7
+  dmg: 10d+2 x2 pi+
+  acc: '5'
+  range:
+  - 2700
+  - 11400
+  weight:
+  - 84
+  - 35
+  rof: '8'
+  shots: 100(3)
+  st: 21M
+  bulk: '-9'
+  rcl: '2'
+  cost: 30000
+  lc: 1
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Browning M2HB
+    cartridge: .50Browning
+    tl: 6
+    dmg: 7dx2 pi+
+    range:
+    - 1800
+    - 7600
+    cost: 15000
+    rcl: 2
+    etc: true
+- id: volia-skala-12-7mm
+  name: VOLIA SKALA 12,7mm
+  family: powder
+  class: gatling
+  tl: 10
+  cartridge: 12.7x108mm
+  caliber_mm: 12.7
+  dmg: 10d+2 x2 pi+
+  acc: 5+2
+  range:
+  - 2700
+  - 11550
+  weight:
+  - 55
+  - 16.9
+  rof: 12!
+  shots: 50(3)
+  st: 19M
+  bulk: '-8'
+  rcl: '2'
+  cost: 28000
+  lc: 1
+  prototype:
+    book: High-Tech Weapon Tables
+    name: Molot NSV-12.7
+    cartridge: 12.7x108mm
+    tl: 7
+    dmg: 7dx2 pi+
+    range:
+    - 1800
+    - 7700
+    cost: 14000
+    rcl: 2
+    etc: true
+- id: armaham-kandaly-15mm
+  name: Armaham KANDALY 15mm
+  family: powder
+  class: autocannon
+  tl: 10
+  cartridge: 15mmCL
+  caliber_mm: 15
+  dmg: 22d+2 pi++
+  acc: '6'
+  range:
+  - 3000
+  - 13500
+  weight:
+  - 75
+  - 12
+  rof: '12'
+  shots: 50(3)
+  st: 20M
+  bulk: '-8'
+  rcl: '2'
+  cost: 68000
+  lc: 1
+  prototype:
+    book: Ultra-Tech Weapon Tables
+    name: Heavy Chaingun
+    cartridge: 15mmCL
+    tl: 9
+    dmg: 15d pi++
+    range:
+    - 2000
+    - 9000
+    cost: 34000
+    rcl: 2
+    etc: true
+- id: armaham-defender-4mm
+  name: Armaham Defender
+  family: gauss
+  class: pistol
+  tl: 10
+  caliber_mm: 4
+  dmg: 3d (3) pi-
+  acc: '3'
+  range:
+  - 500
+  - 2100
+  weight:
+  - 2
+  - 0.5
+  rof: '3'
+  shots: 40(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1700
+  lc: 3
+- id: fn-orage-4mm
+  name: FN ORAGE 4mm
+  family: gauss
+  class: pistol
+  tl: 10
+  caliber_mm: 4
+  dmg: 4d (3) pi-
+  acc: '3'
+  range:
+  - 600
+  - 2200
+  weight:
+  - 2
+  - 0.5
+  rof: '3'
+  shots: 40(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 2200
+  lc: 3
+  deviation: +1 кубик к книжному Gauss Pistol — приём соавтора
+- id: qbz-sh-ng-chu-ng-4mm
+  name: QBZ Сhōng-chuáng
+  family: gauss
+  class: smg
+  tl: 10
+  caliber_mm: 4
+  dmg: 3d (3) pi-
+  acc: '3'
+  range:
+  - 500
+  - 2100
+  weight:
+  - 2
+  - 0.5
+  rof: '5'
+  shots: 40(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 2000
+  lc: 3
+- id: tex-vz-2mm
+  name: TEX VZ
+  family: gauss
+  class: pistol
+  tl: 10
+  caliber_mm: 2
+  dmg: 1d (3) pi-
+  acc: '1'
+  range:
+  - 100
+  - 300
+  weight:
+  - 0.1
+  - 0.3
+  rof: '4'
+  shots: 25(3)
+  st: '3'
+  bulk: '-1'
+  rcl: '2'
+  cost: 800
+  lc: 3
+- id: phoenix-arm-railman-12mm
+  name: Phoenix Arm Railman
+  family: gauss
+  class: rifle
+  tl: 10
+  caliber_mm: 12
+  dmg: 8d pi++
+  acc: '1'
+  range:
+  - 100
+  - 300
+  weight:
+  - 12
+  - 0.5
+  rof: '6'
+  shots: 6(4)
+  st: '11'
+  bulk: '-4'
+  rcl: '3'
+  cost: 5000
+  lc: 3
+  deviation: 'книжный Gauss Shotgun Pistol в обрезанном 12-мм исполнении: ствол короче, дальность втрое
+    ниже'
+- id: armaham-commander-4mm
+  name: Armaham Commander
+  family: gauss
+  class: smg
+  tl: 10
+  caliber_mm: 4
+  dmg: 3d (3) pi-
+  acc: '3'
+  range:
+  - 500
+  - 2100
+  weight:
+  - 3
+  - 0.5
+  rof: '20'
+  shots: 40(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1700
+  lc: 2
+- id: fn-quadra-4mm
+  name: FN - Quadra 4mm
+  family: gauss
+  class: smg
+  tl: 10
+  caliber_mm: 4
+  dmg: 4d(4) pi-
+  acc: '4'
+  range:
+  - 700
+  - 3000
+  weight:
+  - 4
+  - 1
+  rof: '24'
+  shots: 40(3)
+  st: '10'
+  bulk: '-4'
+  rcl: '2'
+  cost: 6000
+  lc: 2
+- id: h-k-volt-4mm
+  name: H&K VOLT
+  family: gauss
+  class: smg
+  tl: 10
+  caliber_mm: 4
+  dmg: 4d+3 (3) pi-
+  acc: '4'
+  range:
+  - 800
+  - 2700
+  weight:
+  - 3
+  - 1
+  rof: '12'
+  shots: 36(2)
+  st: '10'
+  bulk: '-4'
+  rcl: '2'
+  cost: 4200
+  lc: 2
+  deviation: +3 к книжному Gauss PDW — приём соавтора
+- id: tetra-pdw-4mm
+  name: Tetra PDW
+  family: gauss
+  class: smg
+  tl: 10
+  caliber_mm: 4
+  dmg: 4d (3) pi-
+  acc: 6+1
+  range:
+  - 700
+  - 2900
+  weight:
+  - 4.6
+  - 0.4
+  rof: '16'
+  shots: 80(3)
+  st: 7†
+  bulk: '-3'
+  rcl: '2'
+  cost: 3600
+  lc: 2
+- id: tex-zion-2mm
+  name: TEX Zion
+  family: gauss
+  class: smg
+  tl: 10
+  caliber_mm: 2
+  dmg: 3d+3 (3) pi-
+  acc: '3'
+  range:
+  - 100
+  - 300
+  weight:
+  - 1.5
+  - 0.4
+  rof: '12'
+  shots: 100(3)
+  st: 7†
+  bulk: '-2'
+  rcl: '2'
+  cost: 2000
+  lc: 2
+  deviation: +1 кубик и +3 к книжному Gauss Needler — приём соавтора
+- id: armaham-storm-4mm
+  name: Armaham STORM
+  family: gauss
+  class: rifle
+  tl: 10
+  caliber_mm: 4
+  dmg: 6d+2 (3) pi-
+  acc: 7+2
+  range:
+  - 1200
+  - 4800
+  weight:
+  - 8.5
+  - 1.4
+  rof: '12'
+  shots: 60(3)
+  st: 10†
+  bulk: '-4'
+  rcl: '2'
+  cost: 7100
+  lc: 2
+- id: armaham-nailgun-7mm
+  name: Armaham NAILGUN
+  family: gauss
+  class: rifle
+  tl: 10
+  caliber_mm: 7
+  dmg: 6d+2 (2) pi
+  acc: '3'
+  range:
+  - 400
+  - 2000
+  weight:
+  - 9
+  - 1.5
+  rof: '10'
+  shots: 20(3)
+  st: 10†
+  bulk: '-4'
+  rcl: '2'
+  cost: 8000
+  lc: 2
+- id: dell-axxes-4mm
+  name: DELL AXXES
+  family: gauss
+  class: rifle
+  tl: 10
+  caliber_mm: 4
+  dmg: 6d+3 (3) pi
+  acc: '3'
+  range:
+  - 600
+  - 2400
+  weight:
+  - 10
+  - 2
+  rof: '12'
+  shots: 36(3)
+  st: 12†
+  bulk: '-5'
+  rcl: '3'
+  cost: 8000
+  lc: 2
+- id: tescler-havoc-7mm
+  name: TESCLER HAVOC
+  family: gauss
+  class: rifle
+  tl: 11
+  caliber_mm: 7
+  dmg: 8d (2) pi
+  acc: '4'
+  range:
+  - 400
+  - 2000
+  weight:
+  - 10
+  - 2
+  rof: '15'
+  shots: 36(3)
+  st: 11†
+  bulk: '-5'
+  rcl: '3'
+  cost: 9000
+  lc: 1
+- id: tex-harmattan-3mm
+  name: TEX Harmattan
+  family: gauss
+  class: rifle
+  tl: 10
+  caliber_mm: 3
+  dmg: 2d+1 (3) pi-
+  acc: '4'
+  range:
+  - 500
+  - 2000
+  weight:
+  - 6
+  - 1
+  rof: '12'
+  shots: 100(3)
+  st: 8†
+  bulk: '-3'
+  rcl: '2'
+  cost: 3100
+  lc: 2
+- id: armaham-r85-7mm
+  name: Armaham R85
+  family: gauss
+  class: rifle
+  role: sniper
+  tl: 9
+  caliber_mm: 7
+  dmg: 6d x2 (3) pi
+  acc: 7+3
+  range:
+  - 2400
+  - 10000
+  weight:
+  - 20
+  - 1.4
+  rof: '1'
+  shots: 30(3)
+  st: 11B†
+  bulk: '-6'
+  rcl: '2'
+  cost: 18000
+  lc: 1
+- id: armaham-take-2-10mm
+  name: Armaham Take-2
+  family: gauss
+  class: rifle
+  role: sniper
+  tl: 10
+  caliber_mm: 10
+  dmg: 5d x3 (3) pi+
+  acc: 4+2
+  range:
+  - 3000
+  - 12000
+  weight:
+  - 20
+  - 1.5
+  rof: '3'
+  shots: 25(3)
+  st: 10†
+  bulk: '-6'
+  rcl: '2'
+  cost: 18000
+  lc: 1
+- id: tetravalle-linear-particle-accelerator-20mm
+  name: Tetravalle Linear particle accelerator
+  family: gauss
+  class: rifle
+  role: sniper
+  tl: 10
+  caliber_mm: 20
+  dmg: 6d x6 (3) pi-
+  acc: 6+3
+  range:
+  - 8000
+  - 29000
+  weight:
+  - 32
+  - 4
+  rof: '1'
+  shots: 6(5)
+  st: 11B†
+  bulk: '-8'
+  rcl: '2'
+  cost: 100000
+  lc: 1
+  deviation: шестикратный множитель вместо пятикратного — приём соавтора
+- id: armaham-devotion-m85-4mm
+  name: Armaham Devotion M85
+  family: gauss
+  class: lmg
+  tl: 10
+  caliber_mm: 4
+  dmg: 8d+2 (3) pi-
+  acc: 7+2
+  range:
+  - 1200
+  - 4800
+  weight:
+  - 20
+  - 7
+  rof: '20'
+  shots: 300 (4)
+  st: 12B†
+  bulk: '-5'
+  rcl: '2'
+  cost: 13000
+  lc: 2
+  deviation: +2 кубика к книжному Gauss LSW — приём соавтора
+- id: tex-za-am-ha-el-4mm
+  name: TEX Za'am Ha'el
+  family: gauss
+  class: gatling
+  tl: 10
+  caliber_mm: 4
+  dmg: 6d+3 (3) pi-
+  acc: 7+3
+  range:
+  - 2200
+  - 8800
+  weight:
+  - 32
+  - 8
+  rof: '60'
+  shots: 600(5)
+  st: 12M†
+  bulk: '-6'
+  rcl: '2'
+  cost: 30000
+  lc: 1
+- id: armaham-exxtreme-15mm
+  name: ARMAHAM EXXTREME
+  family: gyroc
+  class: pistol
+  tl: 9
+  caliber_mm: 15
+  dmg: 6d pi++
+  acc: '1'
+  range:
+  - 1900
+  weight:
+  - 1
+  - 0.4
+  rof: '3'
+  shots: 4(3i)
+  st: '9'
+  bulk: '-2'
+  rcl: '1'
+  cost: 1200
+  lc: 3
+- id: baec-bulldog
+  name: BAEC BULLDOG
+  family: gyroc
+  class: pistol
+  tl: 10
+  caliber_mm: null
+  dmg: 6d pi++
+  acc: '1'
+  range:
+  - 1900
+  weight:
+  - 1.5
+  - 0.5
+  rof: '2'
+  shots: 6(3)
+  st: '10'
+  bulk: '-3'
+  rcl: '1'
+  cost: 3200
+  lc: 3
+- id: armaham-yankee-15mm
+  name: ARMAHAM Yankee
+  family: gyroc
+  class: rifle
+  tl: 9
+  caliber_mm: 15
+  dmg: 6d pi++
+  acc: '2'
+  range:
+  - 1900
+  weight:
+  - 4
+  - 1
+  rof: '3'
+  shots: 10(3)
+  st: 7†
+  bulk: '-4'
+  rcl: '1'
+  cost: 2000
+  lc: 2
+- id: armaham-m20-chainsaw-15mm
+  name: ARMAHAM M20 “CHAINSAW”
+  family: gyroc
+  class: lmg
+  tl: 10
+  caliber_mm: 15
+  dmg: 6d pi++
+  acc: '2'
+  range:
+  - 1900
+  weight:
+  - 12
+  - 3
+  rof: '12'
+  shots: 60(4)
+  st: 11†
+  bulk: '-4'
+  rcl: '1'
+  cost: 6400
+  lc: 2
+- id: chiparm-sverchok-3mm
+  name: CHIPARM СВЕРЧОК 3mm
+  family: gauss
+  class: pistol
+  tl: 10
+  cartridge: 3mm
+  caliber_mm: 3
+  dmg: 1d(3) pi-
+  acc: '1'
+  range:
+  - 50
+  - 200
+  weight:
+  - 0.12
+  - 0.04
+  rof: '4'
+  shots: 30(3)
+  st: '3'
+  bulk: '-1'
+  rcl: '2'
+  cost: 900
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Minineedler
+    cartridge: 3mm
+    dmg: 1d(3) pi-
+    range:
+    - 50
+    - 200
+    weight: 0.1
+    etc: false
+  note: 'карманный игольник размером с FN-Browning Mle 1906: прошивает, но не валит'
+- id: sig-tesla-4mm
+  name: SIG TESLA 4mm
+  family: gauss
+  class: pistol
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 3d(3) pi-
+  acc: '3'
+  range:
+  - 500
+  - 2100
+  weight:
+  - 2.2
+  - 0.6
+  rof: '3'
+  shots: 48(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 1900
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Pistol
+    cartridge: 4mm
+    dmg: 3d(3) pi-
+    range:
+    - 500
+    - 2100
+    weight: 2
+    etc: false
+  note: служебный гаусс в корпусе SIG-Sauer P226
+- id: cobra-razryad-4mm
+  name: Cobra РАЗРЯД 4mm
+  family: gauss
+  class: pistol
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 3d(3) pi-
+  acc: '2'
+  range:
+  - 500
+  - 2100
+  weight:
+  - 1.6
+  - 0.4
+  rof: '3'
+  shots: 32(3)
+  st: '8'
+  bulk: '-1'
+  rcl: '2'
+  cost: 1500
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Pistol
+    cartridge: 4mm
+    dmg: 3d(3) pi-
+    range:
+    - 500
+    - 2100
+    weight: 2
+    etc: false
+  note: 'укороченный, по обводам Glock 17: короче ствол — меньше Acc, но лезет под пиджак'
+- id: phoenix-arm-katushka-18mm
+  name: Phoenix Arm. КАТУШКА 18mm
+  family: gauss
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mm
+  caliber_mm: 18.5
+  dmg: 8d pi++
+  acc: '2'
+  range:
+  - 200
+  - 1000
+  weight:
+  - 3.4
+  - 0.4
+  rof: '3'
+  shots: 8(3)
+  st: '10'
+  bulk: '-3'
+  rcl: '4'
+  cost: 2200
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Shotgun Pistol
+    cartridge: 18.5mm
+    dmg: 8d pi++
+    range:
+    - 200
+    - 1000
+    weight: 3
+    etc: false
+  note: широкий зев в пистолетном корпусе, как Condor AM-402; делителя брони у 18,5 мм нет
+- id: lobanov-iskra-4mm
+  name: Lobanov ИСКРА 4mm
+  family: gauss
+  class: smg
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 3d(3) pi-
+  acc: '3'
+  range:
+  - 500
+  - 2100
+  weight:
+  - 2.6
+  - 0.5
+  rof: '20'
+  shots: 40(3)
+  st: '9'
+  bulk: '-2'
+  rcl: '2'
+  cost: 2400
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Machine Pistol
+    cartridge: 4mm
+    dmg: 3d(3) pi-
+    range:
+    - 500
+    - 2100
+    weight: 3
+    etc: false
+  note: машинный пистолет по обводам Steyr TMP
+- id: aec-katod-4mm
+  name: AEC КАТОД 4mm
+  family: gauss
+  class: smg
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 4d(3) pi-
+  acc: '6'
+  range:
+  - 700
+  - 2900
+  weight:
+  - 4.2
+  - 1.25
+  rof: '16'
+  shots: 100(3)
+  st: 9†
+  bulk: '-3'
+  rcl: '2'
+  cost: 3900
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss PDW
+    cartridge: 4mm
+    dmg: 4d(3) pi-
+    range:
+    - 700
+    - 2900
+    weight: 4.6
+    etc: false
+  note: булл-пап с магазином поверх ствола, как FN P90
+- id: hawon-anod-3mm
+  name: HAWON АНОД 3mm
+  family: gauss
+  class: smg
+  tl: 10
+  cartridge: 3mm
+  caliber_mm: 3
+  dmg: 2d(3) pi-
+  acc: '2'
+  range:
+  - 100
+  - 300
+  weight:
+  - 1.8
+  - 0.6
+  rof: '12'
+  shots: 120(3)
+  st: 7†
+  bulk: '-2'
+  rcl: '2'
+  cost: 2200
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Needler
+    cartridge: 3mm
+    dmg: 2d(3) pi-
+    range:
+    - 100
+    - 300
+    weight: 1.5
+    etc: false
+  note: 'игольник в корпусе H&K MP7A1: сто двадцать дротиков и никакой отдачи'
+- id: tetravalle-solenoid-4mm
+  name: Tetravalle СОЛЕНОИД 4mm
+  family: gauss
+  class: smg
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 3d(3) pi-
+  acc: '3'
+  range:
+  - 500
+  - 2100
+  weight:
+  - 3.6
+  - 0.62
+  rof: '20'
+  shots: 50(3)
+  st: '9'
+  bulk: '-3'
+  rcl: '2'
+  cost: 2900
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Machine Pistol
+    cartridge: 4mm
+    dmg: 3d(3) pi-
+    range:
+    - 500
+    - 2100
+    weight: 3
+    etc: false
+  note: квадратный кожух и складной приклад — по IMI Uzi
+- id: eve-puls-4mm
+  name: EVE ПУЛЬС 4mm
+  family: gauss
+  class: smg
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 4d(3) pi-
+  acc: '5'
+  range:
+  - 700
+  - 2900
+  weight:
+  - 5.4
+  - 0.75
+  rof: '16'
+  shots: 60(3)
+  st: 9†
+  bulk: '-4'
+  rcl: '2'
+  cost: 3400
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss PDW
+    cartridge: 4mm
+    dmg: 4d(3) pi-
+    range:
+    - 700
+    - 2900
+    weight: 4.6
+    etc: false
+  note: 'полицейский, по обводам H&K UMP: тяжелее и спокойнее армейского PDW'
+- id: qbz-lei-ting-4mm
+  name: QBZ LEI-TING 4mm
+  family: gauss
+  class: rifle
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 6d+2(3) pi-
+  acc: '7'
+  range:
+  - 1200
+  - 4800
+  weight:
+  - 8.5
+  - 1.4
+  rof: '12'
+  shots: 60(3)
+  st: 10†
+  bulk: '-4'
+  rcl: '2'
+  cost: 7100
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Rifle
+    cartridge: 4mm
+    dmg: 6d+2(3) pi-
+    range:
+    - 1200
+    - 4800
+    weight: 8.5
+    etc: false
+  note: 'булл-пап по QBZ95: корпус короче на треть, вес книжный — компоновка не убирает массу ускорителя'
+- id: arisaka-raiden-4mm
+  name: Arisaka RAIDEN 4mm
+  family: gauss
+  class: rifle
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 6d+2(3) pi-
+  acc: 7+1
+  range:
+  - 1200
+  - 4800
+  weight:
+  - 9.2
+  - 1.68
+  rof: '12'
+  shots: 72(3)
+  st: 10†
+  bulk: '-4'
+  rcl: '2'
+  cost: 7800
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Rifle
+    cartridge: 4mm
+    dmg: 6d+2(3) pi-
+    range:
+    - 1200
+    - 4800
+    weight: 8.5
+    etc: false
+  note: интегральный прицел в рукояти для переноски, как у Steyr AUG
+- id: volia-groza-3mm
+  name: VOLIA ГРОЗА 3mm
+  family: gauss
+  class: rifle
+  tl: 10
+  cartridge: 3mm
+  caliber_mm: 3
+  dmg: 2d+1(3) pi-
+  acc: '4'
+  range:
+  - 500
+  - 2000
+  weight:
+  - 6.6
+  - 1.0
+  rof: '20'
+  shots: 100(3)
+  st: 8†
+  bulk: '-3'
+  rcl: '2'
+  cost: 3300
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Needle Rifle
+    cartridge: 3mm
+    dmg: 2d+1(3) pi-
+    range:
+    - 500
+    - 2000
+    weight: 6
+    etc: false
+  note: 'дозвуковой дротик по образцу AS Val: ускоритель и так не гремит'
+- id: tetra-igla-3mm
+  name: Tetra ИГЛА 3mm
+  family: gauss
+  class: rifle
+  tl: 10
+  cartridge: 3mm
+  caliber_mm: 3
+  dmg: 2d+1(3) pi-
+  acc: '4'
+  range:
+  - 500
+  - 2000
+  weight:
+  - 5
+  - 0.8
+  rof: '20'
+  shots: 80(3)
+  st: 8†
+  bulk: '-3'
+  rcl: '2'
+  cost: 2900
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Needle Rifle
+    cartridge: 3mm
+    dmg: 2d+1(3) pi-
+    range:
+    - 500
+    - 2000
+    weight: 6
+    etc: false
+  note: лёгкий дротиковый карабин, обводы Ruger Mini-14
+- id: armaham-volna-4mm
+  name: Armaham ВОЛНА 4mm
+  family: gauss
+  class: rifle
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 6d+2(3) pi-
+  acc: '7'
+  range:
+  - 1200
+  - 4800
+  weight:
+  - 10.2
+  - 1.4
+  rof: '12'
+  shots: 60(3)
+  st: 10†
+  bulk: '-5'
+  rcl: '2'
+  cost: 7600
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Rifle
+    cartridge: 4mm
+    dmg: 6d+2(3) pi-
+    range:
+    - 1200
+    - 4800
+    weight: 8.5
+    etc: false
+  note: тяжёлый ствол и длинный кожух, по H&K G3A3
+- id: taiga-buran-7mm
+  name: Taiga БУРАН 7mm
+  family: gauss
+  class: rifle
+  tl: 9
+  cartridge: 7mm
+  caliber_mm: 7
+  dmg: 6dx2(3) pi
+  acc: 7+3
+  range:
+  - 2400
+  - 10000
+  weight:
+  - 17
+  - 0.93
+  rof: '1'
+  shots: 20(3)
+  st: 11B†
+  bulk: '-6'
+  rcl: '2'
+  cost: 19000
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Sniper Railgun
+    cartridge: 7mm
+    dmg: 6dx2(3) pi
+    range:
+    - 2400
+    - 10000
+    weight: 20
+    etc: false
+  note: рельсотрон в ложе снайперской AI AW; книжный ТУ9 — рельса старше личного гаусса
+- id: armaham-proboy-10mm
+  name: Armaham ПРОБОЙ 10mm
+  family: gauss
+  class: rifle
+  tl: 10
+  cartridge: 10mm
+  caliber_mm: 10
+  dmg: 5dx3(3) pi+
+  acc: 7+2
+  range:
+  - 3000
+  - 12000
+  weight:
+  - 22
+  - 1.2
+  rof: '3'
+  shots: 20(3)
+  st: 10†
+  bulk: '-6'
+  rcl: '3'
+  cost: 19000
+  lc: 2
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Portable Railgun
+    cartridge: 10mm
+    dmg: 5dx3(3) pi+
+    range:
+    - 3000
+    - 12000
+    weight: 20
+    etc: false
+  note: самозарядный крупнокалиберный по обводам Barrett M82A1
+- id: tescler-molniya-18mm
+  name: TESCLER МОЛНИЯ 18mm
+  family: gauss
+  class: shotgun
+  tl: 10
+  cartridge: 18.5mm
+  caliber_mm: 18.5
+  dmg: 8d pi++
+  acc: '4'
+  range:
+  - 200
+  - 1000
+  weight:
+  - 11
+  - 1.2
+  rof: '15'
+  shots: 24(3)
+  st: 10†
+  bulk: '-4'
+  rcl: '3'
+  cost: 2800
+  lc: 3
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss CAW
+    cartridge: 18.5mm
+    dmg: 8d pi++
+    range:
+    - 200
+    - 1000
+    weight: 10
+    etc: false
+  note: автоматический гаусс-дробовик, барабан как у Daewoo USAS-12
+- id: fn-dinamo-4mm
+  name: FN ДИНАМО 4mm
+  family: gauss
+  class: lmg
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 6d+2(3) pi-
+  acc: '7'
+  range:
+  - 1200
+  - 4800
+  weight:
+  - 18
+  - 5.83
+  rof: '20'
+  shots: 250(3)
+  st: 12B†
+  bulk: '-5'
+  rcl: '2'
+  cost: 12000
+  lc: 2
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss LSW
+    cartridge: 4mm
+    dmg: 6d+2(3) pi-
+    range:
+    - 1200
+    - 4800
+    weight: 20
+    etc: false
+  note: 'ручной по схеме FN MINIMI: лента в коробе, сошки'
+- id: aesir-tayfun-7mm
+  name: AESIR ТАЙФУН 7mm
+  family: gauss
+  class: gatling
+  tl: 10
+  cartridge: 7mm
+  caliber_mm: 7
+  dmg: 16d(3) pi
+  acc: '8'
+  range:
+  - 3000
+  - 12000
+  weight:
+  - 58
+  - 20.0
+  rof: '20'
+  shots: 200(3)
+  st: 20M
+  bulk: '-8'
+  rcl: '2'
+  cost: 42000
+  lc: 1
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss HMG
+    cartridge: 7mm
+    dmg: 16d(3) pi
+    range:
+    - 3000
+    - 12000
+    weight: 64
+    etc: false
+  note: станковый крупнокалиберный, место Browning M2HB
+- id: armaham-vihr-4mm
+  name: Armaham ВИХРЬ 4mm
+  family: gauss
+  class: gatling
+  tl: 10
+  cartridge: 4mm
+  caliber_mm: 4
+  dmg: 10d(3) pi-
+  acc: '8'
+  range:
+  - 1800
+  - 7200
+  weight:
+  - 60
+  - 20.0
+  rof: '100'
+  shots: 1000(3)
+  st: 20M
+  bulk: '-8'
+  rcl: '2'
+  cost: 44000
+  lc: 1
+  chassis:
+    book: Ultra-Tech Weapon Tables
+    name: Gauss Minigun
+    cartridge: 4mm
+    dmg: 10d(3) pi-
+    range:
+    - 1800
+    - 7200
+    weight: 64
+    etc: false
+  note: 'многоствольный, схема GE M134: сто выстрелов в секунду'

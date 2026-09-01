@@ -8,7 +8,7 @@
 
     <!-- GRENADES:bodies -->      корпуса ручных гранат
     <!-- GRENADES:warheads -->    боевые части
-    <!-- GRENADES:historical -->  готовые изделия ТУ5-8
+    <!-- GRENADES:historical -->  (пусто с решения 0086)
     <!-- GRENADES:launchers -->   гранатомёты, включая подствольные
     <!-- GRENADES:rounds -->      выстрелы к ним
     <!-- GRENADES:mines -->       мины
@@ -105,13 +105,9 @@ def warheads_table():
 
 
 def historical_table():
-    out = ["| ТУ | Граната | Урон | Вес | Запал | Bulk | Цена | LC |",
-           "|---|---|---|---|---|---|---|---|"]
-    for g in sorted(DATA["historical"].values(), key=lambda x: (x["tl"], x["name"])):
-        out.append(f"| {g['tl']} | {g['name']} | {ru(g['dmg'])} | {g['weight']:g} | "
-                   f"{g['fuse']} | {g['bulk']} | {money(g['cost'])} | {g['lc']} |")
-    return "\n".join(out)
-
+    """Готовых изделий ТУ5-8 в каталоге больше нет — решение 0086."""
+    return ("*Готовые гранаты ТУ5-8 из High-Tech убраны из каталога: "
+            "в 2121 году это музей, а не товар кампании. Решение 0086.*")
 
 def launchers_table():
     out = ["| ТУ | Гранатомёт | Выстрел | Урон | Acc | Дальность | Вес | "

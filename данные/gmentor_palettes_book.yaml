@@ -1,9 +1,13 @@
 # Палитры модификаторов, вынутые ИЗ КНИГИ для черт, которых нет
 # в общинной библиотеке Ментора.
 #
-# Решение 0063. Второй источник палитр. Первый — данные/gmentor_palettes.yaml,
-# он собран из самой библиотеки Ментора скриптом derive_gmentor_palettes.py
-# и покрывает 57 черт. Но наш каталог берёт черты, которых у книжных 69
+# Решение 0067. Один из трёх источников палитр, и единственный, который
+# правится руками. Два других — штатная библиотека Ментора и общинная
+# библиотека кибернетики; все три сливает derive_gmentor_palettes.py
+# в данные/gmentor_palettes.yaml.
+#
+# Имена черт здесь — менторовские: слияние идёт по имени, и «Extra Arms»
+# не встретилось бы с «Extra Arm». Но наш каталог берёт черты, которых у книжных 69
 # имплантов нет вовсе: ударники, Глушение, Дополнительные руки, Воздействие.
 # Их палитры взять неоткуда, кроме книги.
 #
@@ -20,13 +24,15 @@
 meta:
   source: "аудит/books_index/, разбор вручную"
   note: >
-    Дополнение к данные/gmentor_palettes.yaml. Если черта есть в обоих
-    файлах, побеждает палитра Ментора: она уже с русскими подписями.
+    Источник для данные/gmentor_palettes.yaml, а не замена ему. Если
+    модификатор с той же ценой и тем же числом уровней уже пришёл
+    из библиотеки Ментора, побеждает менторовский: он с русской
+    подписью и узнаётся в интерфейсе.
 
 palettes:
 
   # ── Дополнительные руки, Basic Set стр. 53 ──────────────────────────────
-  Extra Arms:
+  Extra Arm:
   - {name: "Extra-Flexible (сверхгибкая)", cost_type: percentage, cost: 50, affects: total, reference: B53}
   - {name: "Long (длинная)", notes: "за каждый +1 SM", cost_type: percentage, cost: 100, affects: total, reference: B53, levels: "1"}
   - {name: "Foot Manipulators (нога-манипулятор)", cost_type: percentage, cost: -30, affects: total, reference: B53}
@@ -37,19 +43,19 @@ palettes:
   - {name: "Weapon Mount (крепление для оружия)", cost_type: percentage, cost: -80, affects: total, reference: B53}
 
   # ── Ударник, Basic Set стр. 88. Один набор на все четыре разновидности ──
-  Striker (crushing or piercing): &striker
+  Striker, Crushing (@Body Part@): &striker
   - {name: "Long (длинный)", notes: "за каждый +1 SM", cost_type: percentage, cost: 100, affects: total, reference: B88, levels: "1"}
   - {name: "Cannot Parry (не парирует)", cost_type: percentage, cost: -40, affects: total, reference: B88}
   - {name: "Clumsy (неточный)", notes: "за каждый -1 к попаданию", cost_type: percentage, cost: -20, affects: total, reference: B88, levels: "1"}
   - {name: "Limited Arc (ограниченный сектор)", cost_type: percentage, cost: -40, affects: total, reference: B88}
   - {name: "Weak (слабый)", cost_type: percentage, cost: -50, affects: total, reference: B88}
-  Striker (cutting): *striker
-  Striker (impaling): *striker
-  Striker (large piercing): *striker
-  Impaling Striker: *striker
+  Striker, Cutting (@Body Part@): *striker
+  Striker, Impaling (@Body Part@): *striker
+  Striker, Large Piercing (@Body Part@): *striker
+  Striker, Piercing (@Body Part@): *striker
 
   # ── Глушение, Basic Set стр. 72 ─────────────────────────────────────────
-  Obscure:
+  Obscure (@Sense@):
   - {name: "Defensive (не слепит своего)", cost_type: percentage, cost: 50, affects: total, reference: B72}
   - {name: "Extended (расширенное)", notes: "за каждое чувство сверх первого", cost_type: percentage, cost: 20, affects: total, reference: B72, levels: "1"}
   - {name: "Ranged (дистанционное)", cost_type: percentage, cost: 50, affects: total, reference: B72}
@@ -57,7 +63,7 @@ palettes:
   - {name: "Always On (не выключается)", cost_type: percentage, cost: -50, affects: total, reference: B72}
 
   # ── Сканирующее чувство, Basic Set стр. 81-82 ───────────────────────────
-  Scanning Sense (Ladar):
+  Scanning Sense:
   - {name: "Extended Arc (широкий сектор)", notes: "240 градусов; круговой +150%", cost_type: percentage, cost: 75, affects: total, reference: B81}
   - {name: "Multi-Mode (многорежимный)", notes: "только для радара", cost_type: percentage, cost: 50, affects: total, reference: B81}
   - {name: "Penetrating (проникающий)", notes: "только для пара-радара", cost_type: percentage, cost: 50, affects: total, reference: B81}
@@ -89,7 +95,7 @@ palettes:
   - {name: "Telepathic (телепатическое)", cost_type: percentage, cost: -10, affects: total, reference: B70}
 
   # ── Телесвязь и Радио, Basic Set стр. 91 и Ultra-Tech стр. 31 ───────────
-  Telecommunication (Radio): &telecom
+  Telecommunication: &telecom
   - {name: "Broadcast (вещание)", notes: "только для Телесвязи", cost_type: percentage, cost: 50, affects: total, reference: B91}
   - {name: "Short Wave (коротковолновое)", notes: "только для Радио", cost_type: percentage, cost: 50, affects: total, reference: B91}
   - {name: "Universal (переводит сама)", cost_type: percentage, cost: 50, affects: total, reference: B91}
@@ -105,14 +111,13 @@ palettes:
   - {name: "Send Only (только передача)", notes: "не для Телесвязи", cost_type: percentage, cost: -50, affects: total, reference: B91}
   - {name: "Telepathic (телепатическое)", cost_type: percentage, cost: -10, affects: total, reference: B91}
   - {name: "Vague (только код)", cost_type: percentage, cost: -50, affects: total, reference: B91}
-  Telecommunication (Telesend): *telecom
 
   # ── Цепкость, Basic Set стр. 43 ─────────────────────────────────────────
   Clinging:
   - {name: "Specific (только по одному веществу)", cost_type: percentage, cost: -40, affects: total, reference: B43}
 
   # ── Хиты, Basic Set стр. 16 ─────────────────────────────────────────────
-  Hit Points:
+  Extra Hit Points:
   - {name: "Size (размер)", notes: "за каждый +1 SM, до -80%", cost_type: percentage, cost: -10, affects: total, reference: B16, levels: "1"}
 
   # ── Боковое зрение, Basic Set стр. 74 ───────────────────────────────────
@@ -120,13 +125,13 @@ palettes:
   - {name: "Easy to Hit (легко попасть)", cost_type: percentage, cost: -20, affects: total, reference: B74}
 
   # ── Увеличенное движение, Basic Set стр. 52 ─────────────────────────────
-  Enhanced Move:
+  "Enhanced Move (Ground: @New Move@)": &enhmove
   - {name: "Road-Bound (только по дороге)", cost_type: percentage, cost: -50, affects: total, reference: B52}
+  "Enhanced Move (Water: @New Move@)": *enhmove
 
   # ── Регенерация, Basic Set стр. 80 ──────────────────────────────────────
-  Regeneration (Slow): &regen
+  Regeneration: &regen
   - {name: "Heals Radiation (лечит облучение)", cost_type: percentage, cost: 40, affects: total, reference: B80}
-  Regeneration (Regular): *regen
 
   # ── Воздействие, Basic Set стр. 35-36 ───────────────────────────────────
   # Самая длинная палитра, и самая нужная: на Воздействии стоит половина
@@ -158,3 +163,42 @@ palettes:
   - {name: "Incapacitation: Coma (кома)", cost_type: percentage, cost: 250, affects: total, reference: B36}
   - {name: "Heart Attack (сердечный приступ)", cost_type: percentage, cost: 300, affects: total, reference: B36}
   - {name: "Cumulative (накопительное)", cost_type: percentage, cost: 400, affects: total, reference: B36}
+
+# ═══════════════════════════════════════════════════════════════════════
+# Обслуживание, Basic Set стр. 143. Решение 0068.
+#
+# У Ментора этой палитры нет: на живом листе она приходит из чужой
+# библиотеки, двенадцатью ступенями с radiogroup="1" (решение 0058).
+# Здесь лежат ДВЕ КНИЖНЫЕ ТАБЛИЦЫ, а не готовые ступени: цена по числу
+# людей и множитель по частоте. Разворачивает их в радиогруппу
+# скрипты/derive_gmentor_palettes.py — так двенадцать строк не надо
+# переписывать по разу на каждую частоту.
+#
+# Частот здесь три, а в книге восемь. Взяты те, у которых множитель
+# даёт ЦЕЛОЕ число на всей лесенке: ежемесячно 1/5, еженедельно 1/2,
+# ежедневно 1. Раз в две недели (1/3) и через день (3/4) целых не дают,
+# а придумывать округление книжной таблицы нельзя. Понадобятся —
+# сначала решение о том, как округлять.
+maintenance:
+  reference: B143
+  note: >
+    «The base point value depends on the number of people needed to
+    perform it» — таблица ниже; «The frequency with which you require
+    maintenance modifies this base cost» — множители.
+  people:
+    - {label: "1 человек", points: -10}
+    - {label: "2 человека", points: -20}
+    - {label: "3-5 человек", points: -30}
+    - {label: "6-10 человек", points: -40}
+    - {label: "11-20 человек", points: -50}
+    - {label: "21-50 человек", points: -60}
+    - {label: "51-100 человек", points: -70}
+    - {label: "101-200 человек", points: -80}
+    - {label: "201-400 человек", points: -90}
+    - {label: "401-800 человек", points: -100}
+    - {label: "801-1600 человек", points: -110}
+    - {label: "1601-3200 человек", points: -120}
+  frequency:
+    ежемесячно: [1, 5]
+    еженедельно: [1, 2]
+    ежедневно: [1, 1]

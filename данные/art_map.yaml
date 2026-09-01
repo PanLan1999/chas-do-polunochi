@@ -1,103 +1,244 @@
-# Привязка артов к предметам. Один арт — один предмет: повторное
-# использование картинки запрещено и ловится validate_weapons.py
-# (решение 0044).
-#
-# Источники изображений:
-#   арты и картинки/пушки/{Гаусс,порох и странное} — сборная папка
-#     проекта, авторы указаны в именах файлов;
-#   арты и картинки/пушки/cyberpunk2077 — кадры оружия Cyberpunk 2077
-#     с cyberpunk.fandom.com, права CD PROJEKT RED, взяты как
-#     иллюстрации для домашней кампании. Соответствие «файл — оружие
-#     в игре» лежит в manifest.yaml рядом с картинками.
-
 meta:
-  note: 'Карта «ствол -> арт» для библиотеки GMentor (решение 0039). Пути от корня проекта. Подбор по классу и семейству: пороховое получает реалистичные рендеры, гаусс и гироджет - футуристичные. Повторы
-    допустимы: артов 49 на 86 стволов.'
+  note: 'Карта «ствол -> арт» для библиотеки GMentor (решение 0039). Пути от корня проекта. Подбор по классу: пистолету — пистолет, дробовику — дробовик. Повторы ЗАПРЕЩЕНЫ и ловятся validate_weapons.py
+    (решение 0044), поэтому артов держим больше, чем стволов: их добирает скрипты/fetch_weapon_art.py --discover. Двум длинностволам (volia-groza-3mm, fn-dinamo-4mm) достался дробовой рендер: винтовочных
+    на вики больше нет, а длинный ствол на длинном стволе читается лучше, чем пистолет.'
   source: арты и картинки/пушки
 weapons:
-  armaham-10mm: арты и картинки/пушки/порох и странное/dmitry-karasev-kb-style1-dmitry-karasev.jpg
-  chiparm-solovev: арты и картинки/пушки/порох и странное/dmitry-karasev-shortcut2-dmitry-karasev.jpg
-  volia-pdw-9mm: арты и картинки/пушки/порох и странное/andrey-terentev-7.jpg
-  armaham-magnum-classic-rhino-357m: арты и картинки/пушки/порох и странное/wang-bida-dascs.jpg
-  h-k-usp-ng4-9mm: арты и картинки/пушки/порох и странное/zongwei-zongwei-pistol-44.jpg
-  fn-valag-10mm: арты и картинки/пушки/порох и странное/cane-t-4-render.jpg
-  sig-millenium-9mm: арты и картинки/пушки/порох и странное/6oabfERSqb4.jpg
-  glock-m2121-9mm: арты и картинки/пушки/cyberpunk2077/pistol/constitutional-arms-unity.png
-  volia-freelancer-10mm: арты и картинки/пушки/cyberpunk2077/pistol/ha-4-grit.png
-  phoenix-arm-nomad-10mm: арты и картинки/пушки/cyberpunk2077/pistol/malorian-overture.png
-  r-sh-22-vityas-12-7mm: арты и картинки/пушки/порох и странное/jason-song-gun.jpg
-  pdw-colonist-44s: арты и картинки/пушки/порох и странное/225f7aba946e1df326a4407ea1862582.jpg
-  cobra-dvi-7-mm: арты и картинки/пушки/cyberpunk2077/pistol/militech-ticon.png
-  armacham-back-up-9mm: арты и картинки/пушки/cyberpunk2077/pistol/tsunami-kappa.png
-  lorcin-l-125-girly: арты и картинки/пушки/cyberpunk2077/pistol/budget-arms-slaught-o-matic.png
-  armaham-center-contender-11mm: арты и картинки/пушки/cyberpunk2077/pistol/amnesty.png
-  pardino-sp-hi-tech-10mm: арты и картинки/пушки/cyberpunk2077/pistol/ambition.png
-  aesir-brazilla-12mm: арты и картинки/пушки/порох и странное/jordan-clarry-shotgun-3q.jpg
-  safety-r-msb-56-12mm: арты и картинки/пушки/порох и странное/maksim-sapsai-shg-b-01-c1.jpg
-  armaham-cyclone-smg-10mm: арты и картинки/пушки/порох и странное/andrey-terentev-1.jpg
-  volia-escadron-5mm-smg: арты и картинки/пушки/порох и странное/a-g-r-e-code-v2-render-setup-374.jpg
   aec-10c-10mm: арты и картинки/пушки/порох и странное/e8249be95109edce6b3fec7f17b19ad5.jpg
-  fn-ccg-9mm: арты и картинки/пушки/порох и странное/dragos-casian-view-1.jpg
-  tecsler-sqs-8mm: арты и картинки/пушки/порох и странное/dragos-casian-view-7.jpg
-  miao-8mm: арты и картинки/пушки/порох и странное/mikhail-solovarov-005.jpg
-  tetravalle-g99-9mm: арты и картинки/пушки/порох и странное/73e85c961e99c8344a583640bb68ecc7.jpg
+  aec-ingvar-m10-9mm: арты и картинки/пушки/cyberpunk2077/smg/budget-arms-guillotine.png
+  aec-katod-4mm: арты и картинки/пушки/cyberpunk2077/smg/kang-tao-g-58-dian.png
+  aesir-bandeira-357: арты и картинки/пушки/cyberpunk2077/pistol/apparition.png
+  aesir-brazilla-12mm: арты и картинки/пушки/порох и странное/jordan-clarry-shotgun-3q.jpg
+  aesir-ladon-12mm: арты и картинки/пушки/cyberpunk2077/pistol/arasaka-hjke-11-yukimura.png
+  aesir-tayfun-7mm: арты и картинки/пушки/cyberpunk2077/sniper/sparky.png
+  aesir-uzel-21-9mm: арты и картинки/пушки/cyberpunk2077/smg/chesapeake.png
   ak-2047-flatline-8mm: арты и картинки/пушки/порох и странное/alex-senechal-front-main-a.jpg
-  rg-62-2100-svo-5mm: арты и картинки/пушки/порох и странное/cane-t-1st.jpg
-  armaham-patriot-5mm: арты и картинки/пушки/порох и странное/cane-t-render-1.jpg
-  armaham-fn-evo-8mm: арты и картинки/пушки/порох и странное/zsolt-kuczora-bullpup-2021-01-black-01.jpg
-  tex-zayin-8mm: арты и картинки/пушки/порох и странное/tuna-tolga-gulsen-new-render-032-3.jpg
-  h-k-g301-5mm: арты и картинки/пушки/порох и странное/ben-bolton-ss-011.jpg
-  qbz-tactic-5mm: арты и картинки/пушки/порох и странное/filippo-ubertino-mauser-m2-138-finale1low.jpg
-  armaham-m1-fundator-8mm: арты и картинки/пушки/порох и странное/mace-skinner-4.jpg
-  phoenix-arm-repeater-10mm: арты и картинки/пушки/порох и странное/peterku-02.jpg
-  taiga-export-12mm: арты и картинки/пушки/cyberpunk2077/sniper/borzaya.png
-  armaham-peacemaker-12mm: арты и картинки/пушки/порох и странное/sam-white-p1.jpg
-  armaham-m7-super-12mm: арты и картинки/пушки/cyberpunk2077/shotgun/budget-arms-carnage.png
-  armaham-tunder-15mm: арты и картинки/пушки/cyberpunk2077/shotgun/kang-tao-l-69-zhuo.png
-  volia-bullhouse-12mm: арты и картинки/пушки/порох и странное/cane-t-6-render.jpg
-  hawon-ultras-15mm: арты и картинки/пушки/cyberpunk2077/shotgun/amstaff.png
   ak-orkestra-12mm: арты и картинки/пушки/порох и странное/clement-kerhouant-tv3.jpg
-  eve-mumbai-20mm: арты и картинки/пушки/порох и странное/194baa40ef7c1e24cc1fc40327efef60.jpg
-  armaham-tac-505-8mm: арты и картинки/пушки/cyberpunk2077/sniper/militech-m-179-achilles.png
-  armaham-carber-15mm: арты и картинки/пушки/cyberpunk2077/sniper/ofive.png
   arisaka-genesis-8mm: арты и картинки/пушки/cyberpunk2077/sniper/tsunami-ashura.png
-  tetra-awm-21-8mm: арты и картинки/пушки/cyberpunk2077/sniper/nokota-osprey.png
-  h-k-tsu: арты и картинки/пушки/cyberpunk2077/sniper/achilles-x-mod2.png
-  lobanov-akula-500: арты и картинки/пушки/cyberpunk2077/sniper/midnight-arms-sor-22.png
-  volia-escadron-5mm-lmg: арты и картинки/пушки/порох и странное/pavel-pustovoit-au-mg-v1.jpg
-  armaham-minimi-5mm: арты и картинки/пушки/порох и странное/a50943abfcd28c1d67af7fac1dd0e9ef.jpg
-  armaham-gear-m101-8mm: арты и картинки/пушки/порох и странное/sam-white-1.jpg
-  qbz-do-fang-8mm: арты и картинки/пушки/порох и странное/ca1f54d15a3631ba40d9dee12774b3c8.jpg
-  rpk-2100-8mm: арты и картинки/пушки/cyberpunk2077/lmg/wild-dog.png
-  h-k-mg-21-8mm: арты и картинки/пушки/cyberpunk2077/lmg/midnight-arms-ma70-hb.png
-  armaham-ultrasaw-8mm: арты и картинки/пушки/порох и странное/suicideneil-minigun-55.jpg
-  armaham-superhornet-12mm: арты и картинки/пушки/cyberpunk2077/heavy/militech-mk-31-hmg.png
-  armaham-autocannon-25mm: арты и картинки/пушки/cyberpunk2077/sniper/rostović-kolac.png
-  armaham-defender-4mm: арты и картинки/пушки/cyberpunk2077/pistol/tsunami-nue.png
-  fn-orage-4mm: арты и картинки/пушки/порох и странное/clement-kerhouant-pc1.jpg
-  qbz-sh-ng-chu-ng-4mm: арты и картинки/пушки/Гаусс/mace-skinner-1.jpg
-  tex-vz-2mm: арты и картинки/пушки/cyberpunk2077/pistol/arasaka-jke-x2-kenshin.png
-  phoenix-arm-railman-12mm: арты и картинки/пушки/порох и странное/cane-t-render-1 (2).jpg
-  armaham-commander-4mm: арты и картинки/пушки/порох и странное/pengzhen-zhang-smg-6.jpg
-  fn-quadra-4mm: арты и картинки/пушки/порох и странное/dovydas-budrys-ppt1.jpg
-  h-k-volt-4mm: арты и картинки/пушки/порох и странное/dovydas-budrys-ppt1 (1).jpg
-  tetra-pdw-4mm: арты и картинки/пушки/порох и странное/moxdl3fh.jpg
-  tex-zion-2mm: арты и картинки/пушки/порох и странное/dovydas-budrys-side-white.jpg
-  armaham-storm-4mm: арты и картинки/пушки/порох и странное/cane-t-render-1 (1).jpg
-  armaham-nailgun-7mm: арты и картинки/пушки/cyberpunk2077/rifle/arasaka-nowaki.png
-  dell-axxes-4mm: арты и картинки/пушки/cyberpunk2077/rifle/arasaka-hjsh-18-masamune.png
-  tescler-havoc-7mm: арты и картинки/пушки/порох и странное/zongwei-12-7-429.jpg
-  tex-harmattan-3mm: арты и картинки/пушки/порох и странное/subin-you-untitled11111-1.jpg
-  armaham-r85-7mm: арты и картинки/пушки/порох и странное/a-g-e-laser-blaster3-337455585.jpg
-  armaham-take-2-10mm: арты и картинки/пушки/cyberpunk2077/sniper/breakthrough.png
-  tetravalle-linear-particle-accelerator-20mm: арты и картинки/пушки/cyberpunk2077/sniper/hypercritical.png
-  armaham-devotion-m85-4mm: арты и картинки/пушки/cyberpunk2077/lmg/constitutional-arms-m2067-defender.png
-  tex-za-am-ha-el-4mm: арты и картинки/пушки/cyberpunk2077/lmg/ma70-hb-x-mod2.png
-  armaham-exxtreme-15mm: арты и картинки/пушки/cyberpunk2077/pistol/ar-raygun-supreme-9000.png
-  baec-bulldog: арты и картинки/пушки/порох и странное/mace-skinner-2.jpg
-  armaham-yankee-15mm: арты и картинки/пушки/cyberpunk2077/rifle/hawk.png
-  armaham-m20-chainsaw-15mm: арты и картинки/пушки/cyberpunk2077/smg/buzzsaw.png
-  armaham-mr-smarty-10mm: арты и картинки/пушки/cyberpunk2077/smg/arasaka-senkoh-lx.png
+  arisaka-raiden-4mm: арты и картинки/пушки/cyberpunk2077/sniper/techtronika-spt32-grad.png
+  arisaka-sanpachi-6mm: арты и картинки/пушки/cyberpunk2077/rifle/carmen.png
   arisaka-tsuba-10mm: арты и картинки/пушки/cyberpunk2077/smg/arasaka-shigure.png
+  armacham-back-up-9mm: арты и картинки/пушки/cyberpunk2077/pistol/tsunami-kappa.png
+  armaham-10mm: арты и картинки/пушки/порох и странное/dmitry-karasev-kb-style1-dmitry-karasev.jpg
+  armaham-autocannon-25mm: арты и картинки/пушки/cyberpunk2077/sniper/rostović-kolac.png
+  armaham-ballast-25mm: арты и картинки/пушки/cyberpunk2077/rifle/chinook.png
+  armaham-carber-15mm: арты и картинки/пушки/cyberpunk2077/sniper/ofive.png
+  armaham-center-contender-11mm: арты и картинки/пушки/cyberpunk2077/pistol/amnesty.png
+  armaham-commander-4mm: арты и картинки/пушки/порох и странное/pengzhen-zhang-smg-6.jpg
+  armaham-cyclone-smg-10mm: арты и картинки/пушки/порох и странное/andrey-terentev-1.jpg
+  armaham-defender-4mm: арты и картинки/пушки/cyberpunk2077/pistol/tsunami-nue.png
+  armaham-devotion-m85-4mm: арты и картинки/пушки/cyberpunk2077/lmg/constitutional-arms-m2067-defender.png
+  armaham-exxtreme-15mm: арты и картинки/пушки/cyberpunk2077/pistol/ar-raygun-supreme-9000.png
+  armaham-fn-evo-8mm: арты и картинки/пушки/порох и странное/zsolt-kuczora-bullpup-2021-01-black-01.jpg
+  armaham-gear-m101-8mm: арты и картинки/пушки/порох и странное/sam-white-1.jpg
+  armaham-kandaly-15mm: арты и картинки/пушки/cyberpunk2077/rifle/widow-maker.png
+  armaham-m1-fundator-8mm: арты и картинки/пушки/порох и странное/mace-skinner-4.jpg
+  armaham-m20-chainsaw-15mm: арты и картинки/пушки/cyberpunk2077/smg/buzzsaw.png
+  armaham-m7-super-12mm: арты и картинки/пушки/cyberpunk2077/shotgun/budget-arms-carnage.png
+  armaham-magnum-classic-rhino-357m: арты и картинки/пушки/порох и странное/wang-bida-dascs.jpg
+  armaham-minimi-5mm: арты и картинки/пушки/порох и странное/a50943abfcd28c1d67af7fac1dd0e9ef.jpg
+  armaham-mr-smarty-10mm: арты и картинки/пушки/cyberpunk2077/smg/arasaka-senkoh-lx.png
   armaham-ms-smarty-10mm: арты и картинки/пушки/cyberpunk2077/smg/arasaka-tki-20-shingen.png
+  armaham-nailgun-7mm: арты и картинки/пушки/cyberpunk2077/rifle/arasaka-nowaki.png
+  armaham-patriot-5mm: арты и картинки/пушки/порох и странное/cane-t-render-1.jpg
+  armaham-peacemaker-12mm: арты и картинки/пушки/порох и странное/sam-white-p1.jpg
+  armaham-proboy-10mm: арты и картинки/пушки/cyberpunk2077/sniper/tsunami-nekomata.png
+  armaham-r85-7mm: арты и картинки/пушки/порох и странное/a-g-e-laser-blaster3-337455585.jpg
+  armaham-retrograd-5mm: арты и картинки/пушки/cyberpunk2077/rifle/darra-polytechnic-da8-umbra.png
+  armaham-staruha-12-7mm: арты и картинки/пушки/cyberpunk2077/sniper/foxhound.png
+  armaham-storm-4mm: арты и картинки/пушки/порох и странное/cane-t-render-1 (1).jpg
+  armaham-superhornet-12mm: арты и картинки/пушки/cyberpunk2077/heavy/militech-mk-31-hmg.png
+  armaham-tac-505-8mm: арты и картинки/пушки/cyberpunk2077/sniper/militech-m-179-achilles.png
+  armaham-take-2-10mm: арты и картинки/пушки/cyberpunk2077/sniper/breakthrough.png
+  armaham-tunder-15mm: арты и картинки/пушки/cyberpunk2077/shotgun/kang-tao-l-69-zhuo.png
+  armaham-ub-18: арты и картинки/пушки/cyberpunk2077/shotgun/alabai.png
+  armaham-ultrasaw-8mm: арты и картинки/пушки/порох и странное/suicideneil-minigun-55.jpg
+  armaham-vihr-4mm: арты и картинки/пушки/cyberpunk2077/sniper/tsunami-rasetsu.png
+  armaham-volna-4mm: арты и картинки/пушки/cyberpunk2077/sniper/yasha.png
+  armaham-yankee-15mm: арты и картинки/пушки/cyberpunk2077/rifle/hawk.png
+  baec-bulldog: арты и картинки/пушки/порох и странное/mace-skinner-2.jpg
+  chiparm-solovev: арты и картинки/пушки/порох и странное/dmitry-karasev-shortcut2-dmitry-karasev.jpg
+  chiparm-sverchok-3mm: арты и картинки/пушки/cyberpunk2077/pistol/kappa-x-mod2.png
+  cobra-dvi-7-mm: арты и картинки/пушки/cyberpunk2077/pistol/militech-ticon.png
+  cobra-iznanka-9mm: арты и картинки/пушки/cyberpunk2077/pistol/arasaka-tamayura.png
+  cobra-razryad-4mm: арты и картинки/пушки/cyberpunk2077/pistol/kongou.png
+  dell-axxes-4mm: арты и картинки/пушки/cyberpunk2077/rifle/arasaka-hjsh-18-masamune.png
+  eve-kosa-8mm: арты и картинки/пушки/cyberpunk2077/rifle/divided-we-stand.png
+  eve-mumbai-20mm: арты и картинки/пушки/порох и странное/194baa40ef7c1e24cc1fc40327efef60.jpg
+  eve-puls-4mm: арты и картинки/пушки/cyberpunk2077/smg/militech-m221-saratoga.png
+  fn-ccg-9mm: арты и картинки/пушки/порох и странное/dragos-casian-view-1.jpg
+  fn-dinamo-4mm: арты и картинки/пушки/cyberpunk2077/shotgun/guts.png
+  fn-magnat-8mm: арты и картинки/пушки/cyberpunk2077/rifle/kyubi-x-mod2.png
+  fn-orage-4mm: арты и картинки/пушки/порох и странное/clement-kerhouant-pc1.jpg
+  fn-piccolo-6mm: арты и картинки/пушки/cyberpunk2077/pistol/catahoula.png
+  fn-quadra-4mm: арты и картинки/пушки/порох и странное/dovydas-budrys-ppt1.jpg
+  fn-valag-10mm: арты и картинки/пушки/порох и странное/cane-t-4-render.jpg
+  glock-m2121-9mm: арты и картинки/пушки/cyberpunk2077/pistol/constitutional-arms-unity.png
+  h-k-g301-5mm: арты и картинки/пушки/порох и странное/ben-bolton-ss-011.jpg
+  h-k-g311-bezgilza-5mm: арты и картинки/пушки/cyberpunk2077/rifle/militech-hercules-3ax.png
+  h-k-kaskad-9mm: арты и картинки/пушки/cyberpunk2077/smg/darra-polytechnic-ds1-pulsar.png
+  h-k-kaskad-k-kurz-9mm: арты и картинки/пушки/cyberpunk2077/smg/erebus.png
+  h-k-kaskad-sd-shepot-9mm: арты и картинки/пушки/cyberpunk2077/smg/fenrir.png
+  h-k-mg-21-8mm: арты и картинки/пушки/cyberpunk2077/lmg/midnight-arms-ma70-hb.png
+  h-k-nereida-p14: арты и картинки/пушки/cyberpunk2077/pistol/chaos.png
+  h-k-tsu: арты и картинки/пушки/cyberpunk2077/sniper/achilles-x-mod2.png
+  h-k-usp-ng4-9mm: арты и картинки/пушки/порох и странное/zongwei-zongwei-pistol-44.jpg
+  h-k-volt-4mm: арты и картинки/пушки/порох и странное/dovydas-budrys-ppt1 (1).jpg
+  hawon-albion-5mm: арты и картинки/пушки/cyberpunk2077/rifle/militech-m251s-ajax.png
+  hawon-anod-3mm: арты и картинки/пушки/cyberpunk2077/smg/pizdets.png
   hawon-khan-10mm: арты и картинки/пушки/cyberpunk2077/smg/ha-7-warden.png
+  hawon-sipai-11mm: арты и картинки/пушки/cyberpunk2077/pistol/cheetah.png
+  hawon-ultras-15mm: арты и картинки/пушки/cyberpunk2077/shotgun/amstaff.png
+  lobanov-akula-500: арты и картинки/пушки/cyberpunk2077/sniper/midnight-arms-sor-22.png
+  lobanov-glubina-ap6: арты и картинки/пушки/cyberpunk2077/rifle/moron-labe.png
+  lobanov-iskra-4mm: арты и картинки/пушки/cyberpunk2077/smg/problem-solver.png
+  lobanov-kortik-3: арты и картинки/пушки/cyberpunk2077/pistol/constitutional-arms-liberty.png
+  lobanov-piton-357: арты и картинки/пушки/cyberpunk2077/pistol/crimestopper.png
+  lobanov-tishina-vl9: арты и картинки/пушки/cyberpunk2077/rifle/nokota-d5-copperhead.png
+  lorcin-l-125-girly: арты и картинки/пушки/cyberpunk2077/pistol/budget-arms-slaught-o-matic.png
+  miao-8mm: арты и картинки/пушки/порох и странное/mikhail-solovarov-005.jpg
+  pardino-sp-hi-tech-10mm: арты и картинки/пушки/cyberpunk2077/pistol/ambition.png
+  pdw-colonist-44s: арты и картинки/пушки/порох и странное/225f7aba946e1df326a4407ea1862582.jpg
+  phoenix-arm-frontera-11mm: арты и картинки/пушки/cyberpunk2077/pistol/death-and-taxes.png
+  phoenix-arm-katushka-18mm: арты и картинки/пушки/cyberpunk2077/shotgun/constitutional-arms-m2038-tactician.png
+  phoenix-arm-nomad-10mm: арты и картинки/пушки/cyberpunk2077/pistol/malorian-overture.png
+  phoenix-arm-okop-12mm: арты и картинки/пушки/cyberpunk2077/shotgun/ba-xing-chong.png
+  phoenix-arm-railman-12mm: арты и картинки/пушки/порох и странное/cane-t-render-1 (2).jpg
+  phoenix-arm-ranchero-5mm: арты и картинки/пушки/cyberpunk2077/rifle/nokota-d5-sidewinder.png
+  phoenix-arm-repeater-10mm: арты и картинки/пушки/порох и странное/peterku-02.jpg
+  qbz-do-fang-8mm: арты и картинки/пушки/порох и странное/ca1f54d15a3631ba40d9dee12774b3c8.jpg
+  qbz-lei-ting-4mm: арты и картинки/пушки/cyberpunk2077/smg/prototype-shingen-mark-v.png
+  qbz-sh-ng-chu-ng-4mm: арты и картинки/пушки/Гаусс/mace-skinner-1.jpg
+  qbz-tactic-5mm: арты и картинки/пушки/порох и странное/filippo-ubertino-mauser-m2-138-finale1low.jpg
+  r-sh-22-vityas-12-7mm: арты и картинки/пушки/порох и странное/jason-song-gun.jpg
+  rg-62-2100-svo-5mm: арты и картинки/пушки/порох и странное/cane-t-1st.jpg
+  rpk-2100-8mm: арты и картинки/пушки/cyberpunk2077/lmg/wild-dog.png
+  safety-postovoy-9mm: арты и картинки/пушки/cyberpunk2077/pistol/dying-night.png
+  safety-r-msb-56-12mm: арты и картинки/пушки/порох и странное/maksim-sapsai-shg-b-01-c1.jpg
+  sig-millenium-9mm: арты и картинки/пушки/порох и странное/6oabfERSqb4.jpg
+  sig-tesla-4mm: арты и картинки/пушки/cyberpunk2077/pistol/la-chingona-dorada.png
+  taiga-buran-7mm: арты и картинки/пушки/cyberpunk2077/smg/raiju.png
+  taiga-export-12mm: арты и картинки/пушки/cyberpunk2077/sniper/borzaya.png
+  taiga-promysel-7mm: арты и картинки/пушки/cyberpunk2077/rifle/pit-bull.png
+  tecsler-sqs-8mm: арты и картинки/пушки/порох и странное/dragos-casian-view-7.jpg
+  tescler-havoc-7mm: арты и картинки/пушки/порох и странное/zongwei-12-7-429.jpg
+  tescler-molniya-18mm: арты и картинки/пушки/cyberpunk2077/shotgun/dezerter.png
+  tescler-zhalo-8mm: арты и картинки/пушки/cyberpunk2077/smg/guillotine-x-mod2.png
+  tetra-augur-x-5mm: арты и картинки/пушки/cyberpunk2077/rifle/prejudice.png
+  tetra-awm-21-8mm: арты и картинки/пушки/cyberpunk2077/sniper/nokota-osprey.png
+  tetra-igla-3mm: арты и картинки/пушки/cyberpunk2077/smg/yinglong.png
+  tetra-pdw-4mm: арты и картинки/пушки/порох и странное/moxdl3fh.jpg
+  tetravalle-g99-9mm: арты и картинки/пушки/порох и странное/73e85c961e99c8344a583640bb68ecc7.jpg
+  tetravalle-linear-particle-accelerator-20mm: арты и картинки/пушки/cyberpunk2077/sniper/hypercritical.png
+  tetravalle-solenoid-4mm: арты и картинки/пушки/cyberpunk2077/pistol/lexington-x-mod2.png
+  tetravalle-vendetta-92-9mm: арты и картинки/пушки/cyberpunk2077/pistol/genjiroh.png
+  tex-harmattan-3mm: арты и картинки/пушки/порох и странное/subin-you-untitled11111-1.jpg
+  tex-karmel-arm-5mm: арты и картинки/пушки/cyberpunk2077/rifle/psalm-11-6.png
+  tex-ruah-7mm: арты и картинки/пушки/cyberpunk2077/pistol/her-majesty.png
+  tex-vz-2mm: арты и картинки/пушки/cyberpunk2077/pistol/arasaka-jke-x2-kenshin.png
+  tex-za-am-ha-el-4mm: арты и картинки/пушки/cyberpunk2077/lmg/ma70-hb-x-mod2.png
+  tex-zayin-8mm: арты и картинки/пушки/порох и странное/tuna-tolga-gulsen-new-render-032-3.jpg
+  tex-zion-2mm: арты и картинки/пушки/порох и странное/dovydas-budrys-side-white.jpg
+  volia-bullhouse-12mm: арты и картинки/пушки/порох и странное/cane-t-6-render.jpg
+  volia-escadron-5mm-lmg: арты и картинки/пушки/порох и странное/pavel-pustovoit-au-mg-v1.jpg
+  volia-escadron-5mm-smg: арты и картинки/пушки/порох и странное/a-g-r-e-code-v2-render-setup-374.jpg
+  volia-freelancer-10mm: арты и картинки/пушки/cyberpunk2077/pistol/ha-4-grit.png
+  volia-groza-3mm: арты и картинки/пушки/cyberpunk2077/shotgun/militech-crusher-2077.png
+  volia-mayak-9mm: арты и картинки/пушки/cyberpunk2077/pistol/kang-tao-a-22b-chao.png
+  volia-nasledie-74-5mm: арты и картинки/пушки/cyberpunk2077/rifle/tsunami-kyubi.png
+  volia-nasledie-8mm: арты и картинки/пушки/cyberpunk2077/rifle/umbra-x-mod2.png
+  volia-obyvatel-18mm: арты и картинки/пушки/cyberpunk2077/shotgun/bloody-maria.png
+  volia-pdw-9mm: арты и картинки/пушки/порох и странное/andrey-terentev-7.jpg
+  volia-skala-12-7mm: арты и картинки/пушки/cyberpunk2077/sniper/overwatch.png
+implants:
+  zero-field: арты и картинки/импланты/cyberpunk2077/kozha/pogloschayuschiy-schit.png
+  bioplastovaya-kozha: арты и картинки/импланты/cyberpunk2077/kozha/kletochnyy-adapter.png
+  painwall: арты и картинки/импланты/cyberpunk2077/kozha/preobrazovatel-boli.png
+  variskin: арты и картинки/импланты/cyberpunk2077/kozha/opticheskaya-maskirovka.png
+  smoke-launching-system: арты и картинки/импланты/cyberpunk2077/kozha/distancionnyy-zaslon.png
+  zapskin: арты и картинки/импланты/cyberpunk2077/kozha/elektrotelo.png
+  defense-skin-liquid-spines: арты и картинки/импланты/cyberpunk2077/kozha/hitin.png
+  monokrizovaya-podkozhnaya-bronya: арты и картинки/импланты/cyberpunk2077/kozha/pancir.png
+  nanovoloknistaya-podkozhnaya-bronya: арты и картинки/импланты/cyberpunk2077/kozha/nanopokrytie.png
+  neurotuch-hands: арты и картинки/импланты/cyberpunk2077/kozha/kognitivnaya-setka.png
+  podkozhnaya-bronya: арты и картинки/импланты/cyberpunk2077/kozha/podkozhnaya-bronya.png
+  poliskinovoe-telo: арты и картинки/импланты/cyberpunk2077/kozha/spaseznikov.png
+  slikskin: арты и картинки/импланты/cyberpunk2077/kozha/periferalnyy-invertor.png
+  einziger-doppelherz: арты и картинки/импланты/cyberpunk2077/krovenosnaya/vtoroe-serdce.png
+  boosted-heart: арты и картинки/импланты/cyberpunk2077/krovenosnaya/krovyanoy-nasos.png
+  boosted-reflexes: арты и картинки/импланты/cyberpunk2077/krovenosnaya/stimulyator-adrenalina.png
+  gyrobalance: арты и картинки/импланты/cyberpunk2077/krovenosnaya/izometricheskiy-stabilizator.png
+  decentralized-heart: арты и картинки/импланты/cyberpunk2077/krovenosnaya/mikrorotory.png
+  ripsnake: арты и картинки/импланты/cyberpunk2077/krovenosnaya/chyornaya-mamba.png
+  intestinal-recycler: арты и картинки/импланты/cyberpunk2077/krovenosnaya/elektromagnitnyy-pererabotchik.png
+  kidney-blood-cleaner: арты и картинки/импланты/cyberpunk2077/krovenosnaya/biomonitor.png
+  s-ur-du-marathonien: арты и картинки/импланты/cyberpunk2077/krovenosnaya/akselerator.png
+  turbo-lungs: арты и картинки/импланты/cyberpunk2077/krovenosnaya/avariynyy-akselerator.png
+  bionic-hand: арты и картинки/импланты/cyberpunk2077/ladoni/amortizator.png
+  bionicheskoe-vzhivlennoe-oruzhie: арты и картинки/импланты/cyberpunk2077/ladoni/smartlink.png
+  retractable-tentacles: арты и картинки/импланты/cyberpunk2077/ladoni/parakord.png
+  zapfist: арты и картинки/импланты/cyberpunk2077/ladoni/mikrogenerator.png
+  multimicroimotoric-hands: арты и картинки/импланты/cyberpunk2077/ladoni/garant-stabilnosti.png
+  heavy-weapon-arm: арты и картинки/импланты/cyberpunk2077/ladoni/ballisticheskiy-soprocessor.png
+  one-bionic-eye: арты и картинки/импланты/cyberpunk2077/lico/kirosi-fatalist.png
+  two-bionic-eyes: арты и картинки/импланты/cyberpunk2077/lico/kirosi-skaut.png
+  hyperspectral-eyes: арты и картинки/импланты/cyberpunk2077/lico/kirosi-orakul.png
+  thermal-imaging-eyes: арты и картинки/импланты/cyberpunk2077/lico/kirosi-vasilisk.png
+  wide-angle-advansed-optical-system: арты и картинки/импланты/cyberpunk2077/lico/kirosi-providec.png
+  poliskinovoe-lico: арты и картинки/импланты/cyberpunk2077/lico/licevaya-panel-s-ottiskom-lichnosti.png
+  besprovodnoy-neyrodzhek: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/bioprovodnik.png
+  biological-operating-system-bos-implant: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/intralyod.png
+  combine-battlefield-controller: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/sistema-stimulyacii-kereznikova.png
+  kognitivnoe-uluchshenie: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/mnemonicheskiy-usilitel.png
+  kompyuternyy-implantat-2: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/dopolnitelnoe-ozu.png
+  neyrodzhek: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/mehatronnoe-yadro.png
+  neyroterapevticheskiy-implantat: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/aksolotl.png
+  psiho-implant: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/kvantovyy-regulyator.png
+  skip-slot: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/menedzher-pamyati-kamillo.png
+  chip-slot: арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/megadisk.png
+  melatonin-controller-system: арты и картинки/импланты/cyberpunk2077/nervnaya/inzhektor-s-tirozinom.png
+  arm-controller: арты и картинки/импланты/cyberpunk2077/nervnaya/regulyator-refleksov.png
+  perturbator: арты и картинки/импланты/cyberpunk2077/nervnaya/obratnyy-transformator.png
+  liver-toxin-controller: арты и картинки/импланты/cyberpunk2077/nervnaya/adrenostimulyator.png
+  radiation-absorber: арты и картинки/импланты/cyberpunk2077/nervnaya/atomnye-datchiki.png
+  tsonda-bifurca: арты и картинки/импланты/cyberpunk2077/nervnaya/sinapticheskiy-uskoritel.png
+  rollery: арты и картинки/импланты/cyberpunk2077/nervnaya/antigravitator.png
+  sintmyshcy: арты и картинки/импланты/cyberpunk2077/nervnaya/neovolokna.png
+  accelerated-reflexes: арты и картинки/импланты/cyberpunk2077/nervnaya/kereznikov.png
+  begovye-pruzhiny: арты и картинки/импланты/cyberpunk2077/nogi/suhozhiliya-dzhenkinsa.png
+  koshachi-lapki: арты и картинки/импланты/cyberpunk2077/nogi/lapy-rysi.png
+  bionic-leg: арты и картинки/импланты/cyberpunk2077/nogi/ukreplyonnye-lodyzhki.png
+  nogi-kuznechika: арты и картинки/импланты/cyberpunk2077/nogi/ukreplyonnye-suhozhiliya.png
+  nogi-obezyany: арты и картинки/импланты/cyberpunk2077/nogi/svyazki-liroya.png
+  tsonda-genesys: арты и картинки/импланты/cyberpunk2077/os/cyan-ti-sandevistan-gipertanec.png
+  tsonda-vocaloid: арты и картинки/импланты/cyberpunk2077/os/militeh-pesn-ver-6.png
+  armaham-windowmaker: арты и картинки/импланты/cyberpunk2077/os/militeh-berserk.png
+  armaham-doomfist: арты и картинки/импланты/cyberpunk2077/os/zetateh-berserk.png
+  besprovodnoy-sensi-dzhek: арты и картинки/импланты/cyberpunk2077/os/setevoy-dozor-syorfer-ver-1.png
+  thunderclap-inductor: арты и картинки/импланты/cyberpunk2077/os/bayodayn-berserk.png
+  implant-radio: арты и картинки/импланты/cyberpunk2077/os/tetratronik-volnovod-ver-1-5.png
+  tactical-network-controller: арты и картинки/импланты/cyberpunk2077/os/militeh-paralayn-ver-1-5.png
+  tsonda-ika-legs: арты и картинки/импланты/cyberpunk2077/os/militeh-sandevistan-sapsan.png
+  tsonda-ika-arms: арты и картинки/импланты/cyberpunk2077/os/militeh-sandevistan-apogey.png
+  wireless-braintap: арты и картинки/импланты/cyberpunk2077/os/zetateh-sandevistan.png
+  braintap-jack: арты и картинки/импланты/cyberpunk2077/os/biotehnika-ver-1-4.png
+  sandy: арты и картинки/импланты/cyberpunk2077/os/daynalar-sandevistan.png
+  sensi-dzhek: арты и картинки/импланты/cyberpunk2077/os/reyven-maykrosayber-ver-1-3.png
+  si-universal-translator: арты и картинки/импланты/cyberpunk2077/os/arasaka-ver-1-5.png
+  escadron-raptor: арты и картинки/импланты/cyberpunk2077/os/mur-berserk.png
+  implanted-monowire-whip: арты и картинки/импланты/cyberpunk2077/ruki/monostruna.png
+  mantis-blades: арты и картинки/импланты/cyberpunk2077/ruki/klinki-bogomola.png
+  nanodart-launcher: арты и картинки/импланты/cyberpunk2077/ruki/sistema-zapuska-snaryadov.png
+  gorilla-arms: арты и картинки/импланты/cyberpunk2077/ruki/ruki-gorilly.png
+  armaham-combatant: арты и картинки/импланты/cyberpunk2077/skelet/reaktivnyy-uskoritel.png
+  mercel-sceletal-frame: арты и картинки/импланты/cyberpunk2077/skelet/dinamicheskiy-endoskelet.png
+  tetracortex: арты и картинки/импланты/cyberpunk2077/skelet/kompensator-pamyati.png
+  tescler-bob: арты и картинки/импланты/cyberpunk2077/skelet/pruzhinnye-sustavy.png
+  tescler-terminator: арты и картинки/импланты/cyberpunk2077/skelet/skarabey.png
+  ximei-w-d: арты и картинки/импланты/cyberpunk2077/skelet/vysokoplotnyy-kostnyy-mozg.png
+  atlas-ibmmg: арты и картинки/импланты/cyberpunk2077/skelet/universalnyy-stimulyator.png
+  vysokopodvizhnye-sustavy-i-svyazki-iz-nanovolokna-ne: арты и картинки/импланты/cyberpunk2077/skelet/bionicheskie-sustavy.png
+  memory-flesh: арты и картинки/импланты/cyberpunk2077/skelet/koagulyator-shramov.png
+  untouchable-skin: арты и картинки/импланты/cyberpunk2077/skelet/boevoe-pokrytie.png
+  sverhplotnyy-skelet: арты и картинки/импланты/cyberpunk2077/skelet/epimorfnyy-skelet.png
+  usilennyy-skelet: арты и картинки/импланты/cyberpunk2077/skelet/titanovye-kosti.png
