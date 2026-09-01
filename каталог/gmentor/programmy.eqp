@@ -1,0 +1,1646 @@
+<!--?xml version="1.0" encoding="UTF-8" ?-->
+<name>Час до Полуночи: программы</name>
+<notes>Программы GURPS 4e из данные/software.yaml. 80 позиций, цены по ТУ10. Ultra-Tech и Pyramid: Cyberpunk; Третья редакция отменена решением 0090.</notes>
+<equipment_list>
+<equipment_container open="no" color="1">
+	<description>Взлом и защита</description>
+	<notes>36 шт.</notes>
+<equipment_container open="no">
+	<description>Глушилка (Jam)</description>
+	<notes>непрерывно, базовая Сложность 2</notes>
+<equipment version="3" state="not carried">
+	<description>Глушилка · Сл. 2</description>
+	<value>3</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $3 · Сл. 2 · Computer Hacking−2 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Jam
+
+Забивает Разбор, Слух, Поиск или отдельный канал связи мусором и белым шумом. Встречный бросок не нужен: цель просто перестаёт получать вход — программы валятся с ошибкой, канал шипит — пока Глушилку не снимут или не отрежут её от сети. Дёшево и грубо: цель не обманута, а оглушена, и админ увидит ошибку не хуже, чем увидел бы доклад о проломе.
+
+Базовая Сложность 2; куплена версия Сложности 2, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Глушилка · Сл. 3</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 3 · Computer Hacking−1 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Jam
+
+Забивает Разбор, Слух, Поиск или отдельный канал связи мусором и белым шумом. Встречный бросок не нужен: цель просто перестаёт получать вход — программы валятся с ошибкой, канал шипит — пока Глушилку не снимут или не отрежут её от сети. Дёшево и грубо: цель не обманута, а оглушена, и админ увидит ошибку не хуже, чем увидел бы доклад о проломе.
+
+Базовая Сложность 2; куплена версия Сложности 3, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Глушилка · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Hacking+0 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Jam
+
+Забивает Разбор, Слух, Поиск или отдельный канал связи мусором и белым шумом. Встречный бросок не нужен: цель просто перестаёт получать вход — программы валятся с ошибкой, канал шипит — пока Глушилку не снимут или не отрежут её от сети. Дёшево и грубо: цель не обманута, а оглушена, и админ увидит ошибку не хуже, чем увидел бы доклад о проломе.
+
+Базовая Сложность 2; куплена версия Сложности 4, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Захват (Control)</description>
+	<notes>разово, базовая Сложность 4</notes>
+<equipment version="3" state="not carried">
+	<description>Захват · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Hacking−2 или Computer Operation−3 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Control
+
+Заставляет захваченную машину сделать то, что она и так умеет: выключиться, стереть или перекачать данные, запустить или снять программу. Через неё же берётся удалённое управление подключённой железкой — камерой, турелью, замком; тогда дефолт считается от нужной специализации Electronics Operation. Встречный бросок только если кто-то тянет ту же машину в другую сторону. Всё, у чего есть свой слой ЛЬДА, до пролома этого слоя не захватывается.
+
+Базовая Сложность 4; куплена версия Сложности 4, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Захват · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Hacking−1 или Computer Operation−2 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Control
+
+Заставляет захваченную машину сделать то, что она и так умеет: выключиться, стереть или перекачать данные, запустить или снять программу. Через неё же берётся удалённое управление подключённой железкой — камерой, турелью, замком; тогда дефолт считается от нужной специализации Electronics Operation. Встречный бросок только если кто-то тянет ту же машину в другую сторону. Всё, у чего есть свой слой ЛЬДА, до пролома этого слоя не захватывается.
+
+Базовая Сложность 4; куплена версия Сложности 5, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Захват · Сл. 6</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · Сл. 6 · Computer Hacking+0 или Computer Operation−1 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Control
+
+Заставляет захваченную машину сделать то, что она и так умеет: выключиться, стереть или перекачать данные, запустить или снять программу. Через неё же берётся удалённое управление подключённой железкой — камерой, турелью, замком; тогда дефолт считается от нужной специализации Electronics Operation. Встречный бросок только если кто-то тянет ту же машину в другую сторону. Всё, у чего есть свой слой ЛЬДА, до пролома этого слоя не захватывается.
+
+Базовая Сложность 4; куплена версия Сложности 6, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>ЛЁД (ICE)</description>
+	<notes>непрерывно, базовая Сложность 3</notes>
+<equipment version="3" state="not carried">
+	<description>ЛЁД · Сл. 3</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 3 · Computer Hacking−2 или Expert (Computer Security)+0 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>ICE
+
+Intrusion Countermeasure Electronics — заслон, который не пускает чужого к сети, машине, программе или данным. Работает непрерывно, обычно в паре со Слухом, который пропускает своих. Пока ЛЁД стоит, на защищённом объекте нельзя запустить ничего, не удовлетворив Слух, не проломив ЛЁД или не подсунув Слуху Личину. Пробитый ЛЁД считается выключённым, пока его не поднимет админ или автоматика; обманутый Личиной остаётся включённым, но пускает гостя до конца сеанса. Серьёзные системы держат несколько слоёв — на машину, на программы, на базы по отдельности.
+
+Базовая Сложность 3; куплена версия Сложности 3, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>ЛЁД · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Hacking−1 или Expert (Computer Security)+1 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>ICE
+
+Intrusion Countermeasure Electronics — заслон, который не пускает чужого к сети, машине, программе или данным. Работает непрерывно, обычно в паре со Слухом, который пропускает своих. Пока ЛЁД стоит, на защищённом объекте нельзя запустить ничего, не удовлетворив Слух, не проломив ЛЁД или не подсунув Слуху Личину. Пробитый ЛЁД считается выключённым, пока его не поднимет админ или автоматика; обманутый Личиной остаётся включённым, но пускает гостя до конца сеанса. Серьёзные системы держат несколько слоёв — на машину, на программы, на базы по отдельности.
+
+Базовая Сложность 3; куплена версия Сложности 4, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>ЛЁД · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Hacking+0 или Expert (Computer Security)+2 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>ICE
+
+Intrusion Countermeasure Electronics — заслон, который не пускает чужого к сети, машине, программе или данным. Работает непрерывно, обычно в паре со Слухом, который пропускает своих. Пока ЛЁД стоит, на защищённом объекте нельзя запустить ничего, не удовлетворив Слух, не проломив ЛЁД или не подсунув Слуху Личину. Пробитый ЛЁД считается выключённым, пока его не поднимет админ или автоматика; обманутый Личиной остаётся включённым, но пускает гостя до конца сеанса. Серьёзные системы держат несколько слоёв — на машину, на программы, на базы по отдельности.
+
+Базовая Сложность 3; куплена версия Сложности 5, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Личина (Spoof)</description>
+	<notes>разово или непрерывно, базовая Сложность 4</notes>
+<equipment version="3" state="not carried">
+	<description>Личина · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Hacking−3 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Spoof
+
+Скармливает Разбору, Слуху или Поиску ложь. Разово — обмануть того, кто ищет конкретное; непрерывно — держаться законным пользователем. Классика: убедить сторожевой Разбор, что ЛЁД цел, когда его уже проломили. Разбор и Поиск видят обман, выиграв встречный бросок; Слуху хватает ничьей, чтобы не пустить, — но при простой записи трафика он не бросает вовсе.
+
+Базовая Сложность 4; куплена версия Сложности 4, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Личина · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Hacking−2 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Spoof
+
+Скармливает Разбору, Слуху или Поиску ложь. Разово — обмануть того, кто ищет конкретное; непрерывно — держаться законным пользователем. Классика: убедить сторожевой Разбор, что ЛЁД цел, когда его уже проломили. Разбор и Поиск видят обман, выиграв встречный бросок; Слуху хватает ничьей, чтобы не пустить, — но при простой записи трафика он не бросает вовсе.
+
+Базовая Сложность 4; куплена версия Сложности 5, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Личина · Сл. 6</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · Сл. 6 · Computer Hacking−1 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Spoof
+
+Скармливает Разбору, Слуху или Поиску ложь. Разово — обмануть того, кто ищет конкретное; непрерывно — держаться законным пользователем. Классика: убедить сторожевой Разбор, что ЛЁД цел, когда его уже проломили. Разбор и Поиск видят обман, выиграв встречный бросок; Слуху хватает ничьей, чтобы не пустить, — но при простой записи трафика он не бросает вовсе.
+
+Базовая Сложность 4; куплена версия Сложности 6, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Ожог (Damage)</description>
+	<notes>разово, базовая Сложность 5</notes>
+<equipment version="3" state="not carried">
+	<description>Ожог · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Hacking−3 или Expert (Computer Security)−3 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Damage
+
+Заводит в машине разрушительную обратную связь и ломает железо; у закалённой техники −3 уровню программы. Обычная машина падает и не работает 1d дней и 1d×10% своей цены в ремонте. По кибердеке бьёт через нейроинтерфейс: немедленный бросок HT (+3 за закалённую деку). Успех — 1d прожигающего урона в мозг, действовать можно, но все программы со штрафом, равным полученному урону. Провал — 2d и полная недееспособность. Критический успех — без урона, критический провал — 3d. Повторный Ожог по вырубленному деккеру сопротивляется на −5: это и есть «флэтлайн». Вырубленный может лишь бросать HT на приход в себя.
+
+Базовая Сложность 5; куплена версия Сложности 5, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Ожог · Сл. 6</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · Сл. 6 · Computer Hacking−2 или Expert (Computer Security)−2 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Damage
+
+Заводит в машине разрушительную обратную связь и ломает железо; у закалённой техники −3 уровню программы. Обычная машина падает и не работает 1d дней и 1d×10% своей цены в ремонте. По кибердеке бьёт через нейроинтерфейс: немедленный бросок HT (+3 за закалённую деку). Успех — 1d прожигающего урона в мозг, действовать можно, но все программы со штрафом, равным полученному урону. Провал — 2d и полная недееспособность. Критический успех — без урона, критический провал — 3d. Повторный Ожог по вырубленному деккеру сопротивляется на −5: это и есть «флэтлайн». Вырубленный может лишь бросать HT на приход в себя.
+
+Базовая Сложность 5; куплена версия Сложности 6, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Ожог · Сл. 7</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000 · Сл. 7 · Computer Hacking−1 или Expert (Computer Security)−1 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Damage
+
+Заводит в машине разрушительную обратную связь и ломает железо; у закалённой техники −3 уровню программы. Обычная машина падает и не работает 1d дней и 1d×10% своей цены в ремонте. По кибердеке бьёт через нейроинтерфейс: немедленный бросок HT (+3 за закалённую деку). Успех — 1d прожигающего урона в мозг, действовать можно, но все программы со штрафом, равным полученному урону. Провал — 2d и полная недееспособность. Критический успех — без урона, критический провал — 3d. Повторный Ожог по вырубленному деккеру сопротивляется на −5: это и есть «флэтлайн». Вырубленный может лишь бросать HT на приход в себя.
+
+Базовая Сложность 5; куплена версия Сложности 7, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Подмена (Alter)</description>
+	<notes>разово, базовая Сложность 4</notes>
+<equipment version="3" state="not carried">
+	<description>Подмена · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Hacking−3 или Computer Programming−3 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 7</reference>
+	<description-loc>Alter
+
+Меняет программу или данные так, чтобы они служили другой цели, но выглядели исправными и подлинными. Вписать в базу непротиворечивую запись, оставить чёрный ход в ЛЬДУ (запас успеха Подмены идёт плюсом к последующим броскам Пролома), переписать плановый платёж на другой счёт. Подмену не замечают, пока не всплывёт результат, — либо пока Разбор не выиграет с бо́льшим запасом, чем был у Подмены.
+
+Базовая Сложность 4; куплена версия Сложности 4, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 7.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Подмена · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Hacking−2 или Computer Programming−2 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 7</reference>
+	<description-loc>Alter
+
+Меняет программу или данные так, чтобы они служили другой цели, но выглядели исправными и подлинными. Вписать в базу непротиворечивую запись, оставить чёрный ход в ЛЬДУ (запас успеха Подмены идёт плюсом к последующим броскам Пролома), переписать плановый платёж на другой счёт. Подмену не замечают, пока не всплывёт результат, — либо пока Разбор не выиграет с бо́льшим запасом, чем был у Подмены.
+
+Базовая Сложность 4; куплена версия Сложности 5, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 7.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Подмена · Сл. 6</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · Сл. 6 · Computer Hacking−1 или Computer Programming−1 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 7</reference>
+	<description-loc>Alter
+
+Меняет программу или данные так, чтобы они служили другой цели, но выглядели исправными и подлинными. Вписать в базу непротиворечивую запись, оставить чёрный ход в ЛЬДУ (запас успеха Подмены идёт плюсом к последующим броскам Пролома), переписать плановый платёж на другой счёт. Подмену не замечают, пока не всплывёт результат, — либо пока Разбор не выиграет с бо́льшим запасом, чем был у Подмены.
+
+Базовая Сложность 4; куплена версия Сложности 6, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 7.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Поиск (Search)</description>
+	<notes>разово или непрерывно, базовая Сложность 3</notes>
+<equipment version="3" state="not carried">
+	<description>Поиск · Сл. 3</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 3 · Computer Operation−2 или Expert (Computer Security)−1 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Search
+
+Активно ищет нужную программу или данные на машине, либо нужную машину в сети. Успех находит цель и разрешает работать по ней дальше — если, конечно, её ЛЁД уже снят. Против Тени и против Личины, подменившей личность цели, нужен встречный бросок. В непрерывном режиме прочёсывает сеть по классу целей, например «посторонние программы», и может дёргать Спуск, когда что-то находит.
+
+Базовая Сложность 3; куплена версия Сложности 3, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Поиск · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Operation−1 или Expert (Computer Security)+0 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Search
+
+Активно ищет нужную программу или данные на машине, либо нужную машину в сети. Успех находит цель и разрешает работать по ней дальше — если, конечно, её ЛЁД уже снят. Против Тени и против Личины, подменившей личность цели, нужен встречный бросок. В непрерывном режиме прочёсывает сеть по классу целей, например «посторонние программы», и может дёргать Спуск, когда что-то находит.
+
+Базовая Сложность 3; куплена версия Сложности 4, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Поиск · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Operation+0 или Expert (Computer Security)+1 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Search
+
+Активно ищет нужную программу или данные на машине, либо нужную машину в сети. Успех находит цель и разрешает работать по ней дальше — если, конечно, её ЛЁД уже снят. Против Тени и против Личины, подменившей личность цели, нужен встречный бросок. В непрерывном режиме прочёсывает сеть по классу целей, например «посторонние программы», и может дёргать Спуск, когда что-то находит.
+
+Базовая Сложность 3; куплена версия Сложности 5, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Пролом (Breach)</description>
+	<notes>разово, базовая Сложность 3</notes>
+<equipment version="3" state="not carried">
+	<description>Пролом · Сл. 3</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 3 · Computer Hacking−2 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Breach
+
+Пробивает ЛЁД и открывает доступ к тому, что за ним: к сети, машине, программе, данным. Встречный бросок против ЛЬДА; победа пускает внутрь и разрешает запускать там остальные программы. Слоёная защита вскрывается послойно — пока не пробит последний слой, доступа нет.
+
+Базовая Сложность 3; куплена версия Сложности 3, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Пролом · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Hacking−1 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Breach
+
+Пробивает ЛЁД и открывает доступ к тому, что за ним: к сети, машине, программе, данным. Встречный бросок против ЛЬДА; победа пускает внутрь и разрешает запускать там остальные программы. Слоёная защита вскрывается послойно — пока не пробит последний слой, доступа нет.
+
+Базовая Сложность 3; куплена версия Сложности 4, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Пролом · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Hacking+0 · разово</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 8</reference>
+	<description-loc>Breach
+
+Пробивает ЛЁД и открывает доступ к тому, что за ним: к сети, машине, программе, данным. Встречный бросок против ЛЬДА; победа пускает внутрь и разрешает запускать там остальные программы. Слоёная защита вскрывается послойно — пока не пробит последний слой, доступа нет.
+
+Базовая Сложность 3; куплена версия Сложности 5, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Разбор (Analyze)</description>
+	<notes>разово или непрерывно, базовая Сложность 3</notes>
+<equipment version="3" state="not carried">
+	<description>Разбор · Сл. 3</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 3 · Computer Programming−3 или Expert (Computer Security)−2 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 7</reference>
+	<description-loc>Analyze
+
+Собирает сведения о пользователе, машине, программе или объекте данных: имя файла или учётки, что запущено и какой Сложности, профиль, сетевой адрес, откуда физически заходят. Против Подмены, Личины и Тени нужно выиграть встречный бросок — победа заодно показывает, что тебя водили за нос. Работает и через ЛЁД, но тогда видит только сам ЛЁД и то, что сквозь него дышит. В непрерывном режиме сторожит один объект или циклически обходит машину в поисках неправильностей.
+
+Базовая Сложность 3; куплена версия Сложности 3, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 7.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Разбор · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Programming−2 или Expert (Computer Security)−1 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 7</reference>
+	<description-loc>Analyze
+
+Собирает сведения о пользователе, машине, программе или объекте данных: имя файла или учётки, что запущено и какой Сложности, профиль, сетевой адрес, откуда физически заходят. Против Подмены, Личины и Тени нужно выиграть встречный бросок — победа заодно показывает, что тебя водили за нос. Работает и через ЛЁД, но тогда видит только сам ЛЁД и то, что сквозь него дышит. В непрерывном режиме сторожит один объект или циклически обходит машину в поисках неправильностей.
+
+Базовая Сложность 3; куплена версия Сложности 4, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 7.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Разбор · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Programming−1 или Expert (Computer Security)+0 · разово или непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 7</reference>
+	<description-loc>Analyze
+
+Собирает сведения о пользователе, машине, программе или объекте данных: имя файла или учётки, что запущено и какой Сложности, профиль, сетевой адрес, откуда физически заходят. Против Подмены, Личины и Тени нужно выиграть встречный бросок — победа заодно показывает, что тебя водили за нос. Работает и через ЛЁД, но тогда видит только сам ЛЁД и то, что сквозь него дышит. В непрерывном режиме сторожит один объект или циклически обходит машину в поисках неправильностей.
+
+Базовая Сложность 3; куплена версия Сложности 5, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 7.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Слух (Listen)</description>
+	<notes>непрерывно, базовая Сложность 2</notes>
+<equipment version="3" state="not carried">
+	<description>Слух · Сл. 2</description>
+	<value>3</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $3 · Сл. 2 · Computer Hacking−2 или Expert (Computer Security)+0 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Listen
+
+Пассивный приём: ждёт сообщений определённого рода (попытки входа и прочее) или пишет весь трафик канала. На пропускном режиме решает, кого пустить сквозь ЛЁД, — и тогда Личина может его обмануть, выиграв встречный бросок. На прослушке только копит; шифр придётся ломать отдельно. Тень обходится встречным броском, Глушилку не перебивает вовсе, а подсунутую Личиной ложь запишет как есть.
+
+Базовая Сложность 2; куплена версия Сложности 2, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Слух · Сл. 3</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 3 · Computer Hacking−1 или Expert (Computer Security)+1 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Listen
+
+Пассивный приём: ждёт сообщений определённого рода (попытки входа и прочее) или пишет весь трафик канала. На пропускном режиме решает, кого пустить сквозь ЛЁД, — и тогда Личина может его обмануть, выиграв встречный бросок. На прослушке только копит; шифр придётся ломать отдельно. Тень обходится встречным броском, Глушилку не перебивает вовсе, а подсунутую Личиной ложь запишет как есть.
+
+Базовая Сложность 2; куплена версия Сложности 3, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Слух · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Hacking+0 или Expert (Computer Security)+2 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Listen
+
+Пассивный приём: ждёт сообщений определённого рода (попытки входа и прочее) или пишет весь трафик канала. На пропускном режиме решает, кого пустить сквозь ЛЁД, — и тогда Личина может его обмануть, выиграв встречный бросок. На прослушке только копит; шифр придётся ломать отдельно. Тень обходится встречным броском, Глушилку не перебивает вовсе, а подсунутую Личиной ложь запишет как есть.
+
+Базовая Сложность 2; куплена версия Сложности 4, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Спуск (Trigger)</description>
+	<notes>непрерывно, базовая Сложность 3</notes>
+<equipment version="3" state="not carried">
+	<description>Спуск · Сл. 3</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 3 · Computer Operation+0 или Expert (Computer Security)+0 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Trigger
+
+Отложенный запуск по условию. Связывает разведку — Разбор, Слух, Поиск — с тем, что должно сработать в ответ, умеет и обычные действия машины (погасить систему, дёрнуть админа), и работу по расписанию. Броска не требует: срабатывает после того, как разведка пробила Личину и Тень. Программ на один Спуск — сколько его Сложность; можно разом (с обычным штрафом за пачку) или лесенкой. Один Спуск слушает один экземпляр одной разведпрограммы. «Чёрный лёд» — это связка Спусков Сложности 5+, которая сторожит ЛЁД и по нарушителю отрабатывает Разбор → Поиск → Пролом → Ожог.
+
+Базовая Сложность 3; куплена версия Сложности 3, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Спуск · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Operation+1 или Expert (Computer Security)+1 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Trigger
+
+Отложенный запуск по условию. Связывает разведку — Разбор, Слух, Поиск — с тем, что должно сработать в ответ, умеет и обычные действия машины (погасить систему, дёрнуть админа), и работу по расписанию. Броска не требует: срабатывает после того, как разведка пробила Личину и Тень. Программ на один Спуск — сколько его Сложность; можно разом (с обычным штрафом за пачку) или лесенкой. Один Спуск слушает один экземпляр одной разведпрограммы. «Чёрный лёд» — это связка Спусков Сложности 5+, которая сторожит ЛЁД и по нарушителю отрабатывает Разбор → Поиск → Пролом → Ожог.
+
+Базовая Сложность 3; куплена версия Сложности 4, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Спуск · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Operation+2 или Expert (Computer Security)+2 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Trigger
+
+Отложенный запуск по условию. Связывает разведку — Разбор, Слух, Поиск — с тем, что должно сработать в ответ, умеет и обычные действия машины (погасить систему, дёрнуть админа), и работу по расписанию. Броска не требует: срабатывает после того, как разведка пробила Личину и Тень. Программ на один Спуск — сколько его Сложность; можно разом (с обычным штрафом за пачку) или лесенкой. Один Спуск слушает один экземпляр одной разведпрограммы. «Чёрный лёд» — это связка Спусков Сложности 5+, которая сторожит ЛЁД и по нарушителю отрабатывает Разбор → Поиск → Пролом → Ожог.
+
+Базовая Сложность 3; куплена версия Сложности 5, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no">
+	<description>Тень (Stealth)</description>
+	<notes>непрерывно, базовая Сложность 4</notes>
+<equipment version="3" state="not carried">
+	<description>Тень · Сл. 4</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4 · Computer Hacking−3 или Expert (Computer Security)−3 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Stealth
+
+Прячет пользователя, программу, машину или данные от Разбора, Слуха и Поиска. Пока Тень работает, любая попытка найти или рассмотреть укрытое требует встречного броска — без победы не будет вообще никаких сведений. Правда, для многих админов пустой результат Разбора сам по себе повод копать дальше.
+
+Базовая Сложность 4; куплена версия Сложности 4, то есть базовая. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тень · Сл. 5</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5 · Computer Hacking−2 или Expert (Computer Security)−2 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Stealth
+
+Прячет пользователя, программу, машину или данные от Разбора, Слуха и Поиска. Пока Тень работает, любая попытка найти или рассмотреть укрытое требует встречного броска — без победы не будет вообще никаких сведений. Правда, для многих админов пустой результат Разбора сам по себе повод копать дальше.
+
+Базовая Сложность 4; куплена версия Сложности 5, это +1 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тень · Сл. 6</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · Сл. 6 · Computer Hacking−1 или Expert (Computer Security)−1 · непрерывно</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Взлом и защита</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 9</reference>
+	<description-loc>Stealth
+
+Прячет пользователя, программу, машину или данные от Разбора, Слуха и Поиска. Пока Тень работает, любая попытка найти или рассмотреть укрытое требует встречного броска — без победы не будет вообще никаких сведений. Правда, для многих админов пустой результат Разбора сам по себе повод копать дальше.
+
+Базовая Сложность 4; куплена версия Сложности 6, это +2 к дефолту. Бросок: уровень навыка плюс модификатор дефолта плюс ступень Сложности сверх базовой.
+
+Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
+</equipment>
+</equipment_container>
+</equipment_container>
+<equipment_container open="no" color="3">
+	<description>Связь и шифр</description>
+	<notes>5 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Дешифратор</description>
+	<value>500</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $500 · КЛ3 · Сл. 2</notes>
+	<skill_bonus>
+		<name compare="is">Cryptography</name>
+		<amount>+1</amount>
+	</skill_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Связь и шифр</category>
+	</categories>
+	<reference>Ultra-Tech стр. 47</reference>
+	<description-loc>Decryption Program
+
+База готовых обходов и срезок. Даёт +1 (качество) к навыку Cryptography. Само шифрование в Ultra-Tech задаётся не программой, а стандартом: базовое ломает машина Сложности 8 за час попытки, защищённое — Сложности 10, и +2 к требуемой Сложности за каждый ТУ после ТУ9. Квантовая машина считается на +5 Сложности.
+
+Раздел: Связь и шифр. Источник: Ultra-Tech стр. 47.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Переводчик — ломаный</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 3</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Связь и шифр</category>
+	</categories>
+	<reference>Ultra-Tech стр. 47-48</reference>
+	<description-loc>Translator Program (Broken)
+
+Переводит речь на уровне понимания «ломаный» (Basic Set стр. 24). Каждая пара языков — отдельная программа, база от 10 ГБ. Уровень перевода не бывает выше уровня входа. Обычные пары вроде англо-японской идут по нормальной цене, редкие — вдвое дороже, экзотические — впятеро или недоступны.
+
+Раздел: Связь и шифр. Источник: Ultra-Tech стр. 47-48.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Переводчик — родной</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Связь и шифр</category>
+	</categories>
+	<reference>Ultra-Tech стр. 48</reference>
+	<description-loc>Translator Program (Native)
+
+Переводит на уровне «родной» (Basic Set стр. 24), база от 100 ГБ. Модификаторы Сложности — как у версии «с акцентом».
+
+Раздел: Связь и шифр. Источник: Ultra-Tech стр. 48.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Переводчик — с акцентом</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Связь и шифр</category>
+	</categories>
+	<reference>Ultra-Tech стр. 48</reference>
+	<description-loc>Translator Program (Accented)
+
+Переводит на уровне «с акцентом» (Basic Set стр. 24), база от 30 ГБ. −1 к Сложности, если один из языков искусственный и сделан для простоты перевода (кумулятивно, если оба). +1, если языки разных видов или перевод идёт между разными чувствами — скажем, с жестового на звучащий.
+
+Раздел: Связь и шифр. Источник: Ultra-Tech стр. 48.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Свой-чужой</description>
+	<value>500</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $500 · КЛ3 · Сл. 2</notes>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Связь и шифр</category>
+	</categories>
+	<reference>Ultra-Tech стр. 188</reference>
+	<description-loc>IFF Comm
+
+Надстройка к любому направленному передатчику: шлёт запрос «свой-чужой» и сама отвечает на чужие законные запросы. Запрос — шифрованный код; у кого коды в порядке, тот отвечает автоматически. Совместима с опросчиками IFF (Ultra-Tech стр. 151). В комплекте PTC у «Chrome Commandos» она же режет максимальный навык при стрельбе по своему до 6 вместо 9 (Basic Set стр. 389).
+
+Раздел: Связь и шифр. Источник: Ultra-Tech стр. 188.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no" color="11">
+	<description>Тактика и стрельба</description>
+	<notes>6 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Наведение · Сл. 3</description>
+	<value>50</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $50 · КЛ2 · Сл. 3</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Тактика и стрельба</category>
+	</categories>
+	<reference>Ultra-Tech стр. 149-150</reference>
+	<description-loc>Targeting
+
+Программный инструмент к HUD-прицелу: быстрее берёт цель, считает баллистику, правит на давление, ветер, влажность и температуру, расставляет цели по угрозе. +1 к ОДНОЙ специализации Gunner или Guns, только вместе с HUD-прицелом.
+
+Раздел: Тактика и стрельба. Источник: Ultra-Tech стр. 149-150.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Наведение · Сл. 4</description>
+	<value>150</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $150 · КЛ2 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Тактика и стрельба</category>
+	</categories>
+	<reference>Ultra-Tech стр. 149-150</reference>
+	<description-loc>Targeting
+
+То же, но +2 к одной специализации Gunner или Guns.
+
+Раздел: Тактика и стрельба. Источник: Ultra-Tech стр. 149-150.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Силуэт</description>
+	<value>200</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $200 · Сл. 5</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Тактика и стрельба</category>
+	</categories>
+	<reference>Ultra-Tech стр. 149</reference>
+	<description-loc>Silhouette
+
+Оптическое опознание: узнаёт военные цели и выдаёт справку по ним. Сколько и насколько точно — зависит от базы. Коммерческие базы дороги по подписке и постоянно обновляются, но поверхностны; военные шифрованы, подробны до профилей излучения и способов противодействия, и требуют Военного ранга или Допуска. В комплекте PTC приходит с базами по массовому оружию, броне, технике и знакам различия; места в машине хватает на три-четыре темы. Опознание — свободное действие раз в ход, машине нужна секунда; косой, дальний или мельком взгляд требует броска Зрения. Технический файл по опознанному даёт +1 к профильному навыку на работу с этой железкой.
+
+класс легальности в книге не указан — [НЕ НАЙДЕНО]
+
+Раздел: Тактика и стрельба. Источник: Ultra-Tech стр. 149.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Сопровождение целей</description>
+	<value>15</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $15 · КЛ4 · Сл. 2</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Тактика и стрельба</category>
+	</categories>
+	<reference>Ultra-Tech стр. 150</reference>
+	<description-loc>Target Tracking
+
+Работает поверх сенсора — радара, пеленгатора, гиперспектральной оптики — и ведёт до десяти целей или источников излучения разом, показывая размер, силу сигнала, пеленг и векторы на подвижной карте. +1 к Сложности и вдвое к цене за каждое десятикратное увеличение числа целей.
+
+Раздел: Тактика и стрельба. Источник: Ultra-Tech стр. 150.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тактическая сеть · Сл. 5</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000 · КЛ3 · Сл. 5</notes>
+	<skill_bonus>
+		<name compare="is">Tactics</name>
+		<amount>+1</amount>
+	</skill_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Тактика и стрельба</category>
+	</categories>
+	<reference>Ultra-Tech стр. 149</reference>
+	<description-loc>TacNet
+
+Программный инструмент для командира: держит на виду позиции своих, их сектора, мёртвые зоны и подчинённость. +1 к Tactics, пока все в связи.
+
+Раздел: Тактика и стрельба. Источник: Ultra-Tech стр. 149.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тактическая сеть · Сл. 6</description>
+	<value>3000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $3 000 · КЛ2 · Сл. 6</notes>
+	<skill_bonus>
+		<name compare="is">Tactics</name>
+		<amount>+2</amount>
+	</skill_bonus>
+	<tech_level>9</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Тактика и стрельба</category>
+	</categories>
+	<reference>Ultra-Tech стр. 149</reference>
+	<description-loc>TacNet
+
+То же, что версия Сложности 5, но +2 к Tactics. Класс легальности ниже: КЛ2.
+
+Раздел: Тактика и стрельба. Источник: Ultra-Tech стр. 149.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no" color="4">
+	<description>Дополненная реальность</description>
+	<notes>6 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Виртуальный наставник · простой навык</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · КЛ4 · Сл. 3</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Дополненная реальность</category>
+	</categories>
+	<reference>Ultra-Tech стр. 57</reference>
+	<description-loc>Virtual Tutor
+
+Ведёт по конкретной работе — собрать электронику, починить двигатель. Эффективный навык пользователя 12. Сложность 3, если работа обычно идёт по Лёгкому навыку. Детали и расходники докупаются отдельно как наборы (Ultra-Tech стр. 81).
+
+Раздел: Дополненная реальность. Источник: Ultra-Tech стр. 57.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Виртуальный наставник · сложный навык</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · КЛ4 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Дополненная реальность</category>
+	</categories>
+	<reference>Ultra-Tech стр. 57</reference>
+	<description-loc>Virtual Tutor
+
+То же, но для работы по более трудному навыку или по нескольким навыкам сразу — например, постройка дома. Эффективный навык 12.
+
+Раздел: Дополненная реальность. Источник: Ultra-Tech стр. 57.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Дополнение памяти</description>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · [НЕ НАЙДЕНО]</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Дополненная реальность</category>
+	</categories>
+	<reference>Ultra-Tech стр. 56</reference>
+	<description-loc>Memory Augmentation
+
+База лиц поверх зрения: узнаёт человека и подписывает его именем и короткой справкой. Базы бывают какие угодно — от знаменитостей до розыскных ориентировок, и большинство людей копит собственную, на сослуживцев и знакомых. Тем же способом узнают картины, животных, технику. Работает в связке с программами добычи данных, которые дочищают недостающее из сети. ВНИМАНИЕ: Ultra-Tech описывает программу, но не даёт ей ни Сложности, ни цены, ни КЛ. Цифры проставит ГМ — это будет хоумрул и потребует записи в `решения/`.
+
+[НЕ НАЙДЕНО]: Сложность, цена и класс легальности в книге не указаны
+
+Раздел: Дополненная реальность. Источник: Ultra-Tech стр. 56.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Косметический фильтр</description>
+	<value>400</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $400 · КЛ4 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Дополненная реальность</category>
+	</categories>
+	<reference>Ultra-Tech стр. 56</reference>
+	<description-loc>Cosmetic Filter
+
+Правит видеопоток на связи: подтягивает обвисшее, стирает морщины и изъяны. Внешность на видео поднимается на один уровень, но не выше «Очень красивый», и всё, что выше «Привлекательный», получает модификатор Off-the-Shelf Looks (Basic Set стр. 21). Фильтр, рассчитанный на один вид, на другом даёт странное.
+
+Раздел: Дополненная реальность. Источник: Ultra-Tech стр. 56.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Подмена лица</description>
+	<value>800</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $800 · КЛ4 · Сл. 5</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Дополненная реальность</category>
+	</categories>
+	<reference>Ultra-Tech стр. 56</reference>
+	<description-loc>Video Masking
+
+Как косметический фильтр, но меняет черты и голос: можно выглядеть другим человеком или носить придуманную личину.
+
+Раздел: Дополненная реальность. Источник: Ultra-Tech стр. 56.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Усиление зрения</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000 · КЛ4 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Дополненная реальность</category>
+	</categories>
+	<reference>Ultra-Tech стр. 56</reference>
+	<description-loc>Visual Enhancement
+
+Цифровая обработка картинки поверх зрения. +1 к броскам Зрения.
+
+Раздел: Дополненная реальность. Источник: Ultra-Tech стр. 56.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no" color="2">
+	<description>Виртуальность и сэнси</description>
+	<notes>10 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Базовая нейро-ВР</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · КЛ4 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 54</reference>
+	<description-loc>Basic Neural VR
+
+С прямым нейроинтерфейсом костюм не нужен: программа даёт то же, что базовый ВР-костюм.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 54.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монтажная сэнси</description>
+	<value>5000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $5 000 · КЛ4 · Сл. 6</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 58</reference>
+	<description-loc>Sensie Editor
+
+Из сырой записи делает товар. Качество монтажа значит не меньше, чем сам пережитый опыт: плохо смонтированное сэнси дезориентирует и мучает. Работают навыком Electronics Operation (Media).
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 58.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Передатчик сэнси</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000 · КЛ4 · Сл. 7</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 57</reference>
+	<description-loc>Sensie Uplink
+
+Позволяет транслировать или записывать собственные ощущения как сэнси. Нужен прямой нейроинтерфейс, связанный с машиной.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 57.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Полная нейро-ВР</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · КЛ4 · Сл. 5</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 54</reference>
+	<description-loc>Full Neural VR
+
+С прямым нейроинтерфейсом заменяет полный ВР-костюм.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 54.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Проигрыватель сэнси</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · КЛ4 · Сл. 6</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 57</reference>
+	<description-loc>Sensie Player
+
+Даёт пережить чужой чувственный опыт. Нужен прямой нейроинтерфейс. Читает и записи, и живую трансляцию — с диска, из сети, с передатчика.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 57.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Распорядитель ВР · базовая</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 54</reference>
+	<description-loc>VR Manager
+
+Держит общую виртуальность для нескольких человек, около десяти на экземпляр; больше народу — больше экземпляров. Раздаёт права на правку персонажей и мест. Уровень «настоящести» — низший из двух: интерфейса гостя и распорядителя. Эта версия тянет ВР-перчатки и базовую ВР.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 54.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Распорядитель ВР · полная</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 54</reference>
+	<description-loc>VR Manager
+
+Тянет до полной ВР включительно.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 54.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Распорядитель ВР · тотальная</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · Сл. 6</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 54</reference>
+	<description-loc>VR Manager
+
+Тянет до тотальной ВР включительно.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 54.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Сноигры</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · КЛ4 · Сл. 6</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 55</reference>
+	<description-loc>Dreamgames
+
+Интерактивные игры и симуляции в тотальной ВР. Обычно Сложность 6 и выше; из-за огромных тиражей коммерческие идут по десятой доле нормальной цены. Корпоративные, государственные и военные тренажёры — по полной. Высокий класс — Сложность 7+ и соответственно дороже.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 55.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Тотальная ВР</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · КЛ4 · Сл. 6</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Виртуальность и сэнси</category>
+	</categories>
+	<reference>Ultra-Tech стр. 54</reference>
+	<description-loc>Total VR
+
+Полное чувственное погружение. В приличных системах есть «порог согласия» — сколько боли и неудобства пользователь готов принять, — и стоп-слово, по которому его немедленно вытаскивает. И то и другое отключается саботажем или сговором с оператором.
+
+Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 54.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no" color="5">
+	<description>Обучение во сне</description>
+	<notes>7 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Правка поведения · недостаток на −1</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000 · КЛ4 · Сл. 7</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Обучение во сне</category>
+	</categories>
+	<reference>Ultra-Tech стр. 59</reference>
+	<description-loc>Behavior Modification
+
+Та же техника, но вытравливает недостаток. Сложность 7 для недостатков на −1 очко.
+
+Раздел: Обучение во сне. Источник: Ultra-Tech стр. 59.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Правка поведения · недостаток на −2…−10</description>
+	<value>3000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $3 000 · КЛ4 · Сл. 8</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Обучение во сне</category>
+	</categories>
+	<reference>Ultra-Tech стр. 59</reference>
+	<description-loc>Behavior Modification
+
+Сложность 8 для недостатков от −2 до −10 очков.
+
+Раздел: Обучение во сне. Источник: Ultra-Tech стр. 59.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Правка поведения · тяжёлый недостаток</description>
+	<value>10000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 000 · КЛ4 · Сл. 9</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Обучение во сне</category>
+	</categories>
+	<reference>Ultra-Tech стр. 59</reference>
+	<description-loc>Behavior Modification
+
+Сложность 9 для всего, что тяжелее −10 очков.
+
+Раздел: Обучение во сне. Источник: Ultra-Tech стр. 59.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Учитель снов · Лёгкий навык</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · КЛ4 · Сл. 6</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Обучение во сне</category>
+	</categories>
+	<reference>Ultra-Tech стр. 59</reference>
+	<description-loc>Dream Teacher
+
+Учит во сне через нейроинтерфейс. На каждый навык — своя программа. Военным и шпионским навыкам учат программы КЛ3 и ниже.
+
+Раздел: Обучение во сне. Источник: Ultra-Tech стр. 59.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Учитель снов · Очень трудный навык</description>
+	<value>10000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 000 · КЛ4 · Сл. 9</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Обучение во сне</category>
+	</categories>
+	<reference>Ultra-Tech стр. 59</reference>
+	<description-loc>Dream Teacher
+
+Программа обучения во сне для Очень трудного навыка.
+
+Раздел: Обучение во сне. Источник: Ultra-Tech стр. 59.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Учитель снов · Средний навык</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000 · КЛ4 · Сл. 7</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Обучение во сне</category>
+	</categories>
+	<reference>Ultra-Tech стр. 59</reference>
+	<description-loc>Dream Teacher
+
+Программа обучения во сне для Среднего навыка.
+
+Раздел: Обучение во сне. Источник: Ultra-Tech стр. 59.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Учитель снов · Трудный навык или язык</description>
+	<value>3000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $3 000 · КЛ4 · Сл. 8</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Обучение во сне</category>
+	</categories>
+	<reference>Ultra-Tech стр. 59</reference>
+	<description-loc>Dream Teacher
+
+Программа обучения во сне для Трудного навыка или языка.
+
+Раздел: Обучение во сне. Источник: Ultra-Tech стр. 59.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no" color="14">
+	<description>Работа и быт</description>
+	<notes>7 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Верификатор</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · КЛ3 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Работа и быт</category>
+	</categories>
+	<reference>Ultra-Tech стр. 106-107</reference>
+	<description-loc>Verifier Software
+
+Следит за мимикой, прежде всего за мышцами вокруг глаз, и работает как детектор лжи с Detect Lies-12. Пользуется пассивной оптикой. На каждый вид нужна своя программа: чтобы написать её для чужой расы, надо знать её биологию и психологию.
+
+Раздел: Работа и быт. Источник: Ultra-Tech стр. 106-107.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Голосовой редактор</description>
+	<value>10</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $10 · Сл. 5</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Работа и быт</category>
+	</categories>
+	<reference>Ultra-Tech стр. 51</reference>
+	<description-loc>Voice Processor
+
+Умный голосовой текстовый пакет с ИИ-редактурой: превращает обычную речь в текст. +1 (качество) к Writing на сочинение и +2 на правку. Программа массовая, потому и десятая доля цены.
+
+Раздел: Работа и быт. Источник: Ultra-Tech стр. 51.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Мысленный редактор</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ11 · $1 000 · Сл. 9</notes>
+	<tech_level>11</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Работа и быт</category>
+	</categories>
+	<reference>Ultra-Tech стр. 51</reference>
+	<description-loc>Thought Processor
+
+Требует нейроинтерфейса. Читает мысли и переводит их в текст; запущенный во сне даёт занятные результаты. +2 (качество) к Poetry и Writing на сочинение. ТУ11 — для нашего мира экспериментальное.
+
+Раздел: Работа и быт. Источник: Ultra-Tech стр. 51.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рабочий пакет · отличный, Лёгкий навык</description>
+	<value>300</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $300 · Сл. 6</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Работа и быт</category>
+	</categories>
+	<reference>Ultra-Tech стр. 25</reference>
+	<description-loc>Software Tool (fine)
+
++2 к навыку. Сложность 6 для Лёгкого навыка.
+
+Раздел: Работа и быт. Источник: Ultra-Tech стр. 25.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рабочий пакет · отличный, Средний и выше</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000 · Сл. 7</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Работа и быт</category>
+	</categories>
+	<reference>Ultra-Tech стр. 25</reference>
+	<description-loc>Software Tool (fine)
+
++2 к навыку. Сложность 7 для Среднего, Трудного и Очень трудного.
+
+Раздел: Работа и быт. Источник: Ultra-Tech стр. 25.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рабочий пакет · хороший, Лёгкий навык</description>
+	<value>30</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $30 · Сл. 4</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Работа и быт</category>
+	</categories>
+	<reference>Ultra-Tech стр. 25</reference>
+	<description-loc>Software Tool (good)
+
+Технические навыки на IQ с ТУ9 требуют софта, чтобы работать в полную силу на всём, что связано с исследованием, разбором и изобретением. Годится и для Accounting, Artillery, Market Analysis, Strategy, Tactics, Writing. Базовые пакеты встроены в приборы и бонуса не дают. Хороший даёт +1.
+
+Раздел: Работа и быт. Источник: Ultra-Tech стр. 25.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Рабочий пакет · хороший, Средний и выше</description>
+	<value>100</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $100 · Сл. 5</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Работа и быт</category>
+	</categories>
+	<reference>Ultra-Tech стр. 25</reference>
+	<description-loc>Software Tool (good)
+
++1 к навыку. Сложность 5 для Среднего, Трудного и Очень трудного.
+
+Раздел: Работа и быт. Источник: Ultra-Tech стр. 25.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no" color="8">
+	<description>Чипы в слот</description>
+	<notes>3 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>ПЭП-чип</description>
+	<value>1000</value>
+	<weight>0.05</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000 · КЛ3</notes>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Программы</category>
+		<category>Чипы в слот</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 29-30</reference>
+	<description-loc>Performing Encoded Personality Chip
+
+Не ИИ, а программа, отыгрывающая личность и знания конкретного человека и вплетающая её в твой день. Размер и вес — как у обычного модульного мозгового импланта. $1 000 за массовый чип с живой знаменитости, дороже за покойных и за особые. Настройка входит в цену, занимает два-три часа и учит чип твоему имени; ненастроенный зовёт «братан». Эффект проявляется через 72 часа ношения (56 для ненастроенного). Знает то, что субъект говорил вслух: фильмографию, вкусы, мнения. Секретов и абстрактных рассуждений не потянет. КЛ3, хотя на чёрном рынке ходят и левые, и бракованные.
+
+Черты (покупаются очками персонажа отдельно): перк (иногда +1 к навыку) [1]; Эго-буст и лечебные — Воля+1 (Временный недостаток, электрический, −20%) [4]; бракованный Эго-буст — Самоуверенность (12) (тот же модификатор) [−4]
+
+Раздел: Чипы в слот. Источник: Pyramid: Cyberpunk стр. 29-30.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>СПАК — духовный чип</description>
+	<value>1000</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 000</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Чипы в слот</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 30</reference>
+	<description-loc>Spiritual Augmentation Chip
+
+Разновидность ПЭП: не личность праведника, а ровный голос, подающий наставления. Дзен-мастер сыплет коанами под нужный выбор; последователю проще держать компас, когда в голове течёт ручеёк цитат и укоров. $1 000 за распространённую веру, $1 500 за редкую — рынок меньше, цена выше. Общины и особенно секты раздают своим дешевле или даром. Извращение жанра — «Ангелы на плечах»: два связанных чипа, один тянет к добродетели, другой ломает её.
+
+Черты (покупаются очками персонажа отдельно): Воля+1 (Доступность: только по вопросам веры, −60%; Распространяется на броски самоконтроля, +100%; Временный недостаток, электрический, −20%) [6]; иногда +1 к Theology (своя вера) (Временный недостаток, электрический, −20%) [2]
+
+Раздел: Чипы в слот. Источник: Pyramid: Cyberpunk стр. 30.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Утиличип</description>
+	<value>800</value>
+	<weight>0</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $800</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Программы</category>
+		<category>Чипы в слот</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 30</reference>
+	<description-loc>Utility Chip
+
+Часы, калькулятор, календарь, записная книжка, музыка под настроение и распознавание лиц в одном слоте. Каждая добавка — от $100: словари и справочники (перк, +1 к Research или к языку), присмотр за твоим же хромом с докладом о неполадках, беспроводной канал за новостями. ПЭП-секретарь ставится поверх и оплачивается сверху; с ним места под данные остаётся 1 ТБ вместо 5.
+
+Черты (покупаются очками персонажа отдельно): база: Абсолютное чувство времени (Временный недостаток, электрический, −20%) [2] + Приспособления (КПК и 5 ТБ) [2] + Молниеносный счётчик (тот же модификатор) [2]; ПЭП-секретарь — Талант помощника 1 (тот же модификатор) [4]
+
+Раздел: Чипы в слот. Источник: Pyramid: Cyberpunk стр. 30.</description-loc>
+</equipment>
+</equipment_container>
+</equipment_list>
