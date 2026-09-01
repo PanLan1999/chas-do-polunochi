@@ -1,0 +1,2041 @@
+# Броня — каталог Ultra-Tech, стр. 172-186.
+# СГЕНЕРИРОВАНО скриптом скрипты/derive_armor.py — руками не править.
+#
+# Шестнадцать книжных таблиц, разобранных через скрипты/book_guns.py.
+# Таблицы в правила/05-bronya.md собирает скрипты/render_armor.py.
+#
+# Раздельный DR («24/10») читается по блоку split_dr: у каждой таблицы
+# своя семантика, и для пули она важнее самого числа. Баллистическая
+# броня даёт против колющего ПОЛНЫЙ DR — пуля видит 24, а не 10.
+
+meta:
+  source: "Ultra-Tech стр. 172-186"
+  campaign_tl: 10
+  count: 141
+  note: >
+    ТУ9 — устаревшее и вдвое дешевле, ТУ10 — норма развитых стран,
+    ТУ11 — экспериментальное и вдвое дороже (см. правила/00). Записи
+    ТУ12 и помеченные superscience оставлены для полноты книжной
+    лесенки: в кампании их нет.
+
+# Что означает вторая цифра DR. Страница — место цитаты в книге.
+split_dr:
+  ballistic:
+    page: 172
+    full_dr_against: "колющий и режущий"
+    reduced_dr_against: "всё остальное"
+  tactical_vest:
+    page: 173
+    full_dr_against: "колющий и режущий"
+    reduced_dr_against: "всё остальное"
+    note: >
+      бронепластины дают полный DR против ЛЮБОГО типа урона
+  boots:
+    page: 173
+    full_dr_against: "удар в подошву (кол, мина нажимного действия)"
+    reduced_dr_against: "любой другой угол — половина DR"
+    note: >
+      на ТУ12 полный DR со всех углов
+  laser_resistant:
+    page: 173
+    full_dr_against: "жгучий и ударный урон лазера любого типа"
+    reduced_dr_against: "всё остальное"
+    note: >
+      абляционная броня полуразрушаема: каждые 10 очков базового урона лазера снимают 1 DR с задетого места, независимо от того, пробила атака или нет; рефлек против всего, кроме лазера и микроволн, не защищает вовсе
+  bioplas:
+    page: 174
+    full_dr_against: "жгучий и колющий"
+    reduced_dr_against: "треть DR против прочих типов"
+  energy_cloth:
+    page: 174
+    full_dr_against: "все типы урона"
+    reduced_dr_against: "—"
+    note: >
+      раздельного DR нет
+  rigid:
+    page: 176
+    full_dr_against: "—"
+    reduced_dr_against: "—"
+    note: >
+      жёсткая броня, раздельного DR нет
+  clamshell:
+    page: 176
+    full_dr_against: "—"
+    reduced_dr_against: "—"
+    note: >
+      жёсткая броня, раздельного DR нет
+  tacsuit:
+    page: 178
+    full_dr_against: "колющий и режущий"
+    reduced_dr_against: "половина DR против прочего"
+    note: >
+      энерготканевый костюм даёт полный DR против всего
+  sealed_combat:
+    page: 180
+    full_dr_against: "попадания в торс"
+    reduced_dr_against: "прочие места"
+  helmets:
+    page: 180
+    full_dr_against: "попадания в череп"
+    reduced_dr_against: "лицо и глаза"
+  exoskeleton:
+    page: 182
+    full_dr_against: "замах в рукопашной, падения, столкновения"
+    reduced_dr_against: "всё остальное"
+  battlesuit:
+    page: 186
+    full_dr_against: "торс (и череп у доспехов, кроющих всё)"
+    reduced_dr_against: "прочие места"
+  vacc:
+    page: 179
+    full_dr_against: "колющий и режущий"
+    reduced_dr_against: "всё остальное"
+    note: >
+      у космического биокостюма наоборот: высокий DR против большинства атак, низкий против коррозии, ударного и токсичного
+  survival:
+    page: 178
+    full_dr_against: "—"
+    reduced_dr_against: "—"
+    note: >
+      гибкая, раздельного DR нет
+  environmental:
+    page: 177
+    full_dr_against: "—"
+    reduced_dr_against: "—"
+
+# Пошив брони на заказ — Ultra-Tech стр. 175. Берётся статистика
+# КОМБИНЕЗОНА нужного типа, складываются множители покрытия по
+# закрытым местам, затем множители стиля и кроя. DR, вес и цена
+# умножаются на покрытие и стиль; крой умножает только цену.
+tailoring:
+  source: {book: ultra-tech, page: 175}
+  coverage:
+    skull: {mult: 0.05, ru: "череп"}
+    face_and_eyes: {mult: 0.05, ru: "лицо и глаза"}
+    neck: {mult: 0.025, ru: "шея"}
+    both_arms: {mult: 0.125, ru: "обе руки"}
+    both_hands: {mult: 0.05, ru: "обе кисти"}
+    torso: {mult: 0.25, ru: "торс"}
+    groin: {mult: 0.1, ru: "пах"}
+    both_legs: {mult: 0.25, ru: "обе ноги"}
+    both_feet: {mult: 0.1, ru: "обе ступни"}
+  # Стиль одежды: множитель к DR, весу и цене сразу.
+  style:
+    heavy:      {name: "Тяжёлый (плащ, зимнее)", mult: 1.5,      lc_shift: -1}
+    normal:     {name: "Обычный (рубашка, куртка, брюки)", mult: 1.0, lc_shift: 0}
+    light:      {name: "Лёгкий (футболка, вечернее, бельё)", mult: 0.6667, lc_shift: +1}
+    diaphanous: {name: "Прозрачный (лифчик, купальник)", mult: 0.5, lc_shift: +1}
+  # Крой: множитель только к цене.
+  cut:
+    average:  {name: "Обычный", cost_mult: 1}
+    stylish:  {name: "Стильный", cost_mult: 4}
+    original: {name: "Фэшн-оригинал", cost_mult: 20}
+  # Частичное покрытие места.
+  partial:
+    front_or_back: {name: "Только спереди или только сзади", mult: 0.5}
+    half:          {name: "Половина места", mult: 0.5}
+    skimpy:        {name: "Четверть места", mult: 0.25}
+
+armor:
+
+  # --- Скрытая баллистическая броня (ТУ9-11). Ultra-Tech стр. 172.
+  - id: reflex-bodysuit-tl9
+    name: "Рефлексное трико"
+    name_en: "Reflex Bodysuit"
+    table: ballistic
+    tl: 9
+    location: [body, limbs]   # корпус, конечности
+    dr: 12
+    dr_reduced: 4
+    flexible: true
+    weight: 6
+    cost: 900
+    lc: 3
+    page: 172
+  - id: reflex-gloves-tl9
+    name: "Рефлексные перчатки"
+    name_en: "Reflex Gloves"
+    table: ballistic
+    tl: 9
+    location: [hands]   # кисти
+    dr: 6
+    dr_reduced: 2
+    flexible: true
+    weight: 0   # пренебрежимо мал
+    cost: 30
+    lc: 4
+    page: 172
+  - id: reflex-jacket-tl9
+    name: "Рефлексная куртка"
+    name_en: "Reflex Jacket"
+    table: ballistic
+    tl: 9
+    location: [arms, torso]   # руки, торс
+    dr: 12
+    dr_reduced: 4
+    flexible: true
+    weight: 3
+    cost: 450
+    lc: 3
+    page: 172
+  - id: reflex-suit-tl9
+    name: "Рефлексный комбинезон"
+    name_en: "Reflex Suit"
+    table: ballistic
+    tl: 9
+    location: [all]   # всё тело
+    dr: 12
+    dr_reduced: 4
+    flexible: true
+    weight: 8
+    cost: 1200
+    lc: 3
+    page: 172
+  - id: reflex-trousers-tl9
+    name: "Рефлексные штаны"
+    name_en: "Reflex Trousers"
+    table: ballistic
+    tl: 9
+    location: [groin, legs]   # пах, ноги
+    dr: 12
+    dr_reduced: 4
+    flexible: true
+    weight: 2.8
+    cost: 280
+    lc: 3
+    page: 172
+  - id: reflex-vest-tl9
+    name: "Рефлексный жилет"
+    name_en: "Reflex Vest"
+    table: ballistic
+    tl: 9
+    location: [torso]   # торс
+    dr: 12
+    dr_reduced: 4
+    flexible: true
+    weight: 2
+    cost: 300
+    lc: 3
+    page: 172
+  - id: nanoweave-bodysuit-tl10
+    name: "Нановолоконное трико"
+    name_en: "Nanoweave Bodysuit"
+    table: ballistic
+    tl: 10
+    location: [body, limbs]   # корпус, конечности
+    dr: 18
+    dr_reduced: 6
+    flexible: true
+    weight: 6
+    cost: 900
+    lc: 3
+    page: 172
+  - id: nanoweave-gloves-tl10
+    name: "Нановолоконные перчатки"
+    name_en: "Nanoweave Gloves"
+    table: ballistic
+    tl: 10
+    location: [hands]   # кисти
+    dr: 9
+    dr_reduced: 3
+    flexible: true
+    weight: 0   # пренебрежимо мал
+    cost: 30
+    lc: 4
+    page: 172
+  - id: nanoweave-jacket-tl10
+    name: "Нановолоконная куртка"
+    name_en: "Nanoweave Jacket"
+    table: ballistic
+    tl: 10
+    location: [arms, torso]   # руки, торс
+    dr: 18
+    dr_reduced: 6
+    flexible: true
+    weight: 3
+    cost: 450
+    lc: 3
+    page: 172
+  - id: nanoweave-suit-tl10
+    name: "Нановолоконный комбинезон"
+    name_en: "Nanoweave Suit"
+    table: ballistic
+    tl: 10
+    location: [all]   # всё тело
+    dr: 18
+    dr_reduced: 6
+    flexible: true
+    weight: 8
+    cost: 1200
+    lc: 3
+    page: 172
+  - id: nanoweave-trousers-tl10
+    name: "Нановолоконные штаны"
+    name_en: "Nanoweave Trousers"
+    table: ballistic
+    tl: 10
+    location: [groin, legs]   # пах, ноги
+    dr: 18
+    dr_reduced: 6
+    flexible: true
+    weight: 2.8
+    cost: 280
+    lc: 3
+    page: 172
+  - id: nanoweave-vest-tl10
+    name: "Нановолоконный жилет"
+    name_en: "Nanoweave Vest"
+    table: ballistic
+    tl: 10
+    location: [torso]   # торс
+    dr: 18
+    dr_reduced: 6
+    flexible: true
+    weight: 2
+    cost: 300
+    lc: 3
+    page: 172
+  - id: monocrys-bodysuit-tl11
+    name: "Монокризовое трико"
+    name_en: "Monocrys Bodysuit"
+    table: ballistic
+    tl: 11
+    location: [body, limbs]   # корпус, конечности
+    dr: 24
+    dr_reduced: 8
+    flexible: true
+    weight: 6
+    cost: 900
+    lc: 3
+    page: 172
+  - id: monocrys-gloves-tl11
+    name: "Монокризовые перчатки"
+    name_en: "Monocrys Gloves"
+    table: ballistic
+    tl: 11
+    location: [hands]   # кисти
+    dr: 12
+    dr_reduced: 4
+    flexible: true
+    weight: 0   # пренебрежимо мал
+    cost: 30
+    lc: 4
+    page: 172
+  - id: monocrys-jacket-tl11
+    name: "Монокризовая куртка"
+    name_en: "Monocrys Jacket"
+    table: ballistic
+    tl: 11
+    location: [arms, torso]   # руки, торс
+    dr: 24
+    dr_reduced: 8
+    flexible: true
+    weight: 3
+    cost: 450
+    lc: 3
+    page: 172
+  - id: monocrys-suit-tl11
+    name: "Монокризовый комбинезон"
+    name_en: "Monocrys Suit"
+    table: ballistic
+    tl: 11
+    location: [all]   # всё тело
+    dr: 24
+    dr_reduced: 8
+    flexible: true
+    weight: 8
+    cost: 1200
+    lc: 4
+    page: 172
+  - id: monocrys-trousers-tl11
+    name: "Монокризовые штаны"
+    name_en: "Monocrys Trousers"
+    table: ballistic
+    tl: 11
+    location: [groin, legs]   # пах, ноги
+    dr: 24
+    dr_reduced: 8
+    flexible: true
+    weight: 2.8
+    cost: 280
+    lc: 3
+    page: 172
+  - id: monocrys-vest-tl11
+    name: "Монокризовый жилет"
+    name_en: "Monocrys Vest"
+    table: ballistic
+    tl: 11
+    location: [torso]   # торс
+    dr: 24
+    dr_reduced: 8
+    flexible: true
+    weight: 2
+    cost: 300
+    lc: 3
+    page: 172
+
+  # --- Тактические жилеты (ТУ9-11). Ultra-Tech стр. 173.
+  - id: reflex-tactical-vest-tl9
+    name: "Рефлексный тактический жилет"
+    name_en: "Reflex Tactical Vest"
+    table: tactical_vest
+    tl: 9
+    location: [torso, groin]   # торс, пах
+    dr: 18
+    dr_reduced: 7
+    flexible: true
+    weight: 9
+    cost: 900
+    lc: 2
+    page: 173
+  - id: reflex-tactical-vest-trauma-plates-tl9
+    name: "Бронепластины"
+    name_en: "trauma plates"
+    table: tactical_vest
+    tl: 9
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Рефлексный тактический жилет"
+    addon_to_en: "Reflex Tactical Vest"
+    location: [torso]   # торс
+    dr: 34
+    flexible: false
+    weight: 9
+    cost: 600
+    lc: 2
+    page: 173
+  - id: nanoweave-tactical-vest-tl10
+    name: "Нановолоконный тактический жилет"
+    name_en: "Nanoweave Tactical Vest"
+    table: tactical_vest
+    tl: 10
+    location: [torso, groin]   # торс, пах
+    dr: 24
+    dr_reduced: 10
+    flexible: true
+    weight: 9
+    cost: 900
+    lc: 2
+    page: 173
+  - id: nanoweave-tactical-vest--trauma-plates-tl10
+    name: "Бронепластины"
+    name_en: "trauma plates"
+    table: tactical_vest
+    tl: 10
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Нановолоконный тактический жилет"
+    addon_to_en: "Nanoweave Tactical Vest"
+    location: [torso]   # торс
+    dr: 46
+    flexible: false
+    weight: 9
+    cost: 600
+    lc: 2
+    page: 173
+  - id: monocrys-tactical-vest-tl11
+    name: "Монокризовый тактический жилет"
+    name_en: "Monocrys Tactical Vest"
+    table: tactical_vest
+    tl: 11
+    location: [torso, groin]   # торс, пах
+    dr: 36
+    dr_reduced: 15
+    flexible: true
+    weight: 9
+    cost: 900
+    lc: 2
+    page: 173
+  - id: monocrys-tactical-vest--trauma-plates-tl11
+    name: "Бронепластины"
+    name_en: "trauma plates"
+    table: tactical_vest
+    tl: 11
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Монокризовый тактический жилет"
+    addon_to_en: "Monocrys Tactical Vest"
+    location: [torso]   # торс
+    dr: 69
+    flexible: false
+    weight: 9
+    cost: 600
+    lc: 2
+    page: 173
+
+  # --- Штурмовые боты (ТУ9-12). Ultra-Tech стр. 173.
+  - id: assault-boots-tl9
+    name: "Штурмовые боты"
+    name_en: "Assault Boots"
+    table: boots
+    tl: 9
+    location: [feet]   # ступни
+    dr: 12
+    dr_reduced: 6
+    flexible: false
+    weight: 3
+    cost: 150
+    lc: 4
+    page: 173
+  - id: assault-boots-tl10
+    name: "Штурмовые боты"
+    name_en: "Assault Boots"
+    table: boots
+    tl: 10
+    location: [feet]   # ступни
+    dr: 18
+    dr_reduced: 9
+    flexible: false
+    weight: 3
+    cost: 150
+    lc: 4
+    page: 173
+  - id: assault-boots-tl11
+    name: "Штурмовые боты"
+    name_en: "Assault Boots"
+    table: boots
+    tl: 11
+    location: [feet]   # ступни
+    dr: 30
+    dr_reduced: 15
+    flexible: false
+    weight: 3
+    cost: 150
+    lc: 4
+    page: 173
+  - id: assault-boots-tl12
+    name: "Штурмовые боты"
+    name_en: "Assault Boots"
+    table: boots
+    tl: 12
+    location: [feet]   # ступни
+    dr: 50
+    flexible: false
+    weight: 3
+    cost: 150
+    lc: 4
+    page: 173
+
+  # --- Противолазерная броня (ТУ9-11). Ultra-Tech стр. 173.
+  - id: ablative-jacket-tl9
+    name: "Абляционная куртка"
+    name_en: "Ablative Jacket"
+    table: laser_resistant
+    tl: 9
+    location: [arms, torso]   # руки, торс
+    dr: 24
+    dr_reduced: 4
+    flexible: true
+    weight: 3
+    cost: 450
+    lc: 3
+    page: 174
+  - id: ablative-suit-tl9
+    name: "Абляционный комбинезон"
+    name_en: "Ablative Suit"
+    table: laser_resistant
+    tl: 9
+    location: [all]   # всё тело
+    dr: 24
+    dr_reduced: 4
+    flexible: true
+    weight: 8
+    cost: 1200
+    lc: 3
+    page: 174
+  - id: ablative-trousers-tl9
+    name: "Абляционные штаны"
+    name_en: "Ablative Trousers"
+    table: laser_resistant
+    tl: 9
+    location: [groin, legs]   # пах, ноги
+    dr: 24
+    dr_reduced: 4
+    flexible: true
+    weight: 2.8
+    cost: 280
+    lc: 3
+    page: 174
+  - id: reflec-helmet-tl9
+    name: "Рефлек-шлем"
+    name_en: "Reflec Helmet"
+    table: laser_resistant
+    tl: 9
+    location: [head]   # голова
+    dr: 20
+    dr_reduced: 0
+    flexible: true
+    weight: 0.5
+    cost: 25
+    lc: 4
+    page: 174
+  - id: reflec-jacket-tl9
+    name: "Рефлек-куртка"
+    name_en: "Reflec Jacket"
+    table: laser_resistant
+    tl: 9
+    location: [torso, arms]   # торс, руки
+    dr: 20
+    dr_reduced: 0
+    flexible: true
+    weight: 1
+    cost: 150
+    lc: 4
+    page: 174
+  - id: reflec-suit-tl9
+    name: "Рефлек-комбинезон"
+    name_en: "Reflec Suit"
+    table: laser_resistant
+    tl: 9
+    location: [all]   # всё тело
+    dr: 20
+    dr_reduced: 0
+    flexible: true
+    weight: 2
+    cost: 300
+    lc: 4
+    page: 174
+  - id: ablative-nanoplas-jacket-tl10
+    name: "Куртка из абляционного нанопласта"
+    name_en: "Ablative Nanoplas Jacket"
+    table: laser_resistant
+    tl: 10
+    location: [arms, torso]   # руки, торс
+    dr: 36
+    dr_reduced: 6
+    flexible: true
+    weight: 3
+    cost: 450
+    lc: 3
+    page: 174
+  - id: ablative-nanoplas-suit-tl10
+    name: "Комбинезон из абляционного нанопласта"
+    name_en: "Ablative Nanoplas Suit"
+    table: laser_resistant
+    tl: 10
+    location: [all]   # всё тело
+    dr: 36
+    dr_reduced: 6
+    flexible: true
+    weight: 8
+    cost: 1200
+    lc: 3
+    page: 174
+  - id: ablative-nanoplas-trousers-tl10
+    name: "Штаны из абляционного нанопласта"
+    name_en: "Ablative Nanoplas Trousers"
+    table: laser_resistant
+    tl: 10
+    location: [groin, legs]   # пах, ноги
+    dr: 36
+    dr_reduced: 6
+    flexible: true
+    weight: 2.8
+    cost: 280
+    lc: 3
+    page: 174
+  - id: retro-reflective-helmet-tl11
+    name: "Ретроотражающий шлем"
+    name_en: "Retro-Reflective Helmet"
+    table: laser_resistant
+    tl: 11
+    superscience: true
+    location: [head]   # голова
+    dr: 40
+    dr_reduced: 0
+    flexible: true
+    weight: 0.5
+    cost: 250
+    lc: 4
+    page: 174
+  - id: retro-reflective-jacket-tl11
+    name: "Ретроотражающая куртка"
+    name_en: "Retro-Reflective Jacket"
+    table: laser_resistant
+    tl: 11
+    superscience: true
+    location: [torso, arms]   # торс, руки
+    dr: 40
+    dr_reduced: 0
+    flexible: true
+    weight: 1
+    cost: 1500
+    lc: 4
+    page: 174
+  - id: retro-reflective-suit-tl11
+    name: "Ретроотражающий комбинезон"
+    name_en: "Retro-Reflective Suit"
+    table: laser_resistant
+    tl: 11
+    superscience: true
+    location: [all]   # всё тело
+    dr: 40
+    dr_reduced: 0
+    flexible: true
+    weight: 2
+    cost: 3000
+    lc: 4
+    page: 174
+
+  # --- Биопластовая броня (ТУ10). Ultra-Tech стр. 174.
+  - id: bioplas-bodysuit-tl10
+    name: "Биопластовое трико"
+    name_en: "Bioplas Bodysuit"
+    table: bioplas
+    tl: 10
+    location: [body, limbs]   # корпус, конечности
+    dr: 15
+    dr_reduced: 5
+    flexible: true
+    weight: 3
+    cost: 1800
+    lc: 3
+    page: 174
+  - id: bioplas-gloves-tl10
+    name: "Биопластовые перчатки"
+    name_en: "Bioplas Gloves"
+    table: bioplas
+    tl: 10
+    location: [hands]   # кисти
+    dr: 15
+    dr_reduced: 5
+    flexible: true
+    weight: 0   # пренебрежимо мал
+    cost: 60
+    lc: 4
+    page: 174
+  - id: bioplas-suit-tl10
+    name: "Биопластовый комбинезон"
+    name_en: "Bioplas Suit"
+    table: bioplas
+    tl: 10
+    location: [all]   # всё тело
+    dr: 15
+    dr_reduced: 5
+    flexible: true
+    weight: 4
+    cost: 2400
+    lc: 3
+    page: 174
+
+  # --- Энерготкань (ТУ12). Ultra-Tech стр. 174.
+  - id: energy-cloth-bodysuit-tl12
+    name: "Энерготканевое трико"
+    name_en: "Energy Cloth Bodysuit"
+    table: energy_cloth
+    tl: 12
+    location: [body, limbs]   # корпус, конечности
+    dr: 30
+    flexible: true
+    weight: 6
+    cost: 2000
+    lc: 3
+    page: 174
+  - id: energy-cloth-gloves-tl12
+    name: "Энерготканевые перчатки"
+    name_en: "Energy Cloth Gloves"
+    table: energy_cloth
+    tl: 12
+    location: [hands]   # кисти
+    dr: 15
+    flexible: true
+    weight: 0   # пренебрежимо мал
+    cost: 50
+    lc: 4
+    page: 174
+  - id: energy-cloth-jacket-tl12
+    name: "Энерготканевая куртка"
+    name_en: "Energy Cloth Jacket"
+    table: energy_cloth
+    tl: 12
+    location: [arms, torso]   # руки, торс
+    dr: 30
+    flexible: true
+    weight: 3
+    cost: 1500
+    lc: 3
+    page: 174
+  - id: energy-cloth-suit-tl12
+    name: "Энерготканевый комбинезон"
+    name_en: "Energy Cloth Suit"
+    table: energy_cloth
+    tl: 12
+    location: [all]   # всё тело
+    dr: 30
+    flexible: true
+    weight: 8
+    cost: 4000
+    lc: 4
+    page: 174
+  - id: energy-cloth-trousers-tl12
+    name: "Энерготканевые штаны"
+    name_en: "Energy Cloth Trousers"
+    table: energy_cloth
+    tl: 12
+    location: [groin, legs]   # пах, ноги
+    dr: 30
+    flexible: true
+    weight: 2.8
+    cost: 1400
+    lc: 3
+    page: 174
+  - id: energy-cloth-vest-tl12
+    name: "Энерготканевый жилет"
+    name_en: "Energy Cloth Vest"
+    table: energy_cloth
+    tl: 12
+    location: [torso]   # торс
+    dr: 30
+    flexible: true
+    weight: 2
+    cost: 1000
+    lc: 3
+    page: 174
+
+  # --- Жёсткая броня: шлемы и очки (ТУ9-12). Ultra-Tech стр. 176.
+  - id: armored-shades-tl9
+    name: "Бронеочки"
+    name_en: "Armored Shades"
+    table: rigid
+    tl: 9
+    location: [eyes]   # глаза
+    dr: 10
+    flexible: false
+    weight: 0.1
+    cost: 100
+    lc: 4
+    page: 176
+  - id: light-infantry-helmet-tl9
+    name: "Лёгкий пехотный шлем"
+    name_en: "Light Infantry Helmet"
+    table: rigid
+    tl: 9
+    location: [skull]   # череп
+    dr: 18
+    flexible: false
+    weight: 3
+    cost: 250
+    lc: 3
+    page: 176
+  - id: light-infantry-helmet-visor-tl9
+    name: "Визор"
+    name_en: "Visor"
+    table: rigid
+    tl: 9
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Лёгкий пехотный шлем"
+    addon_to_en: "Light Infantry Helmet"
+    location: [eyes, face]   # глаза, лицо
+    dr: 15
+    flexible: false
+    weight: 3
+    cost: 100
+    lc: 3
+    page: 176
+  - id: armored-shades-tl10
+    name: "Бронеочки"
+    name_en: "Armored Shades"
+    table: rigid
+    tl: 10
+    location: [eyes]   # глаза
+    dr: 15
+    flexible: false
+    weight: 0.1
+    cost: 100
+    lc: 4
+    page: 176
+  - id: light-infantry-helmet-tl10
+    name: "Лёгкий пехотный шлем"
+    name_en: "Light Infantry Helmet"
+    table: rigid
+    tl: 10
+    location: [skull]   # череп
+    dr: 24
+    flexible: false
+    weight: 3
+    cost: 250
+    lc: 3
+    page: 176
+  - id: light-infantry-helmet--visor-tl10
+    name: "Визор"
+    name_en: "Visor"
+    table: rigid
+    tl: 10
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Лёгкий пехотный шлем"
+    addon_to_en: "Light Infantry Helmet"
+    location: [eyes, face]   # глаза, лицо
+    dr: 20
+    flexible: false
+    weight: 3
+    cost: 100
+    lc: 3
+    page: 176
+  - id: armored-shades-tl11
+    name: "Бронеочки"
+    name_en: "Armored Shades"
+    table: rigid
+    tl: 11
+    location: [eyes]   # глаза
+    dr: 20
+    flexible: false
+    weight: 0.1
+    cost: 100
+    lc: 4
+    page: 176
+  - id: light-infantry-helmet-tl11
+    name: "Лёгкий пехотный шлем"
+    name_en: "Light Infantry Helmet"
+    table: rigid
+    tl: 11
+    location: [skull]   # череп
+    dr: 36
+    flexible: false
+    weight: 3
+    cost: 250
+    lc: 3
+    page: 176
+  - id: light-infantry-helmet--visor-tl11
+    name: "Визор"
+    name_en: "Visor"
+    table: rigid
+    tl: 11
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Лёгкий пехотный шлем"
+    addon_to_en: "Light Infantry Helmet"
+    location: [eyes, face]   # глаза, лицо
+    dr: 30
+    flexible: false
+    weight: 3
+    cost: 100
+    lc: 3
+    page: 176
+  - id: armored-shades-tl12
+    name: "Бронеочки"
+    name_en: "Armored Shades"
+    table: rigid
+    tl: 12
+    location: [eyes]   # глаза
+    dr: 30
+    flexible: false
+    weight: 0.1
+    cost: 100
+    lc: 4
+    page: 176
+  - id: light-infantry-helmet-tl12
+    name: "Лёгкий пехотный шлем"
+    name_en: "Light Infantry Helmet"
+    table: rigid
+    tl: 12
+    location: [skull]   # череп
+    dr: 48
+    flexible: false
+    weight: 3
+    cost: 250
+    lc: 3
+    page: 176
+  - id: light-infantry-helmet--visor-tl12
+    name: "Визор"
+    name_en: "Visor"
+    table: rigid
+    tl: 12
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Лёгкий пехотный шлем"
+    addon_to_en: "Light Infantry Helmet"
+    location: [eyes, face]   # глаза, лицо
+    dr: 40
+    flexible: false
+    weight: 3
+    cost: 100
+    lc: 3
+    page: 176
+
+  # --- Кирасы (ТУ9-12). Ultra-Tech стр. 176.
+  - id: heavy-clamshell-tl9
+    name: "Тяжёлая кираса"
+    name_en: "Heavy Clamshell"
+    table: clamshell
+    tl: 9
+    location: [torso]   # торс
+    dr: 45
+    flexible: false
+    weight: 18
+    cost: 900
+    lc: 2
+    page: 176
+  - id: light-clamshell-tl9
+    name: "Лёгкая кираса"
+    name_en: "Light Clamshell"
+    table: clamshell
+    tl: 9
+    location: [torso]   # торс
+    dr: 30
+    flexible: false
+    weight: 12
+    cost: 600
+    lc: 2
+    page: 176
+  - id: heavy-clamshell-tl10
+    name: "Тяжёлая кираса"
+    name_en: "Heavy Clamshell"
+    table: clamshell
+    tl: 10
+    location: [torso]   # торс
+    dr: 60
+    flexible: false
+    weight: 18
+    cost: 900
+    lc: 2
+    page: 176
+  - id: light-clamshell-tl10
+    name: "Лёгкая кираса"
+    name_en: "Light Clamshell"
+    table: clamshell
+    tl: 10
+    location: [torso]   # торс
+    dr: 45
+    flexible: false
+    weight: 12
+    cost: 600
+    lc: 2
+    page: 176
+  - id: heavy-clamshell-tl11
+    name: "Тяжёлая кираса"
+    name_en: "Heavy Clamshell"
+    table: clamshell
+    tl: 11
+    location: [torso]   # торс
+    dr: 90
+    flexible: false
+    weight: 18
+    cost: 900
+    lc: 2
+    page: 176
+  - id: light-clamshell-tl11
+    name: "Лёгкая кираса"
+    name_en: "Light Clamshell"
+    table: clamshell
+    tl: 11
+    location: [torso]   # торс
+    dr: 60
+    flexible: false
+    weight: 12
+    cost: 600
+    lc: 2
+    page: 176
+
+  # --- Тактические костюмы (ТУ9-12). Ultra-Tech стр. 178.
+  - id: reflex-tacsuit-tl9
+    name: "Рефлексный тактический костюм"
+    name_en: "Reflex Tacsuit"
+    table: tacsuit
+    tl: 9
+    location: [all]   # всё тело
+    dr: 20
+    dr_reduced: 10
+    flexible: true
+    weight: 15
+    cost: 3000
+    power: "C/12 hr."
+    lc: 2
+    page: 178
+  - id: nanoweave-tacsuit-tl10
+    name: "Нановолоконный тактический костюм"
+    name_en: "Nanoweave Tacsuit"
+    table: tacsuit
+    tl: 10
+    location: [all]   # всё тело
+    dr: 30
+    dr_reduced: 15
+    flexible: true
+    weight: 15
+    cost: 3000
+    power: "C/18 hr."
+    lc: 2
+    page: 178
+  - id: monocrys-tacsuit-tl11
+    name: "Монокризовый тактический костюм"
+    name_en: "Monocrys Tacsuit"
+    table: tacsuit
+    tl: 11
+    location: [all]   # всё тело
+    dr: 40
+    dr_reduced: 20
+    flexible: true
+    weight: 15
+    cost: 3000
+    power: "C/24 hr."
+    lc: 2
+    page: 178
+  - id: energy-tacsuit-tl12
+    name: "Энерготканевый тактический костюм"
+    name_en: "Energy Tacsuit"
+    table: tacsuit
+    tl: 12
+    location: [all]   # всё тело
+    dr: 50
+    flexible: true
+    weight: 15
+    cost: 6000
+    power: "C/36 hr."
+    lc: 2
+    page: 178
+
+  # --- Герметичная боевая броня (ТУ9-12). Ultra-Tech стр. 180.
+  - id: combat-hardsuit-tl9
+    name: "Боевой хардсьют"
+    name_en: "Combat Hardsuit"
+    table: sealed_combat
+    tl: 9
+    location: [all]   # всё тело
+    dr: 50
+    dr_reduced: 30
+    flexible: false
+    weight: 30
+    cost: 10000
+    lc: 2
+    page: 180
+  - id: space-armor-tl9
+    name: "Космическая броня"
+    name_en: "Space Armor"
+    table: sealed_combat
+    tl: 9
+    location: [all]   # всё тело
+    dr: 50
+    dr_reduced: 30
+    flexible: false
+    weight: 45
+    cost: 20000
+    lc: 2
+    page: 180
+  - id: combat-hardsuit-tl10
+    name: "Боевой хардсьют"
+    name_en: "Combat Hardsuit"
+    table: sealed_combat
+    tl: 10
+    location: [all]   # всё тело
+    dr: 75
+    dr_reduced: 45
+    flexible: false
+    weight: 30
+    cost: 10000
+    lc: 2
+    page: 180
+  - id: space-armor-tl10
+    name: "Космическая броня"
+    name_en: "Space Armor"
+    table: sealed_combat
+    tl: 10
+    location: [all]   # всё тело
+    dr: 75
+    dr_reduced: 45
+    flexible: false
+    weight: 45
+    cost: 20000
+    lc: 2
+    page: 180
+  - id: combat-hardsuit-tl11
+    name: "Боевой хардсьют"
+    name_en: "Combat Hardsuit"
+    table: sealed_combat
+    tl: 11
+    location: [all]   # всё тело
+    dr: 100
+    dr_reduced: 60
+    flexible: false
+    weight: 30
+    cost: 10000
+    lc: 2
+    page: 180
+  - id: space-armor-tl11
+    name: "Космическая броня"
+    name_en: "Space Armor"
+    table: sealed_combat
+    tl: 11
+    location: [all]   # всё тело
+    dr: 100
+    dr_reduced: 60
+    flexible: false
+    weight: 45
+    cost: 20000
+    lc: 2
+    page: 180
+  - id: combat-hardsuit-tl12
+    name: "Боевой хардсьют"
+    name_en: "Combat Hardsuit"
+    table: sealed_combat
+    tl: 12
+    location: [all]   # всё тело
+    dr: 150
+    dr_reduced: 90
+    flexible: false
+    weight: 30
+    cost: 10000
+    lc: 2
+    page: 180
+  - id: space-armor-tl12
+    name: "Космическая броня"
+    name_en: "Space Armor"
+    table: sealed_combat
+    tl: 12
+    location: [all]   # всё тело
+    dr: 150
+    dr_reduced: 90
+    flexible: false
+    weight: 45
+    cost: 20000
+    lc: 2
+    page: 180
+
+  # --- Герметичные шлемы (ТУ9-12). Ultra-Tech стр. 180.
+  - id: bubble-helmet-tl9
+    name: "Пузырьковый шлем"
+    name_en: "Bubble Helmet"
+    table: helmets
+    tl: 9
+    location: [head]   # голова
+    dr: 6
+    flexible: false
+    weight: 5
+    cost: 2000
+    power: "B/24 hr."
+    lc: 4
+    page: 180
+  - id: combat-infantry-helmet-tl9
+    name: "Шлем боевой пехоты"
+    name_en: "Combat Infantry Helmet"
+    table: helmets
+    tl: 9
+    location: [head]   # голова
+    dr: 18
+    dr_reduced: 12
+    flexible: false
+    weight: 5
+    cost: 2000
+    power: "B/12 hr."
+    lc: 2
+    page: 180
+  - id: space-combat-helmet-tl9
+    name: "Космический боевой шлем"
+    name_en: "Space Combat Helmet"
+    table: helmets
+    tl: 9
+    location: [head]   # голова
+    dr: 40
+    dr_reduced: 30
+    flexible: false
+    weight: 7
+    cost: 3000
+    lc: 2
+    page: 180
+  - id: visored-space-helmet-tl9
+    name: "Космический шлем с визором"
+    name_en: "Visored Space Helmet"
+    table: helmets
+    tl: 9
+    location: [head]   # голова
+    dr: 20
+    dr_reduced: 15
+    flexible: false
+    weight: 4
+    cost: 2000
+    power: "B/24 hr."
+    lc: 3
+    page: 180
+  - id: bubble-helmet-tl10
+    name: "Пузырьковый шлем"
+    name_en: "Bubble Helmet"
+    table: helmets
+    tl: 10
+    location: [head]   # голова
+    dr: 9
+    flexible: false
+    weight: 5
+    cost: 2000
+    power: "B/36 hr."
+    lc: 4
+    page: 180
+  - id: combat-infantry-helmet-tl10
+    name: "Шлем боевой пехоты"
+    name_en: "Combat Infantry Helmet"
+    table: helmets
+    tl: 10
+    location: [head]   # голова
+    dr: 27
+    dr_reduced: 18
+    flexible: false
+    weight: 5
+    cost: 2000
+    power: "B/18 hr."
+    lc: 2
+    page: 180
+  - id: flexible-space-helmet-tl10
+    name: "Гибкий космический шлем"
+    name_en: "Flexible Space Helmet"
+    table: helmets
+    tl: 10
+    location: [head]   # голова
+    dr: 5
+    flexible: true
+    weight: 0.5
+    cost: 500
+    power: "-"
+    lc: 4
+    page: 180
+  - id: space-combat-helmet-tl10
+    name: "Космический боевой шлем"
+    name_en: "Space Combat Helmet"
+    table: helmets
+    tl: 10
+    location: [head]   # голова
+    dr: 60
+    dr_reduced: 45
+    flexible: false
+    weight: 7
+    cost: 3000
+    power: "-"
+    lc: 2
+    page: 180
+  - id: visored-space-helmet-tl10
+    name: "Космический шлем с визором"
+    name_en: "Visored Space Helmet"
+    table: helmets
+    tl: 10
+    location: [head]   # голова
+    dr: 30
+    dr_reduced: 22
+    flexible: false
+    weight: 4
+    cost: 2000
+    power: "B/36 hr."
+    lc: 3
+    page: 180
+  - id: bubble-helmet-tl11
+    name: "Пузырьковый шлем"
+    name_en: "Bubble Helmet"
+    table: helmets
+    tl: 11
+    location: [head]   # голова
+    dr: 20
+    flexible: false
+    weight: 5
+    cost: 3000
+    power: "B/36 hr."
+    lc: 4
+    page: 180
+  - id: combat-infantry-helmet-tl11
+    name: "Шлем боевой пехоты"
+    name_en: "Combat Infantry Helmet"
+    table: helmets
+    tl: 11
+    location: [head]   # голова
+    dr: 36
+    dr_reduced: 24
+    flexible: false
+    weight: 5
+    cost: 2000
+    power: "B/24 hr."
+    lc: 2
+    page: 180
+  - id: flexible-space-helmet-tl11
+    name: "Гибкий космический шлем"
+    name_en: "Flexible Space Helmet"
+    table: helmets
+    tl: 11
+    location: [head]   # голова
+    dr: 8
+    flexible: true
+    weight: 0.5
+    cost: 500
+    power: "-"
+    lc: 4
+    page: 180
+  - id: space-combat-helmet-tl11
+    name: "Космический боевой шлем"
+    name_en: "Space Combat Helmet"
+    table: helmets
+    tl: 11
+    location: [head]   # голова
+    dr: 80
+    dr_reduced: 60
+    flexible: false
+    weight: 7
+    cost: 3000
+    power: "-"
+    lc: 2
+    page: 180
+  - id: visored-space-helmet-tl11
+    name: "Космический шлем с визором"
+    name_en: "Visored Space Helmet"
+    table: helmets
+    tl: 11
+    location: [head]   # голова
+    dr: 40
+    dr_reduced: 30
+    flexible: false
+    weight: 4
+    cost: 2000
+    power: "B/48 hr."
+    lc: 3
+    page: 180
+  - id: bubble-helmet-tl12
+    name: "Пузырьковый шлем"
+    name_en: "Bubble Helmet"
+    table: helmets
+    tl: 12
+    location: [head]   # голова
+    dr: 30
+    flexible: false
+    weight: 5
+    cost: 3000
+    power: "B/36 hr."
+    lc: 4
+    page: 180
+  - id: combat-infantry-helmet-tl12
+    name: "Шлем боевой пехоты"
+    name_en: "Combat Infantry Helmet"
+    table: helmets
+    tl: 12
+    location: [head]   # голова
+    dr: 54
+    dr_reduced: 36
+    flexible: false
+    weight: 5
+    cost: 2000
+    power: "B/36 hr."
+    lc: 2
+    page: 180
+  - id: flexible-space-helmet-tl12
+    name: "Гибкий космический шлем"
+    name_en: "Flexible Space Helmet"
+    table: helmets
+    tl: 12
+    location: [head]   # голова
+    dr: 10
+    flexible: true
+    weight: 0.5
+    cost: 500
+    power: "-"
+    lc: 4
+    page: 180
+  - id: space-combat-helmet-tl12
+    name: "Космический боевой шлем"
+    name_en: "Space Combat Helmet"
+    table: helmets
+    tl: 12
+    location: [head]   # голова
+    dr: 100
+    dr_reduced: 60
+    flexible: false
+    weight: 7
+    cost: 3000
+    power: "-"
+    lc: 2
+    page: 180
+  - id: visored-space-helmet-tl12
+    name: "Космический шлем с визором"
+    name_en: "Visored Space Helmet"
+    table: helmets
+    tl: 12
+    location: [head]   # голова
+    dr: 60
+    dr_reduced: 45
+    flexible: false
+    weight: 4
+    cost: 2000
+    power: "B/48 hr."
+    lc: 3
+    page: 180
+
+  # --- Силовые экзоскелеты (ТУ9-12). Ultra-Tech стр. 182.
+  - id: heavy-exoskeleton-tl9
+    name: "Тяжёлый экзоскелет"
+    name_en: "Heavy Exoskeleton"
+    table: exoskeleton
+    tl: 9
+    location: [all]   # всё тело
+    dr: 20
+    dr_reduced: 0
+    flexible: false
+    weight: 200
+    cost: 50000
+    power: "E/24 hr."
+    lc: 3
+    page: 182
+  - id: light-exoskeleton-tl9
+    name: "Лёгкий экзоскелет"
+    name_en: "Light Exoskeleton"
+    table: exoskeleton
+    tl: 9
+    location: [body, limbs]   # корпус, конечности
+    dr: 10
+    dr_reduced: 0
+    flexible: false
+    weight: 50
+    cost: 25000
+    power: "D/12 hr."
+    lc: 3
+    page: 182
+  - id: lower-body-exoskeleton-tl9
+    name: "Экзоскелет нижней части тела"
+    name_en: "Lower Body Exoskeleton"
+    table: exoskeleton
+    tl: 9
+    location: [groin, legs]   # пах, ноги
+    dr: 8
+    dr_reduced: 0
+    flexible: false
+    weight: 30
+    cost: 12000
+    power: "2D/24 hr."
+    lc: 4
+    page: 182
+  - id: ranger-exoskeleton-tl10
+    name: "Экзоскелет рейнджера"
+    name_en: "Ranger Exoskeleton"
+    table: exoskeleton
+    tl: 10
+    location: [body, limbs]   # корпус, конечности
+    dr: 20
+    dr_reduced: 0
+    flexible: false
+    weight: 50
+    cost: 50000
+    power: "D/12 hr."
+    lc: 3
+    page: 182
+  - id: stealth-exoskeleton-tl10
+    name: "Стелс-экзоскелет"
+    name_en: "Stealth Exoskeleton"
+    table: exoskeleton
+    tl: 10
+    location: [body, limbs]   # корпус, конечности
+    dr: 12
+    dr_reduced: 0
+    flexible: false
+    weight: 10
+    cost: 10000
+    power: "2C/8 hr."
+    lc: 4
+    page: 182
+  - id: exofield-belt-tl12
+    name: "Пояс экзополя"
+    name_en: "Exofield Belt"
+    table: exoskeleton
+    tl: 12
+    superscience: true
+    location: [body, limbs]   # корпус, конечности
+    dr: 50
+    flexible: false
+    weight: 1
+    cost: 100000
+    power: "C/1 hr."
+    lc: 3
+    page: 182
+
+  # --- Боевые доспехи (ТУ9-12). Ultra-Tech стр. 186.
+  - id: combat-walker-tl9
+    name: "Боевой шагоход"
+    name_en: "Combat Walker"
+    table: battlesuit
+    tl: 9
+    location: [all]   # всё тело
+    dr: 200
+    dr_reduced: 120
+    flexible: false
+    weight: 800
+    cost: 300000
+    power: "E/24 hr."
+    lc: 1
+    page: 186
+  - id: marine-combat-walker-tl9
+    name: "Морской боевой шагоход"
+    name_en: "Marine Combat Walker"
+    table: battlesuit
+    tl: 9
+    location: [all]   # всё тело
+    dr: 200
+    dr_reduced: 120
+    flexible: false
+    weight: 900
+    cost: 320000
+    power: "E/24 hr."
+    lc: 1
+    page: 186
+  - id: powered-combat-armor-tl9
+    name: "Силовая боевая броня"
+    name_en: "Powered Combat Armor"
+    table: battlesuit
+    tl: 9
+    location: [all]   # всё тело
+    dr: 70
+    dr_reduced: 50
+    flexible: false
+    weight: 150
+    cost: 80000
+    power: "E/18 hr."
+    lc: 1
+    page: 186
+  - id: space-combat-walker-tl9
+    name: "Космический боевой шагоход"
+    name_en: "Space Combat Walker"
+    table: battlesuit
+    tl: 9
+    location: [all]   # всё тело
+    dr: 200
+    dr_reduced: 120
+    flexible: false
+    weight: 950
+    cost: 330000
+    power: "2E/48 hr."
+    lc: 1
+    page: 186
+  - id: zero-g-worksuit-tl9
+    name: "Рабочий костюм невесомости"
+    name_en: "Zero-G Worksuit"
+    table: battlesuit
+    tl: 9
+    location: [all]   # всё тело
+    dr: 40
+    flexible: false
+    weight: 150
+    cost: 60000
+    power: "E/48 hr."
+    lc: 3
+    page: 186
+  - id: powered-combat-armor-helmet-tl9
+    name: "Шлем доспеха"
+    name_en: "Helmet"
+    table: battlesuit
+    tl: 9
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Силовая боевая броня"
+    addon_to_en: "Powered Combat Armor"
+    location: [head]   # голова
+    dr: 70
+    dr_reduced: 50
+    flexible: false
+    weight: 15
+    cost: 10000
+    power: "C/18 hr."
+    lc: 1
+    page: 186
+  - id: commando-battlesuit-tl10
+    name: "Штурмовой боевой доспех"
+    name_en: "Commando Battlesuit"
+    table: battlesuit
+    tl: 10
+    location: [all]   # всё тело
+    dr: 105
+    dr_reduced: 75
+    flexible: false
+    weight: 150
+    cost: 80000
+    power: "E/24 hr."
+    lc: 1
+    page: 186
+  - id: hex-suit-tl10
+    name: "Костюм HEX"
+    name_en: "HEX Suit"
+    table: battlesuit
+    tl: 10
+    location: [all]   # всё тело
+    dr: 140
+    flexible: false
+    weight: 2000
+    cost: 200000
+    power: "2E/1 wk."
+    lc: 3
+    page: 186
+  - id: heavy-battlesuit-tl10
+    name: "Тяжёлый боевой доспех"
+    name_en: "Heavy Battlesuit"
+    table: battlesuit
+    tl: 10
+    location: [all]   # всё тело
+    dr: 150
+    dr_reduced: 100
+    flexible: false
+    weight: 480
+    cost: 200000
+    power: "10 yr."
+    lc: 1
+    page: 186
+  - id: commando-battlesuit--helmet-tl10
+    name: "Шлем доспеха"
+    name_en: "Helmet"
+    table: battlesuit
+    tl: 10
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Штурмовой боевой доспех"
+    addon_to_en: "Commando Battlesuit"
+    location: [head]   # голова
+    dr: 105
+    dr_reduced: 75
+    flexible: false
+    weight: 15
+    cost: 10000
+    power: "C/24 hr."
+    lc: 1
+    page: 186
+  - id: heavy-battlesuit--helmet-tl10
+    name: "Шлем доспеха"
+    name_en: "Helmet"
+    table: battlesuit
+    tl: 10
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Тяжёлый боевой доспех"
+    addon_to_en: "Heavy Battlesuit"
+    location: [head]   # голова
+    dr: 150
+    dr_reduced: 100
+    flexible: false
+    weight: 20
+    cost: 10000
+    power: "10 yr."
+    lc: 1
+    page: 186
+  - id: cybersuit-tl11
+    name: "Киберсьют"
+    name_en: "Cybersuit"
+    table: battlesuit
+    tl: 11
+    location: [all]   # всё тело
+    dr: 40
+    flexible: true
+    weight: 30
+    cost: 35000
+    power: "D/1 wk."
+    lc: 3
+    page: 186
+  - id: dreadnought-battlesuit-tl11
+    name: "Боевой доспех «Дредноут»"
+    name_en: "Dreadnought Battlesuit"
+    table: battlesuit
+    tl: 11
+    location: [all]   # всё тело
+    dr: 200
+    dr_reduced: 150
+    flexible: false
+    weight: 500
+    cost: 200000
+    power: "10 yr."
+    lc: 1
+    page: 186
+  - id: military-cybersuit-tl11
+    name: "Военный киберсьют"
+    name_en: "Military Cybersuit"
+    table: battlesuit
+    tl: 11
+    location: [all]   # всё тело
+    dr: 80
+    flexible: true
+    weight: 50
+    cost: 50000
+    power: "10 yr."
+    lc: 2
+    page: 186
+  - id: dreadnought-battlesuit--helmet-tl11
+    name: "Шлем доспеха"
+    name_en: "Helmet"
+    table: battlesuit
+    tl: 11
+    addon: true          # довеска, а не самостоятельная броня
+    addon_to: "Боевой доспех «Дредноут»"
+    addon_to_en: "Dreadnought Battlesuit"
+    location: [head]   # голова
+    dr: 200
+    dr_reduced: 150
+    flexible: false
+    weight: 15
+    cost: 10000
+    power: "10 yr."
+    lc: 1
+    page: 186
+  - id: nanosuit-tl12
+    name: "Наносьют"
+    name_en: "Nanosuit"
+    table: battlesuit
+    tl: 12
+    location: [all]   # всё тело
+    dr: 100
+    flexible: true
+    weight: 20
+    cost: 70000
+    power: "D/4 wk."
+    lc: 2
+    page: 186
+  - id: warsuit-tl12
+    name: "Варсьют"
+    name_en: "Warsuit"
+    table: battlesuit
+    tl: 12
+    location: [all]   # всё тело
+    dr: 300
+    flexible: false
+    weight: 500
+    cost: 500000
+    power: "5 yr."
+    lc: 1
+    page: 186
+
+  # --- Вакуумные костюмы (ТУ9-12). Ultra-Tech стр. 179.
+  - id: civilian-vacc-suit-tl9
+    name: "Гражданский вакуумный костюм"
+    name_en: "Civilian Vacc Suit"
+    table: vacc
+    tl: 9
+    location: [all]   # всё тело
+    dr: 6
+    flexible: true
+    weight: 25
+    cost: 10000
+    power: "2C/24 hr."
+    lc: 4
+    page: 179
+  - id: reflex-vacc-suit-tl9
+    name: "Рефлексный вакуумный костюм"
+    name_en: "Reflex Vacc Suit"
+    table: vacc
+    tl: 9
+    location: [all]   # всё тело
+    dr: 20
+    dr_reduced: 10
+    flexible: true
+    weight: 30
+    cost: 12000
+    power: "2C/24 hr."
+    lc: 2
+    page: 179
+  - id: skinsuit-tl9
+    name: "Скинсьют"
+    name_en: "Skinsuit"
+    table: vacc
+    tl: 9
+    location: [all]   # всё тело
+    dr: 2
+    flexible: true
+    weight: 4
+    cost: 1500
+    power: "-"
+    lc: 3
+    page: 179
+  - id: nanoweave-vacc-suit-tl10
+    name: "Нановолоконный вакуумный костюм"
+    name_en: "Nanoweave Vacc Suit"
+    table: vacc
+    tl: 10
+    location: [all]   # всё тело
+    dr: 30
+    dr_reduced: 15
+    flexible: true
+    weight: 30
+    cost: 12000
+    power: "2C/36 hr."
+    lc: 2
+    page: 179
+  - id: smart-vacc-suit-tl10
+    name: "Умный вакуумный костюм"
+    name_en: "Smart Vacc Suit"
+    table: vacc
+    tl: 10
+    location: [all]   # всё тело
+    dr: 6
+    flexible: true
+    weight: 15
+    cost: 5000
+    power: "2C/36 hr."
+    lc: 4
+    page: 179
+  - id: space-biosuit-tl10
+    name: "Космический биокостюм"
+    name_en: "Space Biosuit"
+    table: vacc
+    tl: 10
+    location: [all]   # всё тело
+    dr: 15
+    dr_reduced: 3
+    flexible: true
+    weight: 5
+    cost: 10000
+    power: "2C/6 wk."
+    lc: 3
+    page: 179
+  - id: monocrys-vacc-suit-tl11
+    name: "Монокризовый вакуумный костюм"
+    name_en: "Monocrys Vacc Suit"
+    table: vacc
+    tl: 11
+    location: [all]   # всё тело
+    dr: 40
+    dr_reduced: 20
+    flexible: true
+    weight: 30
+    cost: 12000
+    power: "2C/48 hr."
+    lc: 2
+    page: 179
+  - id: energy-vacc-suit-tl12
+    name: "Энерготканевый вакуумный костюм"
+    name_en: "Energy Vacc Suit"
+    table: vacc
+    tl: 12
+    location: [all]   # всё тело
+    dr: 50
+    flexible: true
+    weight: 30
+    cost: 20000
+    power: "2C/72 hr."
+    lc: 2
+    page: 179
+
+  # --- Гражданские костюмы выживания (ТУ9-10). Ultra-Tech стр. 178.
+  - id: desert-environment-suit-tl9
+    name: "Пустынный костюм"
+    name_en: "Desert Environment Suit"
+    table: survival
+    tl: 9
+    location: [all]   # всё тело
+    dr: 2
+    flexible: true
+    weight: 10
+    cost: 1000
+    power: "C/1 wk."
+    lc: 4
+    page: 178
+  - id: drysuit-tl9
+    name: "Гидрокостюм"
+    name_en: "Drysuit"
+    table: survival
+    tl: 9
+    location: [all]   # всё тело
+    dr: 2
+    flexible: true
+    weight: 5
+    cost: 200
+    power: "-"
+    lc: 4
+    page: 178
+  - id: heatsuit-tl9
+    name: "Теплозащитный костюм"
+    name_en: "Heatsuit"
+    table: survival
+    tl: 9
+    location: [all]   # всё тело
+    dr: 2
+    flexible: true
+    weight: 10
+    cost: 500
+    power: "C/24 hr."
+    lc: 4
+    page: 178
+  - id: protective-suit-tl9
+    name: "Защитный костюм"
+    name_en: "Protective Suit"
+    table: survival
+    tl: 9
+    location: [all]   # всё тело
+    dr: 2
+    flexible: true
+    weight: 3
+    cost: 50
+    power: "-"
+    lc: 4
+    page: 178
+  - id: expedition-suit-tl10
+    name: "Экспедиционный костюм"
+    name_en: "Expedition Suit"
+    table: survival
+    tl: 10
+    location: [all]   # всё тело
+    dr: 5
+    flexible: true
+    weight: 6
+    cost: 1500
+    power: "2C/1 wk."
+    lc: 4
+    page: 178
+  - id: gill-suit-tl10
+    name: "Жаберный костюм"
+    name_en: "Gill Suit"
+    table: survival
+    tl: 10
+    location: [all]   # всё тело
+    dr: 5
+    flexible: true
+    weight: 10
+    cost: 2000
+    power: "D/24 hr."
+    lc: 4
+    page: 178
+
+  # --- Дыхательное снаряжение (ТУ9-11). Ultra-Tech стр. 177.
+  - id: air-mask-tl9
+    name: "Дыхательная маска"
+    name_en: "Air Mask"
+    table: environmental
+    tl: 9
+    location: [eyes, face]   # глаза, лицо
+    dr: 10
+    flexible: false
+    weight: 1
+    cost: 100
+    lc: 4
+    page: 177
+  - id: artificial-gill-tl9
+    name: "Искусственная жабра"
+    name_en: "Artificial Gill"
+    table: environmental
+    tl: 9
+    location: [eyes, face]   # глаза, лицо
+    dr: 10
+    flexible: false
+    weight: 25
+    cost: 2000
+    lc: 4
+    page: 177
+  - id: filter-mask-tl9
+    name: "Фильтрующая маска"
+    name_en: "Filter Mask"
+    table: environmental
+    tl: 9
+    location: [eyes, face]   # глаза, лицо
+    dr: 10
+    flexible: false
+    weight: 3
+    cost: 100
+    lc: 4
+    page: 177
+  - id: respirator-tl9
+    name: "Респиратор"
+    name_en: "Respirator"
+    table: environmental
+    tl: 9
+    location: [eyes, face]   # глаза, лицо
+    dr: 10
+    flexible: false
+    weight: 3
+    cost: 300
+    lc: 4
+    page: 177
+  - id: reducing-respirator-tl10
+    name: "Регенеративный респиратор"
+    name_en: "Reducing Respirator"
+    table: environmental
+    tl: 10
+    location: [eyes, face]   # глаза, лицо
+    dr: 10
+    flexible: false
+    weight: 5
+    cost: 500
+    lc: 4
+    page: 177
+  - id: filter-skin-tl11
+    name: "Фильтрующая кожа"
+    name_en: "Filter Skin"
+    table: environmental
+    tl: 11
+    location: [all]   # всё тело
+    dr: 0
+    flexible: false
+    weight: 1
+    cost: 20
+    lc: 4
+    page: 177

@@ -1,0 +1,651 @@
+<!--?xml version="1.0" encoding="UTF-8" ?-->
+<name>Час до Полуночи: ближний бой</name>
+<notes>Покупное рукопашное и метательное оружие Ultra-Tech. 11 шт.</notes>
+<equipment_list>
+<equipment version="3" state="not carried">
+	<description>Монострунный хлыст</description>
+	<value>900</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^)</notes>
+	<melee_weapon>
+		<damage>sw+1d-2(10) cut</damage>
+		<reach>1-7*</reach>
+		<parry>-2U</parry>
+		<strength>5</strength>
+			<default>
+				<type>Skill</type>
+				<name>Monowire Whip</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-6</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Kusari</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Whip</name>
+				<modifier>-3</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Monowire Whip</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 163</reference>
+	<description-loc>Monowire Whip
+
+Катушка моноструны с грузиком на конце. Режет сталь, но кидается навыком DX−6: половина владельцев в первый год режет себя.
+
+Навык: Monowire Whip; дефолты — DX -6, Kusari -3, Whip -3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Монострунный выкидной</description>
+	<value>2000</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^) · Ток выключен — гибкий хлыст</notes>
+	<melee_weapon>
+		<damage>sw+1d+R(10) cut</damage>
+		<reach>C-5</reach>
+		<parry>0</parry>
+		<strength>5</strength>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+	</melee_weapon>
+	<melee_weapon>
+		<damage>sw+1d-2(10) cut</damage>
+		<reach>1-7*</reach>
+		<parry>-2U</parry>
+		<strength>5</strength>
+			<default>
+				<type>Skill</type>
+				<name>Monowire Whip</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Force Sword</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 163</reference>
+	<description-loc>Monowire Switchblade
+
+Моноструна с памятью на силовой рукояти. Под током стоит колом, как меч; ток снял — и это хлыст. Длина от нуля до пяти ярдов, переключение — действие Готовности.
+
+«+R» книга печатает в таблице и нигде не расшифровывает — ни в Ultra-Tech, ни в «Weapon Tables». [НЕ НАЙДЕНО] Перенесено дословно; за столом читать как прибавку по выставленной длине клинка (Ultra-Tech стр. 163-164 описывает регулировку от 0 дюймов до 15 футов), но это чтение, а не книжное правило.
+
+Навык: Force Sword; дефолты — DX -5, любой мечевой -3.
+
+Ток выключен — гибкий хлыст: sw+1d-2(10) cut, досягаемость 1-7*, парирование -2U.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Зап-перчатка</description>
+	<value>400</value>
+	<weight>1</weight>
+	<quantity>1</quantity>
+	<notes>Режим «на поражение»</notes>
+	<melee_weapon>
+		<damage>HT-6(0.5) aff</damage>
+		<reach>C</reach>
+		<parry>No</parry>
+		<strength>2</strength>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Boxing</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Karate</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+	</melee_weapon>
+	<melee_weapon>
+		<damage>2d burn</damage>
+		<reach>C</reach>
+		<parry>No</parry>
+		<strength>2</strength>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Boxing</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Karate</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Brawling</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 165</reference>
+	<description-loc>Zap Glove
+
+Перчатка с разрядником в ладони. Обычно валит с ног, но у неё есть второе положение переключателя, и оно уже не про «валит».
+
+Навык: Brawling; дефолты — Boxing +0, Karate +0, DX +0.
+
+Режим «на поражение»: 2d burn, досягаемость C, парирование No.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Электрошоковая дубинка</description>
+	<value>100</value>
+	<weight>1</weight>
+	<quantity>1</quantity>
+	<notes>Тычком</notes>
+	<melee_weapon>
+		<damage>sw cr linked HT-5(0.5) aff</damage>
+		<reach>1</reach>
+		<parry>0</parry>
+		<strength>5</strength>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Broadsword</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Jitte/Sai</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Saber</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Smallsword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Tonfa</name>
+				<modifier>-3</modifier>
+			</default>
+	</melee_weapon>
+	<melee_weapon>
+		<damage>thr cr linked HT-5(0.5) aff</damage>
+		<reach>1</reach>
+		<parry>0</parry>
+		<strength>5</strength>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Broadsword</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Jitte/Sai</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Saber</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Smallsword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Tonfa</name>
+				<modifier>-3</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Shortsword</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 165</reference>
+	<description-loc>Electric Stun Wand
+
+Сотня долларов, вес фунт, и разряд идёт вместе с ударом. Штатное изделие всякого, кому платят за порядок, а не за трупы.
+
+Навык: Shortsword; дефолты — DX -5, Broadsword -2, Force Sword -4, Jitte/Sai -3, Knife -4, Saber -4, Smallsword -4, Tonfa -3.
+
+Тычком: thr cr linked HT-5(0.5) aff, досягаемость 1, парирование 0.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нейроперчатка</description>
+	<value>500</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^)</notes>
+	<melee_weapon>
+		<damage>HT-6(2) aff</damage>
+		<reach>C</reach>
+		<parry>No</parry>
+		<strength>2</strength>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Boxing</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Karate</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Brawling</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 165</reference>
+	<description-loc>Neuroglove
+
+Наследница зап-перчатки: бьёт не током, а по нервам напрямую. Делитель (2) вместо (0,5) — то есть броня ей мешает вчетверо меньше.
+
+Навык: Brawling; дефолты — Boxing +0, Karate +0, DX +0.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нейродубинка</description>
+	<value>520</value>
+	<weight>1.5</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^) · Тычком</notes>
+	<melee_weapon>
+		<damage>sw cr linked HT-5(2) aff</damage>
+		<reach>1</reach>
+		<parry>0</parry>
+		<strength>6</strength>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Broadsword</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Jitte/Sai</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Saber</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Smallsword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Tonfa</name>
+				<modifier>-3</modifier>
+			</default>
+	</melee_weapon>
+	<melee_weapon>
+		<damage>thr cr linked HT-5(2) aff</damage>
+		<reach>1</reach>
+		<parry>0</parry>
+		<strength>6</strength>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Broadsword</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Jitte/Sai</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Saber</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Smallsword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Tonfa</name>
+				<modifier>-3</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Shortsword</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 165</reference>
+	<description-loc>Neurolash Baton
+
+Дубинка полиции корпоративного анклава. Бьёт как дубинка, а нейрошок идёт следом и брони почти не замечает.
+
+Навык: Shortsword; дефолты — DX -5, Broadsword -2, Force Sword -4, Jitte/Sai -3, Knife -4, Saber -4, Smallsword -4, Tonfa -3.
+
+Тычком: thr cr linked HT-5(2) aff, досягаемость 1, парирование 0.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Нейрохлыст</description>
+	<value>560</value>
+	<weight>6.5</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^)</notes>
+	<melee_weapon>
+		<damage>sw-2(0.5) cr linked HT-5(2) aff</damage>
+		<reach>1-3*</reach>
+		<parry>-2U</parry>
+		<strength>8</strength>
+			<default>
+				<type>Skill</type>
+				<name>Whip</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Kusari</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Monowire Whip</name>
+				<modifier>-3</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Whip</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 166</reference>
+	<description-loc>Neurolash Whip
+
+Три ярда досягаемости и нейрошок на конце. Тяжёлый, требует Силы 8 и своего навыка — зато достаёт оттуда, куда дубинкой не дотянуться.
+
+Навык: Whip; дефолты — DX -5, Kusari -3, Monowire Whip -3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Силовой нож</description>
+	<value>2000</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^)</notes>
+	<melee_weapon>
+		<damage>6d(5) burn</damage>
+		<reach>C, 1</reach>
+		<parry>-1</parry>
+		<strength>2</strength>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Force Sword</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 166</reference>
+	<description-loc>Force Blade
+
+Рукоять, из которой бьёт короткий клинок из связанного поля. ТУ11 — экспериментальное: в 2121-м такое есть у трёх контор на планете, и ни одна не продаёт.
+
+Навык: Force Sword; дефолты — DX -5, любой мечевой -3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Силовой меч</description>
+	<value>10000</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^)</notes>
+	<melee_weapon>
+		<damage>8d(5) burn</damage>
+		<reach>1, 2</reach>
+		<parry>0</parry>
+		<strength>3</strength>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Force Sword</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 166</reference>
+	<description-loc>Force Sword
+
+Полноразмерный клинок из поля. Весит два фунта, рубит на два ярда и не тупится, потому что тупиться нечему.
+
+Навык: Force Sword; дефолты — DX -5, любой мечевой -3.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Силовая глефа</description>
+	<value>14000</value>
+	<weight>6</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^) · двуручное</notes>
+	<melee_weapon>
+		<damage>9d(5) burn</damage>
+		<reach>2, 3</reach>
+		<parry>0</parry>
+		<strength>7</strength>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+	</melee_weapon>
+	<tech_level>11</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Force Sword</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 166</reference>
+	<description-loc>Force Glaive
+
+Древко и силовое лезвие на конце. Три ярда досягаемости — больше не даёт ничто из носимого в руках.
+
+Навык: Force Sword; дефолты — DX -5, любой мечевой -3.</description-loc>
+</equipment>
+<equipment_container open="no">
+	<description>Метательное</description>
+	<notes>1 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Звуковой сюрикен</description>
+	<value>400</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>технология условная (^)</notes>
+	<ranged_weapon>
+		<damage>thr (3) cut</damage>
+		<strength>5</strength>
+		<accuracy>1</accuracy>
+		<range>x0.5/x1</range>
+		<rate_of_fire>1</rate_of_fire>
+		<shots>T(1)</shots>
+		<bulk>0</bulk>
+			<default>
+				<type>Skill</type>
+				<name>Thrown Weapon (Shuriken)</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Throwing</name>
+				<modifier>-2</modifier>
+			</default>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Ближнебойное оружие</category>
+		<category>Метательное</category>
+	</categories>
+	<reference>GURPS Ultra-Tech, 166</reference>
+	<description-loc>Sonic Shuriken
+
+Звёздочка с пьезоэлементом по кромке: в полёте кромка звенит и режет с делителем (3). Дальность — половина обычной для метания.
+
+Навык: Thrown Weapon (Shuriken); дефолты — DX -4, Throwing -2.</description-loc>
+</equipment>
+</equipment_container>
+</equipment_list>

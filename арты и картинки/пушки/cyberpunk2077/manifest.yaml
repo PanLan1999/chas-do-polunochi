@@ -1,0 +1,489 @@
+art:
+  арты и картинки/пушки/cyberpunk2077/heavy/militech-mk-31-hmg.png:
+    class: heavy
+    game_name: Militech Mk. 31 HMG
+    wiki_file: Militech Mk. 31 HMG Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/lmg/constitutional-arms-m2067-defender.png:
+    class: lmg
+    game_name: Constitutional Arms M2067 Defender
+    wiki_file: M2067 Defender KeyArt CP2077.jpg
+  арты и картинки/пушки/cyberpunk2077/lmg/ma70-hb-x-mod2.png:
+    class: lmg
+    game_name: MA70 HB x-MOD2
+    wiki_file: Wst ep1 hlp 108 View 01 CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/lmg/midnight-arms-ma70-hb.png:
+    class: lmg
+    game_name: Midnight Arms MA70 HB
+    wiki_file: Midnight Arms MA70 HB Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/lmg/wild-dog.png:
+    class: lmg
+    game_name: Wild Dog
+    wiki_file: Defender Kurt.png
+  арты и картинки/пушки/cyberpunk2077/pistol/ambition.png:
+    class: pistol
+    game_name: Ambition
+    wiki_file: Kenshin Spy.png
+  арты и картинки/пушки/cyberpunk2077/pistol/amnesty.png:
+    class: pistol
+    game_name: Amnesty
+    wiki_file: Overture Cassidy.png
+  арты и картинки/пушки/cyberpunk2077/pistol/apparition.png:
+    class: pistol
+    game_name: Apparition
+    wiki_file: Kenshin Frank.png
+  арты и картинки/пушки/cyberpunk2077/pistol/ar-raygun-supreme-9000.png:
+    class: pistol
+    game_name: AR Raygun Supreme 9000
+    wiki_file: Lexington Toygun.png
+  арты и картинки/пушки/cyberpunk2077/pistol/arasaka-hjke-11-yukimura.png:
+    class: pistol
+    game_name: Arasaka HJKE-11 Yukimura
+    wiki_file: Arasaka HJKE-11 Yukimura Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/arasaka-jke-x2-kenshin.png:
+    class: pistol
+    game_name: Arasaka JKE-X2 Kenshin
+    wiki_file: Arasaka JKE-X2 Kenshin Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/arasaka-tamayura.png:
+    class: pistol
+    game_name: Arasaka Tamayura
+    wiki_file: Arasaka Tamayura Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/budget-arms-slaught-o-matic.png:
+    class: pistol
+    game_name: Budget Arms Slaught-O-Matic
+    wiki_file: Budget Arms Slaught-O-Matic Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/catahoula.png:
+    class: pistol
+    game_name: Catahoula
+    wiki_file: Grit Amazon.png
+  арты и картинки/пушки/cyberpunk2077/pistol/chaos.png:
+    class: pistol
+    game_name: Chaos
+    wiki_file: Kenshin Royce.png
+  арты и картинки/пушки/cyberpunk2077/pistol/cheetah.png:
+    class: pistol
+    game_name: Cheetah
+    wiki_file: Unity Angelica.png
+  арты и картинки/пушки/cyberpunk2077/pistol/constitutional-arms-liberty.png:
+    class: pistol
+    game_name: Constitutional Arms Liberty
+    wiki_file: Constitutional Arms Liberty Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/constitutional-arms-unity.png:
+    class: pistol
+    game_name: Constitutional Arms Unity
+    wiki_file: Constitutional Arms Unity Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/crimestopper.png:
+    class: pistol
+    game_name: Crimestopper
+    wiki_file: Kappa George.png
+  арты и картинки/пушки/cyberpunk2077/pistol/death-and-taxes.png:
+    class: pistol
+    game_name: Death and Taxes
+    wiki_file: Nue Maiko.png
+  арты и картинки/пушки/cyberpunk2077/pistol/dying-night.png:
+    class: pistol
+    game_name: Dying Night
+    wiki_file: Lexington Wilson.png
+  арты и картинки/пушки/cyberpunk2077/pistol/genjiroh.png:
+    class: pistol
+    game_name: Genjiroh
+    wiki_file: Location2 Pistol ArasakaHJKE-11Yukimura-Genjiroh.png.png
+  арты и картинки/пушки/cyberpunk2077/pistol/ha-4-grit.png:
+    class: pistol
+    game_name: HA-4 Grit
+    wiki_file: HA-4 Grit Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/her-majesty.png:
+    class: pistol
+    game_name: Her Majesty
+    wiki_file: Unity Agent.png
+  арты и картинки/пушки/cyberpunk2077/pistol/kang-tao-a-22b-chao.png:
+    class: pistol
+    game_name: Kang Tao A-22B Chao
+    wiki_file: Kang Tao A-22B Chao Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/kappa-x-mod2.png:
+    class: pistol
+    game_name: Kappa x-MOD2
+    wiki_file: Kappa x-MOD2 View 01 CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/pistol/kongou.png:
+    class: pistol
+    game_name: Kongou
+    wiki_file: Weapon Location Kongou.png
+  арты и картинки/пушки/cyberpunk2077/pistol/la-chingona-dorada.png:
+    class: pistol
+    game_name: La Chingona Dorada
+    wiki_file: La Chinona Dorada Location.png
+  арты и картинки/пушки/cyberpunk2077/pistol/lexington-x-mod2.png:
+    class: pistol
+    game_name: Lexington x-MOD2
+    wiki_file: Lexington Shooting Competition.png
+  арты и картинки/пушки/cyberpunk2077/pistol/lizzie.png:
+    class: pistol
+    game_name: Lizzie
+    wiki_file: Lizzie's Bar Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/malorian-arms-3516-2077.png:
+    class: pistol
+    game_name: Malorian Arms 3516 (2077)
+    wiki_file: Ben-andrews-ben-andrews-malorian-01-cyberpunk2077.jpg
+  арты и картинки/пушки/cyberpunk2077/pistol/malorian-overture.png:
+    class: pistol
+    game_name: Malorian Overture
+    wiki_file: Malorian Overture Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/militech-m-10af-lexington.png:
+    class: pistol
+    game_name: Militech M-10AF Lexington
+    wiki_file: Militech M-10AF Lexington Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/militech-m-76e-omaha.png:
+    class: pistol
+    game_name: Militech M-76e Omaha
+    wiki_file: Militech M-76e Omaha Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/militech-ticon.png:
+    class: pistol
+    game_name: Militech Ticon
+    wiki_file: Militech Ticon Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/ogou.png:
+    class: pistol
+    game_name: Ogou
+    wiki_file: Chao VooDoo.png
+  арты и картинки/пушки/cyberpunk2077/pistol/pariah.png:
+    class: pistol
+    game_name: Pariah
+    wiki_file: Ticon Reed.png
+  арты и картинки/пушки/cyberpunk2077/pistol/plan-b.png:
+    class: pistol
+    game_name: Plan B
+    wiki_file: Liberty Dex.png
+  арты и картинки/пушки/cyberpunk2077/pistol/pride.png:
+    class: pistol
+    game_name: Pride
+    wiki_file: Pride Rogue Niche.png
+  арты и картинки/пушки/cyberpunk2077/pistol/riskit.png:
+    class: pistol
+    game_name: Riskit
+    wiki_file: Nue Bree.png
+  арты и картинки/пушки/cyberpunk2077/pistol/rook.png:
+    class: pistol
+    game_name: Rook
+    wiki_file: Rook Location 01 CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/pistol/scorch.png:
+    class: pistol
+    game_name: Scorch
+    wiki_file: Scorch CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/pistol/seraph.png:
+    class: pistol
+    game_name: Seraph
+    wiki_file: Liberty Padre.png
+  арты и картинки/пушки/cyberpunk2077/pistol/skippy.png:
+    class: pistol
+    game_name: Skippy
+    wiki_file: Csaba-szilagyi-csaba-portfolio-arasaka-yukimura-4.jpg
+  арты и картинки/пушки/cyberpunk2077/pistol/techtronika-metel.png:
+    class: pistol
+    game_name: Techtronika Metel
+    wiki_file: Techtronika Metel Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/techtronika-rt-46-burya.png:
+    class: pistol
+    game_name: Techtronika RT-46 Burya
+    wiki_file: Techtronika RT-46 Burya Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/tsunami-kappa.png:
+    class: pistol
+    game_name: Tsunami Kappa
+    wiki_file: Tsunami Kappa Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/pistol/tsunami-nue.png:
+    class: pistol
+    game_name: Tsunami Nue
+    wiki_file: Tsunami Nue Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/arasaka-hjsh-18-masamune.png:
+    class: rifle
+    game_name: Arasaka HJSH-18 Masamune
+    wiki_file: Arasaka HJSH-18 Masamune Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/arasaka-nowaki.png:
+    class: rifle
+    game_name: Arasaka Nowaki
+    wiki_file: Arasaka Nowaki Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/carmen.png:
+    class: rifle
+    game_name: Carmen
+    wiki_file: Umbra Bebe.png
+  арты и картинки/пушки/cyberpunk2077/rifle/chinook.png:
+    class: rifle
+    game_name: Chinook
+    wiki_file: Kyubi Amazon.png
+  арты и картинки/пушки/cyberpunk2077/rifle/darra-polytechnic-da8-umbra.png:
+    class: rifle
+    game_name: Darra Polytechnic DA8 Umbra
+    wiki_file: Darra Polytechnic DA8 Umbra Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/divided-we-stand.png:
+    class: rifle
+    game_name: Divided We Stand
+    wiki_file: Location D5 Sidewinder Divided We Stand.png
+  арты и картинки/пушки/cyberpunk2077/rifle/hawk.png:
+    class: rifle
+    game_name: Hawk
+    wiki_file: Kyubi Myers.png
+  арты и картинки/пушки/cyberpunk2077/rifle/kyubi-x-mod2.png:
+    class: rifle
+    game_name: Kyubi x-MOD2
+    wiki_file: Kyubi x-MOD2 View.png
+  арты и картинки/пушки/cyberpunk2077/rifle/militech-hercules-3ax.png:
+    class: rifle
+    game_name: Militech Hercules 3AX
+    wiki_file: Michal-kalisz-wpn-hercules-closeup-v1.jpg
+  арты и картинки/пушки/cyberpunk2077/rifle/militech-m251s-ajax.png:
+    class: rifle
+    game_name: Militech M251s Ajax
+    wiki_file: Militech M251s Ajax Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/moron-labe.png:
+    class: rifle
+    game_name: Moron Labe
+    wiki_file: CraftingSpec Moron Labe Location.png
+  арты и картинки/пушки/cyberpunk2077/rifle/nokota-d5-copperhead.png:
+    class: rifle
+    game_name: Nokota D5 Copperhead
+    wiki_file: Nokota D5 Copperhead Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/nokota-d5-sidewinder.png:
+    class: rifle
+    game_name: Nokota D5 Sidewinder
+    wiki_file: Nokota D5 Sidewinder Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/pit-bull.png:
+    class: rifle
+    game_name: Pit Bull
+    wiki_file: Ajax Amazon.png
+  арты и картинки/пушки/cyberpunk2077/rifle/prejudice.png:
+    class: rifle
+    game_name: Prejudice
+    wiki_file: Prejudice Afterlife CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/psalm-11-6.png:
+    class: rifle
+    game_name: Psalm 11:6
+    wiki_file: Copperhead Genesis.png
+  арты и картинки/пушки/cyberpunk2077/rifle/tsunami-kyubi.png:
+    class: rifle
+    game_name: Tsunami Kyubi
+    wiki_file: Tsunami Kyubi Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/rifle/umbra-x-mod2.png:
+    class: rifle
+    game_name: Umbra x-MOD2
+    wiki_file: Umbra x-MOD2 View 01 CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/rifle/widow-maker.png:
+    class: rifle
+    game_name: Widow Maker
+    wiki_file: Achilles Nash.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/alabai.png:
+    class: shotgun
+    game_name: Alabai
+    wiki_file: Pozhar AirDrop.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/amstaff.png:
+    class: shotgun
+    game_name: Amstaff
+    wiki_file: Crusher Amazon.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/ba-xing-chong.png:
+    class: shotgun
+    game_name: Ba Xing Chong
+    wiki_file: Zhuo Eight Star.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/bloody-maria.png:
+    class: shotgun
+    game_name: Bloody Maria
+    wiki_file: Tactician Dino.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/budget-arms-carnage.png:
+    class: shotgun
+    game_name: Budget Arms Carnage
+    wiki_file: Budget Arms Carnage Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/constitutional-arms-m2038-tactician.png:
+    class: shotgun
+    game_name: Constitutional Arms M2038 Tactician
+    wiki_file: Constitutional Arms M2038 Tactician Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/dezerter.png:
+    class: shotgun
+    game_name: Dezerter
+    wiki_file: Testera Nicolas.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/guts.png:
+    class: shotgun
+    game_name: Guts
+    wiki_file: Cyberpunk Edgerunners Rebecca Guns 01 CPEDGE.jpg
+  арты и картинки/пушки/cyberpunk2077/shotgun/kang-tao-l-69-zhuo.png:
+    class: shotgun
+    game_name: Kang Tao L-69 Zhuo
+    wiki_file: Kang Tao L-69 Zhuo Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/militech-crusher-2077.png:
+    class: shotgun
+    game_name: Militech Crusher (2077)
+    wiki_file: ConceptArt PsychoSquad CDPR.jpg
+  арты и картинки/пушки/cyberpunk2077/shotgun/mox.png:
+    class: shotgun
+    game_name: Mox
+    wiki_file: Budget Arms Carnage.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/order.png:
+    class: shotgun
+    game_name: Order
+    wiki_file: Order for Bartolomeo bed mix included Map.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/pozhar-x-mod2.png:
+    class: shotgun
+    game_name: Pozhar x-MOD2
+    wiki_file: Michal-kalisz-wpn-dlc-pozhar-side-01-legv2.jpg
+  арты и картинки/пушки/cyberpunk2077/shotgun/rostović-db-2-satara.png:
+    class: shotgun
+    game_name: Rostović DB-2 Satara
+    wiki_file: Rostović DB-2 Satara Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/rostović-db-2-testera.png:
+    class: shotgun
+    game_name: Rostović DB-2 Testera
+    wiki_file: Rostović DB-2 Testera Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/rostović-db-4-igla.png:
+    class: shotgun
+    game_name: Rostović DB-4 Igla
+    wiki_file: Rostović DB-4 Igla Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/rostović-db-4-palica.png:
+    class: shotgun
+    game_name: Rostović DB-4 Palica
+    wiki_file: Rostović DB-4 Palica Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/sovereign.png:
+    class: shotgun
+    game_name: Sovereign
+    wiki_file: Sovereign Stock 01 CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/techtronika-vst-37-pozhar.png:
+    class: shotgun
+    game_name: Techtronika VST-37 Pozhar
+    wiki_file: Techtronika VST-37 Pozhar Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/shotgun/the-headsman.png:
+    class: shotgun
+    game_name: The Headsman
+    wiki_file: CraftingSpec Location TheHeadsman.png
+  арты и картинки/пушки/cyberpunk2077/smg/arasaka-senkoh-lx.png:
+    class: smg
+    game_name: Arasaka Senkoh LX
+    wiki_file: Arasaka Senkoh LX Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/smg/arasaka-shigure.png:
+    class: smg
+    game_name: Arasaka Shigure
+    wiki_file: Arasaka Shigure Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/smg/arasaka-tki-20-shingen.png:
+    class: smg
+    game_name: Arasaka TKI-20 Shingen
+    wiki_file: Arasaka TKI-20 Shingen Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/smg/budget-arms-guillotine.png:
+    class: smg
+    game_name: Budget Arms Guillotine
+    wiki_file: Budget Arms Guillotine Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/smg/buzzsaw.png:
+    class: smg
+    game_name: Buzzsaw
+    wiki_file: Pulsar Buzzsaw.png
+  арты и картинки/пушки/cyberpunk2077/smg/chesapeake.png:
+    class: smg
+    game_name: Chesapeake
+    wiki_file: Warden Amazon.png
+  арты и картинки/пушки/cyberpunk2077/smg/darra-polytechnic-ds1-pulsar.png:
+    class: smg
+    game_name: Darra Polytechnic DS1 Pulsar
+    wiki_file: Darra Polytechnic DS1 Pulsar Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/smg/erebus.png:
+    class: smg
+    game_name: Erebus
+    wiki_file: Erebus Database CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/smg/fenrir.png:
+    class: smg
+    game_name: Fenrir
+    wiki_file: M221 Saratoga Fenrir Location.png
+  арты и картинки/пушки/cyberpunk2077/smg/guillotine-x-mod2.png:
+    class: smg
+    game_name: Guillotine x-MOD2
+    wiki_file: Guillotine x-MOD2 View CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/smg/ha-7-warden.png:
+    class: smg
+    game_name: HA-7 Warden
+    wiki_file: HA-7 Warden Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/smg/kang-tao-g-58-dian.png:
+    class: smg
+    game_name: Kang Tao G-58 Dian
+    wiki_file: Kang Tao G-58 Dian Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/smg/militech-m221-saratoga.png:
+    class: smg
+    game_name: Militech M221 Saratoga
+    wiki_file: Militech M221 Saratoga Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/smg/pizdets.png:
+    class: smg
+    game_name: Pizdets
+    wiki_file: Warden Boris.png
+  арты и картинки/пушки/cyberpunk2077/smg/problem-solver.png:
+    class: smg
+    game_name: Problem Solver
+    wiki_file: Saratoga Raffen.png
+  арты и картинки/пушки/cyberpunk2077/smg/prototype-shingen-mark-v.png:
+    class: smg
+    game_name: 'Prototype: Shingen Mark V'
+    wiki_file: Location SMG ArasakaTKI-20Shingen-PrototypeShingenMarkV.png
+  арты и картинки/пушки/cyberpunk2077/smg/raiju.png:
+    class: smg
+    game_name: Raiju
+    wiki_file: Senkoh Prototype.png
+  арты и картинки/пушки/cyberpunk2077/smg/yinglong.png:
+    class: smg
+    game_name: Yinglong
+    wiki_file: Dian Yinglong.png
+  арты и картинки/пушки/cyberpunk2077/sniper/achilles-x-mod2.png:
+    class: sniper
+    game_name: Achilles x-MOD2
+    wiki_file: Achilles x-MOD2 View 01 CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/sniper/borzaya.png:
+    class: sniper
+    game_name: Borzaya
+    wiki_file: Grad AirDrop.png
+  арты и картинки/пушки/cyberpunk2077/sniper/breakthrough.png:
+    class: sniper
+    game_name: Breakthrough
+    wiki_file: Nekomata Breakthrough.png
+  арты и картинки/пушки/cyberpunk2077/sniper/foxhound.png:
+    class: sniper
+    game_name: Foxhound
+    wiki_file: Nekomata Amazon.png
+  арты и картинки/пушки/cyberpunk2077/sniper/hypercritical.png:
+    class: sniper
+    game_name: Hypercritical
+    wiki_file: Kolac Tiny Mike.png
+  арты и картинки/пушки/cyberpunk2077/sniper/midnight-arms-sor-22.png:
+    class: sniper
+    game_name: Midnight Arms SOR-22
+    wiki_file: Midnight Arms SOR-22 Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/sniper/militech-m-179-achilles.png:
+    class: sniper
+    game_name: Militech M-179 Achilles
+    wiki_file: Militech M-179 Achilles Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/sniper/nokota-osprey.png:
+    class: sniper
+    game_name: Nokota Osprey
+    wiki_file: Nokota Osprey Database CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/sniper/ofive.png:
+    class: sniper
+    game_name: O'Five
+    wiki_file: Grad Buck.png
+  арты и картинки/пушки/cyberpunk2077/sniper/overwatch.png:
+    class: sniper
+    game_name: Overwatch
+    wiki_file: Grad Panam.png
+  арты и картинки/пушки/cyberpunk2077/sniper/rostović-kolac.png:
+    class: sniper
+    game_name: Rostović Kolac
+    wiki_file: Rostović Kolac Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/sniper/sparky.png:
+    class: sniper
+    game_name: Sparky
+    wiki_file: Grad Scav.png
+  арты и картинки/пушки/cyberpunk2077/sniper/techtronika-spt32-grad.png:
+    class: sniper
+    game_name: Techtronika SPT32 Grad
+    wiki_file: Techtronika SPT32 Grad Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/sniper/tsunami-ashura.png:
+    class: sniper
+    game_name: Tsunami Ashura
+    wiki_file: Tsunami Ashura Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/sniper/tsunami-nekomata.png:
+    class: sniper
+    game_name: Tsunami Nekomata
+    wiki_file: Tsunami Nekomata Database CP2077.png
+  арты и картинки/пушки/cyberpunk2077/sniper/tsunami-rasetsu.png:
+    class: sniper
+    game_name: Tsunami Rasetsu
+    wiki_file: Tsunami Rasetsu Database CP2077PL.png
+  арты и картинки/пушки/cyberpunk2077/sniper/yasha.png:
+    class: sniper
+    game_name: Yasha
+    wiki_file: Ashura Twitch.png

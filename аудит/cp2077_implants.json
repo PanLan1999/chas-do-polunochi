@@ -1,0 +1,627 @@
+{
+ "Лобная доля": [
+  {
+   "name": "Аксолотль",
+   "desc": "При обезвреживании врага мгновенно уменьшает время восстановления всех имплантов на 5-7,5%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/45/%D0%90%D0%BA%D1%81%D0%BE%D0%BB%D0%BE%D1%82%D0%BB%D1%8C_%28%D0%9D%D1%8C%D1%8E%D1%82%D0%BE%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%29.png/revision/latest/scale-to-width-down/90?cb=20251203065810&path-prefix=ru"
+  },
+  {
+   "name": "Биопроводник",
+   "desc": "Позволяет скриптам наносить критический урон с вероятностью 15-35%, но уменьшает объём памяти кибердеки на 4.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/2/24/%D0%91%D0%B8%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20251203071159&path-prefix=ru"
+  },
+  {
+   "name": "Дополнительное ОЗУ",
+   "desc": "Повышает скорость восполнения памяти кибердеки на 0,05-0,2 ед. в секунду.Увеличивает объём памяти кибердеки на 1-2.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/0/0c/%D0%94%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%9E%D0%97%D0%A3.png/revision/latest/scale-to-width-down/90?cb=20251203072017&path-prefix=ru"
+  },
+  {
+   "name": "Интралёд",
+   "desc": "Автоматически нейтрализует эффекты вражеского скрипта.Увеличивает объём памяти кибердеки на 1-2.Восстановление: 45-25 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/d/de/%D0%98%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%91%D0%B4.png/revision/latest/scale-to-width-down/90?cb=20251203072537&path-prefix=ru"
+  },
+  {
+   "name": "Квантовый регулятор",
+   "desc": "Мгновенно восстанавливает другой имплант после использования или разрядки. Суммарно может компенсировать до 30 сек.Пассивно повышает скорость восстановления других имплантов на 10/12/15%.Восстановление: 60 сек. вне боя.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/7/7d/%D0%9A%D0%B2%D0%B0%D0%BD%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20251203084614&path-prefix=ru"
+  },
+  {
+   "name": "Киберсоматический оптимизатор ЦОГ-2",
+   "desc": "Позволяет скриптам наносить критический урон с вероятностью 80-100%, но уменьшает объём памяти кибердеки на 8-4.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/2/24/%D0%91%D0%B8%D0%BE%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20251203071159&path-prefix=ru"
+  },
+  {
+   "name": "Мегадиск",
+   "desc": "Увеличивает объём памяти кибердеки на 4-6 и повышает скорость отправки скриптов на 20-35%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/7/75/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%B5%D0%B3%D0%B0%D0%B4%D0%B8%D1%81%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20210106103813&path-prefix=ru"
+  },
+  {
+   "name": "Менеджер памяти «Камилло»",
+   "desc": "Мгновенно восполняет 20-23% объёма памяти кибердеки, когда на ней остаётся 20% памяти.Увеличивает объём памяти кибердеки на 2.Восстановление: 80 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/47/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8_%D0%9A%D0%B0%D0%BC%D0%B8%D0%BB%D0%BB%D0%BE.png/revision/latest/scale-to-width-down/90?cb=20210106095417&path-prefix=ru"
+  },
+  {
+   "name": "Мехатронное ядро",
+   "desc": "Увеличивает урон дронам, роботам и турелям на 15-45%.Увеличивает объём памяти кибердеки на 1-2.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/b3/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%B5%D1%85%D0%B0%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%BE%D0%B5_%D1%8F%D0%B4%D1%80%D0%BE.png/revision/latest/scale-to-width-down/90?cb=20210106095341&path-prefix=ru"
+  },
+  {
+   "name": "Мнемонический усилитель",
+   "desc": "Восполняет 0,4-1,25 ед. памяти при обезвреживании врага.Увеличивает объём памяти кибердеки на 1.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/bf/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%BD%D0%B5%D0%BC%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%83%D1%81%D0%B8%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C.png/revision/latest/scale-to-width-down/90?cb=20210106061644&path-prefix=ru"
+  },
+  {
+   "name": "Ньютоновский модуль",
+   "desc": "При обезвреживании врага мгновенно уменьшает время восстановления всех имплантов на 0,3-1,35%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/45/%D0%90%D0%BA%D1%81%D0%BE%D0%BB%D0%BE%D1%82%D0%BB%D1%8C_%28%D0%9D%D1%8C%D1%8E%D1%82%D0%BE%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C%29.png/revision/latest/scale-to-width-down/90?cb=20251203065810&path-prefix=ru"
+  },
+  {
+   "name": "Перераспределитель памяти",
+   "desc": "Мгновенно восполняет 30-45% объёма памяти кибердеки, когда на ней остаётся 15-20% памяти.Увеличивает объём памяти кибердеки на 2.Восстановление: 80 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/47/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8_%D0%9A%D0%B0%D0%BC%D0%B8%D0%BB%D0%BB%D0%BE.png/revision/latest/scale-to-width-down/90?cb=20210106095417&path-prefix=ru"
+  },
+  {
+   "name": "Система стимуляции «Керезникова»",
+   "desc": "Влияет на работу «Керезникова», увеличивая скорость передвижения и улучшая реакцию пользователя.Во время работы «Керезникова» уменьшает расход выносливости при стрельбе на 100% и замедляет время на 5-15%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/5/5b/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%82%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D0%B8_%D0%9A%D0%B5%D1%80%D0%B5%D0%B7%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20251203093401&path-prefix=ru"
+  }
+ ],
+ "Операционная система": [
+  {
+   "name": "Арасака (вер. 1-5)",
+   "desc": "Позволяет отправлять скрипты врагам и устройствам во время сканирования. Замедляет обнаружение на 40%. Уменьшает затраты памяти на шпионские скрипты на 2. Восполняет 5 ед. памяти кибердеки при скрытном обезвреживании. На время разгона не увеличивает показатель обнаружения по скриптам (но процесс обнаружения по-прежнему начинается при их отправке)",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/c1/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B4%D0%B5%D0%BA%D0%B0_%D0%90%D1%80%D0%B0%D1%81%D0%B0%D0%BA%D0%B0_%28%D0%B2%D0%B5%D1%80.3-%D0%B2%D0%B5%D1%80.4%29.png/revision/latest/scale-to-width-down/90?cb=20230711123711&path-prefix=ru"
+  },
+  {
+   "name": "Биотехника Σ (вер. 1-4)",
+   "desc": "Позволяет отправлять скрипты врагам и устройствам во время сканирования. Продлевает действие боевых скриптов на 15-60%. Увеличивает длительный урон скриптов на 10%. Увеличивает урон моноструны врагам, которые уже получают длительный урон, на 25%. В начале разгона сбрасывает таймер длительного урона, наносимого скриптами.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/97/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B4%D0%B5%D0%BA%D0%B0_%D0%91%D0%B8%D0%BE%D1%82%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20230711142113&path-prefix=ru"
+  },
+  {
+   "name": "Милитех «Паралайн» (вер. 1-5)",
+   "desc": "Позволяет отправлять скрипты врагам и устройствам во время сканирования. Увеличивает урон скриптов на 10%. Увеличивает урон моноструны на 2% за каждую израсходованную единицу памяти (не более чем на 30%). Повышает скорость отправки скриптов врагу при стрельбе по нему из умного оружия. Во время разгона позволяет умному оружию и моноструне дополнительно наносить 25-60% от обычного урона в виде электрического урона.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/7/70/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B4%D0%B5%D0%BA%D0%B0_%D0%9C%D0%B8%D0%BB%D0%B8%D1%82%D0%B5%D1%85_%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%B0%D0%B9%D0%BD.png/revision/latest/scale-to-width-down/90?cb=20230711131729&path-prefix=ru"
+  },
+  {
+   "name": "Милитех «Песнь» (вер. 6)",
+   "desc": "Позволяет отправлять скрипты врагам и устройствам во время сканирования. Ви может отправлять скрипт «Взлом Заслона».",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/7/78/%D0%9C%D0%B8%D0%BB%D0%B8%D1%82%D0%B5%D1%85_%C2%AB%D0%9F%D0%B5%D1%81%D0%BD%D1%8C%C2%BB_%28%D0%B2%D0%B5%D1%80._6%29_%28%D0%B8%D0%BA%D0%BE%D0%BD%D0%BA%D0%B0%29.png/revision/latest/scale-to-width-down/90?cb=20241015224526&path-prefix=ru"
+  },
+  {
+   "name": "Рейвен «Майкросайбер» (вер. 1-3)",
+   "desc": "Позволяет отправлять скрипты врагам и устройствам во время сканирования. Увеличивает радиус распространения скриптов на 40-100%. Мгновенно распространяет эффект скриптов на врагов, не дожидаясь окончания отправки. На время разгона повышает вероятность распространения скриптов на 2 ближайших врагов на 15%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/ce/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B4%D0%B5%D0%BA%D0%B0_%D0%A0%D0%B5%D0%B9%D0%B2%D0%B5%D0%BD_%D0%9C%D0%B0%D0%B9%D0%BA%D1%80%D0%BE%D1%81%D0%B0%D0%B9%D0%B1%D0%B5%D1%80.png/revision/latest/scale-to-width-down/90?cb=20230711133020&path-prefix=ru"
+  },
+  {
+   "name": "Сетевой дозор «Сёрфер» (вер. 1)",
+   "desc": "Позволяет отправлять скрипты врагам и устройствам во время сканирования. При отправке скрипта через камеру показатель обнаружения уменьшается на 20%. Уменьшает затраты памяти на аппаратные и транспортные скрипты на 50%. Увеличивает урон боевых скриптов, отправленных через устройства, на 30% и продлевает их действие на 50%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/7/7e/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B4%D0%B5%D0%BA%D0%B0_%D0%A1%D0%B5%D1%82%D0%B5%D0%B2%D0%BE%D0%B9_%D0%B4%D0%BE%D0%B7%D0%BE%D1%80_%D0%A1%D1%91%D1%80%D1%84%D0%B5%D1%80.png/revision/latest/scale-to-width-down/90?cb=20230711160245&path-prefix=ru"
+  },
+  {
+   "name": "Тетратроник «Волновод» (вер. 1-5)",
+   "desc": "Позволяет отправлять скрипты врагам и устройствам во время сканирования. Увеличивает урон оружия, наносимый врагам, на которых действуют небоевые скрипты, на 15%. Увеличивает урон боевых скриптов на 40%, если за ними в очередь поставлен небоевой скрипт. Увеличивает объём памяти кибердеки на 5/8[7]/12[8] В начале разгона отправляет скрипты «Перезагрузка оптики» и «Сбой оружия» всем врагам в радиусе 8 м.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/7/7f/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B4%D0%B5%D0%BA%D0%B0_%D0%A2%D0%B5%D1%82%D1%80%D0%B0%D1%82%D1%80%D0%BE%D0%BD%D0%B8%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20230711132103&path-prefix=ru"
+  },
+  {
+   "name": "Байодайн Берсерк",
+   "desc": "Во время работы: — уменьшает получаемый урон на 30/50%, — не позволяет уровню здоровья опуститься ниже 25%, — не позволяет пользоваться предметами, — не позволяет пользоваться оружием дальнего боя, — уменьшает расход выносливости при атаках ближнего боя на 100%, — повышает скорость атаки на 15/30%. — повышает вероятность критического попадания на 5/20%, — увеличивает критический урон на 100%. После выключения восстанавливает 25% запаса здоровья за каждого обезвреженного врага. Время работы: 8/11 сек. Восстановление: 60/35 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/0/0e/%D0%91%D0%B0%D0%B9%D0%BE%D0%B4%D0%B0%D0%B9%D0%BD_%D0%91%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20230712161034&path-prefix=ru"
+  },
+  {
+   "name": "Зетатех Берсерк",
+   "desc": "Во время работы: — уменьшает получаемый урон на 35/50%, — не позволяет уровню здоровья опуститься ниже 25%, — не позволяет пользоваться предметами, — не позволяет пользоваться оружием дальнего боя, — уменьшает расход выносливости при атаках ближнего боя на 100%, — повышает скорость атаки на 10/20%. — уменьшает урон от падения на 20/30%. После выключения восстанавливает 25% запаса здоровья за каждого обезвреженного врага. Время работы: 9/11 сек. Восстановление: 45/25 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/c5/%D0%97%D0%B5%D1%82%D0%B0%D1%82%D0%B5%D1%85_%D0%91%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20230712173720&path-prefix=ru"
+  },
+  {
+   "name": "Милитех Берсерк",
+   "desc": "Во время работы: — даёт неуязвимость, — не позволяет пользоваться предметами, — не позволяет пользоваться оружием дальнего боя, — уменьшает расход выносливости при атаках ближнего боя на 100%, — повышает скорость атаки на 25/30%. — повышает скорость передвижения на 15/20%, — увеличивает урон при низком уровне здоровья (максимум на 50% при уровне здоровья ниже 20%). После выключения восстанавливает 25% запаса здоровья за каждого обезвреженного врага. Время работы: 11/12 сек. Восстановление: 40/25 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/4d/%D0%9C%D0%B8%D0%BB%D0%B8%D1%82%D0%B5%D1%85_%D0%91%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20230712163807&path-prefix=ru"
+  },
+  {
+   "name": "Мур Берсерк",
+   "desc": "Во время работы: — уменьшает получаемый урон на 30/50%, — не позволяет уровню здоровья опуститься ниже 25%, — не позволяет пользоваться предметами, — не позволяет пользоваться оружием дальнего боя, — уменьшает расход выносливости при атаках ближнего боя на 100%. После выключения восстанавливает 25% запаса здоровья за каждого обезвреженного врага. Время работы: 8/11 сек. Восстановление: 60/25 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/b0/%D0%9C%D1%83%D1%80_%D0%91%D0%B5%D1%80%D1%81%D0%B5%D1%80%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20230712170811&path-prefix=ru"
+  },
+  {
+   "name": "Дайналар Сандевистан",
+   "desc": "Во время работы: — замедляет время на 50% (не замедляет вас), — повышает вероятность критического попадания на 5/15%, — увеличивает критический урон на 5/15%. Максимальное время работы: 9 сек. Восстановление: 40 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/e/ea/%D0%94%D0%B0%D0%B9%D0%BD%D0%B0%D0%BB%D0%B0%D1%80_%D0%A1%D0%B0%D0%BD%D0%B4%D0%B5%D0%B2%D0%B8%D1%81%D1%82%D0%B0%D0%BD.png/revision/latest/scale-to-width-down/90?cb=20230712180226&path-prefix=ru"
+  },
+  {
+   "name": "Зетатех Сандевистан",
+   "desc": "Во время работы на земле: — замедляет время на 30% (не замедляет вас), — увеличивает урон на 3/12%. Во время работы в воздухе: — замедляет время на 60%, — увеличивает урон на 6/24%, — увеличивает урон от попадания в голову и слабые места на 25/40%, — уменьшает урон от падения на 30%. Максимальное время работы: 10 сек. Восстановление: 30 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/6/66/%D0%97%D0%B5%D1%82%D0%B0%D1%82%D0%B5%D1%85_%D0%A1%D0%B0%D0%BD%D0%B4%D0%B5%D0%B2%D0%B8%D1%81%D1%82%D0%B0%D0%BD.png/revision/latest/scale-to-width-down/90?cb=20230712181241&path-prefix=ru"
+  },
+  {
+   "name": "Милитех Сандевистан «Апогей»",
+   "desc": "Во время работы: — замедляет время на 85% (не замедляет вас), — увеличивает урон в голову на 15-20%, — повышает вероятность критического попадания на 15-20%, — увеличивает критический урон на 15-20%. После обезвреживания врага во время работы: — продлевает действие на 10%, — восстанавливает 22% запаса выносливости. Максимальное время работы: 6 сек. Восстановление: 30-25 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/3/32/%D0%9C%D0%B8%D0%BB%D0%B8%D1%82%D0%B5%D1%85_%D0%A1%D0%B0%D0%BD%D0%B4%D0%B5%D0%B2%D0%B8%D1%81%D1%82%D0%B0%D0%BD_%D0%90%D0%BF%D0%BE%D0%B3%D0%B5%D0%B9.png/revision/latest/scale-to-width-down/90?cb=20251110162943&path-prefix=ru"
+  },
+  {
+   "name": "Милитех Сандевистан «Сапсан»",
+   "desc": "Во время работы: — замедляет время на 70% (не замедляет вас), — увеличивает урон на 5/10%, — повышает вероятность критического попадания на 5/15%, — увеличивает критический урон на 5/10%. После обезвреживания врага во время работы: — продлевает действие на 5%, — восстанавливает 10/12% запаса здоровья. Максимальное время работы: 9/10 сек. Восстановление: 40/30 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/bb/%D0%9C%D0%B8%D0%BB%D0%B8%D1%82%D0%B5%D1%85_%D0%A1%D0%B0%D0%BD%D0%B4%D0%B5%D0%B2%D0%B8%D1%81%D1%82%D0%B0%D0%BD.png/revision/latest/scale-to-width-down/90?cb=20230712191829&path-prefix=ru"
+  },
+  {
+   "name": "Цянь-ти Сандевистан «Гипертанец»",
+   "desc": "Во время работы: — замедляет время на 20% (не замедляет вас), — повышает вероятность компенсации урона на 14/24%, — увеличивает размер компенсации урона на 7/15%, — повышает сопротивление термическому, химическому и электрическому урону на 30/60%. Максимальное время работы: 9/10 сек. Восстановление: 70/40 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/2/29/%D0%A6%D1%8F%D0%BD%D1%8C-%D1%82%D0%B8_%D0%A1%D0%B0%D0%BD%D0%B4%D0%B5%D0%B2%D0%B8%D1%81%D1%82%D0%B0%D0%BD.png/revision/latest/scale-to-width-down/90?cb=20230712182620&path-prefix=ru"
+  },
+  {
+   "name": "Компрессор хрома",
+   "desc": "Увеличивает лимит имплантов на 40/70.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/c3/%D0%9A%D0%BE%D0%BC%D0%BF%D1%80%D0%B5%D1%81%D1%81%D0%BE%D1%80_%D1%85%D1%80%D0%BE%D0%BC%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20251110165343&path-prefix=ru"
+  }
+ ],
+ "Ладони": [
+  {
+   "name": "Амортизатор",
+   "desc": "Уменьшает отдачу на 8-24%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/3/3c/%D0%90%D0%BC%D0%BE%D1%80%D1%82%D0%B8%D0%B7%D0%B0%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20251114113444&path-prefix=ru"
+  },
+  {
+   "name": "Баллистический сопроцессор",
+   "desc": "Увеличивает вероятность рикошета при стрельбе из стандартного оружия и урон от рикошета на 8-30%.Связывает оптический имплант с системой оружия, позволяя получать данные о нём в реальном времени и прогнозировать траекторию рикошета.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/3/30/%D0%91%D0%B0%D0%BB%D0%BB%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20251114115553&path-prefix=ru"
+  },
+  {
+   "name": "Гарант стабильности",
+   "desc": "Уменьшает отдачу на 18-35%, а разброс пуль — на 25%.Делает постоянными эффекты оружия дальнего боя, действовавшие только при стрельбе из укрытия.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/c5/%D0%93%D0%B0%D1%80%D0%B0%D0%BD%D1%82_%D1%81%D1%82%D0%B0%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20251114114230&path-prefix=ru"
+  },
+  {
+   "name": "Микрогенератор",
+   "desc": "Когда вы перезаряжаете оружие при пустом магазине, выпускает со следующим выстрелом электрический импульс, который наносит до 75-250 ед. электрического урона врагам рядом с точкой контакта.Увеличивает электрический урон за каждый заряжаемый снаряд (вплоть до 5-го).",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/3/38/%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20251114114941&path-prefix=ru"
+  },
+  {
+   "name": "Паракорд",
+   "desc": "При выборе или броске метательного оружия повышает вероятность критического попадания метательным оружием на 8-27% на 6 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/5/5d/%D0%9F%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D1%80%D0%B4.png/revision/latest/scale-to-width-down/90?cb=20251114121042&path-prefix=ru"
+  },
+  {
+   "name": "Смартлинк",
+   "desc": "Позволяет пользоваться модулем отслеживания в умном оружии. Продлевает отслеживание на 10-20% и увеличивает критический урон умного оружия на 5-15%.Связывает оптический имплант с системой оружия, позволяя получать данные о нём в реальном времени.Увеличивает объём памяти кибердеки на 1-2.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/bf/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%BC%D0%B0%D1%80%D1%82%D0%BB%D0%B8%D0%BD%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20210929231516&path-prefix=ru"
+  },
+  {
+   "name": "Татуировка: Вместе навсегда",
+   "desc": "Нет",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/d/dd/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A2%D0%B0%D1%82%D1%83%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_%D0%A1%D0%B8%D0%BB%D1%8C%D0%B2%D0%B5%D1%80%D1%85%D0%B5%D0%BD%D0%B4.png/revision/latest/scale-to-width-down/90?cb=20210930154120&path-prefix=ru"
+  },
+  {
+   "name": "Татуировка: Метка «Тигриных когтей»",
+   "desc": "Позволяет пользоваться модулем отслеживания в умном оружии.Связывает оптический имплант с системой оружия, позволяя получать данные о нём в реальном времени.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/1/13/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A2%D0%B0%D1%82%D1%83%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_%D0%9C%D0%B5%D1%82%D0%BA%D0%B0_%D0%A2%D0%B8%D0%B3%D1%80%D0%B8%D0%BD%D1%8B%D1%85_%D0%BA%D0%BE%D0%B3%D1%82%D0%B5%D0%B9.png/revision/latest/scale-to-width-down/90?cb=20210929231525&path-prefix=ru"
+  },
+  {
+   "name": "Татуировка: Дизайн Джонни",
+   "desc": "tbc",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/6/6c/%D0%98%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A2%D0%B0%D1%82%D1%83%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0_%D0%9A%D0%B0%D1%81%D0%B8%D1%83%D1%81.png/revision/latest/scale-to-width-down/90?cb=20210930154133&path-prefix=ru"
+  }
+ ],
+ "Кровеносная система": [
+  {
+   "name": "Аварийный акселератор",
+   "desc": "Повышает скорость передвижения на 5-29%, если у вас остаётся меньше 25% запаса здоровья.По мере потери здоровья скорость передвижения продолжает повышаться (не более чем до 15-39%).",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/a/a1/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%90%D0%B2%D0%B0%D1%80%D0%B8%D0%B9%D0%BD%D1%8B%D0%B9_%D0%B0%D0%BA%D1%81%D0%B5%D0%BB%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20260527090118&path-prefix=ru"
+  },
+  {
+   "name": "Акселератор",
+   "desc": "Восстанавливает 3-7,5% запаса здоровья при обезвреживании врага.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/1/10/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%90%D0%BA%D1%81%D0%B5%D0%BB%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20260527090159&path-prefix=ru"
+  },
+  {
+   "name": "Биомонитор",
+   "desc": "Автоматически применяет дозу закреплённого медикамента, когда у вас остаётся менее 50% запаса здоровья.Усиливает эффект медикамента на 2-16%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/fc/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%91%D0%B8%D0%BE%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20260527085039&path-prefix=ru"
+  },
+  {
+   "name": "Второе сердце",
+   "desc": "Восстанавливает 100% запаса здоровья, когда он иссякает. Может не сработать в некоторых ситуациях, например при падении с экстремальной высоты.Восстановление: 300/220 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/8/8e/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%92%D1%82%D0%BE%D1%80%D0%BE%D0%B5_%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5.png/revision/latest/scale-to-width-down/90?cb=20230713162917&path-prefix=ru"
+  },
+  {
+   "name": "Изометрический стабилизатор",
+   "desc": "Расход выносливости при атаках уменьшается на 13-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/6/6b/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%98%D0%B7%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B0%D0%B1%D0%B8%D0%BB%D0%B8%D0%B7%D0%B0%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20260527090228&path-prefix=ru"
+  },
+  {
+   "name": "Кровяной насос",
+   "desc": "Действует как сильный медикамент.Восстанавливает 45-110 ед. здоровья мгновенно и ещё 9-23 ед. в течение 6 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/5/55/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D1%80%D0%BE%D0%B2%D1%8F%D0%BD%D0%BE%D0%B9_%D0%BD%D0%B0%D1%81%D0%BE%D1%81.png/revision/latest/scale-to-width-down/90?cb=20260527084422&path-prefix=ru"
+  },
+  {
+   "name": "Микророторы",
+   "desc": "Повышают скорость атаки в ближнем бою на 10-25%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/a/a5/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D1%80%D0%BE%D1%82%D0%BE%D1%80%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20260527090331&path-prefix=ru"
+  },
+  {
+   "name": "Муфта сцепления",
+   "desc": "Уменьшает расход выносливости при стрельбе на 7-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/6/6b/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%98%D0%B7%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B0%D0%B1%D0%B8%D0%BB%D0%B8%D0%B7%D0%B0%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20260527090228&path-prefix=ru"
+  },
+  {
+   "name": "Стимулятор адреналина",
+   "desc": "Восстанавливает 10-25% запаса выносливости при обезвреживании врага оружием ближнего боя.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/9e/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D1%82%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D0%B0%D0%B4%D1%80%D0%B5%D0%BD%D0%B0%D0%BB%D0%B8%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20230713174648&path-prefix=ru"
+  },
+  {
+   "name": "Цепь обратной связи",
+   "desc": "Восстанавливает 1,5-3,5% запаса здоровья, когда вы попадаете по врагу при полностью усиленном выстреле из электромагнитного оружия.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/5/5d/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A6%D0%B5%D0%BF%D1%8C_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B9_%D1%81%D0%B2%D1%8F%D0%B7%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20230713175829&path-prefix=ru"
+  },
+  {
+   "name": "Чёрная мамба",
+   "desc": "Урон отравленным врагам увеличивается на 10-22%, но урон ядом снижается на 90%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/f0/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A7%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B0%D0%BC%D0%B1%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20260527090359&path-prefix=ru"
+  },
+  {
+   "name": "Электромагнитный переработчик",
+   "desc": "Восстанавливает 2,5-5% здоровья и выносливости, когда вы попадаете по врагу при полностью усиленном выстреле из электромагнитного оружия.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/5/5d/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A6%D0%B5%D0%BF%D1%8C_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B9_%D1%81%D0%B2%D1%8F%D0%B7%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20230713175829&path-prefix=ru"
+  }
+ ],
+ "Скелет": [
+  {
+   "name": "Бионические суставы",
+   "desc": "Простая, но надёжная защита.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/1/1e/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%91%D0%B8%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%81%D1%83%D1%81%D1%82%D0%B0%D0%B2%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20260528081722&path-prefix=ru"
+  },
+  {
+   "name": "Боевое покрытие",
+   "desc": "Увеличивает показатель брони на 8-12%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/b4/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B5_%D0%BF%D0%BE%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5.png/revision/latest/scale-to-width-down/90?cb=20260528090734&path-prefix=ru"
+  },
+  {
+   "name": "Высокоплотный костный мозг",
+   "desc": "Увеличивает урон в ближнем бою на 15-27%, но увеличивает расход выносливости в ближнем бою на 24%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/fa/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%92%D1%8B%D1%81%D0%BE%D0%BA%D0%BE%D0%BF%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%81%D1%82%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D0%B7%D0%B3.png/revision/latest/scale-to-width-down/90?cb=20230718100923&path-prefix=ru"
+  },
+  {
+   "name": "Динамический эндоскелет",
+   "desc": "Повышает вероятность компенсации урона на 8-18%, если уровень выносливости превышает 85%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/b8/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%8D%D0%BD%D0%B4%D0%BE%D1%81%D0%BA%D0%B5%D0%BB%D0%B5%D1%82.png/revision/latest/scale-to-width-down/90?cb=20230718101958&path-prefix=ru"
+  },
+  {
+   "name": "Коагулятор шрамов",
+   "desc": "Увеличивает показатель брони на 10-22%, когда у вас остаётся меньше 50% запаса здоровья.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/3/3e/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BE%D0%B0%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%88%D1%80%D0%B0%D0%BC%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20260528092750&path-prefix=ru"
+  },
+  {
+   "name": "Компенсатор памяти",
+   "desc": "Восстанавливает память кибердеки в размере 0,2-3% от полученного урона (т.е. 3 ед. памяти за 100 ед. потерянного здоровья).Увеличивает объём памяти кибердеки на 1-2.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/4d/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BE%D0%BC%D0%BF%D0%B5%D0%BD%D1%81%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20260528093130&path-prefix=ru"
+  },
+  {
+   "name": "Пружинные суставы",
+   "desc": "Увеличивают размер компенсации урона на 10-18% (не более чем до 90%).Вероятность компенсации урона даёт возможность получить на 50% меньше урона (базовый размер компенсации).",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/0/00/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%BD%D1%8B%D0%B5_%D1%81%D1%83%D1%81%D1%82%D0%B0%D0%B2%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20260528093754&path-prefix=ru"
+  },
+  {
+   "name": "Реактивный ускоритель",
+   "desc": "Повышает скорость восполнения памяти на 250%, когда объём памяти кибердеки опускается ниже 3-7.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/0/00/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A0%D0%B5%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D1%83%D1%81%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C.png/revision/latest/scale-to-width-down/90?cb=20260528094355&path-prefix=ru"
+  },
+  {
+   "name": "Редкая птица",
+   "desc": "Увеличивает показатель брони на 30-40%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/b4/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B5_%D0%BF%D0%BE%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5.png/revision/latest/scale-to-width-down/90?cb=20260528090734&path-prefix=ru"
+  },
+  {
+   "name": "Скарабей",
+   "desc": "При скрытном передвижении увеличивает показатель брони на 30-130, но понижает скорость передвижения на 20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/d/da/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%BA%D0%B0%D1%80%D0%B0%D0%B1%D0%B5%D0%B9.png/revision/latest/scale-to-width-down/90?cb=20260528095200&path-prefix=ru"
+  },
+  {
+   "name": "Титановые кости",
+   "desc": "Увеличивают грузоподъёмность на 30-66%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/0/04/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A2%D0%B8%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5_%D0%BA%D0%BE%D1%81%D1%82%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20260528100454&path-prefix=ru"
+  },
+  {
+   "name": "Универсальный стимулятор",
+   "desc": "При применении медикамента увеличивает показатель брони на 5-10% на 5 сек. и уменьшает расход выносливости на 15-27% на 5 сек.Эти эффекты суммируются.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/c9/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%81%D1%82%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20260528100721&path-prefix=ru"
+  },
+  {
+   "name": "Эпиморфный скелет",
+   "desc": "Увеличивает запас здоровья на 10-13%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/7/78/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%AD%D0%BF%D0%B8%D0%BC%D0%BE%D1%80%D1%84%D0%BD%D1%8B%D0%B9_%D1%81%D0%BA%D0%B5%D0%BB%D0%B5%D1%82.png/revision/latest/scale-to-width-down/90?cb=20230718112136&path-prefix=ru"
+  }
+ ],
+ "Лицо": [
+  {
+   "name": "Кироси «Василиск»",
+   "desc": "Повышает вероятность критического попадания на 25-35%.Допускает 10-кратное масштабирование при сканировании и прицеливании.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/f8/%D0%9A%D0%B8%D1%80%D0%BE%D1%81%D0%B8_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D1%81%D0%BA.png/revision/latest/scale-to-width-down/90?cb=20251113161553&path-prefix=ru"
+  },
+  {
+   "name": "Кироси «Оракул»",
+   "desc": "Во время сканирования подсвечивает врагов в радиусе 15-19,5 м (в том числе через преграды), камеры и турели в радиусе 30-39 м, а также взрывные устройства и ловушки рядом с прицелом и не далее 22-29 м от вас.Эффект сохраняется 60 сек. после сканирования.Допускает 8/10-кратное масштабирование при сканировании и прицеливании.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/d/d7/%D0%9A%D0%B8%D1%80%D0%BE%D1%81%D0%B8_%D0%9E%D1%80%D0%B0%D0%BA%D1%83%D0%BB.png/revision/latest/scale-to-width-down/70?cb=20251113161622&path-prefix=ru"
+  },
+  {
+   "name": "Кироси «Провидец»",
+   "desc": "Во время сканирования подсвечивает врагов в радиусе 12,5-19,5 м.Эффект сохраняется 60 сек. после сканирования.Допускает 6/8/10-кратное масштабирование при сканировании и прицеливании.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/c4/%D0%9A%D0%B8%D1%80%D0%BE%D1%81%D0%B8_%D0%9F%D1%80%D0%BE%D0%B2%D0%B8%D0%B4%D0%B5%D1%86.png/revision/latest/scale-to-width-down/70?cb=20251113161636&path-prefix=ru"
+  },
+  {
+   "name": "Кироси «Скаут»",
+   "desc": "Понижает скорость распознавания камерами на 20-44%.Допускает 4/6/8/10-кратное масштабирование при сканировании и прицеливании.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/d/d4/%D0%9A%D0%B8%D1%80%D0%BE%D1%81%D0%B8_%D0%A1%D0%BA%D0%B0%D1%83%D1%82.png/revision/latest/scale-to-width-down/70?cb=20251113161648&path-prefix=ru"
+  },
+  {
+   "name": "Кироси «Сталкер»",
+   "desc": "Автоматически подключается к используемому электромагнитному оружию.При прицеливании подсвечивает врагов за преградами в 10-24% вашего поля зрения и не далее 15-53 м от вас.Допускает 4/6/8/10-кратное масштабирование при сканировании и прицеливании.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/c4/%D0%9A%D0%B8%D1%80%D0%BE%D1%81%D0%B8_%D0%9F%D1%80%D0%BE%D0%B2%D0%B8%D0%B4%D0%B5%D1%86.png/revision/latest/scale-to-width-down/70?cb=20251113161636&path-prefix=ru"
+  },
+  {
+   "name": "Кироси «Фаталист»",
+   "desc": "Во время сканирования подсвечивает взрывные устройства и ловушки рядом с прицелом и не далее 10-29 м от вас.Эффект сохраняется 60 сек. после сканирования.Допускает 4/6/8/10-кратное масштабирование при сканировании и прицеливании.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/1/18/%D0%9A%D0%B8%D1%80%D0%BE%D1%81%D0%B8_%D0%A4%D0%B0%D1%82%D0%B0%D0%BB%D0%B8%D1%81%D1%82.png/revision/latest/scale-to-width-down/70?cb=20251113161754&path-prefix=ru"
+  },
+  {
+   "name": "Кироси «Часовой»",
+   "desc": "Во время сканирования подсвечивает камеры и турели в радиусе 37 м.Эффект сохраняется 60 сек. после сканирования.Допускает 4/6/8/10-кратное масштабирование при сканировании и прицеливании.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/1/18/%D0%9A%D0%B8%D1%80%D0%BE%D1%81%D0%B8_%D0%A4%D0%B0%D1%82%D0%B0%D0%BB%D0%B8%D1%81%D1%82.png/revision/latest/scale-to-width-down/70?cb=20251113161754&path-prefix=ru"
+  },
+  {
+   "name": "Лицевая панель с оттиском личности",
+   "desc": "При включении лицевая панель временно изменяет ваш внешний вид и цифровой след до неузнаваемости. Если вы не ведёте бой, то можете с лёгкостью скрыться от правоохранителей (до 4-го уровня вознаграждения включительно).",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/5/51/%D0%9B%D0%B8%D1%86%D0%B5%D0%B2%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C_%D1%81_%D0%BE%D1%82%D1%82%D0%B8%D1%81%D0%BA%D0%BE%D0%BC_%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B8.png/revision/latest/scale-to-width-down/70?cb=20251113161823&path-prefix=ru"
+  }
+ ],
+ "Нервная система": [
+  {
+   "name": "Адреностимулятор",
+   "desc": "Повышает скорость передвижения на 20-30% на 10-35 сек. в начале боя.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/4e/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D0%B0%D0%B4%D1%80%D0%B5%D0%BD%D0%B0%D0%BB%D0%B8%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20260528110949&path-prefix=ru"
+  },
+  {
+   "name": "Антигравитатор",
+   "desc": "Повышает вероятность критического попадания пропорционально расстоянию до цели, но не более чем на 70-100% при дистанции 85-100 м.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/9a/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D1%82%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D0%B7%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BA%D0%BE%D1%80%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20260528111333&path-prefix=ru"
+  },
+  {
+   "name": "Атомные датчики",
+   "desc": "Повышает скорость передвижения пропорционально показателю обнаружения вне боя (максимум на 20-64%, когда показатель достигает 80%).В начале боя эффект пропадает.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/0/09/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%90%D1%82%D0%BE%D0%BC%D0%BD%D1%8B%D0%B5_%D0%B4%D0%B0%D1%82%D1%87%D0%B8%D0%BA%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20260528110125&path-prefix=ru"
+  },
+  {
+   "name": "Десинхронизатор",
+   "desc": "Замедляет время на 40-60% на 2-4,5 сек., когда у вас остаётся меньше 25% запаса здоровья.Не замедляет ваши движения.Восстановление: 50-35 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/a/a8/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%80%D0%B5%D1%84%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20230718124111&path-prefix=ru"
+  },
+  {
+   "name": "Инжектор с тирозином",
+   "desc": "При скрытном обезвреживании увеличивает урон от попадания в голову на 10-21% на 15 сек. и повышает скорость передвижения на 5-11% на 15 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/ca/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%98%D0%BD%D0%B6%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%D1%81_%D1%82%D0%B8%D1%80%D0%BE%D0%B7%D0%B8%D0%BD%D0%BE%D0%BC.png/revision/latest/scale-to-width-down/90?cb=20260528112354&path-prefix=ru"
+  },
+  {
+   "name": "Керезников",
+   "desc": "Позволяет целиться и атаковать в дальнем бою во время скольжения, рывка и уклонения.Замедляет время на 60% на 2-3,75 сек. при прицеливании для атаки дальнего боя во время скольжения, рывка и уклонения.Восстановление: 8-6 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/3/37/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%B5%D1%80%D0%B5%D0%B7%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20230718114033&path-prefix=ru"
+  },
+  {
+   "name": "Неоволокна",
+   "desc": "Повышают вероятность компенсации урона на 8-11% и увеличивают размер компенсации на 8-11%.Вероятность компенсации урона даёт возможность получить на 50% меньше урона (базовый параметр компенсации).",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/e/e2/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9D%D0%B5%D0%BE%D0%B2%D0%BE%D0%BB%D0%BE%D0%BA%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20230718122212&path-prefix=ru"
+  },
+  {
+   "name": "Обратный трансформатор",
+   "desc": "Повышает вероятность критического попадания метательным и клинковым оружием на 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/0/01/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B9_%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%80.png/revision/latest/scale-to-width-down/90?cb=20260528113809&path-prefix=ru"
+  },
+  {
+   "name": "Преобразователь адреналина",
+   "desc": "Повышает скорость передвижения на 20-40% на 3-9 сек. в начале боя.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/4e/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D0%B0%D0%B4%D1%80%D0%B5%D0%BD%D0%B0%D0%BB%D0%B8%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20260528110949&path-prefix=ru"
+  },
+  {
+   "name": "Регулятор рефлексов",
+   "desc": "Замедляет время на 20-60% на 2-4,5 сек., когда у вас остаётся меньше 25% запаса здоровья.Восстановление: 60-35 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/a/a8/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%80%D0%B5%D1%84%D0%BB%D0%B5%D0%BA%D1%81%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20230718124111&path-prefix=ru"
+  },
+  {
+   "name": "Синаптический ускоритель",
+   "desc": "Замедляет время на 20-50% на 2-4,5 сек., когда показатель обнаружения достигает 50%.Восстановление: 60 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/bf/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%B8%D0%BD%D0%B0%D0%BF%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%83%D1%81%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C.png/revision/latest/scale-to-width-down/90?cb=20230718125320&path-prefix=ru"
+  },
+  {
+   "name": "Стимулятор зрительной коры",
+   "desc": "Повышает вероятность критического попадания пропорционально расстоянию до цели, но не более чем на 16-30% при дистанции 30 м.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/9a/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D1%82%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D0%B7%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9_%D0%BA%D0%BE%D1%80%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20260528111333&path-prefix=ru"
+  }
+ ],
+ "Кожа": [
+  {
+   "name": "Дистанционный заслон",
+   "desc": "Увеличивает показатель брони на 30-90, когда в радиусе 6 м вокруг вас нет врагов.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/8/8a/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%94%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D1%81%D0%BB%D0%BE%D0%BD.png/revision/latest/scale-to-width-down/90?cb=20260529094634&path-prefix=ru"
+  },
+  {
+   "name": "Клеточный адаптер",
+   "desc": "За каждое очко характеристики Техника:— повышает сопротивление взрывам на 1%,— увеличивает урон электромагнитного оружия на 0,5%,— повышает скорость восстановления медикаментов на 0,5%,— ускоряет восстановление гранат на 0,5%.Примечание: для установки киберимпланта требуется способность Внутренняя гармония.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/5/56/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BB%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%B0%D0%B4%D0%B0%D0%BF%D1%82%D0%B5%D1%80.png/revision/latest/scale-to-width-down/90?cb=20260529093737&path-prefix=ru"
+  },
+  {
+   "name": "Когнитивная сетка",
+   "desc": "Увеличивает показатель брони на 200-250%, когда объём памяти кибердеки опускается ниже 2-12. Требует установленной кибердеки.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/f1/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BE%D0%B3%D0%BD%D0%B8%D1%82%D0%B8%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D0%BA%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20260529093309&path-prefix=ru"
+  },
+  {
+   "name": "Нанопокрытие",
+   "desc": "Может нейтрализовать летящий в вас снаряд с вероятностью 4-7%.После рывка и уклонения вероятность повышается на 100% до отражения следующего снаряда или на 1,4-1,7 сек.Нейтрализует не более 3 снарядов за 6,5-5 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/f1/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9D%D0%B0%D0%BD%D0%BE%D0%BF%D0%BE%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5.png/revision/latest/scale-to-width-down/90?cb=20260529094351&path-prefix=ru"
+  },
+  {
+   "name": "Оптическая маскировка",
+   "desc": "Делает вас незаметнее на 30-90% на 4-7 сек., поэтому вас сложнее обнаружить вне боя и по вам труднее попасть в бою.Восстановление: 70-50 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/bb/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9E%D0%BF%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%B0%D1%81%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20260529103500&path-prefix=ru"
+  },
+  {
+   "name": "Панцирь",
+   "desc": "Увеличивает показатель брони на спине и боках на 20-32%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/c5/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D0%B0%D0%BD%D1%86%D0%B8%D1%80%D1%8C.png/revision/latest/scale-to-width-down/90?cb=20260529094248&path-prefix=ru"
+  },
+  {
+   "name": "Периферальный инвертор",
+   "desc": "Уменьшает получаемый урон на 34-45%, если вы находитесь на расстоянии 3 м от нападающего врага.Эффект ослабляется по мере отдаления от врага (вплоть до 0% на расстоянии 6 м).",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/a/a9/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D1%80%D0%BE%D0%BA%D1%81%D0%B8-%D1%89%D0%B8%D1%82.png/revision/latest/scale-to-width-down/90?cb=20260529093923&path-prefix=ru"
+  },
+  {
+   "name": "Поглощающий щит",
+   "desc": "Повышает вероятность компенсации урона на 30-50% на 4 сек., если вы теряете 35% запаса здоровья за 3 сек.Восстановление: 6 сек.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/e/ee/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D0%BE%D0%B3%D0%BB%D0%BE%D1%89%D0%B0%D1%8E%D1%89%D0%B8%D0%B9_%D1%89%D0%B8%D1%82.png/revision/latest/scale-to-width-down/90?cb=20260529094026&path-prefix=ru"
+  },
+  {
+   "name": "Подкожная броня",
+   "desc": "Простая, но надёжная защита.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/5/5e/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D0%BE%D0%B4%D0%BA%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F_%D0%B1%D1%80%D0%BE%D0%BD%D1%8F.png/revision/latest/scale-to-width-down/90?cb=20260529094523&path-prefix=ru"
+  },
+  {
+   "name": "Преобразователь боли",
+   "desc": "Превращает 25-30% от полученного урона в длительный урон.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/1/19/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C_%D0%B1%D0%BE%D0%BB%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20260529094134&path-prefix=ru"
+  },
+  {
+   "name": "Прокси-щит",
+   "desc": "Уменьшает получаемый урон на 8-20%, если вы находитесь на расстоянии 3 м от нападающего врага.Эффект ослабляется по мере отдаления от врага (вплоть до 0% на расстоянии 6 м).",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/a/a9/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9F%D1%80%D0%BE%D0%BA%D1%81%D0%B8-%D1%89%D0%B8%D1%82.png/revision/latest/scale-to-width-down/90?cb=20260529093923&path-prefix=ru"
+  },
+  {
+   "name": "Регулятор боли",
+   "desc": "Уменьшает весь получаемый урон на 6-7%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/42/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D0%B1%D0%BE%D0%BB%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20260529092934&path-prefix=ru"
+  },
+  {
+   "name": "Спасезников",
+   "desc": "По окончании работы «Керезникова» повышает вероятность компенсации урона на 50-90% на 3-4 сек.Вероятность компенсации урона даёт возможность получить на 50% меньше урона (базовый размер компенсации).",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/3/30/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%BF%D0%B0%D1%81%D0%B5%D0%B7%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20260529093108&path-prefix=ru"
+  },
+  {
+   "name": "Хитин",
+   "desc": "Невероятно прочная подкожная броня из генетически модифицированного хитина. Увеличивает объём восстанавливаемого здоровья.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/3/31/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A5%D0%B8%D1%82%D0%B8%D0%BD.png/revision/latest/scale-to-width-down/90?cb=20260529093407&path-prefix=ru"
+  },
+  {
+   "name": "Электротело",
+   "desc": "При получении урона с 10%-й вероятностью выпускает мощный разряд тока, наносящий 135-500 ед. урона врагам поблизости.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/cc/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%82%D0%B5%D0%BB%D0%BE.png/revision/latest/scale-to-width-down/90?cb=20230718091131&path-prefix=ru"
+  }
+ ],
+ "Руки": [
+  {
+   "name": "Клинки богомола",
+   "desc": "Позволяют рассекать врагов быстрыми смертоносными взмахами рук. Также благодаря им можно броситься на врага с большого расстояния, и нанести ему огромный урон (для этого зажмите и отпустите кнопку атаки).Наносят физический урон и могут вызвать кровотечение с вероятностью 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/90/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BB%D0%B8%D0%BD%D0%BA%D0%B8_%D0%B1%D0%BE%D0%B3%D0%BE%D0%BC%D0%BE%D0%BB%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214619&path-prefix=ru"
+  },
+  {
+   "name": "Клинки богомола («Макс-так»)",
+   "desc": "Позволяют рассекать врагов быстрыми смертоносными взмахами рук. Также благодаря им можно броситься на врага с большого расстояния, и нанести ему огромный урон (для этого зажмите и отпустите кнопку атаки).Наносят физический урон и могут вызвать кровотечение с вероятностью 15-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/90/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BB%D0%B8%D0%BD%D0%BA%D0%B8_%D0%B1%D0%BE%D0%B3%D0%BE%D0%BC%D0%BE%D0%BB%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214619&path-prefix=ru"
+  },
+  {
+   "name": "Моноструна",
+   "desc": "Позволяет атаковать с расстояния и наносить урон нескольким врагам одновременно.Наносит физический урон и может вызвать кровотечение с вероятностью 10-20%.Ячейка скрипта",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/ce/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%BE%D0%BD%D0%BE%D1%81%D1%82%D1%80%D1%83%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214629&path-prefix=ru"
+  },
+  {
+   "name": "Огненные клинки богомола",
+   "desc": "Позволяют рассекать врагов быстрыми смертоносными взмахами рук. Также благодаря им можно броситься на врага с большого расстояния, и нанести ему огромный урон (для этого зажмите и отпустите кнопку атаки).Наносят термический урон и могут поджечь врага с вероятностью 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/90/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BB%D0%B8%D0%BD%D0%BA%D0%B8_%D0%B1%D0%BE%D0%B3%D0%BE%D0%BC%D0%BE%D0%BB%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214619&path-prefix=ru"
+  },
+  {
+   "name": "Огненная моноструна",
+   "desc": "Позволяет атаковать с расстояния и наносить урон нескольким врагам одновременно.Наносит термический урон и может поджечь врага с вероятностью 10-20%.Ячейка скрипта",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/ce/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%BE%D0%BD%D0%BE%D1%81%D1%82%D1%80%D1%83%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214629&path-prefix=ru"
+  },
+  {
+   "name": "Огненные руки гориллы",
+   "desc": "Придают веса вашим ударам, при этом не замедляя ваши движения. Увеличивают показатель характеристики Сила на 1-6 во время проверок.Наносят термический урон и могут поджечь врага с вероятностью 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/f2/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A0%D1%83%D0%BA%D0%B8_%D0%B3%D0%BE%D1%80%D0%B8%D0%BB%D0%BB%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20210929214606&path-prefix=ru"
+  },
+  {
+   "name": "Огненная система запуска снарядов",
+   "desc": "Выпускает разрывной снаряд, который наносит большой термический урон и с небольшой вероятностью поджигает врагов.Усиление выстрела увеличивает урон на 30%, увеличивает радиус взрыва на 25% и повышает вероятность поджечь врагов на 30%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/95/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B0_%D1%81%D0%BD%D0%B0%D1%80%D1%8F%D0%B4%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20210929214639&path-prefix=ru"
+  },
+  {
+   "name": "Отравляющие клинки богомола",
+   "desc": "Позволяют рассекать врагов быстрыми смертоносными взмахами рук. Также благодаря им можно броситься на врага с большого расстояния, и нанести ему огромный урон (для этого зажмите и отпустите кнопку атаки).Наносят химический урон и могут отравить с вероятностью 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/90/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BB%D0%B8%D0%BD%D0%BA%D0%B8_%D0%B1%D0%BE%D0%B3%D0%BE%D0%BC%D0%BE%D0%BB%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214619&path-prefix=ru"
+  },
+  {
+   "name": "Отравляющая моноструна",
+   "desc": "Позволяет атаковать с расстояния и наносить урон нескольким врагам одновременно.Наносит химический урон и может отравить с вероятностью 10-20%.Ячейка скрипта",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/ce/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%BE%D0%BD%D0%BE%D1%81%D1%82%D1%80%D1%83%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214629&path-prefix=ru"
+  },
+  {
+   "name": "Отравляющие руки гориллы",
+   "desc": "Придают веса вашим ударам, при этом не замедляя ваши движения. Увеличивают показатель характеристики Сила на 1-6 во время проверок.Наносят химический урон и могут отравить с вероятностью 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/f2/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A0%D1%83%D0%BA%D0%B8_%D0%B3%D0%BE%D1%80%D0%B8%D0%BB%D0%BB%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20210929214606&path-prefix=ru"
+  },
+  {
+   "name": "Отравляющая система запуска снарядов",
+   "desc": "Выпускает разрывной снаряд, который наносит большой химический урон и с небольшой вероятностью отравляет врагов.Усиление выстрела увеличивает урон на 30%, увеличивает радиус взрыва на 25% и повышает вероятность отравить врагов на 30%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/95/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B0_%D1%81%D0%BD%D0%B0%D1%80%D1%8F%D0%B4%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20210929214639&path-prefix=ru"
+  },
+  {
+   "name": "Руки гориллы",
+   "desc": "Придают веса вашим ударам, при этом не замедляя ваши движения. Увеличивают показатель характеристики Сила на 1-6 во время проверок.Наносят физический урон и могут вызвать кровотечение с вероятностью 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/f2/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A0%D1%83%D0%BA%D0%B8_%D0%B3%D0%BE%D1%80%D0%B8%D0%BB%D0%BB%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20210929214606&path-prefix=ru"
+  },
+  {
+   "name": "Система запуска снарядов",
+   "desc": "Выпускает разрывной снаряд, который наносит большой физический урон.Усиление выстрела увеличивает урон на 30%, увеличивает радиус взрыва на 25% и повышает вероятность расчленить врагов на 30%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/95/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B0_%D1%81%D0%BD%D0%B0%D1%80%D1%8F%D0%B4%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20210929214639&path-prefix=ru"
+  },
+  {
+   "name": "Электрические клинки богомола",
+   "desc": "Позволяют рассекать врагов быстрыми смертоносными взмахами рук. Также благодаря им можно броситься на врага с большого расстояния, и нанести ему огромный урон (для этого зажмите и отпустите кнопку атаки).Наносят электрический урон и могут электризовать с вероятностью 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/90/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9A%D0%BB%D0%B8%D0%BD%D0%BA%D0%B8_%D0%B1%D0%BE%D0%B3%D0%BE%D0%BC%D0%BE%D0%BB%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214619&path-prefix=ru"
+  },
+  {
+   "name": "Электрическая моноструна",
+   "desc": "Позволяет атаковать с расстояния и наносить урон нескольким врагам одновременно.Наносит электрический урон и может электризовать с вероятностью 10-20%.Ячейка скрипта",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/c/ce/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9C%D0%BE%D0%BD%D0%BE%D1%81%D1%82%D1%80%D1%83%D0%BD%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20210929214629&path-prefix=ru"
+  },
+  {
+   "name": "Электрические руки гориллы",
+   "desc": "Придают веса вашим ударам, при этом не замедляя ваши движения. Увеличивают показатель характеристики Сила на 1-6 во время проверок.Наносят электрический урон и могут электризовать с вероятностью 10-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/f/f2/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A0%D1%83%D0%BA%D0%B8_%D0%B3%D0%BE%D1%80%D0%B8%D0%BB%D0%BB%D1%8B.png/revision/latest/scale-to-width-down/90?cb=20210929214606&path-prefix=ru"
+  },
+  {
+   "name": "Электрическая система запуска снарядов",
+   "desc": "Выпускает разрывной снаряд, который наносит большой электрический урон.Усиление выстрела увеличивает урон на 30%, увеличивает радиус взрыва на 25% и повышает вероятность оглушить врагов на 30%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/9/95/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%D0%B0_%D1%81%D0%BD%D0%B0%D1%80%D1%8F%D0%B4%D0%BE%D0%B2.png/revision/latest/scale-to-width-down/90?cb=20210929214639&path-prefix=ru"
+  }
+ ],
+ "Ноги": [
+  {
+   "name": "Лапы рыси",
+   "desc": "Уменьшают издаваемый вами шум на 50%, увеличивают скорость скрытного передвижения на 6-12% и уменьшают урон от падения на 20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/e/e2/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%9B%D0%B0%D0%BF%D1%8B_%D1%80%D1%8B%D1%81%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20210929203151&path-prefix=ru"
+  },
+  {
+   "name": "Связки Лироя",
+   "desc": "Повышают скорость передвижения на 12-20%.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/2/2f/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D0%B2%D1%8F%D0%B7%D0%BA%D0%B8_%D0%9B%D0%B8%D1%80%D0%BE%D1%8F.png/revision/latest/scale-to-width-down/90?cb=20260528122918&path-prefix=ru"
+  },
+  {
+   "name": "Сухожилия Дженкинса",
+   "desc": "Повышают скорость при ускорении на 30-60%. Через 5 сек. ускорения прибавка уменьшается до 10%, но восстанавливается до изначальной после прекращения ускорения.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/b/b3/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A1%D1%83%D1%85%D0%BE%D0%B6%D0%B8%D0%BB%D0%B8%D1%8F_%D0%94%D0%B6%D0%B5%D0%BD%D0%BA%D0%B8%D0%BD%D1%81%D0%B0.png/revision/latest/scale-to-width-down/90?cb=20260528123100&path-prefix=ru"
+  },
+  {
+   "name": "Укреплённые лодыжки",
+   "desc": "Позволяют совершать долгие прыжки. Зажмите кнопку прыжка, чтобы накопить силы для прыжка, и отпустите, чтобы прыгнуть.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/1/1c/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A3%D0%BA%D1%80%D0%B5%D0%BF%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B5_%D0%BB%D0%BE%D0%B4%D1%8B%D0%B6%D0%BA%D0%B8.png/revision/latest/scale-to-width-down/90?cb=20210929203005&path-prefix=ru"
+  },
+  {
+   "name": "Укреплённые сухожилия",
+   "desc": "Чтобы совершить двойной прыжок, нажмите кнопку прыжка, находясь в воздухе.",
+   "img": "https://static.wikia.nocookie.net/cyberpunk8149/images/4/47/%D0%9A%D0%B8%D0%B1%D0%B5%D1%80%D0%B8%D0%BC%D0%BF%D0%BB%D0%B0%D0%BD%D1%82_%D0%A3%D0%BA%D1%80%D0%B5%D0%BF%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B5_%D1%81%D1%83%D1%85%D0%BE%D0%B6%D0%B8%D0%BB%D0%B8%D1%8F.png/revision/latest/scale-to-width-down/90?cb=20210929203017&path-prefix=ru"
+  }
+ ]
+}

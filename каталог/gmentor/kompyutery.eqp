@@ -1,0 +1,495 @@
+<!--?xml version="1.0" encoding="UTF-8" ?-->
+<name>Час до Полуночи: компьютеры</name>
+<notes>Компьютеры и компьютеры-импланты из данные/computers.yaml. 18 сборок. Цена, Сложность, вес и КЛ считаются из модели и опций по Ultra-Tech стр. 22-23, а не вписаны руками (решение 0091).</notes>
+<equipment_list>
+<equipment_container open="no" color="1">
+	<description>Компьютеры-импланты</description>
+	<notes>7 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Компьютер-имплант — книжный</description>
+	<value>4100</value>
+	<weight>0.025</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $4 100 · 0.025 фн · КЛ4 · Сл. 5 · 2×Сл.5 / 20×Сл.4 / 200×Сл.3 · 7 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Компьютеры-импланты</category>
+	</categories>
+	<reference>Ultra-Tech стр. 215-216</reference>
+	<description-loc>Tiny Computer + Compact · Computer Implant
+
+Ровно то, что печатает Ultra-Tech стр. 216: «$4,000 + the cost of a tiny computer (p. 22) with the compact option». Дешевле не бывает, и в черепе это весит четверть унции.
+
+Счёт: железо $100 + компьютер-имплант $4 000 = $4 100.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: 7. Аксессуар (крохотный компьютер) [1]; Фотографическая память (Временный недостаток, электрический, −20%; Только записанные данные, −20%) [6]. 7 очков.
+
+Тянет разом: 2×Сл.5 / 20×Сл.4 / 200×Сл.3 / 2000×Сл.2. Basic Set стр. 472.
+
+Компьютер в черепе со своим прямым нейроинтерфейсом. Файл вызывается мыслью, данные ползут по краю зрения, машина слышна как голос в голове. Умеет оптическое распознавание глазами и ушами хозяина: пролистал документ — он в базе. Книга требует внутрь КРОХОТНЫЙ компьютер с опцией compact. Пользователю нужен ещё нейроджек (Ultra-Tech стр. 217) или радиоимплант (стр. 211). ВАЖНО: «несколько программ теоретически можно запустить разом, но сосредоточиться пользователь может только на одной».
+
+Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 215-216.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Компьютер-имплант — быстрый</description>
+	<value>6000</value>
+	<weight>0.025</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $6 000 · 0.025 фн · КЛ4 · Сл. 6 · 2×Сл.6 / 20×Сл.5 / 200×Сл.4 · 7 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Компьютеры-импланты</category>
+	</categories>
+	<reference>Ultra-Tech стр. 215-216</reference>
+	<description-loc>Tiny Computer + Compact, Fast · Computer Implant
+
+Ступень вверх по Сложности за двадцатикратную цену железа. Самая ходовая гражданская сборка: одна ступень решает, влезет ли в голову полная ВР.
+
+Счёт: железо $2 000 + компьютер-имплант $4 000 = $6 000.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: 7. Аксессуар (крохотный компьютер) [1]; Фотографическая память (Временный недостаток, электрический, −20%; Только записанные данные, −20%) [6]. 7 очков.
+
+Тянет разом: 2×Сл.6 / 20×Сл.5 / 200×Сл.4 / 2000×Сл.3. Basic Set стр. 472.
+
+Компьютер в черепе со своим прямым нейроинтерфейсом. Файл вызывается мыслью, данные ползут по краю зрения, машина слышна как голос в голове. Умеет оптическое распознавание глазами и ушами хозяина: пролистал документ — он в базе. Книга требует внутрь КРОХОТНЫЙ компьютер с опцией compact. Пользователю нужен ещё нейроджек (Ultra-Tech стр. 217) или радиоимплант (стр. 211). ВАЖНО: «несколько программ теоретически можно запустить разом, но сосредоточиться пользователь может только на одной».
+
+Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 215-216.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Компьютер-имплант — закалённый</description>
+	<value>4300</value>
+	<weight>0.05</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $4 300 · 0.05 фн · КЛ4 · Сл. 5 · 3×Сл.5 / 30×Сл.4 / 300×Сл.3 · 7 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Компьютеры-импланты</category>
+	</categories>
+	<reference>Ultra-Tech стр. 215-216</reference>
+	<description-loc>Tiny Computer + Compact, Hardened, High-Capacity · Computer Implant
+
+Сложность как у книжного, но держит ЭМИ и тянет в полтора раза больше программ. Для того, у кого машина в голове, закалка — не украшение: по Pyramid: Cyberpunk стр. 8 она же режет −3 чужому Ожогу.
+
+Счёт: железо $300 + компьютер-имплант $4 000 = $4 300.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: 7. Аксессуар (крохотный компьютер) [1]; Фотографическая память (Временный недостаток, электрический, −20%; Только записанные данные, −20%) [6]. 7 очков.
+
+Тянет разом: 3×Сл.5 / 30×Сл.4 / 300×Сл.3 / 3000×Сл.2 — с опцией High-Capacity это в полтора раза больше обычного. Basic Set стр. 472.
+
+Компьютер в черепе со своим прямым нейроинтерфейсом. Файл вызывается мыслью, данные ползут по краю зрения, машина слышна как голос в голове. Умеет оптическое распознавание глазами и ушами хозяина: пролистал документ — он в базе. Книга требует внутрь КРОХОТНЫЙ компьютер с опцией compact. Пользователю нужен ещё нейроджек (Ultra-Tech стр. 217) или радиоимплант (стр. 211). ВАЖНО: «несколько программ теоретически можно запустить разом, но сосредоточиться пользователь может только на одной».
+
+Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 215-216.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Компьютер-имплант — уличный боевой</description>
+	<value>10000</value>
+	<weight>0.05</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $10 000 · 0.05 фн · КЛ4 · Сл. 6 · 3×Сл.6 / 30×Сл.5 / 300×Сл.4 · 7 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Компьютеры-импланты</category>
+	</categories>
+	<reference>Ultra-Tech стр. 215-216</reference>
+	<description-loc>Tiny Computer + Compact, Fast, Hardened, High-Capacity · Computer Implant
+
+Всё вместе: ступень Сложности, закалка и полуторный запас слотов. Верхняя разумная граница для крохотного корпуса.
+
+Счёт: железо $6 000 + компьютер-имплант $4 000 = $10 000.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: 7. Аксессуар (крохотный компьютер) [1]; Фотографическая память (Временный недостаток, электрический, −20%; Только записанные данные, −20%) [6]. 7 очков.
+
+Тянет разом: 3×Сл.6 / 30×Сл.5 / 300×Сл.4 / 3000×Сл.3 — с опцией High-Capacity это в полтора раза больше обычного. Basic Set стр. 472.
+
+Компьютер в черепе со своим прямым нейроинтерфейсом. Файл вызывается мыслью, данные ползут по краю зрения, машина слышна как голос в голове. Умеет оптическое распознавание глазами и ушами хозяина: пролистал документ — он в базе. Книга требует внутрь КРОХОТНЫЙ компьютер с опцией compact. Пользователю нужен ещё нейроджек (Ultra-Tech стр. 217) или радиоимплант (стр. 211). ВАЖНО: «несколько программ теоретически можно запустить разом, но сосредоточиться пользователь может только на одной».
+
+Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 215-216.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Компьютер-имплант — гениальный</description>
+	<value>54000</value>
+	<weight>0.025</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $54 000 · 0.025 фн · КЛ3 · Сл. 7 · 2×Сл.7 / 20×Сл.6 / 200×Сл.5 · 7 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Компьютеры-импланты</category>
+	</categories>
+	<reference>Ultra-Tech стр. 215-216</reference>
+	<description-loc>Tiny Computer + Compact, Genius · Computer Implant
+
+Две ступени Сложности за пятисоткратную цену. Столько же стоит приличная квартира; берут те, кому машина в голове нужна как рабочий инструмент, а не как записная книжка.
+
+Счёт: железо $50 000 + компьютер-имплант $4 000 = $54 000.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: 7. Аксессуар (крохотный компьютер) [1]; Фотографическая память (Временный недостаток, электрический, −20%; Только записанные данные, −20%) [6]. 7 очков.
+
+Тянет разом: 2×Сл.7 / 20×Сл.6 / 200×Сл.5 / 2000×Сл.4. Basic Set стр. 472.
+
+Компьютер в черепе со своим прямым нейроинтерфейсом. Файл вызывается мыслью, данные ползут по краю зрения, машина слышна как голос в голове. Умеет оптическое распознавание глазами и ушами хозяина: пролистал документ — он в базе. Книга требует внутрь КРОХОТНЫЙ компьютер с опцией compact. Пользователю нужен ещё нейроджек (Ultra-Tech стр. 217) или радиоимплант (стр. 211). ВАЖНО: «несколько программ теоретически можно запустить разом, но сосредоточиться пользователь может только на одной».
+
+Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 215-216.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Компьютер-имплант — на малом корпусе</description>
+	<value>16000</value>
+	<weight>0.5</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $16 000 · 0.5 фн · КЛ4 · Сл. 7 · 3×Сл.7 / 30×Сл.6 / 300×Сл.5 · 7 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Компьютеры-импланты</category>
+	</categories>
+	<reference>Ultra-Tech стр. 215-216</reference>
+	<description-loc>Small Computer + Compact, Fast, Hardened, High-Capacity · Computer Implant
+
+Ровно та сборка, что нашлась в живой выгрузке с заметкой «$5 000» — только там не было и compact, то есть железо стоило $6 000 и весило фунт. С compact, как требует книга, железо дороже самого импланта втрое.
+
+Счёт: железо $12 000 + компьютер-имплант $4 000 = $16 000.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: 7. Аксессуар (крохотный компьютер) [1]; Фотографическая память (Временный недостаток, электрический, −20%; Только записанные данные, −20%) [6]. 7 очков.
+
+Тянет разом: 3×Сл.7 / 30×Сл.6 / 300×Сл.5 / 3000×Сл.4 — с опцией High-Capacity это в полтора раза больше обычного. Basic Set стр. 472.
+
+Компьютер в черепе со своим прямым нейроинтерфейсом. Файл вызывается мыслью, данные ползут по краю зрения, машина слышна как голос в голове. Умеет оптическое распознавание глазами и ушами хозяина: пролистал документ — он в базе. Книга требует внутрь КРОХОТНЫЙ компьютер с опцией compact. Пользователю нужен ещё нейроджек (Ultra-Tech стр. 217) или радиоимплант (стр. 211). ВАЖНО: «несколько программ теоретически можно запустить разом, но сосредоточиться пользователь может только на одной».
+
+ХОУМРУЛ. Книга кладёт внутрь КРОХОТНЫЙ компьютер. Малый — на ступень больше и вдесятеро тяжелее, и это отступление от статблока, а не опция. Держим записью, потому что такая сборка уже ходит по листам; ГМ решает, пускать ли её. Без compact она весит фунт — фунт в черепе.
+
+Хранилище 10000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 215-216.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Имплант с цифровым разумом</description>
+	<value>54000</value>
+	<weight>0.025</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $54 000 · 0.025 фн · КЛ3 · Сл. 7 · 2×Сл.7 / 20×Сл.6 / 200×Сл.5 · -17 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Компьютеры-импланты</category>
+	</categories>
+	<reference>Ultra-Tech стр. 216</reference>
+	<description-loc>Tiny Computer + Compact, Genius · Computer Implant Template
+
+Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI software (p. 25) or a mind emulation program». Гениальная опция взята не для красоты: невольевой ИИ требует Сложности (IQ/2)+2, то есть для IQ 10 — Сложности 7, и крохотный корпус дотягивается туда только через genius на ТУ10. Цена самой программы ИИ считается по Таблице стоимости софта и здесь не учтена.
+
+Счёт: железо $50 000 + имплант с цифровым разумом $4 000 = $54 000.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: -17.
+
+Тянет разом: 2×Сл.7 / 20×Сл.6 / 200×Сл.5 / 2000×Сл.4. Basic Set стр. 472.
+
+Та же коробка, но с собственным разумом: шаблон на −17 очков плюс любой шаблон ИИ (Ultra-Tech стр. 25) или эмуляции сознания (стр. 220). Разум внутри — обычно НПС: послушный идёт Союзником с постоянным появлением (цена ×4, он же имплант) и усилением Приспешник; бывает и Врагом, и тогда у хозяина обычно есть Недобровольный долг, объясняющий, почему имплант до сих пор не вырезали. Считается отдельной сущностью: попадание в череп сверх DR хозяина, DR черепа и укрытия в половину его HP может повредить машину, но отключка хозяина на сознание импланта не влияет.
+
+Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 216.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no" color="1">
+	<description>Кибердеки-импланты</description>
+	<notes>4 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Кибердека-имплант — базовая ВР</description>
+	<value>1600</value>
+	<weight>0.05</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 600 · 0.05 фн · КЛ4 · Сл. 4 · 2×Сл.4 / 20×Сл.3 / 200×Сл.2 · ВР базовая · 7 очк. · серьёзная операция</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки-импланты</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Tiny Computer + Fast · Implant Cyberdeck
+
+Печатная модель Pyramid: Cyberpunk стр. 6: «Complexity 4 with basic VR: $1,600; 0.05 lbs.»
+
+Счёт: железо $1 250 + наплечный экран $50 + ВР $300 = $1 600.
+
+Операция оплачивается отдельно: серьёзная — $10 000 (Ultra-Tech стр. 207). Очки персонажа: 7.
+
+Тянет разом: 2×Сл.4 / 20×Сл.3 / 200×Сл.2 / 2000×Сл.1. Basic Set стр. 472.
+
+Компьютер, заточенный под прямой нейроинтерфейс с сетью. ВР зашита в железо отдельной подсистемой и слота НЕ занимает — за это цена железа ×1.25. Сложности машины всё равно должно хватать на выбранный уровень ВР. Имплант управляется только нейроинтерфейсом и считается чертой на 7 очков (Ultra-Tech стр. 215). Цена по книге включает наплечный экран носимой версии — у чистого импланта его нет.
+
+Книжная цена: $1 600.
+
+Хранилище 1 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Кибердека-имплант — полная ВР</description>
+	<value>32300</value>
+	<weight>0.05</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $32 300 · 0.05 фн · КЛ3 · Сл. 5 · 2×Сл.5 / 20×Сл.4 / 200×Сл.3 · ВР полная · 7 очк. · серьёзная операция</notes>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки-импланты</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Tiny Computer + Genius · Implant Cyberdeck
+
+Вторая печатная модель: «Complexity 5 with full VR: $32,300». На ТУ9 крохотный корпус выше этого не поднимается — оттого в статье у импланта и нет версии с тотальной ВР.
+
+Счёт: железо $31 250 + наплечный экран $50 + ВР $1 000 = $32 300.
+
+Операция оплачивается отдельно: серьёзная — $10 000 (Ultra-Tech стр. 207). Очки персонажа: 7.
+
+Тянет разом: 2×Сл.5 / 20×Сл.4 / 200×Сл.3 / 2000×Сл.2. Basic Set стр. 472.
+
+Компьютер, заточенный под прямой нейроинтерфейс с сетью. ВР зашита в железо отдельной подсистемой и слота НЕ занимает — за это цена железа ×1.25. Сложности машины всё равно должно хватать на выбранный уровень ВР. Имплант управляется только нейроинтерфейсом и считается чертой на 7 очков (Ultra-Tech стр. 215). Цена по книге включает наплечный экран носимой версии — у чистого импланта его нет.
+
+Книжная цена: $32 300.
+
+Хранилище 1 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Кибердека-имплант — тотальная ВР (ТУ10)</description>
+	<value>1600</value>
+	<weight>0.05</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $1 600 · 0.05 фн · КЛ4 · Сл. 6 · 2×Сл.6 / 20×Сл.5 / 200×Сл.4 · ВР тотальная · 7 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки-импланты</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Tiny Computer + Fast · Implant Cyberdeck
+
+На ТУ10 у всех кибердек +2 Сложности, и крохотный корпус с опцией fast дотягивает до Сложности 6 — ровно столько, сколько просит тотальная ВР. Наш мир — ТУ10, так что это та дека, которую покупают в Лос-Анджелесе, а не в книге.
+
+Счёт: железо $1 250 + наплечный экран $50 + ВР $300 = $1 600.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: 7.
+
+Тянет разом: 2×Сл.6 / 20×Сл.5 / 200×Сл.4 / 2000×Сл.3. Basic Set стр. 472.
+
+Компьютер, заточенный под прямой нейроинтерфейс с сетью. ВР зашита в железо отдельной подсистемой и слота НЕ занимает — за это цена железа ×1.25. Сложности машины всё равно должно хватать на выбранный уровень ВР. Имплант управляется только нейроинтерфейсом и считается чертой на 7 очков (Ultra-Tech стр. 215). Цена по книге включает наплечный экран носимой версии — у чистого импланта его нет.
+
+Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Кибердека-имплант — тотальная ВР, гениальная (ТУ10)</description>
+	<value>94100</value>
+	<weight>0.1</weight>
+	<quantity>1</quantity>
+	<notes>ТУ10 · $94 100 · 0.1 фн · КЛ3 · Сл. 7 · 3×Сл.7 / 30×Сл.6 / 300×Сл.5 · ВР тотальная · 7 очк. · малая операция</notes>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки-импланты</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Tiny Computer + Genius, Hardened, High-Capacity · Implant Cyberdeck
+
+Верх линейки для черепа: Сложность 7 на ТУ10, закалка против Ожога и полуторный запас слотов. Столько стоит небольшой дом.
+
+Счёт: железо $93 750 + наплечный экран $50 + ВР $300 = $94 100.
+
+Операция оплачивается отдельно: малая — $1 000 (Ultra-Tech стр. 207). Очки персонажа: 7.
+
+Тянет разом: 3×Сл.7 / 30×Сл.6 / 300×Сл.5 / 3000×Сл.4 — с опцией High-Capacity это в полтора раза больше обычного. Basic Set стр. 472.
+
+Компьютер, заточенный под прямой нейроинтерфейс с сетью. ВР зашита в железо отдельной подсистемой и слота НЕ занимает — за это цена железа ×1.25. Сложности машины всё равно должно хватать на выбранный уровень ВР. Имплант управляется только нейроинтерфейсом и считается чертой на 7 очков (Ultra-Tech стр. 215). Цена по книге включает наплечный экран носимой версии — у чистого импланта его нет.
+
+Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+</equipment_container>
+<equipment_container open="no" color="2">
+	<description>Кибердеки носимые</description>
+	<notes>7 шт.</notes>
+<equipment version="3" state="not carried">
+	<description>Стандартная дека — базовая ВР</description>
+	<value>412.5</value>
+	<weight>5.5</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $412.50 · 5.5 фн · КЛ4 · Сл. 4 · 2×Сл.4 / 20×Сл.3 / 200×Сл.2 · ВР базовая</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Personal Computer + Slow · Cyberdeck
+
+Счёт: железо $62.50 + переносной терминал $50 + ВР $300 = $412.50.
+
+Тянет разом: 2×Сл.4 / 20×Сл.3 / 200×Сл.2 / 2000×Сл.1. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $415. книга округлила $412,50 до $415
+
+Хранилище 10 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Стандартная дека — полная ВР</description>
+	<value>2300</value>
+	<weight>5.5</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $2 300 · 5.5 фн · КЛ4 · Сл. 5 · 2×Сл.5 / 20×Сл.4 / 200×Сл.3 · ВР полная</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Personal Computer + без опций · Cyberdeck
+
+Счёт: железо $1 250 + переносной терминал $50 + ВР $1 000 = $2 300.
+
+Тянет разом: 2×Сл.5 / 20×Сл.4 / 200×Сл.3 / 2000×Сл.2. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $2 300.
+
+Хранилище 100 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Стандартная дека — тотальная ВР</description>
+	<value>28050</value>
+	<weight>5.5</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $28 050 · 5.5 фн · КЛ4 · Сл. 6 · 2×Сл.6 / 20×Сл.5 / 200×Сл.4 · ВР тотальная</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Personal Computer + Fast · Cyberdeck
+
+Счёт: железо $25 000 + переносной терминал $50 + ВР $3 000 = $28 050.
+
+Тянет разом: 2×Сл.6 / 20×Сл.5 / 200×Сл.4 / 2000×Сл.3. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $28 050.
+
+Хранилище 100 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Сверхлёгкая дека — полная ВР</description>
+	<value>3510</value>
+	<weight>0.55</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $3 510 · 0.55 фн · КЛ4 · Сл. 5 · 2×Сл.5 / 20×Сл.4 / 200×Сл.3 · ВР полная</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Small Computer + Fast · Cyberdeck
+
+Счёт: железо $2 500 + датапад $10 + ВР $1 000 = $3 510.
+
+Тянет разом: 2×Сл.5 / 20×Сл.4 / 200×Сл.3 / 2000×Сл.2. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $3 510.
+
+Хранилище 10 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Дека ковбоя — полная ВР</description>
+	<value>4800</value>
+	<weight>10.5</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $4 800 · 10.5 фн · КЛ4 · Сл. 5 · 3×Сл.5 / 30×Сл.4 / 300×Сл.3 · ВР полная</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Personal Computer + Hardened, High-Capacity · Cyberdeck
+
+Счёт: железо $3 750 + переносной терминал $50 + ВР $1 000 = $4 800.
+
+Тянет разом: 3×Сл.5 / 30×Сл.4 / 300×Сл.3 / 3000×Сл.2 — с опцией High-Capacity это в полтора раза больше обычного. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $4 800.
+
+Хранилище 100 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Дека ковбоя — тотальная ВР, гениальная</description>
+	<value>1878050</value>
+	<weight>10.5</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $1 878 050 · 10.5 фн · КЛ3 · Сл. 7 · 3×Сл.7 / 30×Сл.6 / 300×Сл.5 · ВР тотальная</notes>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Personal Computer + Genius, Hardened, High-Capacity · Cyberdeck
+
+Счёт: железо $1 875 000 + переносной терминал $50 + ВР $3 000 = $1 878 050.
+
+Тянет разом: 3×Сл.7 / 30×Сл.6 / 300×Сл.5 / 3000×Сл.4 — с опцией High-Capacity это в полтора раза больше обычного. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $1 878 050.
+
+Хранилище 100 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Дека ковбоя — тотальная ВР</description>
+	<value>78050</value>
+	<weight>10.5</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $78 050 · 10.5 фн · КЛ4 · Сл. 6 · 3×Сл.6 / 30×Сл.5 / 300×Сл.4 · ВР тотальная</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Personal Computer + Fast, Hardened, High-Capacity · Cyberdeck
+
+Счёт: железо $75 000 + переносной терминал $50 + ВР $3 000 = $78 050.
+
+Тянет разом: 3×Сл.6 / 30×Сл.5 / 300×Сл.4 / 3000×Сл.3 — с опцией High-Capacity это в полтора раза больше обычного. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $76 050. РАСХОЖДЕНИЕ. Наша арифметика даёт $78 050, книга печатает $76 050. Способ проверен на шести других моделях статьи и сходится до доллара, поэтому здесь вероятнее опечатка в журнале. Разбор — в решении 0091; молча не правим ни то, ни другое.
+
+Хранилище 100 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+</equipment_container>
+</equipment_list>

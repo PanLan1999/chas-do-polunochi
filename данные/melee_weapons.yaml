@@ -1,0 +1,276 @@
+# Рукопашное и метательное оружие Ultra-Tech.
+#
+# Перенесено с таблиц Ultra-Tech стр. 163-166 и «Ultra-Tech: Weapon
+# Tables» стр. 18-19 — БУКВА В БУКВУ, включая обозначения, которые книга
+# сама не расшифровывает. Решение 0086.
+#
+# Это ПОКУПНОЕ оружие, а не хром. Вживлённые клинки живут
+# в данные/implants.yaml и считаются от Силы носителя (решение 0030);
+# здесь у каждой позиции свой книжный статблок.
+#
+# Потолок ТУ тот же, что у гранат: мир идёт на ТУ10, ступень выше держим
+# как экспериментальное. Поэтому Stasis Switchblade (ТУ12, $20 000)
+# и Force Whip (ТУ12) в каталог не перенесены — они в книге есть,
+# в кампании их нет.
+#
+# «^» у ТУ — пометка самой книги: технология условная даже для своего ТУ.
+#
+# Материалы клинка (суперфайн, вибро, моноструна, гипердензный) сюда
+# НЕ дублируются: они живут в implants.yaml, meta.melee.materials,
+# и применяются к любому клинковому оружию, включая это.
+
+meta:
+  campaign_tl: 10
+  tl_cap: 11
+  source: "Ultra-Tech стр. 163-166; Ultra-Tech: Weapon Tables стр. 18-19"
+  note: >
+    Урон записан книжной формулой от силы бойца (sw, thr), а не кубиками:
+    это оружие, а не врождённая атака. «linked» означает связанную атаку:
+    удар проходит вместе с Воздействием, и броска на неё не требуется.
+
+melee:
+  - id: monowire-whip
+    name: "Monowire Whip"
+    name_ru: "Монострунный хлыст"
+    tl: 9
+    conjectural: true
+    damage: "sw+1d-2(10) cut"
+    reach: "1-7*"
+    parry: "-2U"
+    cost: 900
+    weight: 0.5
+    st: 5
+    skill: "Monowire Whip"
+    skill_defaults: [["DX", -6], ["Kusari", -3], ["Whip", -3]]
+    lc: 3
+    source: {book: ultra-tech, page: 163}
+    desc_ru: >
+      Катушка моноструны с грузиком на конце. Режет сталь, но кидается
+      навыком DX−6: половина владельцев в первый год режет себя.
+
+  - id: monowire-switchblade
+    name: "Monowire Switchblade"
+    name_ru: "Монострунный выкидной"
+    tl: 10
+    conjectural: true
+    damage: "sw+1d+R(10) cut"
+    damage_note: >
+      «+R» книга печатает в таблице и нигде не расшифровывает —
+      ни в Ultra-Tech, ни в «Weapon Tables». [НЕ НАЙДЕНО] Перенесено
+      дословно; за столом читать как прибавку по выставленной длине
+      клинка (Ultra-Tech стр. 163-164 описывает регулировку от 0 дюймов
+      до 15 футов), но это чтение, а не книжное правило.
+    reach: "C-5"
+    parry: "0"
+    cost: 2000
+    weight: 0.5
+    st: 5
+    skill: "Force Sword"
+    skill_defaults: [["DX", -5], ["любой мечевой", -3]]
+    alt_mode:
+      name_ru: "Ток выключен — гибкий хлыст"
+      damage: "sw+1d-2(10) cut"
+      reach: "1-7*"
+      parry: "-2U"
+      skill: "Monowire Whip"
+    lc: 3
+    source: {book: ultra-tech, page: 163}
+    desc_ru: >
+      Моноструна с памятью на силовой рукояти. Под током стоит колом,
+      как меч; ток снял — и это хлыст. Длина от нуля до пяти ярдов,
+      переключение — действие Готовности.
+
+  - id: zap-glove
+    name: "Zap Glove"
+    name_ru: "Зап-перчатка"
+    tl: 9
+    damage: "HT-6(0.5) aff"
+    reach: "C"
+    parry: "No"
+    cost: 400
+    weight: 1
+    st: 2
+    skill: "Brawling"
+    skill_defaults: [["Boxing", 0], ["Karate", 0], ["DX", 0]]
+    alt_mode:
+      name_ru: "Режим «на поражение»"
+      damage: "2d burn"
+      reach: "C"
+      parry: "No"
+    lc: 3
+    source: {book: ultra-tech, page: 165}
+    desc_ru: >
+      Перчатка с разрядником в ладони. Обычно валит с ног, но у неё есть
+      второе положение переключателя, и оно уже не про «валит».
+
+  - id: electric-stun-wand
+    name: "Electric Stun Wand"
+    name_ru: "Электрошоковая дубинка"
+    tl: 9
+    damage: "sw cr linked HT-5(0.5) aff"
+    reach: "1"
+    parry: "0"
+    cost: 100
+    weight: 1
+    st: 5
+    skill: "Shortsword"
+    skill_defaults: [["DX", -5], ["Broadsword", -2], ["Force Sword", -4],
+                     ["Jitte/Sai", -3], ["Knife", -4], ["Saber", -4],
+                     ["Smallsword", -4], ["Tonfa", -3]]
+    alt_mode:
+      name_ru: "Тычком"
+      damage: "thr cr linked HT-5(0.5) aff"
+      reach: "1"
+      parry: "0"
+    lc: 4
+    source: {book: ultra-tech, page: 165}
+    desc_ru: >
+      Сотня долларов, вес фунт, и разряд идёт вместе с ударом. Штатное
+      изделие всякого, кому платят за порядок, а не за трупы.
+
+  - id: neuroglove
+    name: "Neuroglove"
+    name_ru: "Нейроперчатка"
+    tl: 10
+    conjectural: true
+    damage: "HT-6(2) aff"
+    reach: "C"
+    parry: "No"
+    cost: 500
+    weight: 0.5
+    st: 2
+    skill: "Brawling"
+    skill_defaults: [["Boxing", 0], ["Karate", 0], ["DX", 0]]
+    lc: 3
+    source: {book: ultra-tech, page: 165}
+    desc_ru: >
+      Наследница зап-перчатки: бьёт не током, а по нервам напрямую.
+      Делитель (2) вместо (0,5) — то есть броня ей мешает вчетверо
+      меньше.
+
+  - id: neurolash-baton
+    name: "Neurolash Baton"
+    name_ru: "Нейродубинка"
+    tl: 10
+    conjectural: true
+    damage: "sw cr linked HT-5(2) aff"
+    reach: "1"
+    parry: "0"
+    cost: 520
+    weight: 1.5
+    st: 6
+    skill: "Shortsword"
+    skill_defaults: [["DX", -5], ["Broadsword", -2], ["Force Sword", -4],
+                     ["Jitte/Sai", -3], ["Knife", -4], ["Saber", -4],
+                     ["Smallsword", -4], ["Tonfa", -3]]
+    alt_mode:
+      name_ru: "Тычком"
+      damage: "thr cr linked HT-5(2) aff"
+      reach: "1"
+      parry: "0"
+    lc: 3
+    source: {book: ultra-tech, page: 165}
+    desc_ru: >
+      Дубинка полиции корпоративного анклава. Бьёт как дубинка,
+      а нейрошок идёт следом и брони почти не замечает.
+
+  - id: neurolash-whip
+    name: "Neurolash Whip"
+    name_ru: "Нейрохлыст"
+    tl: 10
+    conjectural: true
+    damage: "sw-2(0.5) cr linked HT-5(2) aff"
+    reach: "1-3*"
+    parry: "-2U"
+    cost: 560
+    weight: 6.5
+    st: 8
+    skill: "Whip"
+    skill_defaults: [["DX", -5], ["Kusari", -3], ["Monowire Whip", -3]]
+    lc: 3
+    source: {book: ultra-tech, page: 166}
+    desc_ru: >
+      Три ярда досягаемости и нейрошок на конце. Тяжёлый, требует Силы 8
+      и своего навыка — зато достаёт оттуда, куда дубинкой не дотянуться.
+
+  - id: force-blade
+    name: "Force Blade"
+    name_ru: "Силовой нож"
+    tl: 11
+    conjectural: true
+    damage: "6d(5) burn"
+    reach: "C, 1"
+    parry: "-1"
+    cost: 2000
+    weight: 0.5
+    st: 2
+    skill: "Force Sword"
+    skill_defaults: [["DX", -5], ["любой мечевой", -3]]
+    lc: 3
+    source: {book: ultra-tech, page: 166}
+    desc_ru: >
+      Рукоять, из которой бьёт короткий клинок из связанного поля.
+      ТУ11 — экспериментальное: в 2121-м такое есть у трёх контор
+      на планете, и ни одна не продаёт.
+
+  - id: force-sword
+    name: "Force Sword"
+    name_ru: "Силовой меч"
+    tl: 11
+    conjectural: true
+    damage: "8d(5) burn"
+    reach: "1, 2"
+    parry: "0"
+    cost: 10000
+    weight: 2
+    st: 3
+    skill: "Force Sword"
+    skill_defaults: [["DX", -5], ["любой мечевой", -3]]
+    lc: 3
+    source: {book: ultra-tech, page: 166}
+    desc_ru: >
+      Полноразмерный клинок из поля. Весит два фунта, рубит на два ярда
+      и не тупится, потому что тупиться нечему.
+
+  - id: force-glaive
+    name: "Force Glaive"
+    name_ru: "Силовая глефа"
+    tl: 11
+    conjectural: true
+    damage: "9d(5) burn"
+    reach: "2, 3"
+    parry: "0"
+    cost: 14000
+    weight: 6
+    st: 7
+    two_handed: true
+    skill: "Force Sword"
+    skill_defaults: [["DX", -5], ["любой мечевой", -3]]
+    lc: 3
+    source: {book: ultra-tech, page: 166}
+    desc_ru: >
+      Древко и силовое лезвие на конце. Три ярда досягаемости — больше
+      не даёт ничто из носимого в руках.
+
+thrown:
+  - id: sonic-shuriken
+    name: "Sonic Shuriken"
+    name_ru: "Звуковой сюрикен"
+    tl: 10
+    conjectural: true
+    damage: "thr (3) cut"
+    acc: 1
+    range: "x0.5/x1"
+    weight: 0.1
+    rof: 1
+    shots: "T(1)"
+    cost: 400
+    st: 5
+    bulk: 0
+    skill: "Thrown Weapon (Shuriken)"
+    skill_defaults: [["DX", -4], ["Throwing", -2]]
+    lc: 3
+    source: {book: ultra-tech, page: 166}
+    desc_ru: >
+      Звёздочка с пьезоэлементом по кромке: в полёте кромка звенит
+      и режет с делителем (3). Дальность — половина обычной для метания.

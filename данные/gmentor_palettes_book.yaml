@@ -1,0 +1,204 @@
+# Палитры модификаторов, вынутые ИЗ КНИГИ для черт, которых нет
+# в общинной библиотеке Ментора.
+#
+# Решение 0067. Один из трёх источников палитр, и единственный, который
+# правится руками. Два других — штатная библиотека Ментора и общинная
+# библиотека кибернетики; все три сливает derive_gmentor_palettes.py
+# в данные/gmentor_palettes.yaml.
+#
+# Имена черт здесь — менторовские: слияние идёт по имени, и «Extra Arms»
+# не встретилось бы с «Extra Arm». Но наш каталог берёт черты, которых у книжных 69
+# имплантов нет вовсе: ударники, Глушение, Дополнительные руки, Воздействие.
+# Их палитры взять неоткуда, кроме книги.
+#
+# КАЖДАЯ СТРОКА ЗДЕСЬ ПРОВЕРЕНА ГЛАЗАМИ по аудит/books_index/.
+# Черновая выемка регуляркой дала 82 кандидата на 18 черт, и добрая треть
+# оказалась мусором: текст соседней черты затекал в разбор через колонку.
+# Так, «Acute Senses» принесла весь список Воздействия, «Alcohol Tolerance» —
+# модификаторы Wild Talent, а «Altered Time Rate» — модификаторы Ally.
+# Ни одна такая строка сюда не попала; зато список Воздействия пригодился
+# по назначению и лёг под affliction.
+#
+# Формат — тот же, что у палитры Ментора, чтобы рендер не различал источники.
+
+meta:
+  source: "аудит/books_index/, разбор вручную"
+  note: >
+    Источник для данные/gmentor_palettes.yaml, а не замена ему. Если
+    модификатор с той же ценой и тем же числом уровней уже пришёл
+    из библиотеки Ментора, побеждает менторовский: он с русской
+    подписью и узнаётся в интерфейсе.
+
+palettes:
+
+  # ── Дополнительные руки, Basic Set стр. 53 ──────────────────────────────
+  Extra Arm:
+  - {name: "Extra-Flexible (сверхгибкая)", cost_type: percentage, cost: 50, affects: total, reference: B53}
+  - {name: "Long (длинная)", notes: "за каждый +1 SM", cost_type: percentage, cost: 100, affects: total, reference: B53, levels: "1"}
+  - {name: "Foot Manipulators (нога-манипулятор)", cost_type: percentage, cost: -30, affects: total, reference: B53}
+  - {name: "No Physical Attack (не бьёт)", cost_type: percentage, cost: -50, affects: total, reference: B53}
+  - {name: "Short (короткая)", cost_type: percentage, cost: -50, affects: total, reference: B53}
+  - {name: "Weak (слабая, 1/2 силы тела)", cost_type: percentage, cost: -25, affects: total, reference: B53}
+  - {name: "Weak (слабая, 1/4 силы тела)", cost_type: percentage, cost: -50, affects: total, reference: B53}
+  - {name: "Weapon Mount (крепление для оружия)", cost_type: percentage, cost: -80, affects: total, reference: B53}
+
+  # ── Ударник, Basic Set стр. 88. Один набор на все четыре разновидности ──
+  Striker, Crushing (@Body Part@): &striker
+  - {name: "Long (длинный)", notes: "за каждый +1 SM", cost_type: percentage, cost: 100, affects: total, reference: B88, levels: "1"}
+  - {name: "Cannot Parry (не парирует)", cost_type: percentage, cost: -40, affects: total, reference: B88}
+  - {name: "Clumsy (неточный)", notes: "за каждый -1 к попаданию", cost_type: percentage, cost: -20, affects: total, reference: B88, levels: "1"}
+  - {name: "Limited Arc (ограниченный сектор)", cost_type: percentage, cost: -40, affects: total, reference: B88}
+  - {name: "Weak (слабый)", cost_type: percentage, cost: -50, affects: total, reference: B88}
+  Striker, Cutting (@Body Part@): *striker
+  Striker, Impaling (@Body Part@): *striker
+  Striker, Large Piercing (@Body Part@): *striker
+  Striker, Piercing (@Body Part@): *striker
+
+  # ── Глушение, Basic Set стр. 72 ─────────────────────────────────────────
+  Obscure (@Sense@):
+  - {name: "Defensive (не слепит своего)", cost_type: percentage, cost: 50, affects: total, reference: B72}
+  - {name: "Extended (расширенное)", notes: "за каждое чувство сверх первого", cost_type: percentage, cost: 20, affects: total, reference: B72, levels: "1"}
+  - {name: "Ranged (дистанционное)", cost_type: percentage, cost: 50, affects: total, reference: B72}
+  - {name: "Stealthy (незаметное)", cost_type: percentage, cost: 100, affects: total, reference: B72}
+  - {name: "Always On (не выключается)", cost_type: percentage, cost: -50, affects: total, reference: B72}
+
+  # ── Сканирующее чувство, Basic Set стр. 81-82 ───────────────────────────
+  Scanning Sense:
+  - {name: "Extended Arc (широкий сектор)", notes: "240 градусов; круговой +150%", cost_type: percentage, cost: 75, affects: total, reference: B81}
+  - {name: "Multi-Mode (многорежимный)", notes: "только для радара", cost_type: percentage, cost: 50, affects: total, reference: B81}
+  - {name: "Penetrating (проникающий)", notes: "только для пара-радара", cost_type: percentage, cost: 50, affects: total, reference: B81}
+  - {name: "Targeting (наведение)", cost_type: percentage, cost: 20, affects: total, reference: B82}
+  - {name: "Targeting Only (только наведение)", cost_type: percentage, cost: -40, affects: total, reference: B82}
+
+  # ── Неубиваемость, Basic Set стр. 95 ────────────────────────────────────
+  Unkillable:
+  - {name: "Achilles' Heel (ахиллесова пята), редкий источник", cost_type: percentage, cost: -10, affects: total, reference: B95}
+  - {name: "Achilles' Heel (ахиллесова пята), нечастый источник", cost_type: percentage, cost: -30, affects: total, reference: B95}
+  - {name: "Achilles' Heel (ахиллесова пята), частый источник", cost_type: percentage, cost: -50, affects: total, reference: B95}
+  - {name: "Hindrance (помеха), редкое вещество", cost_type: percentage, cost: -5, affects: total, reference: B95}
+  - {name: "Hindrance (помеха), нечастое вещество", cost_type: percentage, cost: -15, affects: total, reference: B95}
+  - {name: "Hindrance (помеха), частое вещество", cost_type: percentage, cost: -25, affects: total, reference: B95}
+  - {name: "Reincarnation (перерождение)", notes: "только для Unkillable 2 и 3", cost_type: percentage, cost: -20, affects: total, reference: B95}
+  - {name: "Trigger (условие), редкое", cost_type: percentage, cost: -25, affects: total, reference: B95}
+  - {name: "Trigger (условие), нечастое", cost_type: percentage, cost: -15, affects: total, reference: B95}
+  - {name: "Trigger (условие), частое", cost_type: percentage, cost: -5, affects: total, reference: B95}
+
+  # ── Чтение разума, Basic Set стр. 69-70 ─────────────────────────────────
+  Mind Reading:
+  - {name: "Cybernetic (кибернетическое)", cost_type: percentage, cost: 50, affects: total, reference: B69}
+  - {name: "Sensory (с чувствами)", cost_type: percentage, cost: 20, affects: total, reference: B69}
+  - {name: "Universal (универсальное)", cost_type: percentage, cost: 50, affects: total, reference: B69}
+  - {name: "Cybernetic Only (только цифровые разумы)", cost_type: percentage, cost: -50, affects: total, reference: B70}
+  - {name: "Racial (только своя раса)", cost_type: percentage, cost: -20, affects: total, reference: B70}
+  - {name: "Sensory Only (только чувства)", cost_type: percentage, cost: -20, affects: total, reference: B70}
+  - {name: "Telecommunication (только через связь)", cost_type: percentage, cost: -20, affects: total, reference: B70}
+  - {name: "Telepathic (телепатическое)", cost_type: percentage, cost: -10, affects: total, reference: B70}
+
+  # ── Телесвязь и Радио, Basic Set стр. 91 и Ultra-Tech стр. 31 ───────────
+  Telecommunication: &telecom
+  - {name: "Broadcast (вещание)", notes: "только для Телесвязи", cost_type: percentage, cost: 50, affects: total, reference: B91}
+  - {name: "Short Wave (коротковолновое)", notes: "только для Радио", cost_type: percentage, cost: 50, affects: total, reference: B91}
+  - {name: "Universal (переводит сама)", cost_type: percentage, cost: 50, affects: total, reference: B91}
+  - {name: "Video (видео)", cost_type: percentage, cost: 40, affects: total, reference: B91}
+  - {name: "Burst (ускоренная передача), x10", cost_type: percentage, cost: 30, affects: total, reference: UT31}
+  - {name: "Burst (ускоренная передача), x100", cost_type: percentage, cost: 60, affects: total, reference: UT31}
+  - {name: "Burst (ускоренная передача), x1000", cost_type: percentage, cost: 90, affects: total, reference: UT31}
+  - {name: "Secure (шифрованная)", cost_type: percentage, cost: 20, affects: total, reference: UT31}
+  - {name: "Sensie (сэнси)", cost_type: percentage, cost: 80, affects: total, reference: UT31}
+  - {name: "Sensie Only (только сэнси)", cost_type: percentage, cost: 0, affects: total, reference: UT31}
+  - {name: "Racial (только своя раса)", cost_type: percentage, cost: -20, affects: total, reference: B91}
+  - {name: "Receive Only (только приём)", notes: "не для Телесвязи", cost_type: percentage, cost: -50, affects: total, reference: B91}
+  - {name: "Send Only (только передача)", notes: "не для Телесвязи", cost_type: percentage, cost: -50, affects: total, reference: B91}
+  - {name: "Telepathic (телепатическое)", cost_type: percentage, cost: -10, affects: total, reference: B91}
+  - {name: "Vague (только код)", cost_type: percentage, cost: -50, affects: total, reference: B91}
+
+  # ── Цепкость, Basic Set стр. 43 ─────────────────────────────────────────
+  Clinging:
+  - {name: "Specific (только по одному веществу)", cost_type: percentage, cost: -40, affects: total, reference: B43}
+
+  # ── Хиты, Basic Set стр. 16 ─────────────────────────────────────────────
+  Extra Hit Points:
+  - {name: "Size (размер)", notes: "за каждый +1 SM, до -80%", cost_type: percentage, cost: -10, affects: total, reference: B16, levels: "1"}
+
+  # ── Боковое зрение, Basic Set стр. 74 ───────────────────────────────────
+  Peripheral Vision:
+  - {name: "Easy to Hit (легко попасть)", cost_type: percentage, cost: -20, affects: total, reference: B74}
+
+  # ── Увеличенное движение, Basic Set стр. 52 ─────────────────────────────
+  "Enhanced Move (Ground: @New Move@)": &enhmove
+  - {name: "Road-Bound (только по дороге)", cost_type: percentage, cost: -50, affects: total, reference: B52}
+  "Enhanced Move (Water: @New Move@)": *enhmove
+
+  # ── Регенерация, Basic Set стр. 80 ──────────────────────────────────────
+  Regeneration: &regen
+  - {name: "Heals Radiation (лечит облучение)", cost_type: percentage, cost: 40, affects: total, reference: B80}
+
+  # ── Воздействие, Basic Set стр. 35-36 ───────────────────────────────────
+  # Самая длинная палитра, и самая нужная: на Воздействии стоит половина
+  # встроенного оружия каталога.
+  Affliction:
+  - {name: "Advantage (даёт преимущество)", notes: "+1% за очко преимущества", cost_type: percentage, cost: 10, affects: total, reference: B35, levels: "1"}
+  - {name: "Attribute Penalty (штраф к характеристике)", notes: "за каждый -1", cost_type: percentage, cost: 5, affects: total, reference: B35, levels: "1"}
+  - {name: "Disadvantage (даёт недостаток)", notes: "+1% за очко недостатка", cost_type: percentage, cost: 1, affects: total, reference: B36, levels: "1"}
+  - {name: "Negated Advantage (снимает преимущество)", notes: "+1% за очко", cost_type: percentage, cost: 1, affects: total, reference: B36, levels: "1"}
+  - {name: "Stunning (оглушение)", cost_type: percentage, cost: 10, affects: total, reference: B36}
+  - {name: "Irritant: Tipsy (навеселе)", cost_type: percentage, cost: 10, affects: total, reference: B36}
+  - {name: "Irritant: Coughing (кашель)", cost_type: percentage, cost: 20, affects: total, reference: B36}
+  - {name: "Irritant: Drunk (пьяный)", cost_type: percentage, cost: 20, affects: total, reference: B36}
+  - {name: "Irritant: Moderate Pain (умеренная боль)", cost_type: percentage, cost: 20, affects: total, reference: B36}
+  - {name: "Irritant: Euphoria (эйфория)", cost_type: percentage, cost: 30, affects: total, reference: B36}
+  - {name: "Irritant: Nauseated (тошнота)", cost_type: percentage, cost: 30, affects: total, reference: B36}
+  - {name: "Irritant: Severe Pain (сильная боль)", cost_type: percentage, cost: 40, affects: total, reference: B36}
+  - {name: "Irritant: Terrible Pain (жестокая боль)", cost_type: percentage, cost: 60, affects: total, reference: B36}
+  - {name: "Incapacitation: Daze (оцепенение)", cost_type: percentage, cost: 50, affects: total, reference: B36}
+  - {name: "Incapacitation: Hallucinating (галлюцинации)", cost_type: percentage, cost: 50, affects: total, reference: B36}
+  - {name: "Incapacitation: Retching (рвота)", cost_type: percentage, cost: 50, affects: total, reference: B36}
+  - {name: "Incapacitation: Agony (агония)", cost_type: percentage, cost: 100, affects: total, reference: B36}
+  - {name: "Incapacitation: Choking (удушье)", cost_type: percentage, cost: 100, affects: total, reference: B36}
+  - {name: "Incapacitation: Ecstasy (экстаз)", cost_type: percentage, cost: 100, affects: total, reference: B36}
+  - {name: "Incapacitation: Seizure (судороги)", cost_type: percentage, cost: 100, affects: total, reference: B36}
+  - {name: "Incapacitation: Paralysis (паралич)", cost_type: percentage, cost: 150, affects: total, reference: B36}
+  - {name: "Incapacitation: Sleep (сон)", cost_type: percentage, cost: 150, affects: total, reference: B36}
+  - {name: "Incapacitation: Unconsciousness (потеря сознания)", cost_type: percentage, cost: 200, affects: total, reference: B36}
+  - {name: "Incapacitation: Coma (кома)", cost_type: percentage, cost: 250, affects: total, reference: B36}
+  - {name: "Heart Attack (сердечный приступ)", cost_type: percentage, cost: 300, affects: total, reference: B36}
+  - {name: "Cumulative (накопительное)", cost_type: percentage, cost: 400, affects: total, reference: B36}
+
+# ═══════════════════════════════════════════════════════════════════════
+# Обслуживание, Basic Set стр. 143. Решение 0068.
+#
+# У Ментора этой палитры нет: на живом листе она приходит из чужой
+# библиотеки, двенадцатью ступенями с radiogroup="1" (решение 0058).
+# Здесь лежат ДВЕ КНИЖНЫЕ ТАБЛИЦЫ, а не готовые ступени: цена по числу
+# людей и множитель по частоте. Разворачивает их в радиогруппу
+# скрипты/derive_gmentor_palettes.py — так двенадцать строк не надо
+# переписывать по разу на каждую частоту.
+#
+# Частот здесь три, а в книге восемь. Взяты те, у которых множитель
+# даёт ЦЕЛОЕ число на всей лесенке: ежемесячно 1/5, еженедельно 1/2,
+# ежедневно 1. Раз в две недели (1/3) и через день (3/4) целых не дают,
+# а придумывать округление книжной таблицы нельзя. Понадобятся —
+# сначала решение о том, как округлять.
+maintenance:
+  reference: B143
+  note: >
+    «The base point value depends on the number of people needed to
+    perform it» — таблица ниже; «The frequency with which you require
+    maintenance modifies this base cost» — множители.
+  people:
+    - {label: "1 человек", points: -10}
+    - {label: "2 человека", points: -20}
+    - {label: "3-5 человек", points: -30}
+    - {label: "6-10 человек", points: -40}
+    - {label: "11-20 человек", points: -50}
+    - {label: "21-50 человек", points: -60}
+    - {label: "51-100 человек", points: -70}
+    - {label: "101-200 человек", points: -80}
+    - {label: "201-400 человек", points: -90}
+    - {label: "401-800 человек", points: -100}
+    - {label: "801-1600 человек", points: -110}
+    - {label: "1601-3200 человек", points: -120}
+  frequency:
+    ежемесячно: [1, 5]
+    еженедельно: [1, 2]
+    ежедневно: [1, 1]

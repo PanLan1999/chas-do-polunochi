@@ -1,0 +1,348 @@
+# Прототипы пороховых стволов: каталог = книжная запись + ETC.
+#
+# Это тот файл, который правит человек. `данные/weapons.yaml` из него
+# СОБИРАЕТСЯ скриптом `скрипты/derive_weapons.py` — руками weapons.yaml
+# больше не трогать.
+#
+# ## Зачем
+#
+# Разбор в `аудит/otchet-gipoteza-etc.md` показал, как каталог был собран
+# изначально: соавтор брал книжную строку — реальный ствол из High-Tech
+# или безгильзовый из Ultra-Tech, — поднимал её до ETC (урон и дальность
+# в полтора раза, цена вдвое, Ultra-Tech стр. 139) и давал имя. Форму —
+# вес, ёмкость, ST, Bulk, Rcl, Acc, RoF — он не трогал вовсе: 41 совпадение
+# из 46 буква в букву.
+#
+# Прежняя схема эту связь потеряла. Решение 0010 переставило стволы
+# с их настоящих прототипов на безгильзовую лесенку ТУ9, и каталог
+# схлопнулся: все пять 5mmCL-винтовок стали одной строкой, все девять
+# дробовиков — другой. Здесь связь восстановлена и объявлена явно.
+#
+# ## Что откуда берётся
+#
+#   имя, класс, отклонение    <- этот файл
+#   всё остальное             <- книжная строка прототипа
+#   урон, дальность, цена     <- она же, помноженная по ETC
+#
+# ## Поле tweak
+#
+# Соавтор в нескольких местах двигал урон на кубик вверх или вниз уже
+# ПОСЛЕ ETC. Это его сознательный приём, а не ошибка округления, и он
+# сохранён — но объявлен числом, а не спрятан внутри статблока.
+# `tweak: 1` — плюс кубик к результату ETC, `tweak: -1` — минус.
+# Ноль не пишется.
+#
+# ## Поле prototype
+#
+# Имя книжной строки так, как её печатают сводные таблицы Weapon Tables.
+# Разбор — `скрипты/book_guns.py`. Хватает начала имени; `cartridge`
+# нужен только там, где одно имя носят несколько строк.
+
+meta:
+  campaign_tl: 10
+  # ETC — Ultra-Tech стр. 139. Множитель урона применяется ТОЛЬКО к
+  # пробивающему урону: книга пишет «1.5 times the piercing damage and
+  # range». Фугасной боевой части ETC добавляет дальность и цену, но не
+  # урон — там пробивать нечем.
+  etc:
+    damage_multiplier: 1.5
+    range_multiplier: 1.5
+    cost_multiplier: 2
+    damage_applies_to: ["pi-", "pi", "pi+", "pi++"]
+    source: {book: "Ultra-Tech", page: 139}
+  # Правовой режим кампании мягче книжного на ступень — как и было
+  # в meta.lc_shift прежнего weapons.yaml.
+  lc_shift: 1
+  # Дробовик: решение 0009 держит модель Ultra-Tech — один снаряд
+  # 18.5mmPC вместо картечи. Корпус берётся с сайта, патрон остаётся
+  # книжный ТУ10. Картечь живёт режимом боеприпаса в данные/ammo.yaml.
+  shotgun_round: {dmg: "4d+4 pi++", dmg_pistol: "4d pi++", range: [100, 500], rcl: 4, rcl_pistol: 5}
+
+# ---------------------------------------------------------------- пистолеты
+weapons:
+  - {id: armaham-10mm, name: "Armaham 10mm", class: pistol, prototype: "Heavy Pistol"}
+  - {id: chiparm-solovev, name: "CHIPARM SOLOVEV", class: pistol, prototype: "TsNIITochMash SPS",
+     note: "восемнадцать патронов и штатный делитель брони (2) — соавтор писал русский самозарядный"}
+  - {id: volia-pdw-9mm, name: "VOLIA PDW 9mm", class: pistol, prototype: "Kahr K40"}
+  - {id: armaham-magnum-classic-rhino-357m, name: "Armaham Magnum Classic Rhino .357", class: pistol,
+     prototype: "S&W Model 27", tweak: 1,
+     note: "соавтор снял форму с Magnum Pistol 15mmCLP, но назвал .357 револьвером; имя перевесило"}
+  - {id: h-k-usp-ng4-9mm, name: "H&K USP NG4", class: pistol, prototype: "H&K USP"}
+  - {id: fn-valag-10mm, name: "FN-Valag 10mm", class: pistol, prototype: "FN Five-seveN"}
+  - {id: sig-millenium-9mm, name: "SIG Millenium", class: pistol, prototype: "SIG-Sauer P226"}
+  - {id: glock-m2121-9mm, name: "Glock M2121", class: pistol, prototype: "Glock 17",
+     note: "эталон гипотезы: у соавтора совпало каждое поле"}
+  - {id: volia-freelancer-10mm, name: "VOLIA Freelancer 10mm", class: pistol, prototype: "Magnum Pistol"}
+  - {id: phoenix-arm-nomad-10mm, name: "Phoenix Arm. Nomad 10mm", class: pistol, prototype: "IMI Desert Eagle"}
+  - {id: r-sh-22-vityas-12-7mm, name: "R-SH 22 VItyas 12,7mm", class: pistol, prototype: "Ruger Super Redhawk",
+     tweak: 1, note: "решение 0005 уводило Витязя в «ручные пушки»; на сайте такого класса нет, вернулся в пистолеты"}
+  - {id: pdw-colonist-44s, name: "PDW Colonist 44s", class: pistol, prototype: "S&W Model 29", tl: 11}
+  - {id: cobra-dvi-7-mm, name: "Cobra DVI 7 mm", class: pistol, prototype: "Walther PPK"}
+  - {id: armacham-back-up-9mm, name: "Armacham BACK UP 9mm", class: pistol, prototype: "AMT Back Up"}
+  - {id: lorcin-l-125-girly, name: "Lorcin L-125 Girly", class: pistol, prototype: "Lorcin L-25", tl: 9}
+  - {id: armaham-center-contender-11mm, name: "Armaham Center Contender 11мм", class: pistol, prototype: "T/C Contender"}
+  - {id: pardino-sp-hi-tech-10mm, name: "Pardino SP HI-TECH", class: pistol, prototype: "Colt Government"}
+  - {id: armaham-mr-smarty-10mm, name: "Armaham Mr.Smarty", class: pistol, prototype: "H&K VP70", smart: true}
+  - {id: arisaka-tsuba-10mm, name: "Arisaka Tsuba", class: pistol, prototype: "Medium Pistol", smart: true}
+
+  # --- новые пистолеты
+  - {id: lobanov-piton-357, name: "Lobanov PITON 357", class: pistol, prototype: "Colt Python", new: true}
+  - {id: aesir-bandeira-357, name: "AESIR BANDEIRA 357", class: pistol, prototype: "Taurus Mod 608", new: true}
+  - {id: safety-postovoy-9mm, name: "SAFETY POSTOVOY 9mm", class: pistol, prototype: "S&W Model 10 M&P", new: true}
+  - {id: cobra-iznanka-9mm, name: "Cobra IZNANKA 9mm", class: pistol, prototype: "Charter Arms Undercover", new: true}
+  - {id: hawon-sipai-11mm, name: "HAWON SIPAI 11mm", class: pistol, prototype: "Webley Mk VI", new: true}
+  - {id: phoenix-arm-frontera-11mm, name: "Phoenix Arm. FRONTERA 11mm", class: pistol, prototype: "Colt M1873 SAA", new: true}
+  - {id: tex-ruah-7mm, name: "TEX RUAH 7mm", class: pistol, prototype: "Holdout Pistol", new: true}
+  - {id: fn-piccolo-6mm, name: "FN PICCOLO 6mm", class: pistol, prototype: "FN-Browning Mle 1906", new: true}
+  - {id: tetravalle-vendetta-92-9mm, name: "Tetravalle VENDETTA 92 9mm", class: pistol, prototype: "Beretta Mod 92", new: true}
+  - {id: volia-mayak-9mm, name: "VOLIA MAYAK 9mm", class: pistol, prototype: "Izhmekh PM", new: true}
+  - {id: h-k-nereida-p14, name: "H&K NEREIDA P-14", class: pistol, prototype: "H&K P11", new: true,
+     note: "подводный гарпунный; урон imp, не пробивающий — ETC даёт ему дальность и цену, но не урон"}
+  - {id: lobanov-kortik-3, name: "Lobanov KORTIK-3", class: pistol, prototype: "TsNIITochMash NRS-2", new: true}
+  - {id: aesir-ladon-12mm, name: "AESIR LADON 12mm", class: pistol, prototype: "Condor AM-402", new: true}
+
+# --------------------------------------------------------------------- ПП
+  - {id: armaham-cyclone-smg-10mm, name: "Armaham Cyclone SMG", class: smg, prototype: "Machine Pistol"}
+  - {id: volia-escadron-5mm-smg, name: "VOLIA ESCADRON PDW", class: smg, prototype: "Personal Defense Weapon"}
+  - {id: aec-10c-10mm, name: "AEC 10C", class: smg, prototype: "H&K UMP"}
+  - {id: fn-ccg-9mm, name: "FN-CCG 9mm", class: smg, prototype: "TsNIITochMash SR-2 Veresk"}
+  - {id: tecsler-sqs-8mm, name: "TECSLER SQС", class: smg, prototype: "H&K MP7A1"}
+  - {id: miao-8mm, name: "MIAO 8мм", class: smg, prototype: "Steyr TMP"}
+  - {id: tetravalle-g99-9mm, name: "Tetravalle G99 9мм", class: smg, prototype: "FN P90"}
+  - {id: armaham-ms-smarty-10mm, name: "Armaham Ms.Smarty", class: smg, prototype: "Intratec TEC-9", smart: true}
+  - {id: hawon-khan-10mm, name: "HAWON KHAN", class: smg, prototype: "Izhmash PP-19 Bizon-2", smart: true}
+
+  # --- новые ПП
+  - {id: h-k-kaskad-9mm, name: "H&K KASKAD 9mm", class: smg, prototype: "H&K MP5A3", new: true}
+  - {id: h-k-kaskad-sd-shepot-9mm, name: "H&K KASKAD-SD ШЁПОТ 9mm", class: smg, prototype: "H&K MP5SD3", new: true,
+     note: "интегральный глушитель: книга платит за него уроном и дальностью"}
+  - {id: h-k-kaskad-k-kurz-9mm, name: "H&K KASKAD-K KURZ 9mm", class: smg, prototype: "H&K MP5K", new: true}
+  - {id: aesir-uzel-21-9mm, name: "AESIR UZEL-21 9mm", class: smg, prototype: "IMI Uzi", new: true}
+  - {id: aec-ingvar-m10-9mm, name: "AEC INGVAR M10 9mm", class: smg, prototype: "MAC-Ingram M10", new: true}
+  - {id: tescler-zhalo-8mm, name: "TESCLER ZHALO 8mm", class: smg, prototype: "CZ Sa vz. 61 Skorpion", new: true}
+
+# --------------------------------------------------------------- винтовки
+  - {id: ak-2047-flatline-8mm, name: "AK 2047 Flatline 8мм", class: rifle, prototype: "Storm Carbine"}
+  - {id: rg-62-2100-svo-5mm, name: "RG-62 2100 SVO 5мм", class: rifle, prototype: "Assault Carbine"}
+  - {id: armaham-patriot-5mm, name: "Armaham Patriot 5мм", class: rifle, prototype: "Colt M4A1"}
+  - {id: armaham-fn-evo-8mm, name: "Armaham FN EVO 8мм", class: rifle, prototype: "FN FAL", tweak: 1}
+  - {id: tex-zayin-8mm, name: "TEX Zayin 8мм", class: rifle, prototype: "H&K G3A3"}
+  - {id: h-k-g301-5mm, name: "H&K G301", class: rifle, prototype: "H&K G36"}
+  - {id: qbz-tactic-5mm, name: "QBZ Tactic 5мм", class: rifle, prototype: "NORINCO QBZ95"}
+  - {id: armaham-m1-fundator-8mm, name: "Armaham M1 Fundator", class: rifle, prototype: "Storm Rifle", tl: 9}
+  - {id: phoenix-arm-repeater-10mm, name: "Phoenix Arm. Repeater", class: rifle, prototype: "FN BAR Magnum"}
+  - {id: taiga-export-12mm, name: "Taiga Export", class: rifle, prototype: "H&H Royal Double-Express",
+     note: "«Экспорт» — охотничий штуцер под слоновий патрон; отдача книжная и зверская"}
+  - {id: armaham-tac-505-8mm, name: "Armaham TAC 505 8мм", class: rifle, prototype: "Barrett M82A1", tl: 9}
+  - {id: armaham-carber-15mm, name: "Armaham Carber 15мм", class: rifle, prototype: "Anti-Materiel Rifle", tl: 9}
+  - {id: arisaka-genesis-8mm, name: "Arisaka Genesis 8мм", class: rifle, prototype: "Springfield M14"}
+  - {id: tetra-awm-21-8mm, name: "Tetra AWM 21 8мм", class: rifle, prototype: "AI AW"}
+  - {id: h-k-tsu, name: "H&K TSU", class: rifle, prototype: "Remington Model 700", tl: 11}
+  - {id: lobanov-akula-500, name: "Lobanov AKULA 500", class: rifle, prototype: "Izhmash SVD"}
+
+  # --- новые винтовки
+  - {id: volia-nasledie-8mm, name: "VOLIA НАСЛЕДИЕ 8mm", class: rifle, prototype: "Izhmash AK-47", new: true}
+  - {id: volia-nasledie-74-5mm, name: "VOLIA НАСЛЕДИЕ-74 5mm", class: rifle, prototype: "Izhmash AK-74", new: true}
+  - {id: armaham-retrograd-5mm, name: "Armaham RETROGRAD 5mm", class: rifle, prototype: "Colt M16A1", new: true}
+  - {id: phoenix-arm-ranchero-5mm, name: "Phoenix Arm. RANCHERO 5mm", class: rifle, prototype: "Ruger Mini-14", new: true}
+  - {id: tex-karmel-arm-5mm, name: "TEX KARMEL ARM 5mm", class: rifle, prototype: "IMI Galil ARM", new: true}
+  - {id: hawon-albion-5mm, name: "HAWON ALBION 5mm", class: rifle, prototype: "Enfield L85A1", new: true}
+  - {id: tetra-augur-x-5mm, name: "Tetra AUGUR-X 5mm", class: rifle, prototype: "Steyr AUG A1", new: true}
+  - {id: h-k-g311-bezgilza-5mm, name: "H&K G-311 БЕЗГИЛЬЗА 5mm", class: rifle, prototype: "H&K G11", new: true}
+  - {id: lobanov-tishina-vl9, name: "Lobanov ТИШИНА VL-9", class: rifle, prototype: "TsNIITochMash AS Val", new: true,
+     note: "дозвуковой с делителем брони (2): книжная плата за тишину — короткая дальность"}
+  - {id: lobanov-glubina-ap6, name: "Lobanov ГЛУБИНА AP-6", class: rifle, prototype: "TsNIITochMash APS", new: true,
+     note: "подводный автомат; урон imp, ETC ему урона не добавляет"}
+  - {id: taiga-promysel-7mm, name: "Taiga PROMYSEL 7mm", class: rifle, prototype: "Hunting Rifle", new: true}
+  - {id: armaham-ballast-25mm, name: "Armaham BALLAST 25mm", class: rifle, prototype: "Payload Rifle", new: true}
+  - {id: arisaka-sanpachi-6mm, name: "Arisaka SANPACHI 6mm", class: rifle, prototype: "Arisaka Meiji 38 Shiki", new: true}
+
+# --------------------------------------------------------------- дробовики
+  - {id: aesir-brazilla-12mm, name: "AESIR BRAZILLA 12mm", class: shotgun, prototype: "Shotgun Pistol"}
+  - {id: safety-r-msb-56-12mm, name: "SAFETY R-MSB-56 12mm", class: shotgun, prototype: "Ithaca Auto & Burglar"}
+  - {id: armaham-peacemaker-12mm, name: "Armaham Peacemaker 12mm", class: shotgun, prototype: "Remington Model 870"}
+  - {id: armaham-m7-super-12mm, name: "Armaham M7 Super 12mm", class: shotgun, prototype: "Benelli M1 Super 90"}
+  - {id: armaham-tunder-15mm, name: "Armaham TUNDER 15mm", class: shotgun, prototype: "Armsel Striker"}
+  - {id: volia-bullhouse-12mm, name: "VOLIA Bullhouse 12mm", class: shotgun, prototype: "Ithaca Model 37"}
+  - {id: hawon-ultras-15mm, name: "HAWON ULTRAS 15mm", class: shotgun, prototype: "Daewoo USAS-12"}
+  - {id: ak-orkestra-12mm, name: "AK Orkestra 12mm", class: shotgun, prototype: "Franchi SPAS-12"}
+  - {id: eve-mumbai-20mm, name: "EVE MUMBAI 20mm", class: shotgun, prototype: "Close Assault Weapon"}
+
+  # --- новые дробовики
+  - {id: phoenix-arm-okop-12mm, name: "Phoenix Arm. OKOP 12mm", class: shotgun, prototype: "Winchester Model 1897", new: true}
+  - {id: volia-obyvatel-18mm, name: "VOLIA OBYVATEL 18mm", class: shotgun, prototype: "Civilian Shotgun", new: true}
+  - {id: armaham-ub-18, name: "Armaham UB-18 подствольный", class: shotgun, prototype: "Underbarrel Shotgun", new: true}
+
+# --------------------------------------------------------------- пулемёты
+  - {id: volia-escadron-5mm-lmg, name: "VOLIA ESCADRON LSW", class: lmg, prototype: "Gatling Carbine"}
+  - {id: armaham-minimi-5mm, name: "Armaham MINIMI 5mm", class: lmg, prototype: "FN MINIMI"}
+  - {id: armaham-gear-m101-8mm, name: "Armaham GEAR M-101 8mm", class: lmg, prototype: "Light Support Weapon"}
+  - {id: qbz-do-fang-8mm, name: "QBZ DO-FANG 8mm", class: lmg, prototype: "KMZ PK"}
+  - {id: rpk-2100-8mm, name: "RPK 2100 8mm", class: lmg, prototype: "ZiD RPD"}
+  - {id: h-k-mg-21-8mm, name: "H&K MG 21", class: lmg, prototype: "H&K HK21A1"}
+  - {id: armaham-superhornet-12mm, name: "Armaham SUPERHORNET", class: lmg, prototype: "Minigun"}
+  - {id: armaham-ultrasaw-8mm, name: "Armaham ULTRASAW 8mm гатлинг", class: gatling, prototype: "GE M134"}
+  - {id: armaham-autocannon-25mm, name: "Armaham AUTOCANNON", class: autocannon, prototype: "Assault Cannon"}
+
+  # --- новые пулемёты
+  - {id: fn-magnat-8mm, name: "FN MAGNAT 8mm", class: lmg, prototype: "FN MAG", new: true}
+  - {id: eve-kosa-8mm, name: "EVE KOSA 8mm", class: lmg, prototype: "Rheinmetall MG42", new: true}
+  - {id: armaham-staruha-12-7mm, name: "Armaham STARUHA 12,7mm", class: gatling, prototype: "Browning M2HB", new: true}
+  - {id: volia-skala-12-7mm, name: "VOLIA SKALA 12,7mm", class: gatling, prototype: "Molot NSV-12.7", new: true}
+  - {id: armaham-kandaly-15mm, name: "Armaham KANDALY 15mm", class: autocannon, prototype: "Heavy Chaingun", new: true}
+
+# ------------------------------------------------- гаусс: правки соавтора
+#
+# Электромагнитные стволы каталога — дословные копии Ultra-Tech, и ETC
+# к ним неприменим: разгонять нечего, химического заряда там нет
+# (Ultra-Tech стр. 141, «They do not require chemical propellant»).
+# Скрипт их не собирает, а переносит из прежнего weapons.yaml как есть.
+#
+# Но в десяти местах прежний каталог разошёлся с соавтором: нормализация
+# срезала его правки обратно к книге. Здесь они возвращены. Приём тот же,
+# что и у пороха, — сдвиг на кубик от книжного образца, — и он объявлен,
+# а не спрятан: поле `deviation` называет книжное шасси и величину сдвига,
+# и по нему валидатор понимает, что расхождение с кривой сознательное.
+#
+# Единственное, что НЕ возвращено, — вес Railman. Соавтор написал ему
+# «0,1\0.3», ровно как строкой выше у TEX VZ: это съехавшая строка,
+# а не замысел. Двенадцатимиллиметровый рельсотрон не весит сто грамм.
+
+gauss_overrides:
+  fn-orage-4mm:
+    dmg: "4d (3) pi-"
+    deviation: "+1 кубик к книжному Gauss Pistol — приём соавтора"
+  qbz-sh-ng-chu-ng-4mm:
+    rof: "5"
+    # RoF 5 по Basic Set стр. 199 делает ствол машинным пистолетом:
+    # он стреляет навыком Guns (SMG), а не Guns (Pistol). Соавтор поставил
+    # его в пистолеты, книга ставит в ПП — число соавтора сохранено,
+    # класс исправлен по книге.
+    class: smg
+  phoenix-arm-railman-12mm:
+    dmg: "8d pi++"
+    range: [100, 300]
+    st: "11"
+    bulk: "-4"
+    deviation: "книжный Gauss Shotgun Pistol в обрезанном 12-мм исполнении: ствол короче, дальность втрое ниже"
+  fn-quadra-4mm:
+    rof: "24"
+  h-k-volt-4mm:
+    dmg: "4d+3 (3) pi-"
+    deviation: "+3 к книжному Gauss PDW — приём соавтора"
+  tex-zion-2mm:
+    dmg: "3d+3 (3) pi-"
+    deviation: "+1 кубик и +3 к книжному Gauss Needler — приём соавтора"
+  tetravalle-linear-particle-accelerator-20mm:
+    dmg: "6d x6 (3) pi-"
+    deviation: "шестикратный множитель вместо пятикратного — приём соавтора"
+  armaham-devotion-m85-4mm:
+    dmg: "8d+2 (3) pi-"
+    deviation: "+2 кубика к книжному Gauss LSW — приём соавтора"
+  tex-za-am-ha-el-4mm:
+    st: "12M†"
+  armaham-m20-chainsaw-15mm:
+    acc: "2"
+    st: "11†"
+
+# ---------------------------------------------- новые электромагнитные
+#
+# Гаусс собирается не так, как порох, и это книжное различие, а не наше.
+#
+#   порох  — заряд горит, ETC разгоняет его сильнее: урон и дальность
+#            в полтора раза, цена вдвое (Ultra-Tech стр. 139);
+#   гаусс  — заряда нет вовсе, «They do not require chemical propellant»
+#            (стр. 141). Умножать нечего, и ETC к нему не применяется.
+#
+# Поэтому у нового гаусс-ствола урон, дальность, делитель брони, класс
+# поражения и отдача берутся у книжного шасси КАК ЕСТЬ. Своим остаётся
+# корпус: вес, ёмкость, темп, прицел, Bulk, ST, цена — ровно то, чем
+# книжные гауссовки и различаются между собой.
+#
+# Вес разрешено двигать на четверть в любую сторону. Это не произвол:
+# урон ускорителя задают калибр и вес, и четверть веса двигает его
+# меньше чем на десятую (1.25^0.357 = 1.08) — то есть корпус можно
+# перекроить, не сдвинув книжное число. Больше четверти — уже другой
+# ствол, бери другое шасси.
+#
+# Силуэт (что за корпус, какой магазин, какой темп) взят с того же
+# сайта, что и порох: реальные образцы служат формой, а начинку задаёт
+# книжный гаусс. Прототип назван у каждого в примечании.
+#
+# Чем гаусс отличается на столе, кроме отсутствия ETC:
+#   * штатный делитель брони (3) — у пороха его надо покупать боеприпасом;
+#   * мелкий калибр и класс pi- вместо pi+: гаусс не рвёт, а прошивает;
+#   * лёгкий боеприпас — магазины втрое больше при том же весе;
+#   * APHC и APEP ему недоступны (данные/ammo.yaml), APHEX роняет
+#     делитель до (2);
+#   * разгон вместо ETC — boosted velocity, +1 за кубик и дальность
+#     x1.3 (Ultra-Tech стр. 141 со ссылкой на стр. 139).
+
+gauss_weapons:
+  # --- пистолеты
+  - {id: chiparm-sverchok-3mm, name: "CHIPARM СВЕРЧОК 3mm", class: pistol,
+     chassis: "Gauss Minineedler", weight: 0.12, shots: 30, acc: 1, bulk: -1, cost: 900,
+     note: "карманный игольник размером с FN-Browning Mle 1906: прошивает, но не валит"}
+  - {id: sig-tesla-4mm, name: "SIG TESLA 4mm", class: pistol,
+     chassis: "Gauss Pistol", weight: 2.2, shots: 48, acc: 3, bulk: -2, cost: 1900,
+     note: "служебный гаусс в корпусе SIG-Sauer P226"}
+  - {id: cobra-razryad-4mm, name: "Cobra РАЗРЯД 4mm", class: pistol,
+     chassis: "Gauss Pistol", weight: 1.6, shots: 32, acc: 2, bulk: -1, st: "8", cost: 1500,
+     note: "укороченный, по обводам Glock 17: короче ствол — меньше Acc, но лезет под пиджак"}
+  - {id: phoenix-arm-katushka-18mm, name: "Phoenix Arm. КАТУШКА 18mm", class: shotgun,
+     chassis: "Gauss Shotgun Pistol", weight: 3.4, shots: 8, acc: 2, bulk: -3, cost: 2200,
+     note: "широкий зев в пистолетном корпусе, как Condor AM-402; делителя брони у 18,5 мм нет"}
+  - {id: lobanov-iskra-4mm, name: "Lobanov ИСКРА 4mm", class: smg,
+     chassis: "Gauss Machine Pistol", weight: 2.6, shots: 40, acc: 3, bulk: -2, cost: 2400,
+     note: "машинный пистолет по обводам Steyr TMP"}
+
+  # --- пистолеты-пулемёты
+  - {id: aec-katod-4mm, name: "AEC КАТОД 4mm", class: smg,
+     chassis: "Gauss PDW", weight: 4.2, shots: 100, acc: 6, bulk: -3, cost: 3900,
+     note: "булл-пап с магазином поверх ствола, как FN P90"}
+  - {id: hawon-anod-3mm, name: "HAWON АНОД 3mm", class: smg,
+     chassis: "Gauss Needler", weight: 1.8, shots: 120, acc: 2, bulk: -2, cost: 2200,
+     note: "игольник в корпусе H&K MP7A1: сто двадцать дротиков и никакой отдачи"}
+  - {id: tetravalle-solenoid-4mm, name: "Tetravalle СОЛЕНОИД 4mm", class: smg,
+     chassis: "Gauss Machine Pistol", weight: 3.6, shots: 50, acc: 3, bulk: -3, cost: 2900,
+     note: "квадратный кожух и складной приклад — по IMI Uzi"}
+  - {id: eve-puls-4mm, name: "EVE ПУЛЬС 4mm", class: smg,
+     chassis: "Gauss PDW", weight: 5.4, shots: 60, acc: 5, bulk: -4, cost: 3400,
+     note: "полицейский, по обводам H&K UMP: тяжелее и спокойнее армейского PDW"}
+
+  # --- винтовки
+  - {id: qbz-lei-ting-4mm, name: "QBZ LEI-TING 4mm", class: rifle,
+     chassis: "Gauss Rifle", weight: 8.5, shots: 60, acc: 7, bulk: -4, cost: 7100,
+     note: "булл-пап по QBZ95: корпус короче на треть, вес книжный — компоновка не убирает массу ускорителя"}
+  - {id: arisaka-raiden-4mm, name: "Arisaka RAIDEN 4mm", class: rifle,
+     chassis: "Gauss Rifle", weight: 9.2, shots: 72, acc: "7+1", bulk: -4, cost: 7800,
+     note: "интегральный прицел в рукояти для переноски, как у Steyr AUG"}
+  - {id: volia-groza-3mm, name: "VOLIA ГРОЗА 3mm", class: rifle,
+     chassis: "Gauss Needle Rifle", weight: 6.6, shots: 100, acc: 4, bulk: -3, cost: 3300,
+     note: "дозвуковой дротик по образцу AS Val: ускоритель и так не гремит"}
+  - {id: tetra-igla-3mm, name: "Tetra ИГЛА 3mm", class: rifle,
+     chassis: "Gauss Needle Rifle", weight: 5, shots: 80, acc: 4, bulk: -3, cost: 2900,
+     note: "лёгкий дротиковый карабин, обводы Ruger Mini-14"}
+  - {id: armaham-volna-4mm, name: "Armaham ВОЛНА 4mm", class: rifle,
+     chassis: "Gauss Rifle", weight: 10.2, shots: 60, acc: 7, bulk: -5, cost: 7600,
+     note: "тяжёлый ствол и длинный кожух, по H&K G3A3"}
+  - {id: taiga-buran-7mm, name: "Taiga БУРАН 7mm", class: rifle,
+     chassis: "Sniper Railgun", weight: 17, shots: 20, acc: "7+3", bulk: -6, cost: 19000,
+     tl: 9, note: "рельсотрон в ложе снайперской AI AW; книжный ТУ9 — рельса старше личного гаусса"}
+  - {id: armaham-proboy-10mm, name: "Armaham ПРОБОЙ 10mm", class: rifle,
+     chassis: "Portable Railgun", weight: 22, shots: 20, acc: "7+2", bulk: -6, cost: 19000,
+     note: "самозарядный крупнокалиберный по обводам Barrett M82A1"}
+  - {id: tescler-molniya-18mm, name: "TESCLER МОЛНИЯ 18mm", class: shotgun,
+     chassis: "Gauss CAW", weight: 11, shots: 24, acc: 4, bulk: -4, cost: 2800,
+     note: "автоматический гаусс-дробовик, барабан как у Daewoo USAS-12"}
+
+  # --- пулемёты
+  - {id: fn-dinamo-4mm, name: "FN ДИНАМО 4mm", class: lmg,
+     chassis: "Gauss LSW", weight: 18, shots: 250, acc: 7, bulk: -5, cost: 12000,
+     note: "ручной по схеме FN MINIMI: лента в коробе, сошки"}
+  - {id: aesir-tayfun-7mm, name: "AESIR ТАЙФУН 7mm", class: gatling,
+     chassis: "Gauss HMG", weight: 58, shots: 200, acc: 8, bulk: -8, cost: 42000,
+     note: "станковый крупнокалиберный, место Browning M2HB"}
+  - {id: armaham-vihr-4mm, name: "Armaham ВИХРЬ 4mm", class: gatling,
+     chassis: "Gauss Minigun", weight: 60, shots: 1000, acc: 8, bulk: -8, cost: 44000,
+     note: "многоствольный, схема GE M134: сто выстрелов в секунду"}

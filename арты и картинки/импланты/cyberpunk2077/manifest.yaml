@@ -1,0 +1,392 @@
+# Иконки киберимплантов Cyberpunk 2077 с cyberpunk.fandom.com/ru.
+# Права на изображения принадлежат CD PROJEKT RED; здесь они лежат
+# как иллюстрации для домашней настольной кампании.
+#
+# Собрано скриптом скрипты/fetch_implant_art.py — руками не править.
+
+art:
+  арты и картинки/импланты/cyberpunk2077/kozha/distancionnyy-zaslon.png:
+    category: Кожа
+    game_name: Дистанционный заслон
+  арты и картинки/импланты/cyberpunk2077/kozha/elektrotelo.png:
+    category: Кожа
+    game_name: Электротело
+  арты и картинки/импланты/cyberpunk2077/kozha/hitin.png:
+    category: Кожа
+    game_name: Хитин
+  арты и картинки/импланты/cyberpunk2077/kozha/kletochnyy-adapter.png:
+    category: Кожа
+    game_name: Клеточный адаптер
+  арты и картинки/импланты/cyberpunk2077/kozha/kognitivnaya-setka.png:
+    category: Кожа
+    game_name: Когнитивная сетка
+  арты и картинки/импланты/cyberpunk2077/kozha/nanopokrytie.png:
+    category: Кожа
+    game_name: Нанопокрытие
+  арты и картинки/импланты/cyberpunk2077/kozha/opticheskaya-maskirovka.png:
+    category: Кожа
+    game_name: Оптическая маскировка
+  арты и картинки/импланты/cyberpunk2077/kozha/pancir.png:
+    category: Кожа
+    game_name: Панцирь
+  арты и картинки/импланты/cyberpunk2077/kozha/periferalnyy-invertor.png:
+    category: Кожа
+    game_name: Периферальный инвертор
+  арты и картинки/импланты/cyberpunk2077/kozha/podkozhnaya-bronya.png:
+    category: Кожа
+    game_name: Подкожная броня
+  арты и картинки/импланты/cyberpunk2077/kozha/pogloschayuschiy-schit.png:
+    category: Кожа
+    game_name: Поглощающий щит
+  арты и картинки/импланты/cyberpunk2077/kozha/preobrazovatel-boli.png:
+    category: Кожа
+    game_name: Преобразователь боли
+  арты и картинки/импланты/cyberpunk2077/kozha/proksi-schit.png:
+    category: Кожа
+    game_name: Прокси-щит
+  арты и картинки/импланты/cyberpunk2077/kozha/regulyator-boli.png:
+    category: Кожа
+    game_name: Регулятор боли
+  арты и картинки/импланты/cyberpunk2077/kozha/spaseznikov.png:
+    category: Кожа
+    game_name: Спасезников
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/akselerator.png:
+    category: Кровеносная система
+    game_name: Акселератор
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/avariynyy-akselerator.png:
+    category: Кровеносная система
+    game_name: Аварийный акселератор
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/biomonitor.png:
+    category: Кровеносная система
+    game_name: Биомонитор
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/cep-obratnoy-svyazi.png:
+    category: Кровеносная система
+    game_name: Цепь обратной связи
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/chyornaya-mamba.png:
+    category: Кровеносная система
+    game_name: Чёрная мамба
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/elektromagnitnyy-pererabotchik.png:
+    category: Кровеносная система
+    game_name: Электромагнитный переработчик
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/izometricheskiy-stabilizator.png:
+    category: Кровеносная система
+    game_name: Изометрический стабилизатор
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/krovyanoy-nasos.png:
+    category: Кровеносная система
+    game_name: Кровяной насос
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/mikrorotory.png:
+    category: Кровеносная система
+    game_name: Микророторы
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/mufta-scepleniya.png:
+    category: Кровеносная система
+    game_name: Муфта сцепления
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/stimulyator-adrenalina.png:
+    category: Кровеносная система
+    game_name: Стимулятор адреналина
+  арты и картинки/импланты/cyberpunk2077/krovenosnaya/vtoroe-serdce.png:
+    category: Кровеносная система
+    game_name: Второе сердце
+  арты и картинки/импланты/cyberpunk2077/ladoni/amortizator.png:
+    category: Ладони
+    game_name: Амортизатор
+  арты и картинки/импланты/cyberpunk2077/ladoni/ballisticheskiy-soprocessor.png:
+    category: Ладони
+    game_name: Баллистический сопроцессор
+  арты и картинки/импланты/cyberpunk2077/ladoni/garant-stabilnosti.png:
+    category: Ладони
+    game_name: Гарант стабильности
+  арты и картинки/импланты/cyberpunk2077/ladoni/mikrogenerator.png:
+    category: Ладони
+    game_name: Микрогенератор
+  арты и картинки/импланты/cyberpunk2077/ladoni/parakord.png:
+    category: Ладони
+    game_name: Паракорд
+  арты и картинки/импланты/cyberpunk2077/ladoni/smartlink.png:
+    category: Ладони
+    game_name: Смартлинк
+  арты и картинки/импланты/cyberpunk2077/ladoni/tatuirovka-dizayn-dzhonni.png:
+    category: Ладони
+    game_name: 'Татуировка: Дизайн Джонни'
+  арты и картинки/импланты/cyberpunk2077/ladoni/tatuirovka-metka-tigrinyh-kogtey.png:
+    category: Ладони
+    game_name: 'Татуировка: Метка «Тигриных когтей»'
+  арты и картинки/импланты/cyberpunk2077/ladoni/tatuirovka-vmeste-navsegda.png:
+    category: Ладони
+    game_name: 'Татуировка: Вместе навсегда'
+  арты и картинки/импланты/cyberpunk2077/lico/kirosi-chasovoy.png:
+    category: Лицо
+    game_name: Кироси «Часовой»
+  арты и картинки/импланты/cyberpunk2077/lico/kirosi-fatalist.png:
+    category: Лицо
+    game_name: Кироси «Фаталист»
+  арты и картинки/импланты/cyberpunk2077/lico/kirosi-orakul.png:
+    category: Лицо
+    game_name: Кироси «Оракул»
+  арты и картинки/импланты/cyberpunk2077/lico/kirosi-providec.png:
+    category: Лицо
+    game_name: Кироси «Провидец»
+  арты и картинки/импланты/cyberpunk2077/lico/kirosi-skaut.png:
+    category: Лицо
+    game_name: Кироси «Скаут»
+  арты и картинки/импланты/cyberpunk2077/lico/kirosi-stalker.png:
+    category: Лицо
+    game_name: Кироси «Сталкер»
+  арты и картинки/импланты/cyberpunk2077/lico/kirosi-vasilisk.png:
+    category: Лицо
+    game_name: Кироси «Василиск»
+  арты и картинки/импланты/cyberpunk2077/lico/licevaya-panel-s-ottiskom-lichnosti.png:
+    category: Лицо
+    game_name: Лицевая панель с оттиском личности
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/aksolotl.png:
+    category: Лобная доля
+    game_name: Аксолотль
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/bioprovodnik.png:
+    category: Лобная доля
+    game_name: Биопроводник
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/dopolnitelnoe-ozu.png:
+    category: Лобная доля
+    game_name: Дополнительное ОЗУ
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/intralyod.png:
+    category: Лобная доля
+    game_name: Интралёд
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/kibersomaticheskiy-optimizator-cog-2.png:
+    category: Лобная доля
+    game_name: Киберсоматический оптимизатор ЦОГ-2
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/kvantovyy-regulyator.png:
+    category: Лобная доля
+    game_name: Квантовый регулятор
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/megadisk.png:
+    category: Лобная доля
+    game_name: Мегадиск
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/mehatronnoe-yadro.png:
+    category: Лобная доля
+    game_name: Мехатронное ядро
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/menedzher-pamyati-kamillo.png:
+    category: Лобная доля
+    game_name: Менеджер памяти «Камилло»
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/mnemonicheskiy-usilitel.png:
+    category: Лобная доля
+    game_name: Мнемонический усилитель
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/nyutonovskiy-modul.png:
+    category: Лобная доля
+    game_name: Ньютоновский модуль
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/pereraspredelitel-pamyati.png:
+    category: Лобная доля
+    game_name: Перераспределитель памяти
+  арты и картинки/импланты/cyberpunk2077/lobnaya-dolya/sistema-stimulyacii-kereznikova.png:
+    category: Лобная доля
+    game_name: Система стимуляции «Керезникова»
+  арты и картинки/импланты/cyberpunk2077/nervnaya/adrenostimulyator.png:
+    category: Нервная система
+    game_name: Адреностимулятор
+  арты и картинки/импланты/cyberpunk2077/nervnaya/antigravitator.png:
+    category: Нервная система
+    game_name: Антигравитатор
+  арты и картинки/импланты/cyberpunk2077/nervnaya/atomnye-datchiki.png:
+    category: Нервная система
+    game_name: Атомные датчики
+  арты и картинки/импланты/cyberpunk2077/nervnaya/desinhronizator.png:
+    category: Нервная система
+    game_name: Десинхронизатор
+  арты и картинки/импланты/cyberpunk2077/nervnaya/inzhektor-s-tirozinom.png:
+    category: Нервная система
+    game_name: Инжектор с тирозином
+  арты и картинки/импланты/cyberpunk2077/nervnaya/kereznikov.png:
+    category: Нервная система
+    game_name: Керезников
+  арты и картинки/импланты/cyberpunk2077/nervnaya/neovolokna.png:
+    category: Нервная система
+    game_name: Неоволокна
+  арты и картинки/импланты/cyberpunk2077/nervnaya/obratnyy-transformator.png:
+    category: Нервная система
+    game_name: Обратный трансформатор
+  арты и картинки/импланты/cyberpunk2077/nervnaya/preobrazovatel-adrenalina.png:
+    category: Нервная система
+    game_name: Преобразователь адреналина
+  арты и картинки/импланты/cyberpunk2077/nervnaya/regulyator-refleksov.png:
+    category: Нервная система
+    game_name: Регулятор рефлексов
+  арты и картинки/импланты/cyberpunk2077/nervnaya/sinapticheskiy-uskoritel.png:
+    category: Нервная система
+    game_name: Синаптический ускоритель
+  арты и картинки/импланты/cyberpunk2077/nervnaya/stimulyator-zritelnoy-kory.png:
+    category: Нервная система
+    game_name: Стимулятор зрительной коры
+  арты и картинки/импланты/cyberpunk2077/nogi/lapy-rysi.png:
+    category: Ноги
+    game_name: Лапы рыси
+  арты и картинки/импланты/cyberpunk2077/nogi/suhozhiliya-dzhenkinsa.png:
+    category: Ноги
+    game_name: Сухожилия Дженкинса
+  арты и картинки/импланты/cyberpunk2077/nogi/svyazki-liroya.png:
+    category: Ноги
+    game_name: Связки Лироя
+  арты и картинки/импланты/cyberpunk2077/nogi/ukreplyonnye-lodyzhki.png:
+    category: Ноги
+    game_name: Укреплённые лодыжки
+  арты и картинки/импланты/cyberpunk2077/nogi/ukreplyonnye-suhozhiliya.png:
+    category: Ноги
+    game_name: Укреплённые сухожилия
+  арты и картинки/импланты/cyberpunk2077/os/arasaka-ver-1-5.png:
+    category: Операционная система
+    game_name: Арасака (вер. 1-5)
+  арты и картинки/импланты/cyberpunk2077/os/bayodayn-berserk.png:
+    category: Операционная система
+    game_name: Байодайн Берсерк
+  арты и картинки/импланты/cyberpunk2077/os/biotehnika-ver-1-4.png:
+    category: Операционная система
+    game_name: Биотехника Σ (вер. 1-4)
+  арты и картинки/импланты/cyberpunk2077/os/cyan-ti-sandevistan-gipertanec.png:
+    category: Операционная система
+    game_name: Цянь-ти Сандевистан «Гипертанец»
+  арты и картинки/импланты/cyberpunk2077/os/daynalar-sandevistan.png:
+    category: Операционная система
+    game_name: Дайналар Сандевистан
+  арты и картинки/импланты/cyberpunk2077/os/kompressor-hroma.png:
+    category: Операционная система
+    game_name: Компрессор хрома
+  арты и картинки/импланты/cyberpunk2077/os/militeh-berserk.png:
+    category: Операционная система
+    game_name: Милитех Берсерк
+  арты и картинки/импланты/cyberpunk2077/os/militeh-paralayn-ver-1-5.png:
+    category: Операционная система
+    game_name: Милитех «Паралайн» (вер. 1-5)
+  арты и картинки/импланты/cyberpunk2077/os/militeh-pesn-ver-6.png:
+    category: Операционная система
+    game_name: Милитех «Песнь» (вер. 6)
+  арты и картинки/импланты/cyberpunk2077/os/militeh-sandevistan-apogey.png:
+    category: Операционная система
+    game_name: Милитех Сандевистан «Апогей»
+  арты и картинки/импланты/cyberpunk2077/os/militeh-sandevistan-sapsan.png:
+    category: Операционная система
+    game_name: Милитех Сандевистан «Сапсан»
+  арты и картинки/импланты/cyberpunk2077/os/mur-berserk.png:
+    category: Операционная система
+    game_name: Мур Берсерк
+  арты и картинки/импланты/cyberpunk2077/os/reyven-maykrosayber-ver-1-3.png:
+    category: Операционная система
+    game_name: Рейвен «Майкросайбер» (вер. 1-3)
+  арты и картинки/импланты/cyberpunk2077/os/setevoy-dozor-syorfer-ver-1.png:
+    category: Операционная система
+    game_name: Сетевой дозор «Сёрфер» (вер. 1)
+  арты и картинки/импланты/cyberpunk2077/os/tetratronik-volnovod-ver-1-5.png:
+    category: Операционная система
+    game_name: Тетратроник «Волновод» (вер. 1-5)
+  арты и картинки/импланты/cyberpunk2077/os/zetateh-berserk.png:
+    category: Операционная система
+    game_name: Зетатех Берсерк
+  арты и картинки/импланты/cyberpunk2077/os/zetateh-sandevistan.png:
+    category: Операционная система
+    game_name: Зетатех Сандевистан
+  арты и картинки/импланты/cyberpunk2077/ruki/elektricheskaya-monostruna.png:
+    category: Руки
+    game_name: Электрическая моноструна
+  арты и картинки/импланты/cyberpunk2077/ruki/elektricheskaya-sistema-zapuska-snaryadov.png:
+    category: Руки
+    game_name: Электрическая система запуска снарядов
+  арты и картинки/импланты/cyberpunk2077/ruki/elektricheskie-klinki-bogomola.png:
+    category: Руки
+    game_name: Электрические клинки богомола
+  арты и картинки/импланты/cyberpunk2077/ruki/elektricheskie-ruki-gorilly.png:
+    category: Руки
+    game_name: Электрические руки гориллы
+  арты и картинки/импланты/cyberpunk2077/ruki/klinki-bogomola-maks-tak.png:
+    category: Руки
+    game_name: Клинки богомола («Макс-так»)
+  арты и картинки/импланты/cyberpunk2077/ruki/klinki-bogomola.png:
+    category: Руки
+    game_name: Клинки богомола
+  арты и картинки/импланты/cyberpunk2077/ruki/monostruna.png:
+    category: Руки
+    game_name: Моноструна
+  арты и картинки/импланты/cyberpunk2077/ruki/ognennaya-monostruna.png:
+    category: Руки
+    game_name: Огненная моноструна
+  арты и картинки/импланты/cyberpunk2077/ruki/ognennaya-sistema-zapuska-snaryadov.png:
+    category: Руки
+    game_name: Огненная система запуска снарядов
+  арты и картинки/импланты/cyberpunk2077/ruki/ognennye-klinki-bogomola.png:
+    category: Руки
+    game_name: Огненные клинки богомола
+  арты и картинки/импланты/cyberpunk2077/ruki/ognennye-ruki-gorilly.png:
+    category: Руки
+    game_name: Огненные руки гориллы
+  арты и картинки/импланты/cyberpunk2077/ruki/otravlyayuschaya-monostruna.png:
+    category: Руки
+    game_name: Отравляющая моноструна
+  арты и картинки/импланты/cyberpunk2077/ruki/otravlyayuschaya-sistema-zapuska-snaryadov.png:
+    category: Руки
+    game_name: Отравляющая система запуска снарядов
+  арты и картинки/импланты/cyberpunk2077/ruki/otravlyayuschie-klinki-bogomola.png:
+    category: Руки
+    game_name: Отравляющие клинки богомола
+  арты и картинки/импланты/cyberpunk2077/ruki/otravlyayuschie-ruki-gorilly.png:
+    category: Руки
+    game_name: Отравляющие руки гориллы
+  арты и картинки/импланты/cyberpunk2077/ruki/ruki-gorilly.png:
+    category: Руки
+    game_name: Руки гориллы
+  арты и картинки/импланты/cyberpunk2077/ruki/sistema-zapuska-snaryadov.png:
+    category: Руки
+    game_name: Система запуска снарядов
+  арты и картинки/импланты/cyberpunk2077/skelet/bionicheskie-sustavy.png:
+    category: Скелет
+    game_name: Бионические суставы
+  арты и картинки/импланты/cyberpunk2077/skelet/boevoe-pokrytie.png:
+    category: Скелет
+    game_name: Боевое покрытие
+  арты и картинки/импланты/cyberpunk2077/skelet/dinamicheskiy-endoskelet.png:
+    category: Скелет
+    game_name: Динамический эндоскелет
+  арты и картинки/импланты/cyberpunk2077/skelet/epimorfnyy-skelet.png:
+    category: Скелет
+    game_name: Эпиморфный скелет
+  арты и картинки/импланты/cyberpunk2077/skelet/koagulyator-shramov.png:
+    category: Скелет
+    game_name: Коагулятор шрамов
+  арты и картинки/импланты/cyberpunk2077/skelet/kompensator-pamyati.png:
+    category: Скелет
+    game_name: Компенсатор памяти
+  арты и картинки/импланты/cyberpunk2077/skelet/pruzhinnye-sustavy.png:
+    category: Скелет
+    game_name: Пружинные суставы
+  арты и картинки/импланты/cyberpunk2077/skelet/reaktivnyy-uskoritel.png:
+    category: Скелет
+    game_name: Реактивный ускоритель
+  арты и картинки/импланты/cyberpunk2077/skelet/redkaya-ptica.png:
+    category: Скелет
+    game_name: Редкая птица
+  арты и картинки/импланты/cyberpunk2077/skelet/skarabey.png:
+    category: Скелет
+    game_name: Скарабей
+  арты и картинки/импланты/cyberpunk2077/skelet/titanovye-kosti.png:
+    category: Скелет
+    game_name: Титановые кости
+  арты и картинки/импланты/cyberpunk2077/skelet/universalnyy-stimulyator.png:
+    category: Скелет
+    game_name: Универсальный стимулятор
+  арты и картинки/импланты/cyberpunk2077/skelet/vysokoplotnyy-kostnyy-mozg.png:
+    category: Скелет
+    game_name: Высокоплотный костный мозг
+
+# Группы файлов с побайтово одинаковой картинкой: так их отдаёт
+# сама вики. Привязывать к каталогу больше одного файла из группы
+# нельзя — в библиотеке это выглядит как задвоенная запись
+# (решение 0044).
+identical:
+  - [periferalnyy-invertor, proksi-schit]
+  - [cep-obratnoy-svyazi, elektromagnitnyy-pererabotchik]
+  - [izometricheskiy-stabilizator, mufta-scepleniya]
+  - [kirosi-fatalist, kirosi-chasovoy]
+  - [kirosi-providec, kirosi-stalker]
+  - [aksolotl, nyutonovskiy-modul]
+  - [bioprovodnik, kibersomaticheskiy-optimizator-cog-2]
+  - [menedzher-pamyati-kamillo, pereraspredelitel-pamyati]
+  - [adrenostimulyator, preobrazovatel-adrenalina]
+  - [antigravitator, stimulyator-zritelnoy-kory]
+  - [desinhronizator, regulyator-refleksov]
+  - [klinki-bogomola, klinki-bogomola-maks-tak, ognennye-klinki-bogomola, otravlyayuschie-klinki-bogomola, elektricheskie-klinki-bogomola]
+  - [monostruna, ognennaya-monostruna, otravlyayuschaya-monostruna, elektricheskaya-monostruna]
+  - [ognennaya-sistema-zapuska-snaryadov, otravlyayuschaya-sistema-zapuska-snaryadov, sistema-zapuska-snaryadov, elektricheskaya-sistema-zapuska-snaryadov]
+  - [ognennye-ruki-gorilly, otravlyayuschie-ruki-gorilly, ruki-gorilly, elektricheskie-ruki-gorilly]
+  - [boevoe-pokrytie, redkaya-ptica]

@@ -1,0 +1,926 @@
+# -*- coding: utf-8 -*-
+# ЧЕРНОВИК: сгенерировано, требует ручной правки голоса.
+#
+# Импланты по мотивам киберимплантов Cyberpunk 2077 — тех видов и моделей,
+# которых не было в данные/implants.yaml. Решение 0070.
+#
+# ЭТО НЕ КАНОН. Файл лежит отдельно и в сборку каталога не входит,
+# пока ГМ не подписал перенос. Схема — та же, что у данные/implants.yaml,
+# поэтому проверяется тем же валидатором:
+#
+#     python скрипты/validate_implants.py данные/implants_draft_cp2077.yaml
+#
+# Черты и модификаторы взяты ТОЛЬКО из данные/traits.yaml, то есть из книг.
+# Выдумана здесь только компоновка: какой набор книжных черт продаётся под
+# каким названием и за какие деньги. Цены — наши, книжного аналога у них нет.
+
+meta:
+  campaign_tl: 10
+  draft: true
+  surgery_levels: [simple, minor, major, radical]
+  surgery_fees:
+    simple: 100
+    minor: 1000
+    major: 10000
+    radical: 100000
+  source_inspiration: 'cyberpunk.fandom.com/ru — Киберимпланты (Cyberpunk 2077)'
+  decision: '0070'
+
+implants:
+  - id: recoil-dampener
+    name: 'Recoil Dampener'
+    name_ru: 'Амортизатор'
+    desc_ru: 'Гидрогасители в запястье и предплечье. Отдача уходит в раму, а не в плечо: Отдача (Rcl) любого ствола в этих руках падает на 1, но не ниже 1.'
+    part: arms
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: perk
+      points: 1
+    - trait: high_manual_dexterity
+      levels: 1
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 4
+    points: 5
+    brackets: [1, 4]
+    cost: 4500
+    lc: 4
+    surgery:
+      level: minor
+      count: 1
+    install: 1000
+    cost_total: 5500
+    art: 'арты и картинки/импланты/cyberpunk2077/ladoni/amortizator.png'
+
+  - id: ballistic-coprocessor
+    name: 'Ballistic Coprocessor'
+    name_ru: 'Баллистический сопроцессор'
+    desc_ru: 'Считает углы отражения быстрее, чем ты успеваешь моргнуть. Рикошет перестаёт быть везением: стрельба от стены идёт без штрафа за угол.'
+    part: arms
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: 3d_spatial_sense
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 8
+    - trait: perk
+      points: 1
+    points: 9
+    brackets: [8, 1]
+    cost: 9000
+    lc: 3
+    surgery:
+      level: minor
+      count: 1
+    install: 1000
+    cost_total: 10000
+    art: 'арты и картинки/импланты/cyberpunk2077/ladoni/ballisticheskiy-soprocessor.png'
+
+  - id: stability-guarantor
+    name: 'Stability Guarantor'
+    name_ru: 'Гарант стабильности'
+    desc_ru: 'Микроподвес в обеих кистях гасит всё, что дрожит. Руки перестают быть слабым звеном в любой точной работе — от снайперской стойки до вскрытия замка.'
+    part: arms
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: high_manual_dexterity
+      levels: 4
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 15
+    points: 15
+    brackets: [15]
+    cost: 26000
+    lc: 3
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 36000
+    art: 'арты и картинки/импланты/cyberpunk2077/ladoni/garant-stabilnosti.png'
+
+  - id: microgenerator
+    name: 'Microgenerator'
+    name_ru: 'Микрогенератор'
+    desc_ru: 'Конденсатор в ладони копит заряд, пока ты меняешь магазин. Первый выстрел после перезарядки уходит с электрическим импульсом на 2к.'
+    part: arms
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: innate_burning
+      levels: 2
+      mods:
+      - surge
+      - takes_recharge_15s
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 8
+    points: 8
+    brackets: [8]
+    cost: 8000
+    lc: 3
+    surgery:
+      level: minor
+      count: 1
+    install: 1000
+    cost_total: 9000
+    art: 'арты и картинки/импланты/cyberpunk2077/ladoni/mikrogenerator.png'
+
+  - id: smartlink
+    name: 'Smartlink'
+    name_ru: 'Смартлинк'
+    desc_ru: 'Прямая шина от нервов кисти к смартган-электронике ствола. Прицельная марка ложится в поле зрения: стрелять из-за угла можно, не подставляя голову.'
+    part: arms
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: accessory
+      points: 1
+    - trait: perk
+      points: 1
+    points: 2
+    brackets: [1, 1]
+    cost: 2500
+    lc: 3
+    surgery:
+      level: minor
+      count: 1
+    install: 1000
+    cost_total: 3500
+    art: 'арты и картинки/импланты/cyberpunk2077/ladoni/smartlink.png'
+
+  - id: biomonitor
+    name: 'Biomonitor'
+    name_ru: 'Биомонитор'
+    desc_ru: 'Датчик в аорте и один заряженный шприц. Когда ты теряешь половину здоровья, препарат уходит в кровь сам — спрашивать тебя уже некогда.'
+    part: organs
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: accessory
+      points: 1
+    - trait: payload
+      levels: 1
+      points: 1
+    - trait: perk
+      points: 1
+    - trait: hard_to_kill
+      mods:
+      - temp_disadv_electrical
+      points: 4
+    points: 7
+    brackets: [1, 1, 1, 4]
+    cost: 6000
+    lc: 4
+    surgery:
+      level: minor
+      count: 1
+    install: 1000
+    cost_total: 7000
+    art: 'арты и картинки/импланты/cyberpunk2077/krovenosnaya/biomonitor.png'
+
+  - id: blood-pump
+    name: 'Blood Pump'
+    name_ru: 'Кровяной насос'
+    desc_ru: 'Резервуар с кровезаменителем и форсированный насос под ним. Разом заливает потерянное и потом ещё сутки латает по мелочи.'
+    part: organs
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: regeneration_slow
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 8
+    - trait: payload
+      levels: 2
+      points: 2
+    points: 10
+    brackets: [8, 2]
+    cost: 18000
+    lc: 3
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 28000
+    art: 'арты и картинки/импланты/cyberpunk2077/krovenosnaya/krovyanoy-nasos.png'
+
+  - id: black-mamba
+    name: 'Black Mamba'
+    name_ru: 'Чёрная мамба'
+    desc_ru: 'Железа с нейротоксином и капилляры в кистях. Захват становится ядовитым: бросок ЗД или цель шатает. Тебя самого своя же дрянь не берёт.'
+    part: organs
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: affliction
+      levels: 1
+      mods:
+      - affliction_stunning
+      - side_effect_stunning
+      - melee_attack_c_no_parry
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 10
+    - trait: resistant
+      mods:
+      - temp_disadv_electrical
+      points: 4
+    points: 14
+    brackets: [10, 4]
+    cost: 22000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 32000
+    art: 'арты и картинки/импланты/cyberpunk2077/krovenosnaya/chyornaya-mamba.png'
+
+  - id: adrenaline-converter
+    name: 'Adrenaline Converter'
+    name_ru: 'Преобразователь адреналина'
+    desc_ru: 'Надпочечники под управлением процессора. Первые секунды боя ты быстрее всех в комнате — а потом платишь усталостью за каждый такой рывок.'
+    part: endocrine
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: basic_move
+      levels: 3
+      mods:
+      - costs_fatigue_1
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 11
+    points: 11
+    brackets: [11]
+    cost: 14000
+    lc: 4
+    surgery:
+      level: minor
+      count: 1
+    install: 1000
+    cost_total: 15000
+    art: 'арты и картинки/импланты/cyberpunk2077/nervnaya/preobrazovatel-adrenalina.png'
+
+  - id: high-density-marrow
+    name: 'High-Density Bone Marrow'
+    name_ru: 'Высокоплотный костный мозг'
+    desc_ru: 'Костный мозг заменён композитом, кости стали тяжелее и злее. Кулак весит как кувалда, но каждый серьёзный размен выматывает.'
+    part: skeleton
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: striking_st
+      levels: 3
+      mods:
+      - costs_fatigue_1
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 11
+    - trait: hp
+      levels: 4
+      points: 8
+    points: 19
+    brackets: [11, 8]
+    cost: 22000
+    lc: 3
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 32000
+    art: 'арты и картинки/импланты/cyberpunk2077/skelet/vysokoplotnyy-kostnyy-mozg.png'
+
+  - id: scar-coagulator
+    name: 'Scar Coagulator'
+    name_ru: 'Коагулятор шрамов'
+    desc_ru: 'Плёнка, затягивающая разрыв прямо по ходу драки. Чем хуже дела, тем плотнее слой: держит удар и заживает вдвое быстрее человеческого.'
+    part: skeleton
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: rapid_healing
+      mods:
+      - temp_disadv_electrical
+      points: 4
+    - trait: dr
+      levels: 4
+      mods:
+      - tough_skin
+      - temp_disadv_electrical
+      points: 8
+    - trait: hard_to_kill
+      mods:
+      - temp_disadv_electrical
+      points: 4
+    points: 16
+    brackets: [4, 8, 4]
+    cost: 20000
+    lc: 3
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 30000
+    art: 'арты и картинки/импланты/cyberpunk2077/skelet/koagulyator-shramov.png'
+
+  - id: scarab
+    name: 'Scarab'
+    name_ru: 'Скарабей'
+    desc_ru: 'Складные пластины вдоль хребта. В движении гремят и мешают, зато со спины тебя не достанет ни нож, ни очередь. Военный, и это видно.'
+    part: skeleton
+    category: телесный
+    tl: 11
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: dr
+      levels: 10
+      mods:
+      - dr_directional_back
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      - nuisance_effect_10
+      points: 13
+    points: 13
+    brackets: [13]
+    cost: 36000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 46000
+    military: true
+    art: 'арты и картинки/импланты/cyberpunk2077/skelet/skarabey.png'
+
+  - id: epimorph-skeleton
+    name: 'Epimorphic Skeleton'
+    name_ru: 'Эпиморфный скелет'
+    desc_ru: 'Кость, которая перестраивается под нагрузку и срастается за часы. Самый дорогой способ перестать бояться переломов.'
+    part: skeleton
+    category: телесный
+    tl: 11
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: hp
+      levels: 8
+      points: 16
+    - trait: ht
+      levels: 1
+      mods:
+      - temp_disadv_electrical
+      points: 8
+    - trait: very_rapid_healing
+      mods:
+      - temp_disadv_electrical
+      points: 12
+    points: 36
+    brackets: [16, 8, 12]
+    cost: 60000
+    lc: 3
+    surgery:
+      level: radical
+      count: 1
+    install: 100000
+    cost_total: 160000
+    art: 'арты и картинки/импланты/cyberpunk2077/skelet/epimorfnyy-skelet.png'
+
+  - id: kiroshi-fatalist
+    name: 'Kiroshi Fatalist'
+    name_ru: 'Кироси «Фаталист»'
+    desc_ru: 'Оптика, натасканная на взрывчатку, растяжки и радиовзрыватели. Подсвечивает их в поле зрения раньше, чем ты успеваешь наступить.'
+    part: senses
+    category: сенсорный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: detect_occasional
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_monthly
+      points: 8
+    - trait: accessory
+      points: 1
+    points: 9
+    brackets: [8, 1]
+    cost: 12000
+    lc: 3
+    surgery:
+      level: minor
+      count: 2
+    install: 2000
+    cost_total: 14000
+    art: 'арты и картинки/импланты/cyberpunk2077/lico/kirosi-fatalist.png'
+
+  - id: kiroshi-sentinel
+    name: 'Kiroshi Sentinel'
+    name_ru: 'Кироси «Часовой»'
+    desc_ru: 'Видит то, что видит тебя: камеры, турели, радиометки. Помечает их на полминуты и подтягивает картинку телескопом.'
+    part: senses
+    category: сенсорный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: detect_occasional
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_monthly
+      points: 8
+    - trait: accessory
+      points: 1
+    - trait: telescopic_vision
+      levels: 1
+      mods:
+      - temp_disadv_electrical
+      points: 4
+    points: 13
+    brackets: [8, 1, 4]
+    cost: 17000
+    lc: 3
+    surgery:
+      level: minor
+      count: 2
+    install: 2000
+    cost_total: 19000
+    art: 'арты и картинки/импланты/cyberpunk2077/lico/kirosi-orakul.png'
+
+  - id: identity-faceplate
+    name: 'Identity Faceplate'
+    name_ru: 'Лицевая панель с оттиском личности'
+    desc_ru: 'Лицо на подвижной раме плюс генератор чужого цифрового следа. Меняет черты и биометрию разом — сканер на входе видит другого человека.'
+    part: skin
+    category: социальный
+    tl: 11
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: elastic_skin
+      mods:
+      - access_face_only
+      - temp_disadv_electrical
+      points: 11
+    - trait: accessory
+      points: 1
+    - trait: perk
+      points: 1
+    points: 13
+    brackets: [11, 1, 1]
+    cost: 38000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 48000
+    art: 'арты и картинки/импланты/cyberpunk2077/lico/licevaya-panel-s-ottiskom-lichnosti.png'
+
+  - id: kerenzikov
+    name: 'Kerenzikov'
+    name_ru: 'Керезников'
+    desc_ru: 'Не разгоняет тебя, а замедляет мир на пару секунд, пока ты уходишь с линии огня. Сэнди даёт лишнее действие, Керезников — лишний шанс не поймать пулю.'
+    part: cns
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: enhanced_dodge
+      levels: 2
+      mods:
+      - limited_use_3_4
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      - costs_fatigue_1
+      points: 15
+    - trait: combat_reflexes
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 12
+    points: 27
+    brackets: [15, 12]
+    cost: 65000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 75000
+    art: 'арты и картинки/импланты/cyberpunk2077/nervnaya/kereznikov.png'
+
+  - id: neofiber
+    name: 'Neofiber'
+    name_ru: 'Неоволокна'
+    desc_ru: 'Нейроволокно вдоль всего двигательного тракта. Тело уводит удар само, не дожидаясь, пока ты решишь уклоняться.'
+    part: cns
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: enhanced_dodge
+      levels: 1
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 12
+    points: 12
+    brackets: [12]
+    cost: 25000
+    lc: 3
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 35000
+    art: 'арты и картинки/импланты/cyberpunk2077/nervnaya/neovolokna.png'
+
+  - id: tyrosine-injector
+    name: 'Tyrosine Injector'
+    name_ru: 'Инжектор с тирозином'
+    desc_ru: 'Дозатор к стволу мозга. После тихо снятого часового держит фокус ещё четверть минуты: рука не дрожит, мысль не прыгает.'
+    part: endocrine
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: single_minded
+      mods:
+      - temp_disadv_electrical
+      points: 4
+    - trait: fit
+      mods:
+      - temp_disadv_electrical
+      points: 4
+    - trait: perk
+      points: 1
+    points: 9
+    brackets: [4, 4, 1]
+    cost: 12000
+    lc: 3
+    surgery:
+      level: minor
+      count: 1
+    install: 1000
+    cost_total: 13000
+    art: 'арты и картинки/импланты/cyberpunk2077/nervnaya/inzhektor-s-tirozinom.png'
+
+  - id: synaptic-accelerator
+    name: 'Synaptic Accelerator'
+    name_ru: 'Синаптический ускоритель'
+    desc_ru: 'Срабатывает не когда ты увидел, а когда увидели тебя. Полсекунды форы на засаду, обвал или ствол за спиной.'
+    part: cns
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: danger_sense
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 12
+    points: 12
+    brackets: [12]
+    cost: 30000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 40000
+    art: 'арты и картинки/импланты/cyberpunk2077/nervnaya/sinapticheskiy-uskoritel.png'
+
+  - id: optical-camo
+    name: 'Optical Camo'
+    name_ru: 'Оптическая маскировка'
+    desc_ru: 'Кожа-экран и глушитель шага. На несколько секунд ты почти исчезаешь — потом час копишь заряд и объясняешь патрулю, откуда взялся.'
+    part: skin
+    category: телесный
+    tl: 11
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: chameleon
+      levels: 4
+      mods:
+      - controllable
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      - takes_recharge_1h
+      points: 13
+    - trait: silence
+      levels: 2
+      mods:
+      - temp_disadv_electrical
+      points: 8
+    points: 21
+    brackets: [13, 8]
+    cost: 62000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 72000
+    military: true
+    art: 'арты и картинки/импланты/cyberpunk2077/kozha/opticheskaya-maskirovka.png'
+
+  - id: chitin
+    name: 'Chitin'
+    name_ru: 'Хитин'
+    desc_ru: 'Генетически правленный хитин под дермой. Прочнее любой подкожной брони каталога и сам себя чинит. На ощупь — как панцирь, и выглядит так же.'
+    part: skin
+    category: телесный
+    tl: 11
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: dr
+      levels: 18
+      mods:
+      - dr_limited_very_common
+      - tough_skin
+      points: 36
+    - trait: dr
+      levels: 9
+      mods:
+      - tough_skin
+      points: 27
+    - trait: regeneration_slow
+      mods:
+      - temp_disadv_electrical
+      points: 8
+    points: 71
+    brackets: [36, 27, 8]
+    cost: 30000
+    lc: 2
+    surgery:
+      level: radical
+      count: 1
+    install: 100000
+    cost_total: 130000
+    art: 'арты и картинки/импланты/cyberpunk2077/kozha/hitin.png'
+
+  - id: nanocoating
+    name: 'Nanocoating'
+    name_ru: 'Нанопокрытие'
+    desc_ru: 'Рой наноботов, живущий на коже. Сбивает то, что летит в тебя, — но только пока ты в движении. Стоишь столбом — рой бесполезен.'
+    part: skin
+    category: телесный
+    tl: 11
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: dr
+      levels: 6
+      mods:
+      - dr_limited_very_common
+      - tough_skin
+      points: 12
+    - trait: enhanced_dodge
+      levels: 1
+      mods:
+      - access_only_movement
+      - temp_disadv_electrical
+      points: 8
+    - trait: perk
+      points: 1
+    points: 21
+    brackets: [12, 8, 1]
+    cost: 35000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 45000
+    art: 'арты и картинки/импланты/cyberpunk2077/kozha/nanopokrytie.png'
+
+  - id: carapace
+    name: 'Carapace'
+    name_ru: 'Панцирь'
+    desc_ru: 'Пластины по спине и бокам, дёшево и сердито. Спереди не помогает вовсе: это броня для тех, кто убегает, а не наступает.'
+    part: skin
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: dr
+      levels: 12
+      mods:
+      - dr_directional_back
+      - tough_skin
+      points: 12
+    points: 12
+    brackets: [12]
+    cost: 8000
+    lc: 3
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 18000
+    art: 'арты и картинки/импланты/cyberpunk2077/kozha/pancir.png'
+
+  - id: pain-converter
+    name: 'Pain Converter'
+    name_ru: 'Преобразователь боли'
+    desc_ru: 'Растягивает удар во времени: сразу почти не больно, зато потом догоняет. Позволяет достоять бой и упасть уже за углом.'
+    part: skin
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: hard_to_kill
+      mods:
+      - temp_disadv_electrical
+      points: 4
+    - trait: recovery
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 8
+    points: 12
+    brackets: [4, 8]
+    cost: 16000
+    lc: 3
+    surgery:
+      level: minor
+      count: 1
+    install: 1000
+    cost_total: 17000
+    art: 'арты и картинки/импланты/cyberpunk2077/kozha/preobrazovatel-boli.png'
+
+  - id: projectile-launch-system
+    name: 'Projectile Launch System'
+    name_ru: 'Система запуска снарядов'
+    desc_ru: 'Пусковая труба в предплечье. Один разрывной снаряд, 3к дробящего с разлётом на два ярда, и пятнадцать секунд на перезарядку.'
+    part: weapons
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: innate_crushing
+      levels: 3
+      mods:
+      - area_effect_1
+      - accurate_1
+      - takes_recharge_15s
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 17
+    points: 17
+    brackets: [17]
+    cost: 28000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 38000
+    military: true
+    art: 'арты и картинки/импланты/cyberpunk2077/ruki/sistema-zapuska-snaryadov.png'
+
+  - id: leeroy-ligaments
+    name: 'Leeroy Ligaments'
+    name_ru: 'Связки Лироя'
+    desc_ru: 'Синтетические связки в бедре. Ровный прирост скорости без прыжковой акробатики: просто бежишь вдвое быстрее и не думаешь об этом.'
+    part: legs
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: basic_move
+      levels: 2
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 8
+    - trait: enhanced_move_ground
+      levels: 1
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 15
+    points: 23
+    brackets: [8, 15]
+    cost: 26000
+    lc: 4
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 36000
+    art: 'арты и картинки/импланты/cyberpunk2077/nogi/svyazki-liroya.png'
+
+  - id: jenkins-tendons
+    name: 'Jenkins Tendons'
+    name_ru: 'Сухожилия Дженкинса'
+    desc_ru: 'Ахиллы с накопителем. Рывок вчетверо, но накопитель пустеет за секунды и жжёт усталость каждую из них.'
+    part: legs
+    category: телесный
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: enhanced_move_ground
+      levels: 2
+      mods:
+      - limited_use_3_4
+      - costs_fatigue_1_per_second
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 18
+    points: 18
+    brackets: [18]
+    cost: 24000
+    lc: 4
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 34000
+    art: 'арты и картинки/импланты/cyberpunk2077/nogi/suhozhiliya-dzhenkinsa.png'
+
+  - id: berserk-module
+    name: 'Berserk'
+    name_ru: 'Берсерк'
+    desc_ru: 'Боевой химкоктейль по команде: боль выключается, страх выключается, удар тяжелеет. Выключаешь его уже не ты — отсюда и недостаток в скобках.'
+    part: endocrine
+    category: боевой
+    tl: 10
+    homebrew: true
+    decision: '0070'
+    traits:
+    - trait: high_pain_threshold
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 8
+    - trait: fearlessness
+      levels: 3
+      mods:
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 5
+    - trait: striking_st
+      levels: 2
+      mods:
+      - costs_fatigue_2
+      - temp_disadv_electrical
+      - maintenance_1p_weekly
+      points: 7
+    - trait: berserk
+      points: -10
+    points: 10
+    brackets: [8, 5, 7, -10]
+    cost: 28000
+    lc: 2
+    surgery:
+      level: major
+      count: 1
+    install: 10000
+    cost_total: 38000
+    military: true
+    art: 'арты и картинки/импланты/cyberpunk2077/os/militeh-berserk.png'
+

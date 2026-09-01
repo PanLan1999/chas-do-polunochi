@@ -1,0 +1,195 @@
+<!-- Три записи из общинной библиотеки Ментора, вырезаны как есть.
+     Полный файл рядом: biblioteka-cybernetics-69.xml (69 имплантов). -->
+
+<advantage_container open="no" type="meta trait">
+	<name>Лапы с пальцами</name>
+	<notes>TL9. $10,000. LC3. Заменит недостаток животного "No fine manipulators"</notes>
+	<reference>UT218</reference>
+	<description-loc>Пальцы могут быть встроены в бионическую или органическую лапу животного у которого есть "беговые" лапы, таким как крыса, собака, кошка или
+тигр. Лапы заменяться грубыми руками, которые можно используется как для ходьбы, так и для захвата предметов. Нейро имплант помогают животному чувствовать себя комфортно с новым
+устройством.
+
+Availability: Two major operations (minor at TL11-12)
+</description-loc>
+<advantage version="2">
+        <name>Decreased Basic Move</name>
+        <name-loc>Пониженное перемещение</name-loc>
+        <description-loc>Используется для создания рас и шаблонов.
+В другом случаи просто изменяйте характеристику на листе персонажа.</description-loc>
+        <type>Physical</type>
+        <levels>1</levels>
+        <points_per_level>-5</points_per_level>
+        <reference>B17</reference>
+        <categories>
+            <category>Disadvantage</category>
+            <category>Attribute</category>
+        </categories>
+        <attribute_bonus>
+            <attribute>move</attribute>
+            <amount per_level="yes">-1</amount>
+        </attribute_bonus>
+    </advantage>
+<advantage version="2">
+	<name>Bad Grip</name>
+	<name-loc>Слабая хватка
+</name-loc>
+	<points_per_level>-5</points_per_level>
+	<levels>1</levels>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B123</reference>
+	<description-loc>Вы получаете пенальти при выполнении заданий, требующих твердой хватки. Каждый уровень (максимально три уровня) дает -2 к подобным заданиям. Это общее пенальти - не за каждую руку отдельно. К таким заданиям относится использование холодного оружия, лазание, попытки поймать предмет и другие вещи, которые по мнению мастера требуют твердой хватки (например, проверка Акробатики, чтобы ухватиться за трапецию).
+Данный недостаток взаимно исключается с недостатком Нет хороших манипуляторов (B145).</description-loc>
+</advantage>
+<advantage version="2">
+	<name>Extra Arm</name>
+	<name-loc>меньше рук</name-loc>
+	<points_per_level>-10</points_per_level>
+	<levels>1</levels>
+	<modifier version="1" enabled="no">
+		<name>Очень гибкий (Extra-Flexible)</name>
+		<cost type="percentage">50</cost>
+		<affects>total</affects>
+		<reference>B53</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Длинный (Long)</name>
+		<cost type="percentage">100</cost>
+		<affects>total</affects>
+		<levels>1</levels>
+		<reference>B53</reference>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Ноги-манипуляторы (Foot Manipulators)</name>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B53</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Нет физической атаки (No Physical Attack)</name>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B53</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Короткая (Short)</name>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B53</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Слабая (Weak)</name>
+		<notes>Половина ST тела</notes>
+		<cost type="percentage">-25</cost>
+		<affects>total</affects>
+		<reference>B53</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Слабая (Weak)</name>
+		<notes>четверть ST тела</notes>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B53</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Встроенное оружие (Weapon Mount)</name>
+		<cost type="percentage">-80</cost>
+		<affects>total</affects>
+		<reference>B53</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B53</reference>
+	<description-loc>Рукой считается конечность, способн
+
+<advantage_container open="no" type="meta trait">
+	<name>Рука (одна) бионическая</name>
+	<notes>TL9. $12,000. LC4.</notes>
+	<reference>UT209</reference>		
+	<description-loc>Немного сильнее оригинала, но ограничена возможностями мышц и костей плеча на котором закреплена
+
+Availability: Major procedure
+</description-loc>
+<advantage version="2">
+	<name>Arm ST</name>
+	<name-loc>Увеличенная Сила рук</name-loc>
+	<points_per_level>5</points_per_level>
+	<levels>2</levels>
+	<modifier version="1" enabled="no">
+		<name>Нет хороших манипуляторов (No fine manipulators)</name>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B145</reference>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Только одна рука</name>
+		<notes>@какая рука?@</notes>
+		<cost type="points">-2</cost>
+		<affects>levels only</affects>
+		<reference>B40</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Три руки</name>
+		<cost type="points">3</cost>
+		<affects>levels only</affects>
+		<reference>B40</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Размер</name>
+		<cost type="percentage">-10</cost>
+		<affects>total</affects>
+		<levels>1</levels>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Временный недостаток (Электрический)</name>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B115</reference>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Требует обслуживания, 1 чел, еженедельно</name>
+		<cost type="percentage">-5</cost>
+		<affects>total</affects>
+		<reference>B115</reference>
+	</modifier>	
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B40</reference>
+	<description-loc>Некоторые из ваших рук сильнее, чем ваше тело. Эта сила применяется только для метания, поднятия и атаки этими руками. Она не воздействует на НР и общую грузоподъемность. Если задача требует нескольких рук с разной силой – используется средняя.
+Увеличение силы для одной руки стоит 3 очка за уровень; для двух – 5, для трех - 8. Если вы хотите увеличить силу четырех и более рук – увеличивайте общую. Если вы приобретаете это преимущество к силе с ограничением Нет тонких манипуляторов или Размер, то они модифицируют стоимость и данного преимущества тоже.</description-loc>
+</advantage>
+<advantage version="2">
+	<name>Damage Resistance</name>
+	<name-loc>Сопротивление вреду</name-loc>
+	<points_per_level>5</points_per_level>
+	<levels>2</levels>
+	<dr_bonus>
+		<location>hand @Какая рука?@</location>
+		<amount level_mod="yes">1</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arm @Какая рука?@</location>
+		<amount level_mod="yes">1</amount>
+	</dr_bonus>
+	<modifier enabled="yes">
+		<name>одна рука</name>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B47</reference>
+	<description-loc>Ваше тело защищено от атак, имея свой собственный DR. Это значение вычитается из любого физического или энергетического вреда после вычета DR искусственной брони (если вы не возьмете особое ограничение, то вы можете одевать броню поверх своей природной), но до применения модификаторов вреда за тип повреждения. DR не защищает ваши глаза (или стекла, если вы машина), и не помогает от чисто ментальных атак.
+
+Обычные люди вообще не могут приобретать DR. Создания с природной броней обычно могут покупать до 5 уровней (тонкая шкура дает DR 1, свиная – 2, носорог – 3, слон или аллигатор  - 4, гигантская черепаха – 5). Роботы, супер-герои, сверхъестественные существа могут брать любое количество уровней DR. 
+Особые улучшения.
+
+Поглощение (Absorption): Вы можете поглощать вред и использовать его для увеличения ваших способностей. Каждое остановленное очко дает вам 1 временное очко персонажа. Вы можете накопить столько очков, сколько у вас всего уровней поглощающего DR, после чего поглощающая броня будет работать как обычная. Поглощенные 

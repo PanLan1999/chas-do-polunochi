@@ -45,6 +45,21 @@ IDX = ROOT / "аудит" / "books_index" / "ultra-tech.txt"
 
 # Перевод названий. Это имена, а не числа: их можно писать руками, но
 # оставлять английскими в русском тексте нельзя.
+# Боевые части, которых В РУЧНОЙ ГРАНАТЕ не бывает. Это прямые запреты
+# книги, а не наша чистка: без них каталог продавал гранаты, которых
+# Ultra-Tech не выпускает. Ключ -> цитата, по которой запрет проверяем.
+#
+# Разбирается это не парсером, а глазами: запрет написан прозой в абзаце
+# боевой части, а не колонкой таблицы, и формулировка каждый раз своя.
+NO_HAND_GRENADE = {
+    "armor_piercing_hardcore_explosive_aphex":
+        "Ultra-Tech стр. 153: unavailable for hand grenades or mines",
+    "stingray_round":
+        "Ultra-Tech стр. 156: not for hand grenades or mines",
+    "smart_explosively_forged_projectile_sefop":
+        "Ultra-Tech стр. 155: only available for homing projectiles",
+}
+
 RU_WARHEAD = {
     "high_explosive_he": "Фугасная (HE)",
     "high_explosive_concussion_hec": "Фугасная ударная (HEC)",
@@ -185,8 +200,10 @@ def main():
         L.append(f"    tl: {tl}" if tl else "    tl: null   # в книге не указан")
         L += [f"    cost_multiplier: {w['cost_multiplier']}",
               f"    lc: {w['lc'] if w['lc'] is not None else 'null'}",
-              f"    tl10_bonus: {'true' if w.get('tl10_bonus') else 'false'}",
-              "    damage:"]
+              f"    tl10_bonus: {'true' if w.get('tl10_bonus') else 'false'}"]
+        if key in NO_HAND_GRENADE:
+            L += [f"    no_hand_grenade: true   # {NO_HAND_GRENADE[key]}"]
+        L += ["    damage:"]
         for cal in sorted(w["damage"]):
             L.append(f"      {cal:g}: \"{w['damage'][cal]}\"")
         if w.get("doses"):
@@ -291,22 +308,10 @@ def main():
         L.append("    source: \"High-Tech стр. 189 (наземные), "
                  "Ultra-Tech стр. 163 (липучка)\"")
 
-    L += ["",
-          "# --- ГОТОВЫЕ ИЗДЕЛИЯ (High-Tech, ТУ5-8). Урон вписан, не считается.",
-          "historical:"]
-    for g in sorted(items, key=lambda x: (x["tl"], x["name"])):
-        key = re.sub(r"[^a-z0-9]+", "_",
-                     g["name"].lower().replace("à", "a")).strip("_")
-        L += [f"  {key}:",
-              f"    name: \"{g['name']}\"",
-              f"    tl: {g['tl']}",
-              f"    dmg: \"{g['dmg_text']}\"",
-              f"    weight: {g['wt']:g}",
-              f"    fuse: \"{g['fuse']}\"",
-              f"    bulk: {g['bulk']}",
-              f"    cost: {g['cost']:g}",
-              f"    lc: {g['lc']}",
-              "    source: \"High-Tech Weapon Tables, таблица ручных гранат\""]
+    # Готовые изделия High-Tech ТУ5-8 больше не выгружаются: решение 0086.
+    # В мире 2121 года это музей, а в каталоге кампании — соблазн купить
+    # гранату на два ТУ ниже мира.
+
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
 
     print(f"{'боевая часть':34}{'ТУ':>4}{'цена':>7}{'LC':>4}   урон в 40-мм корпусе")

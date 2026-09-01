@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = yaml.safe_load((ROOT / "данные" / "grenades.yaml").read_text(encoding="utf-8"))
 BODIES = DATA.get("bodies", {})
 WARHEADS = DATA.get("warheads", {})
+# Готовые изделия ТУ5-8 убраны решением 0086 — секции больше нет.
 HIST = DATA.get("historical", {})
 TL = DATA.get("meta", {}).get("campaign_tl", 10)
 

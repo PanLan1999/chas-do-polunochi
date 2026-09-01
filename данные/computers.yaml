@@ -1,0 +1,538 @@
+# Компьютеры и компьютеры-импланты — источник истины по железу.
+#
+# Здесь НЕТ ни одной посчитанной цифры. Лежат только книжные кирпичи —
+# модели, опции, оболочки — и список сборок «модель + опции». Сложность,
+# цену, вес и КЛ считает `скрипты/computers.py` по правилам Ultra-Tech.
+#
+# Так сделано нарочно. Записанная руками сумма разъезжается молча:
+# в живой выгрузке нашёлся имплант с заметкой «$5 000
+# (Small+Fast+Hardened+High-Capacity)», где на самом деле $10 000, —
+# именно тот случай, который эта схема делает невозможным.
+#
+# ЧТО ОТКУДА
+#   Ultra-Tech стр. 22       — модели компьютеров, Сложность, лесенка ТУ
+#   Ultra-Tech стр. 23       — опции железа и их множители
+#   Ultra-Tech стр. 23-24    — терминалы, датапад, наплечный экран
+#   Ultra-Tech стр. 25       — Таблица стоимости софта (лежит в software.yaml)
+#   Ultra-Tech стр. 54       — уровни ВР и их Сложность
+#   Ultra-Tech стр. 215-216  — компьютер-имплант и шаблон цифрового разума
+#   Pyramid: Cyberpunk стр. 6 — кибердеки, в том числе имплант
+#
+# Решение 0091.
+
+meta:
+  campaign_tl: 10
+  updated: 2026-09-01
+  reshenie: '0091'
+
+  # Ultra-Tech стр. 22: «At TL10, add +2 to each model's Complexity.
+  # Each further TL adds +1». Хранилище ×1000 за каждый ТУ после ТУ9.
+  # Цена железа с ТУ не падает — падает только цена софта (стр. 25).
+  complexity_za_tu: {10: 2, 11: 3, 12: 4}
+
+  # Basic Set стр. 472: две программы своей Сложности, 20 на уровень
+  # ниже, 200 на два ниже. High-Capacity умножает всё это на 1.5.
+  slots_base: 2
+
+  # Кибердека даёт ВР даром: ВР не занимает слот, но цена железа ×1.25
+  # (Pyramid: Cyberpunk стр. 6).
+  cyberdeck_cost_mult: 1.25
+
+
+# ─────────────────────────────────────────────── модели (Ultra-Tech стр. 22)
+# complexity — на ТУ9, ТУ введения модели. storage_tb — тоже на ТУ9.
+models:
+  tiny:
+    name: Крохотный
+    name_en: Tiny Computer
+    tl: 9
+    complexity: 3
+    storage_tb: 1
+    cost: 50
+    weight: 0.05
+    lc: 4
+    ref: 'Ultra-Tech стр. 22'
+    note: 'Самый маленький универсальный компьютер в обиходе. Носится
+      на теле, вживляется, встраивается в приборы и роботов.'
+  small:
+    name: Малый
+    name_en: Small Computer
+    tl: 9
+    complexity: 4
+    storage_tb: 10
+    cost: 100
+    weight: 0.5
+    lc: 4
+    ref: 'Ultra-Tech стр. 22'
+    note: 'Ноутбук, носимый компьютер или мозг небольшого робота.'
+  personal:
+    name: Персональный
+    name_en: Personal Computer
+    tl: 9
+    complexity: 5
+    storage_tb: 100
+    cost: 1000
+    weight: 5
+    lc: 4
+    ref: 'Ultra-Tech стр. 22'
+    note: 'Рабочая лошадка: домашний «мозг», машина отдела, компьютер
+      транспорта или робота.'
+  microframe:
+    name: Микрофрейм
+    name_en: Microframe
+    tl: 9
+    complexity: 6
+    storage_tb: 1000
+    cost: 10000
+    weight: 40
+    lc: 3
+    ref: 'Ultra-Tech стр. 22'
+    note: 'Шкаф в лаборатории, сервер этажа, главный компьютер судна.'
+  mainframe:
+    name: Мейнфрейм
+    name_en: Mainframe
+    tl: 9
+    complexity: 7
+    storage_tb: 10000
+    cost: 100000
+    weight: 400
+    lc: 3
+    ref: 'Ultra-Tech стр. 22'
+  macroframe:
+    name: Макрофрейм
+    name_en: Macroframe
+    tl: 9
+    complexity: 8
+    storage_tb: 100000
+    cost: 1000000
+    weight: 4000
+    lc: 3
+    ref: 'Ultra-Tech стр. 22'
+    note: 'Ведёт транспорт, канализацию, энергию и бюрократию целого города.'
+  megacomputer:
+    name: Мегакомпьютер
+    name_en: Megacomputer
+    tl: 9
+    complexity: 9
+    storage_tb: 1000000
+    cost: 10000000
+    weight: 40000
+    lc: 2
+    ref: 'Ultra-Tech стр. 22'
+
+
+# ────────────────────────────────────────────── опции (Ultra-Tech стр. 23)
+# «Multiple options can be chosen, but each option can only be taken once.
+# Cost and weight multipliers are multiplied together. Complexity and LC
+# modifiers are additive, but LC cannot go below LC0.»
+options:
+  compact:
+    name: Компактный
+    name_en: Compact
+    tl: 9
+    cost_mult: 2
+    weight_mult: 0.5
+    ref: 'Ultra-Tech стр. 23'
+    note: 'Легче и дороже. Вдвое меньше батарей и вдвое короче работа.
+      Для импланта обязателен по книге.'
+  fast:
+    name: Быстрый
+    name_en: Fast
+    tl: 9
+    complexity: 1
+    cost_mult: 20
+    excludes: [slow, genius]
+    ref: 'Ultra-Tech стр. 23'
+    note: 'Машина уровня на размер больше.'
+  genius:
+    name: Гениальный
+    name_en: Genius
+    tl: 9
+    complexity: 2
+    cost_mult: 500
+    lc: -1
+    excludes: [fast, slow]
+    ref: 'Ultra-Tech стр. 23'
+    note: 'Передний край процессорного дела.'
+  hardened:
+    name: Закалённый
+    name_en: Hardened
+    tl: 9
+    cost_mult: 2
+    weight_mult: 2
+    ref: 'Ultra-Tech стр. 23'
+    note: 'Держит ЭМИ, микроволны и прочее, что бьёт по электронике:
+      +3 к HT сопротивляться. По Pyramid: Cyberpunk стр. 8 та же
+      закалка даёт −3 чужой программе Ожога и +3 к HT деккера,
+      чтобы устоять и очнуться.'
+  high_capacity:
+    name: Ёмкий
+    name_en: High-Capacity
+    tl: 9
+    cost_mult: 1.5
+    slots_mult: 1.5
+    ref: 'Ultra-Tech стр. 23'
+    note: 'На 50% больше программ разом: три своей Сложности вместо двух.'
+  printed:
+    name: Печатный
+    name_en: Printed
+    tl: 9
+    complexity: -1
+    storage_div: 1000
+    excludes: [quantum]
+    ref: 'Ultra-Tech стр. 23'
+    note: 'Печатается на гибкой поверхности — ткани или коже, цифровой
+      татуировкой. Четыре квадратных фута на фунт веса; у человека
+      около двадцати квадратных футов кожи. Питание только от солнечных
+      или гибких элементов. Порвал поверхность — уничтожил компьютер.'
+  slow:
+    name: Медленный
+    name_en: Slow
+    tl: 9
+    complexity: -1
+    storage_div: 10
+    cost_mult: 0.05
+    excludes: [fast, genius]
+    ref: 'Ultra-Tech стр. 23'
+    note: 'Дешёвые процессоры и память или просто старая модель.
+      Цена делится на 20.'
+  quantum:
+    name: Квантовый
+    name_en: Quantum
+    tl: 9
+    cost_mult: 10
+    weight_mult: 2
+    lc: -1
+    ref: 'Ultra-Tech стр. 23'
+    note: 'Задачи, на которых обычная машина стоит годами, решает быстро:
+      взлом шифра, поиск по гигантским базам. Для дешифровки считается
+      на +5 Сложности (Ultra-Tech стр. 47).'
+
+
+# ───────────────────────────────────────── интерфейсы (Ultra-Tech стр. 23-24)
+terminals:
+  datapad:
+    name: Датапад
+    name_en: Datapad
+    cost: 10
+    weight: 0.05
+    ref: 'Ultra-Tech стр. 23'
+    note: 'Экранчик с сенсором размером с телефон. −2 к навыку на долгих
+      и сложных задачах.'
+  sleeve:
+    name: Наплечный экран
+    name_en: Sleeve Display
+    cost: 50
+    weight: 0
+    ref: 'Ultra-Tech стр. 24'
+    note: 'Квадрат цифровой ткани, вшитый в одежду или броню.'
+  portable:
+    name: Переносной терминал
+    name_en: Portable Terminal
+    cost: 50
+    weight: 0.5
+    ref: 'Ultra-Tech стр. 24'
+    note: 'Цветной экран и полный ввод-вывод, как у ноутбука.'
+
+
+# ───────────────────────────────────────────────── ВР (Ultra-Tech стр. 54)
+# Это программы, и цена у них по Таблице стоимости софта из software.yaml.
+vr:
+  basic:   {name: базовая,    complexity: 4, ref: 'Ultra-Tech стр. 54'}
+  full:    {name: полная,     complexity: 5, ref: 'Ultra-Tech стр. 54'}
+  total:   {name: тотальная,  complexity: 6, ref: 'Ultra-Tech стр. 54'}
+
+
+# ────────────────────────────────────────────────────────────── оболочки
+# Во что железо вставлено. Своя цена, свои очки, своя операция.
+shells:
+  computer_implant:
+    name: Компьютер-имплант
+    name_en: Computer Implant
+    tl: 9
+    cost: 4000
+    points: 7
+    lc: 4
+    surgery: major
+    surgery_tl10: minor
+    implant: true
+    traits: 'Аксессуар (крохотный компьютер) [1]; Фотографическая память
+      (Временный недостаток, электрический, −20%; Только записанные
+      данные, −20%) [6]. 7 очков.'
+    ref: 'Ultra-Tech стр. 215-216'
+    note: 'Компьютер в черепе со своим прямым нейроинтерфейсом. Файл
+      вызывается мыслью, данные ползут по краю зрения, машина слышна
+      как голос в голове. Умеет оптическое распознавание глазами и ушами
+      хозяина: пролистал документ — он в базе. Книга требует внутрь
+      КРОХОТНЫЙ компьютер с опцией compact. Пользователю нужен ещё
+      нейроджек (Ultra-Tech стр. 217) или радиоимплант (стр. 211).
+      ВАЖНО: «несколько программ теоретически можно запустить разом,
+      но сосредоточиться пользователь может только на одной».'
+
+  digital_mind:
+    name: Имплант с цифровым разумом
+    name_en: Computer Implant Template
+    tl: 9
+    cost: 4000
+    points: -17
+    lc: 4
+    surgery: major
+    surgery_tl10: minor
+    implant: true
+    needs_ai: true
+    ref: 'Ultra-Tech стр. 216'
+    note: 'Та же коробка, но с собственным разумом: шаблон на −17 очков
+      плюс любой шаблон ИИ (Ultra-Tech стр. 25) или эмуляции сознания
+      (стр. 220). Разум внутри — обычно НПС: послушный идёт Союзником
+      с постоянным появлением (цена ×4, он же имплант) и усилением
+      Приспешник; бывает и Врагом, и тогда у хозяина обычно есть
+      Недобровольный долг, объясняющий, почему имплант до сих пор
+      не вырезали. Считается отдельной сущностью: попадание в череп
+      сверх DR хозяина, DR черепа и укрытия в половину его HP может
+      повредить машину, но отключка хозяина на сознание импланта
+      не влияет.'
+
+  cyberdeck_implant:
+    name: Кибердека-имплант
+    name_en: Implant Cyberdeck
+    tl: 9
+    cost: 0
+    points: 7
+    lc: 4
+    surgery: major
+    surgery_tl10: minor
+    implant: true
+    cyberdeck: true
+    terminal: sleeve
+    ref: 'Pyramid: Cyberpunk стр. 6'
+    note: 'Компьютер, заточенный под прямой нейроинтерфейс с сетью.
+      ВР зашита в железо отдельной подсистемой и слота НЕ занимает —
+      за это цена железа ×1.25. Сложности машины всё равно должно
+      хватать на выбранный уровень ВР. Имплант управляется только
+      нейроинтерфейсом и считается чертой на 7 очков (Ultra-Tech
+      стр. 215). Цена по книге включает наплечный экран носимой
+      версии — у чистого импланта его нет.'
+
+  cyberdeck_carried:
+    name: Кибердека носимая
+    name_en: Cyberdeck
+    tl: 9
+    cost: 0
+    points: 0
+    lc: 4
+    implant: false
+    cyberdeck: true
+    ref: 'Pyramid: Cyberpunk стр. 6'
+    note: 'Та же логика, но снаружи: дека в руках, а не в черепе.'
+
+
+# ──────────────────────────────────────────────────────────────── сборки
+#
+# `book_cost` — цена, напечатанная в книге. Валидатор пересчитывает
+# сборку по правилам и сверяется с ней: это проверка не данных,
+# а самой нашей арифметики.
+builds:
+
+# ── книжный минимум ────────────────────────────────────────────────────
+- id: implant-book
+  name: Компьютер-имплант — книжный
+  shell: computer_implant
+  model: tiny
+  options: [compact]
+  book_example: true
+  note: 'Ровно то, что печатает Ultra-Tech стр. 216: «$4,000 + the cost
+    of a tiny computer (p. 22) with the compact option». Дешевле не бывает,
+    и в черепе это весит четверть унции.'
+
+- id: implant-fast
+  name: Компьютер-имплант — быстрый
+  shell: computer_implant
+  model: tiny
+  options: [compact, fast]
+  note: 'Ступень вверх по Сложности за двадцатикратную цену железа.
+    Самая ходовая гражданская сборка: одна ступень решает, влезет ли
+    в голову полная ВР.'
+
+- id: implant-hardened
+  name: Компьютер-имплант — закалённый
+  shell: computer_implant
+  model: tiny
+  options: [compact, hardened, high_capacity]
+  note: 'Сложность как у книжного, но держит ЭМИ и тянет в полтора раза
+    больше программ. Для того, у кого машина в голове, закалка — не
+    украшение: по Pyramid: Cyberpunk стр. 8 она же режет −3 чужому Ожогу.'
+
+- id: implant-street
+  name: Компьютер-имплант — уличный боевой
+  shell: computer_implant
+  model: tiny
+  options: [compact, fast, hardened, high_capacity]
+  note: 'Всё вместе: ступень Сложности, закалка и полуторный запас слотов.
+    Верхняя разумная граница для крохотного корпуса.'
+
+- id: implant-genius
+  name: Компьютер-имплант — гениальный
+  shell: computer_implant
+  model: tiny
+  options: [compact, genius]
+  note: 'Две ступени Сложности за пятисоткратную цену. Столько же стоит
+    приличная квартира; берут те, кому машина в голове нужна как рабочий
+    инструмент, а не как записная книжка.'
+
+- id: implant-small-street
+  name: Компьютер-имплант — на малом корпусе
+  shell: computer_implant
+  model: small
+  options: [compact, fast, hardened, high_capacity]
+  homerule: true
+  why: 'Книга кладёт внутрь КРОХОТНЫЙ компьютер. Малый — на ступень
+    больше и вдесятеро тяжелее, и это отступление от статблока, а не
+    опция. Держим записью, потому что такая сборка уже ходит по листам;
+    ГМ решает, пускать ли её. Без compact она весит фунт — фунт в черепе.'
+  note: 'Ровно та сборка, что нашлась в живой выгрузке с заметкой
+    «$5 000» — только там не было и compact, то есть железо стоило
+    $6 000 и весило фунт. С compact, как требует книга, железо дороже
+    самого импланта втрое.'
+
+# ── цифровой разум ─────────────────────────────────────────────────────
+- id: implant-ai
+  name: Имплант с цифровым разумом
+  shell: digital_mind
+  model: tiny
+  options: [compact, genius]
+  book_example: true
+  note: 'Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer
+    (p. 22) and AI software (p. 25) or a mind emulation program».
+    Гениальная опция взята не для красоты: невольевой ИИ требует
+    Сложности (IQ/2)+2, то есть для IQ 10 — Сложности 7, и крохотный
+    корпус дотягивается туда только через genius на ТУ10. Цена самой
+    программы ИИ считается по Таблице стоимости софта и здесь не учтена.'
+
+# ── кибердеки-импланты, книжные модели ─────────────────────────────────
+- id: deck-implant-basic
+  name: Кибердека-имплант — базовая ВР
+  shell: cyberdeck_implant
+  model: tiny
+  options: [fast]
+  vr: basic
+  book_example: true
+  book_cost: 1600
+  book_tl: 9
+  note: 'Печатная модель Pyramid: Cyberpunk стр. 6: «Complexity 4 with
+    basic VR: $1,600; 0.05 lbs.»'
+
+- id: deck-implant-full
+  name: Кибердека-имплант — полная ВР
+  shell: cyberdeck_implant
+  model: tiny
+  options: [genius]
+  vr: full
+  book_example: true
+  book_cost: 32300
+  book_tl: 9
+  note: 'Вторая печатная модель: «Complexity 5 with full VR: $32,300».
+    На ТУ9 крохотный корпус выше этого не поднимается — оттого в статье
+    у импланта и нет версии с тотальной ВР.'
+
+- id: deck-implant-total
+  name: Кибердека-имплант — тотальная ВР (ТУ10)
+  shell: cyberdeck_implant
+  model: tiny
+  options: [fast]
+  vr: total
+  note: 'На ТУ10 у всех кибердек +2 Сложности, и крохотный корпус
+    с опцией fast дотягивает до Сложности 6 — ровно столько, сколько
+    просит тотальная ВР. Наш мир — ТУ10, так что это та дека, которую
+    покупают в Лос-Анджелесе, а не в книге.'
+
+- id: deck-implant-total-genius
+  name: Кибердека-имплант — тотальная ВР, гениальная (ТУ10)
+  shell: cyberdeck_implant
+  model: tiny
+  options: [genius, hardened, high_capacity]
+  vr: total
+  note: 'Верх линейки для черепа: Сложность 7 на ТУ10, закалка против
+    Ожога и полуторный запас слотов. Столько стоит небольшой дом.'
+
+# ── книжные кибердеки не-импланты: проверка нашей арифметики ───────────
+- id: deck-standard-c4
+  name: Стандартная дека — базовая ВР
+  shell: cyberdeck_carried
+  model: personal
+  options: [slow]
+  vr: basic
+  terminal: portable
+  book_example: true
+  book_cost: 415
+  book_tl: 9
+  book_cost_note: 'книга округлила $412,50 до $415'
+
+- id: deck-standard-c5
+  name: Стандартная дека — полная ВР
+  shell: cyberdeck_carried
+  model: personal
+  options: []
+  vr: full
+  terminal: portable
+  book_example: true
+  book_cost: 2300
+  book_tl: 9
+
+- id: deck-standard-c6
+  name: Стандартная дека — тотальная ВР
+  shell: cyberdeck_carried
+  model: personal
+  options: [fast]
+  vr: total
+  terminal: portable
+  book_example: true
+  book_cost: 28050
+  book_tl: 9
+
+- id: deck-ultralight-c5
+  name: Сверхлёгкая дека — полная ВР
+  shell: cyberdeck_carried
+  model: small
+  options: [fast]
+  vr: full
+  terminal: datapad
+  book_example: true
+  book_cost: 3510
+  book_tl: 9
+
+- id: deck-cherried-c5
+  name: Дека ковбоя — полная ВР
+  shell: cyberdeck_carried
+  model: personal
+  options: [hardened, high_capacity]
+  vr: full
+  terminal: portable
+  book_example: true
+  book_cost: 4800
+  book_tl: 9
+
+- id: deck-cherried-c7
+  name: Дека ковбоя — тотальная ВР, гениальная
+  shell: cyberdeck_carried
+  model: personal
+  options: [genius, hardened, high_capacity]
+  vr: total
+  terminal: portable
+  book_example: true
+  book_cost: 1878050
+  book_tl: 9
+
+- id: deck-cherried-c6
+  name: Дека ковбоя — тотальная ВР
+  shell: cyberdeck_carried
+  model: personal
+  options: [fast, hardened, high_capacity]
+  vr: total
+  terminal: portable
+  book_example: true
+  book_cost: 76050
+  book_tl: 9
+  book_cost_note: 'РАСХОЖДЕНИЕ. Наша арифметика даёт $78 050, книга
+    печатает $76 050. Способ проверен на шести других моделях статьи и
+    сходится до доллара, поэтому здесь вероятнее опечатка в журнале.
+    Разбор — в решении 0091; молча не правим ни то, ни другое.'
