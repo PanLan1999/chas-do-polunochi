@@ -5,17 +5,22 @@
     python скрипты/validate_computers.py
 
 Главная проверка здесь необычная: валидатор пересчитывает **книжные
-примеры** — девять печатных кибердек Pyramid: Cyberpunk стр. 6 — и
+примеры** — двенадцать печатных кибердек Pyramid: Cyberpunk стр. 6 — и
 сверяет свой итог с ценой, напечатанной в журнале. Это проверка не
 данных, а нашей собственной арифметики: если способ сборки понят
 неверно, книжная сумма не сойдётся.
 
-Семь из девяти сходятся до доллара. Два расхождения разобраны
-в решении 0091 и объявлены в данных полем `book_cost_note` — валидатор
+Девять из двенадцати сходятся до доллара. Три расхождения — округление
+книги вверх до пятёрки и одна вероятная опечатка журнала — разобраны
+в решении 0091 и объявлены в данных полем `book_cost_note`: валидатор
 требует, чтобы у каждого расхождения такое объяснение было, и падает,
 если расхождение появилось молча.
+
+Вторая половина файла сверяет с данными **таблицы статьи**
+`нетран/konsolnye-kovboi.md`: они набраны руками и разошлись бы молча
+(решение 0094). Что сторож жив, показывает `скрипты/test_statya.py`.
 """
-import sys
+import re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -134,6 +139,225 @@ for b in BUILDS:
                     .replace(",", " "))
 
 
+# ------------------------------------------- статья и данные не разошлись
+
+# `нетран/konsolnye-kovboi.md` — читаемый текст правил, и таблицы железа
+# в нём написаны РУКАМИ: статью читают подряд, генерировать её незачем
+# (решение 0093). Значит она разойдётся с YAML на первой же правке цены
+# или Сложности — и разойдётся молча, потому что таблица в тексте
+# выглядит одинаково правдоподобно с любыми числами.
+#
+# Здесь она сверяется с данными построчно: модели, опции, книжные деки,
+# счёт клиники и семь одиночных чисел, живущих в прозе. Тот же сторож
+# у программ — в `validate_software.py`.
+
+STATYA = C.ROOT / "нетран" / "konsolnye-kovboi.md"
+STATYA_ROWS = 0
+# Тест проверки (`test_statya.py`) подсовывает порченую копию статьи:
+# зелёный валидатор ничего не доказывает, пока не показано, что он
+# краснеет от подложенной ошибки.
+if "--statya" in sys.argv:
+    STATYA = Path(sys.argv[sys.argv.index("--statya") + 1])
+
+# Ячейки книжной таблицы дек: строка статьи -> сборки по колонкам
+# «Сл. 4 / Сл. 5 / Сл. 6». None — цена, которой у нас нет сборкой.
+DEKI = {
+    "Стандартная": ["deck-standard-c4", "deck-standard-c5", "deck-standard-c6"],
+    "Сверхлёгкая": ["deck-ultralight-c4", "deck-ultralight-c5", "deck-ultralight-c6"],
+    "Носимая или имплант": ["deck-implant-basic", "deck-implant-full", None],
+    "Ковбоя (Hardened + High-Cap)": ["deck-cherried-c4", "deck-cherried-c5",
+                                     "deck-cherried-c6"],
+}
+
+
+def _cells(line):
+    return [c.strip().strip("*").strip() for c in line.strip().strip("|").split("|")]
+
+
+def _num(s):
+    """«$10 000 000», «0.05 фн», «2 300» -> float. «—» -> None."""
+    s = (s.replace(" ", " ").replace("$", "").replace("фн", "")
+          .replace(" ", "").replace(",", ".").strip())
+    if not s or s in "—–-":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def _mult(s):
+    """«×1.5» -> 1.5, «÷20» -> 0.05, «—» -> 1.0 (множителя нет)."""
+    s = s.strip()
+    if s in ("—", "–", "-", ""):
+        return 1.0
+    if s[0] in "×x*":
+        return _num(s[1:])
+    if s[0] in "÷/":
+        v = _num(s[1:])
+        return 1.0 / v if v else None
+    return None
+
+
+def _cmod(s):
+    """«+1» -> 1, «−1» -> −1, «—» -> 0 (Сложность не двигается)."""
+    s = s.strip().replace("−", "-").replace("–", "-")
+    if s in ("—", ""):
+        return 0
+    try:
+        return int(s)
+    except ValueError:
+        return None
+
+
+def _same(a, b, eps=0.005):
+    return a is not None and b is not None and abs(a - b) <= eps
+
+
+if not STATYA.exists():
+    bad("S1", "статья", "нетран/konsolnye-kovboi.md не найдена — "
+                        "статья правил пропала")
+else:
+    TEXT = STATYA.read_text(encoding="utf-8")
+    LINES = [l for l in TEXT.splitlines() if l.lstrip().startswith("|")]
+
+    # --- таблица моделей: Сложность на двух ТУ, вес, цена
+    by_name = {m["name"]: (k, m) for k, m in MODELS.items()}
+    seen = set()
+    for line in LINES:
+        c = _cells(line)
+        if len(c) != 5 or c[0] not in by_name:
+            continue
+        key, m = by_name[c[0]]
+        seen.add(key)
+        STATYA_ROWS += 1
+        tag = f"статья/{c[0]}"
+        want10 = m["complexity"] + C.tl_bonus(10, COMP)
+        if _cmod(c[1]) != m["complexity"]:
+            bad("S0", tag, f"Сложность на ТУ9 «{c[1]}», в данных {m['complexity']}")
+        if _cmod(c[2]) != want10:
+            bad("S0", tag, f"Сложность на ТУ10 «{c[2]}», в данных {want10}")
+        if not _same(_num(c[3]), m["weight"]):
+            bad("S0", tag, f"вес «{c[3]}», в данных {m['weight']:g} фн")
+        if not _same(_num(c[4]), m["cost"]):
+            bad("S0", tag, f"цена «{c[4]}», в данных {C.money(m['cost'])}")
+    for key, m in MODELS.items():
+        if key not in seen:
+            bad("S1", "статья", f"модели «{m['name']}» нет в таблице статьи")
+
+    # --- таблица опций: модификатор Сложности и два множителя
+    by_en = {o["name_en"].lower(): (k, o) for k, o in OPTIONS.items()}
+    seen = set()
+    for line in LINES:
+        c = _cells(line)
+        if len(c) != 5 or c[0].lower() not in by_en:
+            continue
+        key, o = by_en[c[0].lower()]
+        seen.add(key)
+        STATYA_ROWS += 1
+        tag = f"статья/{c[0]}"
+        if _cmod(c[1]) != o.get("complexity", 0):
+            bad("S0", tag, f"модификатор Сложности «{c[1]}», "
+                           f"в данных {o.get('complexity', 0):+d}")
+        if not _same(_mult(c[2]), o.get("cost_mult", 1)):
+            bad("S0", tag, f"множитель цены «{c[2]}», "
+                           f"в данных ×{o.get('cost_mult', 1):g}")
+        if not _same(_mult(c[3]), o.get("weight_mult", 1)):
+            bad("S0", tag, f"множитель веса «{c[3]}», "
+                           f"в данных ×{o.get('weight_mult', 1):g}")
+    for key, o in OPTIONS.items():
+        if key not in seen:
+            bad("S1", "статья", f"опции «{o['name_en']}» нет в таблице статьи")
+
+    # --- книжные деки: цена из журнала стоит рядом с нашим пересчётом
+    BUILD_BY_ID = {b["id"]: b for b in BUILDS}
+    seen = set()
+    for line in LINES:
+        c = _cells(line)
+        if len(c) != 5 or c[0] not in DEKI:
+            continue
+        seen.add(c[0])
+        STATYA_ROWS += 1
+        for col, bid in enumerate(DEKI[c[0]]):
+            got = _num(c[col + 1])
+            tag = f"статья/дека {c[0]}, колонка {col + 1}"
+            if bid is None:
+                if got is not None:
+                    bad("S2", tag, f"цена {C.money(got)} без сборки в данных — "
+                                   "сверить не с чем")
+                continue
+            b = BUILD_BY_ID.get(bid)
+            if b is None:
+                bad("S0", tag, f"сборки '{bid}' нет в данных")
+            elif got is None:
+                bad("S0", tag, f"цены нет, а сборка '{bid}' её даёт: "
+                               f"{C.money(b.get('book_cost'))}")
+            elif not _same(got, b.get("book_cost")):
+                bad("S0", tag, f"цена {C.money(got)}, в данных "
+                               f"{C.money(b.get('book_cost'))} у '{bid}'")
+    for row in DEKI:
+        if row not in seen:
+            bad("S1", "статья", f"строки «{row}» нет в таблице дек")
+
+    # --- счёт клиники за операцию (Ultra-Tech стр. 207)
+    surg_ru = {v: k for k, v in C.SURGERY_RU.items()}
+    seen = set()
+    for line in LINES:
+        c = _cells(line)
+        if len(c) != 6 or c[0].lower() not in surg_ru:
+            continue
+        key = surg_ru[c[0].lower()]
+        seen.add(key)
+        STATYA_ROWS += 1
+        want = C.SURGERY_COST[key]
+        if not _same(_num(c[5]), want):
+            bad("S0", f"статья/операция {c[0]}", f"счёт «{c[5]}», "
+                                                 f"в данных {C.money(want)}")
+    for key, ru in C.SURGERY_RU.items():
+        if key not in seen:
+            bad("S1", "статья", f"операции «{ru}» нет в таблице счёта клиники")
+
+    # --- одиночные числа, живущие в прозе
+    # Абзацы статьи перенесены по строкам, и число легко оказывается
+    # на переносе. Ищем по тексту со схлопнутыми пробелами, иначе
+    # проверка отвалится молча от одной только переверстки абзаца.
+    FLAT = re.sub(r"\s+", " ", TEXT)
+
+    def scalar(pattern, want, what, conv=_num, sev="S0"):
+        global STATYA_ROWS
+        STATYA_ROWS += 1
+        m = re.search(pattern, FLAT)
+        if not m:
+            bad("S1", "статья", f"{what}: строки нет в статье — "
+                                "проверять стало нечего")
+            return
+        got = [conv(g) for g in m.groups()]
+        want = want if isinstance(want, (list, tuple)) else [want]
+        for g, w in zip(got, want):
+            if not _same(g, w):
+                bad(sev, "статья", f"{what}: в статье {g:g}, в данных {w:g}")
+
+    scalar(r"цена железа \*\*×([\d.,]+)\*\*",
+           COMP["meta"]["cyberdeck_cost_mult"], "надбавка кибердеки")
+    scalar(r"\*\*(\d) на базовую, (\d) на полную, (\d) на тотальную\*\*",
+           [VR["basic"]["complexity"], VR["full"]["complexity"],
+            VR["total"]["complexity"]], "Сложность под уровни ВР")
+    scalar(r"=\s*\*\*(\d+) очков\*\*",
+           SHELLS["computer_implant"]["points"], "очки компьютера-импланта")
+    scalar(r"цена \*\*\$([\d  ]+) плюс крохотный",
+           SHELLS["computer_implant"]["cost"], "цена компьютера-импланта")
+
+    # Запас программ: Basic Set стр. 472 в «нижних» единицах. Машина
+    # Сложности 5 держит 2 своей Сложности, то есть 200 единиц Сл.3;
+    # 300 бывает только с High-Capacity, и это разные числа.
+    rows = dict(C.slots(5, 1.0))
+    scalar(r"\*\*Две программы своей Сложности, (\d+) на уровень ниже, "
+           r"([\d  ]+) на два ниже, ([\d  ]+) на три\*\*",
+           [rows.get(4), rows.get(3), rows.get(2)], "лесенка слотов")
+    scalar(r"На машине Сложности 5 запас — ([\d  ]+) единиц",
+           rows.get(3), "запас машины Сложности 5")
+
+
 # ------------------------------------------------------------ вывод
 
 order_sev = {"S0": 0, "S1": 1, "S2": 2, "S3": 3}
@@ -149,6 +373,7 @@ implants = sum(1 for b in BUILDS if SHELLS[b["shell"]].get("implant"))
 print(f"\nпроверено сборок: {len(BUILDS)} (имплантов {implants}), "
       f"моделей {len(MODELS)}, опций {len(OPTIONS)}")
 print(f"книжных цен пересчитано: {len(book)}, сошлось до доллара: {soshlos}")
+print(f"сверено с таблицами статьи: {STATYA_ROWS} строк и одиночных чисел")
 print(f"замечаний: {len(problems)}  "
       f"(S0: {sum(1 for p in problems if p[0]=='S0')}, "
       f"S1: {sum(1 for p in problems if p[0]=='S1')}, "
