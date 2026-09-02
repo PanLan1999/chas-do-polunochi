@@ -396,8 +396,11 @@ def table(headers, rows, widths=None, size=8.0, caption=None, zebra=True):
 # ─────────────────────────────────────────────────────────────────────────────
 
 
-def box(title, lines, kind="note"):
-    """kind: note (серая), warn (красная полоса), example (пример на полях)."""
+def box(title, lines, kind="note", title_size=9):
+    """kind: note (серая), warn (красная полоса), example (пример на полях).
+
+    title_size поднимают, когда заголовок врезки должен кричать: так набрана
+    пометка «НЕ НАЙДЕНО» в руководстве по нетрану."""
     tbl = doc.add_table(rows=1, cols=1)
     tbl.alignment = WD_TABLE_ALIGNMENT.LEFT
     tbl.autofit = False
@@ -416,7 +419,7 @@ def box(title, lines, kind="note"):
     first = cell.paragraphs[0]
     first.paragraph_format.space_after = Pt(3)
     first.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    add_runs(first, title.upper(), font=HEAD, size=9, color=ACCENT, bold=True)
+    add_runs(first, title.upper(), font=HEAD, size=title_size, color=ACCENT, bold=True)
 
     for item in lines:
         if isinstance(item, tuple):
