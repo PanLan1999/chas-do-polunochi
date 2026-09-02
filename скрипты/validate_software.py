@@ -168,6 +168,51 @@ for a, b in zip(tls, tls[1:]):
                 "(Ultra-Tech стр. 25)")
 
 
+# ------------------------------------------- статья и данные не разошлись
+
+# Статья `нетран/konsolnye-kovboi.md` — читаемый текст правил, и таблица
+# двенадцати программ в ней написана руками (решение 0093). Значит она
+# может разойтись с YAML на первой же правке Сложности или цены.
+# Эта проверка не даёт разойтись молча: имя, базовая Сложность и цена
+# на ТУ кампании сверяются построчно.
+STATYA = ROOT / "нетран" / "konsolnye-kovboi.md"
+if STATYA.exists():
+    text = STATYA.read_text(encoding="utf-8")
+    tl = CAMPAIGN_TL
+    row = re.compile(
+        r"^\|\s*\*\*(?P<ru>[^*]+)\*\*\s*\((?P<en>[^)]+)\)\s*\|"
+        r"[^|]*\|[^|]*\|\s*(?P<c>\d+)\s*\|\s*\$(?P<cost>[\d  ]+)\s*\|",
+        re.M)
+    v_yaml = {p["name_en"]: p for p in PROGRAMS if p.get("razdel") == "netrun"}
+    found = set()
+    for m in row.finditer(text):
+        en = m.group("en").strip()
+        prog = v_yaml.get(en)
+        if not prog:
+            continue
+        found.add(en)
+        c = int(m.group("c"))
+        if c != prog["base_complexity"]:
+            bad("S0", f"статья/{en}", f"базовая Сложность {c}, "
+                                      f"в данных {prog['base_complexity']}")
+        cost = int(m.group("cost").replace(" ", "").replace(" ", ""))
+        row_tbl = TABLE.get(max(tl, prog.get("tl", tl))) or {}
+        want = row_tbl.get(prog["base_complexity"])
+        if want is not None and cost != want:
+            bad("S0", f"статья/{en}", f"цена ${cost}, по таблице ${want:g} "
+                                      f"на ТУ{tl}")
+        if prog["name"] != m.group("ru").strip():
+            bad("S1", f"статья/{en}", f"имя «{m.group('ru').strip()}», "
+                                      f"в данных «{prog['name']}»")
+    missing = sorted(set(v_yaml) - found)
+    if missing:
+        bad("S0", "статья", "в таблице статьи нет программ: "
+                            + ", ".join(missing))
+else:
+    bad("S1", "статья", "нетран/konsolnye-kovboi.md не найдена — "
+                        "статья правил пропала")
+
+
 # ------------------------------------------- собранная библиотека
 
 # Библиотека — файл генерируемый, поэтому её здесь не собирают, а лишь
