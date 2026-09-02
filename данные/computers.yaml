@@ -489,6 +489,17 @@ builds:
   book_cost: 28050
   book_tl: 9
 
+- id: deck-ultralight-c4
+  name: Сверхлёгкая дека — базовая ВР
+  shell: cyberdeck_carried
+  model: small
+  options: []
+  vr: basic
+  terminal: datapad
+  book_example: true
+  book_cost: 435
+  book_tl: 9
+
 - id: deck-ultralight-c5
   name: Сверхлёгкая дека — полная ВР
   shell: cyberdeck_carried
@@ -499,6 +510,30 @@ builds:
   book_example: true
   book_cost: 3510
   book_tl: 9
+
+- id: deck-ultralight-c6
+  name: Сверхлёгкая дека — тотальная ВР
+  shell: cyberdeck_carried
+  model: small
+  options: [genius]
+  vr: total
+  terminal: datapad
+  book_example: true
+  book_cost: 65510
+  book_tl: 9
+
+- id: deck-cherried-c4
+  name: Дека ковбоя — базовая ВР
+  shell: cyberdeck_carried
+  model: personal
+  options: [slow, hardened, high_capacity]
+  vr: basic
+  terminal: portable
+  book_example: true
+  book_cost: 540
+  book_tl: 9
+  book_cost_note: 'книга округлила $537,50 до $540 — та же лесенка
+    округления, что у стандартной деки с базовой ВР'
 
 - id: deck-cherried-c5
   name: Дека ковбоя — полная ВР
