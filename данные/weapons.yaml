@@ -559,7 +559,7 @@ weapons:
     etc: true
   note: ретро-ствол на реальном боеприпасе; карманный дешёвый, ST 5, 0.9 фунта
 - id: armaham-center-contender-11mm
-  name: Armaham Center Contender 11мм
+  name: Armaham Center Contender 11mm
   family: powder
   class: pistol
   tl: 10
@@ -1283,7 +1283,7 @@ weapons:
     etc: true
   note: компактный ПП
 - id: tecsler-sqs-8mm
-  name: TECSLER SQС
+  name: TECSLER SQC
   family: powder
   class: smg
   tl: 10
@@ -1318,7 +1318,7 @@ weapons:
     etc: true
   note: ПП
 - id: miao-8mm
-  name: MIAO 8мм
+  name: MIAO 8mm
   family: powder
   class: smg
   tl: 10
@@ -1353,7 +1353,7 @@ weapons:
     etc: true
   note: ПП
 - id: tetravalle-g99-9mm
-  name: Tetravalle G99 9мм
+  name: Tetravalle G99 9mm
   family: powder
   class: smg
   tl: 10
@@ -1492,7 +1492,7 @@ weapons:
     rcl: 2
     etc: true
 - id: h-k-kaskad-sd-shepot-9mm
-  name: H&K KASKAD-SD ШЁПОТ 9mm
+  name: H&K KASKAD-SD WHISPER 9mm
   family: powder
   class: smg
   tl: 10
@@ -1663,7 +1663,7 @@ weapons:
     rcl: 2
     etc: true
 - id: ak-2047-flatline-8mm
-  name: AK 2047 Flatline 8мм
+  name: AK 2047 Flatline 8mm
   family: powder
   class: rifle
   tl: 10
@@ -1697,7 +1697,7 @@ weapons:
     rcl: 3
     etc: true
 - id: rg-62-2100-svo-5mm
-  name: RG-62 2100 SVO 5мм
+  name: RG-62 2100 SVO 5mm
   family: powder
   class: rifle
   tl: 10
@@ -1731,7 +1731,7 @@ weapons:
     rcl: 2
     etc: true
 - id: armaham-patriot-5mm
-  name: Armaham Patriot 5мм
+  name: Armaham Patriot 5mm
   family: powder
   class: rifle
   tl: 10
@@ -1766,7 +1766,7 @@ weapons:
     etc: true
   note: укороченная штурмовая, дальность 750
 - id: armaham-fn-evo-8mm
-  name: Armaham FN EVO 8мм
+  name: Armaham FN EVO 8mm
   family: powder
   class: rifle
   tl: 10
@@ -1801,7 +1801,7 @@ weapons:
     etc: true
     tweak: 1
 - id: tex-zayin-8mm
-  name: TEX Zayin 8мм
+  name: TEX Zayin 8mm
   family: powder
   class: rifle
   tl: 10
@@ -1869,7 +1869,7 @@ weapons:
     rcl: 2
     etc: true
 - id: qbz-tactic-5mm
-  name: QBZ Tactic 5мм
+  name: QBZ Tactic 5mm
   family: powder
   class: rifle
   tl: 10
@@ -2009,7 +2009,7 @@ weapons:
   note: «Экспорт» — охотничий штуцер под слоновий патрон; отдача книжная и зверская
   role: sniper
 - id: armaham-tac-505-8mm
-  name: Armaham TAC 505 8мм
+  name: Armaham TAC 505 8mm
   family: powder
   class: rifle
   tl: 9
@@ -2045,7 +2045,7 @@ weapons:
   note: снайперская, Acc 6+3, сошки
   role: sniper
 - id: armaham-carber-15mm
-  name: Armaham Carber 15мм
+  name: Armaham Carber 15mm
   family: powder
   class: rifle
   tl: 9
@@ -2081,7 +2081,7 @@ weapons:
   note: противоматериальная, 30 фунтов
   role: sniper
 - id: arisaka-genesis-8mm
-  name: Arisaka Genesis 8мм
+  name: Arisaka Genesis 8mm
   family: powder
   class: rifle
   tl: 10
@@ -2117,7 +2117,7 @@ weapons:
   note: снайперская самозарядная
   role: sniper
 - id: tetra-awm-21-8mm
-  name: Tetra AWM 21 8мм
+  name: Tetra AWM 21 8mm
   family: powder
   class: rifle
   tl: 10
@@ -2225,7 +2225,7 @@ weapons:
   note: снайперская
   role: sniper
 - id: volia-nasledie-8mm
-  name: VOLIA НАСЛЕДИЕ 8mm
+  name: VOLIA LEGACY 8mm
   family: powder
   class: rifle
   tl: 10
@@ -2259,7 +2259,7 @@ weapons:
     rcl: 2
     etc: true
 - id: volia-nasledie-74-5mm
-  name: VOLIA НАСЛЕДИЕ-74 5mm
+  name: VOLIA LEGACY-74 5mm
   family: powder
   class: rifle
   tl: 10
@@ -2463,7 +2463,7 @@ weapons:
     rcl: 2
     etc: true
 - id: h-k-g311-bezgilza-5mm
-  name: H&K G-311 БЕЗГИЛЬЗА 5mm
+  name: H&K G-311 CASELESS 5mm
   family: powder
   class: rifle
   tl: 10
@@ -3098,7 +3098,7 @@ weapons:
     rcl: 4
     etc: true
 - id: armaham-ub-18
-  name: Armaham UB-18 подствольный
+  name: Armaham UB-18 Underbarrel
   family: powder
   class: shotgun
   tl: 10
@@ -3370,7 +3370,7 @@ weapons:
     rcl: 2
     etc: true
 - id: armaham-ultrasaw-8mm
-  name: Armaham ULTRASAW 8mm гатлинг
+  name: Armaham ULTRASAW 8mm Gatling
   family: powder
   class: gatling
   tl: 10
@@ -3651,7 +3651,7 @@ weapons:
   lc: 3
   deviation: +1 кубик к книжному Gauss Pistol — приём соавтора
 - id: qbz-sh-ng-chu-ng-4mm
-  name: QBZ Сhōng-chuáng
+  name: QBZ Chōng-chuáng
   family: gauss
   class: smg
   tl: 10
@@ -4118,7 +4118,7 @@ weapons:
   cost: 6400
   lc: 2
 - id: chiparm-sverchok-3mm
-  name: CHIPARM СВЕРЧОК 3mm
+  name: CHIPARM CRICKET 3mm
   family: gauss
   class: pistol
   tl: 10
@@ -4184,7 +4184,7 @@ weapons:
     etc: false
   note: служебный гаусс в корпусе SIG-Sauer P226
 - id: cobra-razryad-4mm
-  name: Cobra РАЗРЯД 4mm
+  name: Cobra DISCHARGE 4mm
   family: gauss
   class: pistol
   tl: 10
@@ -4217,7 +4217,7 @@ weapons:
     etc: false
   note: 'укороченный, по обводам Glock 17: короче ствол — меньше Acc, но лезет под пиджак'
 - id: phoenix-arm-katushka-18mm
-  name: Phoenix Arm. КАТУШКА 18mm
+  name: Phoenix Arm. COIL 18mm
   family: gauss
   class: shotgun
   tl: 10
@@ -4283,7 +4283,7 @@ weapons:
     etc: false
   note: машинный пистолет по обводам Steyr TMP
 - id: aec-katod-4mm
-  name: AEC КАТОД 4mm
+  name: AEC KATOD 4mm
   family: gauss
   class: smg
   tl: 10
@@ -4316,7 +4316,7 @@ weapons:
     etc: false
   note: булл-пап с магазином поверх ствола, как FN P90
 - id: hawon-anod-3mm
-  name: HAWON АНОД 3mm
+  name: HAWON ANODE 3mm
   family: gauss
   class: smg
   tl: 10
@@ -4349,7 +4349,7 @@ weapons:
     etc: false
   note: 'игольник в корпусе H&K MP7A1: сто двадцать дротиков и никакой отдачи'
 - id: tetravalle-solenoid-4mm
-  name: Tetravalle СОЛЕНОИД 4mm
+  name: Tetravalle SOLENOID 4mm
   family: gauss
   class: smg
   tl: 10
@@ -4382,7 +4382,7 @@ weapons:
     etc: false
   note: квадратный кожух и складной приклад — по IMI Uzi
 - id: eve-puls-4mm
-  name: EVE ПУЛЬС 4mm
+  name: EVE PULSE 4mm
   family: gauss
   class: smg
   tl: 10
@@ -4481,7 +4481,7 @@ weapons:
     etc: false
   note: интегральный прицел в рукояти для переноски, как у Steyr AUG
 - id: volia-groza-3mm
-  name: VOLIA ГРОЗА 3mm
+  name: VOLIA TEMPEST 3mm
   family: gauss
   class: rifle
   tl: 10
@@ -4514,7 +4514,7 @@ weapons:
     etc: false
   note: 'дозвуковой дротик по образцу AS Val: ускоритель и так не гремит'
 - id: tetra-igla-3mm
-  name: Tetra ИГЛА 3mm
+  name: Tetra NEEDLE 3mm
   family: gauss
   class: rifle
   tl: 10
@@ -4547,7 +4547,7 @@ weapons:
     etc: false
   note: лёгкий дротиковый карабин, обводы Ruger Mini-14
 - id: armaham-volna-4mm
-  name: Armaham ВОЛНА 4mm
+  name: Armaham WAVE 4mm
   family: gauss
   class: rifle
   tl: 10
@@ -4613,7 +4613,7 @@ weapons:
     etc: false
   note: рельсотрон в ложе снайперской AI AW; книжный ТУ9 — рельса старше личного гаусса
 - id: armaham-proboy-10mm
-  name: Armaham ПРОБОЙ 10mm
+  name: Armaham BREACH 10mm
   family: gauss
   class: rifle
   tl: 10
@@ -4646,7 +4646,7 @@ weapons:
     etc: false
   note: самозарядный крупнокалиберный по обводам Barrett M82A1
 - id: tescler-molniya-18mm
-  name: TESCLER МОЛНИЯ 18mm
+  name: TESCLER LIGHTNING 18mm
   family: gauss
   class: shotgun
   tl: 10
@@ -4679,7 +4679,7 @@ weapons:
     etc: false
   note: автоматический гаусс-дробовик, барабан как у Daewoo USAS-12
 - id: fn-dinamo-4mm
-  name: FN ДИНАМО 4mm
+  name: FN DYNAMO 4mm
   family: gauss
   class: lmg
   tl: 10
@@ -4712,7 +4712,7 @@ weapons:
     etc: false
   note: 'ручной по схеме FN MINIMI: лента в коробе, сошки'
 - id: aesir-tayfun-7mm
-  name: AESIR ТАЙФУН 7mm
+  name: AESIR TYPHOON 7mm
   family: gauss
   class: gatling
   tl: 10
@@ -4745,7 +4745,7 @@ weapons:
     etc: false
   note: станковый крупнокалиберный, место Browning M2HB
 - id: armaham-vihr-4mm
-  name: Armaham ВИХРЬ 4mm
+  name: Armaham VORTEX 4mm
   family: gauss
   class: gatling
   tl: 10

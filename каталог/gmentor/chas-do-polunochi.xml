@@ -1,6 +1,6 @@
 <!--?xml version="1.0" encoding="UTF-8" ?-->
 <name>Час до Полуночи</name>
-<notes>Библиотека кампании «Час до Полуночи». Собрано из данные/*.yaml. Импланты: 142 шт., очки книжные. Снаряжение: оружие 146, броня 141, гранаты 61, боеприпасы 230, обвесы 32, ближнебойное оружие 11, программы 80, компьютеры 18.</notes>
+<notes>Библиотека кампании «Час до Полуночи». Собрано из данные/*.yaml. Импланты: 142 шт., очки книжные. Снаряжение: оружие 146, броня 141, гранаты 61, боеприпасы 230, обвесы 32, ближнебойное оружие 11, программы 80, компьютеры 21.</notes>
 <advantage_list>
 
 <advantage_container open="no" color="9">
@@ -29340,7 +29340,7 @@
 	<description-loc>Электромагнитный «Защитник»: сорок дротиков в кассете, бесшумный цикл, отдачи почти нет. Дротик мелкий, зато с делителем брони — в жилете тебе не спрячешься. Семнадцать сотен, и ты в клубе тех, кто больше не покупает порох.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>CHIPARM СВЕРЧОК 3mm</description>
+	<description>CHIPARM CRICKET 3mm</description>
 	<value>900</value>
 	<weight>0.12</weight>
 	<quantity>1</quantity>
@@ -29431,7 +29431,7 @@
 	<description-loc>карманный игольник размером с FN-Browning Mle 1906: прошивает, но не валит</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Cobra РАЗРЯД 4mm</description>
+	<description>Cobra DISCHARGE 4mm</description>
 	<value>1500</value>
 	<weight>1.6</weight>
 	<quantity>1</quantity>
@@ -29799,7 +29799,7 @@
 	<description>Пистолеты-пулемёты</description>
 	<notes>11 шт.</notes>
 <equipment version="3" state="not carried">
-	<description>AEC КАТОД 4mm</description>
+	<description>AEC KATOD 4mm</description>
 	<value>3900</value>
 	<weight>4.2</weight>
 	<quantity>1</quantity>
@@ -29981,7 +29981,7 @@
 	<description-loc>Двадцать выстрелов в секунду за семнадцать сотен — самый дешёвый способ выпустить сорок дротиков в чужую сторону. Полтора килограмма, LC2, покупается по военной лицензии или у того, кто её не спрашивает.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>EVE ПУЛЬС 4mm</description>
+	<description>EVE PULSE 4mm</description>
 	<value>3400</value>
 	<weight>5.4</weight>
 	<quantity>1</quantity>
@@ -30254,7 +30254,7 @@
 	<description-loc>Немецкий гаусс: тридцать шесть дротиков, двенадцать выстрелов в секунду, идеальный баланс и цена под пять тысяч. Тихий, точный, предсказуемый. Из него неинтересно стрелять — им просто попадают.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>HAWON АНОД 3mm</description>
+	<description>HAWON ANODE 3mm</description>
 	<value>2200</value>
 	<weight>1.8</weight>
 	<quantity>1</quantity>
@@ -30436,7 +30436,7 @@
 	<description-loc>машинный пистолет по обводам Steyr TMP</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>QBZ Сhōng-chuáng</description>
+	<description>QBZ Chōng-chuáng</description>
 	<value>2000</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
@@ -30709,7 +30709,7 @@
 	<description-loc>Восемьдесят дротиков в кассете и шестнадцать выстрелов в секунду: пять секунд непрерывного огня без перезарядки. Два килограмма. Штатное оружие корпоративной охраны, у которой начальство считает не патроны, а инциденты.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Tetravalle СОЛЕНОИД 4mm</description>
+	<description>Tetravalle SOLENOID 4mm</description>
 	<value>2900</value>
 	<weight>3.6</weight>
 	<quantity>1</quantity>
@@ -30895,6 +30895,97 @@
 	<description-loc>интегральный прицел в рукояти для переноски, как у Steyr AUG</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
+	<description>Armaham BREACH 10mm</description>
+	<value>19000</value>
+	<weight>22</weight>
+	<quantity>1</quantity>
+	<notes>10 мм · 10mm · снаряжение 1.2 фн</notes>
+	<ranged_weapon>
+		<damage>5dx3(3) pi+</damage>
+		<strength>10†</strength>
+		<accuracy>7+2</accuracy>
+		<range>3000/12000</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>20(3)</shots>
+		<bulk>-6</bulk>
+		<recoil>3</recoil>
+		<ammo>10mm</ammo>
+		<default>
+			<type>DX</type>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Rifle</specialization>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Pistol</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Shotgun</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Light Machine Gun</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Submachine Gun</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Musket</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Grenade Launcher</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Gyroc</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Light Anti-Armor Weapon</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Gun!</name>
+			<specialization>Rifle</specialization>
+			<modifier>0</modifier>
+		</default>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Стрелковое</category>
+		<category>Гаусс Пушки</category>
+		<category>Винтовки автоматические</category>
+	</categories>
+	<description-loc>самозарядный крупнокалиберный по обводам Barrett M82A1</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
 	<description>Armaham NAILGUN</description>
 	<value>8000</value>
 	<weight>9</weight>
@@ -31077,7 +31168,7 @@
 	<description-loc>Штурмовая гаусс-винтовка с оптикой: шестьдесят дротиков, двенадцать выстрелов в секунду, четыре килограмма. Тихая, безгильзовая, с электронным спуском. То, что стоит на вооружении корпоративных групп быстрого реагирования — и то, из-за чего они приезжают.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham ВОЛНА 4mm</description>
+	<description>Armaham WAVE 4mm</description>
 	<value>7600</value>
 	<weight>10.2</weight>
 	<quantity>1</quantity>
@@ -31166,97 +31257,6 @@
 		<category>Винтовки автоматические</category>
 	</categories>
 	<description-loc>тяжёлый ствол и длинный кожух, по H&amp;K G3A3</description-loc>
-</equipment>
-<equipment version="3" state="not carried">
-	<description>Armaham ПРОБОЙ 10mm</description>
-	<value>19000</value>
-	<weight>22</weight>
-	<quantity>1</quantity>
-	<notes>10 мм · 10mm · снаряжение 1.2 фн</notes>
-	<ranged_weapon>
-		<damage>5dx3(3) pi+</damage>
-		<strength>10†</strength>
-		<accuracy>7+2</accuracy>
-		<range>3000/12000</range>
-		<rate_of_fire>3</rate_of_fire>
-		<shots>20(3)</shots>
-		<bulk>-6</bulk>
-		<recoil>3</recoil>
-		<ammo>10mm</ammo>
-		<default>
-			<type>DX</type>
-			<modifier>-4</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Rifle</specialization>
-			<modifier>0</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Pistol</specialization>
-			<modifier>-2</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Shotgun</specialization>
-			<modifier>-2</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Light Machine Gun</specialization>
-			<modifier>-2</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Submachine Gun</specialization>
-			<modifier>-2</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Musket</specialization>
-			<modifier>-2</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Grenade Launcher</specialization>
-			<modifier>-4</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Gyroc</specialization>
-			<modifier>-4</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Guns</name>
-			<specialization>Light Anti-Armor Weapon</specialization>
-			<modifier>-4</modifier>
-		</default>
-		<default>
-			<type>Skill</type>
-			<name>Gun!</name>
-			<specialization>Rifle</specialization>
-			<modifier>0</modifier>
-		</default>
-	</ranged_weapon>
-	<tech_level>10</tech_level>
-	<legality_class>2</legality_class>
-	<categories>
-		<category>Оружие</category>
-		<category>Стрелковое</category>
-		<category>Гаусс Пушки</category>
-		<category>Винтовки автоматические</category>
-	</categories>
-	<description-loc>самозарядный крупнокалиберный по обводам Barrett M82A1</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
 	<description>DELL AXXES</description>
@@ -31805,7 +31805,7 @@
 	<description-loc>рельсотрон в ложе снайперской AI AW; книжный ТУ9 — рельса старше личного гаусса</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Tetra ИГЛА 3mm</description>
+	<description>Tetra NEEDLE 3mm</description>
 	<value>2900</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
@@ -31896,7 +31896,7 @@
 	<description-loc>лёгкий дротиковый карабин, обводы Ruger Mini-14</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>VOLIA ГРОЗА 3mm</description>
+	<description>VOLIA TEMPEST 3mm</description>
 	<value>3300</value>
 	<weight>6.6</weight>
 	<quantity>1</quantity>
@@ -31991,7 +31991,7 @@
 	<description>Ружья и дробовики</description>
 	<notes>2 шт.</notes>
 <equipment version="3" state="not carried">
-	<description>Phoenix Arm. КАТУШКА 18mm</description>
+	<description>Phoenix Arm. COIL 18mm</description>
 	<value>2200</value>
 	<weight>3.4</weight>
 	<quantity>1</quantity>
@@ -32082,7 +32082,7 @@
 	<description-loc>широкий зев в пистолетном корпусе, как Condor AM-402; делителя брони у 18,5 мм нет</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>TESCLER МОЛНИЯ 18mm</description>
+	<description>TESCLER LIGHTNING 18mm</description>
 	<value>2800</value>
 	<weight>11</weight>
 	<quantity>1</quantity>
@@ -32545,7 +32545,7 @@
 	<description-loc>Триста дротиков в коробе, двадцать выстрелов в секунду, десять килограммов. Гаусс-пулемёт не греется как пороховой и не гремит как пороховой — он просто шипит, пока перед ним не закончится всё живое. Тринадцать тысяч, LC2.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>FN ДИНАМО 4mm</description>
+	<description>FN DYNAMO 4mm</description>
 	<value>12000</value>
 	<weight>18</weight>
 	<quantity>1</quantity>
@@ -32640,7 +32640,7 @@
 	<description>Пулемёты роторные</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
-	<description>AESIR ТАЙФУН 7mm</description>
+	<description>AESIR TYPHOON 7mm</description>
 	<value>42000</value>
 	<weight>58</weight>
 	<quantity>1</quantity>
@@ -32731,7 +32731,7 @@
 	<description-loc>станковый крупнокалиберный, место Browning M2HB</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham ВИХРЬ 4mm</description>
+	<description>Armaham VORTEX 4mm</description>
 	<value>44000</value>
 	<weight>60</weight>
 	<quantity>1</quantity>
@@ -33375,7 +33375,7 @@
 	<description-loc>Рабочая лошадь ARMAHAM: двадцать зарядов в рукояти, десять миллиметров в морду и ноль сюрпризов. Его носит половина патрульных Лос-Анджелеса и вторая половина тех, в кого патрульные стреляют. Запчасти есть в любой подворотне, а значит, и у того парня, который завтра будет целиться в тебя.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham Center Contender 11мм</description>
+	<description>Armaham Center Contender 11mm</description>
 	<value>1120</value>
 	<weight>3.5</weight>
 	<quantity>1</quantity>
@@ -36574,7 +36574,7 @@
 	</categories>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>H&amp;K KASKAD-SD ШЁПОТ 9mm</description>
+	<description>H&amp;K KASKAD-SD WHISPER 9mm</description>
 	<value>4800</value>
 	<weight>8.7</weight>
 	<quantity>1</quantity>
@@ -36756,7 +36756,7 @@
 	<description-loc>Шестьдесят патронов. Пятнадцать выстрелов в секунду. Килограмм веса. Корейцы сделали ПП, который держит четыре секунды непрерывного огня и стоит как подержанная машина. Из него не целятся — им заливают.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>MIAO 8мм</description>
+	<description>MIAO 8mm</description>
 	<value>2400</value>
 	<weight>3.8</weight>
 	<quantity>1</quantity>
@@ -36849,7 +36849,7 @@
 ПП</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>TECSLER SQС</description>
+	<description>TECSLER SQC</description>
 	<value>3000</value>
 	<weight>4.4</weight>
 	<quantity>1</quantity>
@@ -37032,7 +37032,7 @@
 	</categories>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Tetravalle G99 9мм</description>
+	<description>Tetravalle G99 9mm</description>
 	<value>3300</value>
 	<weight>6.6</weight>
 	<quantity>1</quantity>
@@ -37222,7 +37222,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	<description>Винтовки автоматические</description>
 	<notes>22 шт.</notes>
 <equipment version="3" state="not carried">
-	<description>AK 2047 Flatline 8мм</description>
+	<description>AK 2047 Flatline 8mm</description>
 	<value>3600</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
@@ -37492,7 +37492,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	</categories>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham FN EVO 8мм</description>
+	<description>Armaham FN EVO 8mm</description>
 	<value>2400</value>
 	<weight>11</weight>
 	<quantity>1</quantity>
@@ -37676,7 +37676,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 самозарядная винтовка ТУ9, дальность 2000</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham Patriot 5мм</description>
+	<description>Armaham Patriot 5mm</description>
 	<value>1900</value>
 	<weight>7.3</weight>
 	<quantity>1</quantity>
@@ -37859,7 +37859,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	</categories>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>H&amp;K G-311 БЕЗГИЛЬЗА 5mm</description>
+	<description>H&amp;K G-311 CASELESS 5mm</description>
 	<value>4200</value>
 	<weight>9.3</weight>
 	<quantity>1</quantity>
@@ -38495,7 +38495,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 тяжёлая самозарядная под магнум-заряд, книжный Storm Rifle; тяжёлая самозарядная, 12 фунтов</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>QBZ Tactic 5мм</description>
+	<description>QBZ Tactic 5mm</description>
 	<value>950</value>
 	<weight>8.6</weight>
 	<quantity>1</quantity>
@@ -38586,7 +38586,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	<description-loc>Три тысячи за штурмовую винтовку с оптикой — китайцы умеют считать деньги. Тридцать патронов, одиннадцать выстрелов в секунду, четыре килограмма. Ресурс ствола вдвое ниже, чем у немцев. При таком ценнике ствол проще поменять.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>RG-62 2100 SVO 5мм</description>
+	<description>RG-62 2100 SVO 5mm</description>
 	<value>3200</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
@@ -38767,7 +38767,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	</categories>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>TEX Zayin 8мм</description>
+	<description>TEX Zayin 8mm</description>
 	<value>3000</value>
 	<weight>11.4</weight>
 	<quantity>1</quantity>
@@ -39038,7 +39038,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	</categories>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>VOLIA НАСЛЕДИЕ 8mm</description>
+	<description>VOLIA LEGACY 8mm</description>
 	<value>900</value>
 	<weight>11.3</weight>
 	<quantity>1</quantity>
@@ -39128,7 +39128,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	</categories>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>VOLIA НАСЛЕДИЕ-74 5mm</description>
+	<description>VOLIA LEGACY-74 5mm</description>
 	<value>800</value>
 	<weight>9.1</weight>
 	<quantity>1</quantity>
@@ -39687,7 +39687,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham UB-18 подствольный</description>
+	<description>Armaham UB-18 Underbarrel</description>
 	<value>600</value>
 	<weight>1.5</weight>
 	<quantity>1</quantity>
@@ -40332,7 +40332,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	<description>Винтовки снайперские</description>
 	<notes>7 шт.</notes>
 <equipment version="3" state="not carried">
-	<description>Arisaka Genesis 8мм</description>
+	<description>Arisaka Genesis 8mm</description>
 	<value>1200</value>
 	<weight>10.9</weight>
 	<quantity>1</quantity>
@@ -40425,7 +40425,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 снайперская самозарядная</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham Carber 15мм</description>
+	<description>Armaham Carber 15mm</description>
 	<value>16000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
@@ -40518,7 +40518,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 противоматериальная, 30 фунтов</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham TAC 505 8мм</description>
+	<description>Armaham TAC 505 8mm</description>
 	<value>15550</value>
 	<weight>35</weight>
 	<quantity>1</quantity>
@@ -40889,7 +40889,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 «Экспорт» — охотничий штуцер под слоновий патрон; отдача книжная и зверская</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Tetra AWM 21 8мм</description>
+	<description>Tetra AWM 21 8mm</description>
 	<value>9400</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
@@ -41896,7 +41896,7 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 	</categories>
 </equipment>
 <equipment version="3" state="not carried">
-	<description>Armaham ULTRASAW 8mm гатлинг</description>
+	<description>Armaham ULTRASAW 8mm Gatling</description>
 	<value>40000</value>
 	<weight>61</weight>
 	<quantity>1</quantity>
@@ -53158,7 +53158,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 </equipment_container>
 <equipment_container open="no" color="4">
 	<description>Компьютеры</description>
-	<notes>18 шт.</notes>
+	<notes>21 шт.</notes>
 
 <equipment_container open="no" color="1">
 	<description>Компьютеры-импланты</description>
@@ -53473,7 +53473,7 @@ Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI
 </equipment_container>
 <equipment_container open="no" color="2">
 	<description>Кибердеки носимые</description>
-	<notes>7 шт.</notes>
+	<notes>10 шт.</notes>
 <equipment version="3" state="not carried">
 	<description>Стандартная дека — базовая ВР</description>
 	<value>412.5</value>
@@ -53550,6 +53550,31 @@ Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI
 Хранилище 100 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
+	<description>Сверхлёгкая дека — базовая ВР</description>
+	<value>435</value>
+	<weight>0.55</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $435 · 0.55 фн · КЛ4 · Сл. 4 · 2×Сл.4 / 20×Сл.3 / 200×Сл.2 · ВР базовая</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Small Computer + без опций · Cyberdeck
+
+Счёт: железо $125 + датапад $10 + ВР $300 = $435.
+
+Тянет разом: 2×Сл.4 / 20×Сл.3 / 200×Сл.2 / 2000×Сл.1. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $435.
+
+Хранилище 10 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
 	<description>Сверхлёгкая дека — полная ВР</description>
 	<value>3510</value>
 	<weight>0.55</weight>
@@ -53571,6 +53596,56 @@ Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI
 Та же логика, но снаружи: дека в руках, а не в черепе.
 
 Книжная цена: $3 510.
+
+Хранилище 10 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Сверхлёгкая дека — тотальная ВР</description>
+	<value>65510</value>
+	<weight>0.55</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $65 510 · 0.55 фн · КЛ3 · Сл. 6 · 2×Сл.6 / 20×Сл.5 / 200×Сл.4 · ВР тотальная</notes>
+	<tech_level>9</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Small Computer + Genius · Cyberdeck
+
+Счёт: железо $62 500 + датапад $10 + ВР $3 000 = $65 510.
+
+Тянет разом: 2×Сл.6 / 20×Сл.5 / 200×Сл.4 / 2000×Сл.3. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $65 510.
+
+Хранилище 10 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
+</equipment>
+<equipment version="3" state="not carried">
+	<description>Дека ковбоя — базовая ВР</description>
+	<value>537.5</value>
+	<weight>10.5</weight>
+	<quantity>1</quantity>
+	<notes>ТУ9 · $537.50 · 10.5 фн · КЛ4 · Сл. 4 · 3×Сл.4 / 30×Сл.3 / 300×Сл.2 · ВР базовая</notes>
+	<tech_level>9</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Компьютеры</category>
+		<category>Кибердеки носимые</category>
+	</categories>
+	<reference>Pyramid: Cyberpunk стр. 6</reference>
+	<description-loc>Personal Computer + Slow, Hardened, High-Capacity · Cyberdeck
+
+Счёт: железо $187.50 + переносной терминал $50 + ВР $300 = $537.50.
+
+Тянет разом: 3×Сл.4 / 30×Сл.3 / 300×Сл.2 / 3000×Сл.1 — с опцией High-Capacity это в полтора раза больше обычного. Basic Set стр. 472.
+
+Та же логика, но снаружи: дека в руках, а не в черепе.
+
+Книжная цена: $540. книга округлила $537,50 до $540 — та же лесенка округления, что у стандартной деки с базовой ВР
 
 Хранилище 10 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
 </equipment>
