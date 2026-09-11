@@ -237,6 +237,7 @@ if STATYA.exists():
         "Базовая / полная / тотальная нейро-ВР":
             ["basic_neural_vr", "full_neural_vr", "total_vr"],
         "Проигрыватель сэнси": ["sensie_player"],
+        "Силуэт": ["silhouette"],
         "Наведение": ["targeting_3", "targeting_4"],
         "Тактическая сеть": ["tacnet_5", "tacnet_6"],
         "Рабочий пакет (хороший / отличный)":
