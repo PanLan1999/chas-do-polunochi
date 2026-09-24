@@ -154,9 +154,11 @@ def money(value):
 
 
 def weight_str(value):
-    """Вес в заметку. У оружия он парой «ствол, снаряжённый» — берём первый."""
+    """Вес в заметку. У оружия он парой «снаряжённый, магазин» — пишем
+    через косую черту, как Basic Set стр. 270: «10/2 фн»."""
     if isinstance(value, (list, tuple)):
-        value = value[0] if value else None
+        value = GEAR.weight_book(value)
+        return f"{value} фн" if value else None
     if not isinstance(value, (int, float)):
         return None
     return f"{value:g} фн"

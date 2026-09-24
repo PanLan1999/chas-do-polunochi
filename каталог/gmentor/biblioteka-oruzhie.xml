@@ -7,8 +7,8 @@
 </profile>
 
 	<spend_points>0</spend_points>
-	<created_date>06.09.2026 14:16</created_date>
-	<modified_date>06.09.2026 14:16</modified_date>
+	<created_date>18.09.2026 12:50</created_date>
+	<modified_date>18.09.2026 12:50</modified_date>
 	<advantage_list></advantage_list>
 	<skill_list></skill_list>
 	<spell_list></spell_list>
@@ -22,9 +22,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Defender</description>
 	<value>1700</value>
-	<weight>2</weight>
+	<weight>2/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 700 · 2 фн · КЛ3 · 4 мм · 3d (3) pi-</notes>
+	<notes>ТУ10 · $1 700 · 2/0.5 фн · КЛ3 · 4 мм · 3d (3) pi-</notes>
 	<ranged_weapon>
 		<damage>3d (3) pi-</damage>
 		<strength>9</strength>
@@ -113,9 +113,9 @@
 <equipment version="3" state="not carried">
 	<description>CHIPARM CRICKET 3mm</description>
 	<value>900</value>
-	<weight>0.12</weight>
+	<weight>0.12/0.04</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 0.12 фн · КЛ3 · 3mm · 1d(3) pi-</notes>
+	<notes>ТУ10 · $900 · 0.12/0.04 фн · КЛ3 · 3mm · 1d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>1d(3) pi-</damage>
 		<strength>3</strength>
@@ -204,9 +204,9 @@
 <equipment version="3" state="not carried">
 	<description>Cobra DISCHARGE 4mm</description>
 	<value>1500</value>
-	<weight>1.6</weight>
+	<weight>1.6/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 500 · 1.6 фн · КЛ3 · 4mm · 3d(3) pi-</notes>
+	<notes>ТУ10 · $1 500 · 1.6/0.4 фн · КЛ3 · 4mm · 3d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>3d(3) pi-</damage>
 		<strength>8</strength>
@@ -295,9 +295,9 @@
 <equipment version="3" state="not carried">
 	<description>FN ORAGE 4mm</description>
 	<value>2200</value>
-	<weight>2</weight>
+	<weight>2/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 200 · 2 фн · КЛ3 · 4 мм · 4d (3) pi-</notes>
+	<notes>ТУ10 · $2 200 · 2/0.5 фн · КЛ3 · 4 мм · 4d (3) pi-</notes>
 	<ranged_weapon>
 		<damage>4d (3) pi-</damage>
 		<strength>9</strength>
@@ -386,9 +386,9 @@
 <equipment version="3" state="not carried">
 	<description>SIG TESLA 4mm</description>
 	<value>1900</value>
-	<weight>2.2</weight>
+	<weight>2.2/0.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 900 · 2.2 фн · КЛ3 · 4mm · 3d(3) pi-</notes>
+	<notes>ТУ10 · $1 900 · 2.2/0.6 фн · КЛ3 · 4mm · 3d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>3d(3) pi-</damage>
 		<strength>9</strength>
@@ -477,9 +477,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX VZ</description>
 	<value>800</value>
-	<weight>0.1</weight>
+	<weight>0.1/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $800 · 0.1 фн · КЛ3 · 2 мм · 1d (3) pi-</notes>
+	<notes>ТУ10 · $800 · 0.1/0.3 фн · КЛ3 · 2 мм · 1d (3) pi-</notes>
 	<ranged_weapon>
 		<damage>1d (3) pi-</damage>
 		<strength>3</strength>
@@ -572,9 +572,9 @@
 <equipment version="3" state="not carried">
 	<description>AEC KATOD 4mm</description>
 	<value>3900</value>
-	<weight>4.2</weight>
+	<weight>4.2/1.25</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 900 · 4.2 фн · КЛ3 · 4mm · 4d(3) pi-</notes>
+	<notes>ТУ10 · $3 900 · 4.2/1.25 фн · КЛ3 · 4mm · 4d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>4d(3) pi-</damage>
 		<strength>9†</strength>
@@ -663,9 +663,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Commander</description>
 	<value>1700</value>
-	<weight>3</weight>
+	<weight>3/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 700 · 3 фн · КЛ2 · 4 мм · 3d (3) pi-</notes>
+	<notes>ТУ10 · $1 700 · 3/0.5 фн · КЛ2 · 4 мм · 3d (3) pi-</notes>
 	<ranged_weapon>
 		<damage>3d (3) pi-</damage>
 		<strength>9</strength>
@@ -754,9 +754,9 @@
 <equipment version="3" state="not carried">
 	<description>EVE PULSE 4mm</description>
 	<value>3400</value>
-	<weight>5.4</weight>
+	<weight>5.4/0.75</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 400 · 5.4 фн · КЛ3 · 4mm · 4d(3) pi-</notes>
+	<notes>ТУ10 · $3 400 · 5.4/0.75 фн · КЛ3 · 4mm · 4d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>4d(3) pi-</damage>
 		<strength>9†</strength>
@@ -845,9 +845,9 @@
 <equipment version="3" state="not carried">
 	<description>FN - Quadra 4mm</description>
 	<value>6000</value>
-	<weight>4</weight>
+	<weight>4/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $6 000 · 4 фн · КЛ2 · 4 мм · 4d(4) pi-</notes>
+	<notes>ТУ10 · $6 000 · 4/1 фн · КЛ2 · 4 мм · 4d(4) pi-</notes>
 	<ranged_weapon>
 		<damage>4d(4) pi-</damage>
 		<strength>10</strength>
@@ -936,9 +936,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K VOLT</description>
 	<value>4200</value>
-	<weight>3</weight>
+	<weight>3/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $4 200 · 3 фн · КЛ2 · 4 мм · 4d+3 (3) pi-</notes>
+	<notes>ТУ10 · $4 200 · 3/1 фн · КЛ2 · 4 мм · 4d+3 (3) pi-</notes>
 	<ranged_weapon>
 		<damage>4d+3 (3) pi-</damage>
 		<strength>10</strength>
@@ -1027,9 +1027,9 @@
 <equipment version="3" state="not carried">
 	<description>HAWON ANODE 3mm</description>
 	<value>2200</value>
-	<weight>1.8</weight>
+	<weight>1.8/0.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 200 · 1.8 фн · КЛ3 · 3mm · 2d(3) pi-</notes>
+	<notes>ТУ10 · $2 200 · 1.8/0.6 фн · КЛ3 · 3mm · 2d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>2d(3) pi-</damage>
 		<strength>7†</strength>
@@ -1118,9 +1118,9 @@
 <equipment version="3" state="not carried">
 	<description>Lobanov ИСКРА 4mm</description>
 	<value>2400</value>
-	<weight>2.6</weight>
+	<weight>2.6/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 400 · 2.6 фн · КЛ3 · 4mm · 3d(3) pi-</notes>
+	<notes>ТУ10 · $2 400 · 2.6/0.5 фн · КЛ3 · 4mm · 3d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>3d(3) pi-</damage>
 		<strength>9</strength>
@@ -1209,9 +1209,9 @@
 <equipment version="3" state="not carried">
 	<description>QBZ Chōng-chuáng</description>
 	<value>2000</value>
-	<weight>2</weight>
+	<weight>2/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 000 · 2 фн · КЛ3 · 4 мм · 3d (3) pi-</notes>
+	<notes>ТУ10 · $2 000 · 2/0.5 фн · КЛ3 · 4 мм · 3d (3) pi-</notes>
 	<ranged_weapon>
 		<damage>3d (3) pi-</damage>
 		<strength>9</strength>
@@ -1300,9 +1300,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX Zion</description>
 	<value>2000</value>
-	<weight>1.5</weight>
+	<weight>1.5/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 000 · 1.5 фн · КЛ2 · 2 мм · 3d+3 (3) pi-</notes>
+	<notes>ТУ10 · $2 000 · 1.5/0.4 фн · КЛ2 · 2 мм · 3d+3 (3) pi-</notes>
 	<ranged_weapon>
 		<damage>3d+3 (3) pi-</damage>
 		<strength>7†</strength>
@@ -1391,9 +1391,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetra PDW</description>
 	<value>3600</value>
-	<weight>4.6</weight>
+	<weight>4.6/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 600 · 4.6 фн · КЛ2 · 4 мм · 4d (3) pi-</notes>
+	<notes>ТУ10 · $3 600 · 4.6/0.4 фн · КЛ2 · 4 мм · 4d (3) pi-</notes>
 	<ranged_weapon>
 		<damage>4d (3) pi-</damage>
 		<strength>7†</strength>
@@ -1482,9 +1482,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetravalle SOLENOID 4mm</description>
 	<value>2900</value>
-	<weight>3.6</weight>
+	<weight>3.6/0.62</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 900 · 3.6 фн · КЛ3 · 4mm · 3d(3) pi-</notes>
+	<notes>ТУ10 · $2 900 · 3.6/0.62 фн · КЛ3 · 4mm · 3d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>3d(3) pi-</damage>
 		<strength>9</strength>
@@ -1577,9 +1577,9 @@
 <equipment version="3" state="not carried">
 	<description>Arisaka RAIDEN 4mm</description>
 	<value>7800</value>
-	<weight>9.2</weight>
+	<weight>9.2/1.68</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $7 800 · 9.2 фн · КЛ3 · 4mm · 6d+2(3) pi-</notes>
+	<notes>ТУ10 · $7 800 · 9.2/1.68 фн · КЛ3 · 4mm · 6d+2(3) pi-</notes>
 	<ranged_weapon>
 		<damage>6d+2(3) pi-</damage>
 		<strength>10†</strength>
@@ -1668,9 +1668,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham BREACH 10mm</description>
 	<value>19000</value>
-	<weight>22</weight>
+	<weight>22/1.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $19 000 · 22 фн · КЛ2 · 10mm · 5dx3(3) pi+</notes>
+	<notes>ТУ10 · $19 000 · 22/1.2 фн · КЛ2 · 10mm · 5dx3(3) pi+</notes>
 	<ranged_weapon>
 		<damage>5dx3(3) pi+</damage>
 		<strength>10†</strength>
@@ -1759,9 +1759,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham NAILGUN</description>
 	<value>8000</value>
-	<weight>9</weight>
+	<weight>9/1.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $8 000 · 9 фн · КЛ2 · 7 мм · 6d+2 (2) pi</notes>
+	<notes>ТУ10 · $8 000 · 9/1.5 фн · КЛ2 · 7 мм · 6d+2 (2) pi</notes>
 	<ranged_weapon>
 		<damage>6d+2 (2) pi</damage>
 		<strength>10†</strength>
@@ -1850,9 +1850,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham STORM</description>
 	<value>7100</value>
-	<weight>8.5</weight>
+	<weight>8.5/1.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $7 100 · 8.5 фн · КЛ2 · 4 мм · 6d+2 (3) pi-</notes>
+	<notes>ТУ10 · $7 100 · 8.5/1.4 фн · КЛ2 · 4 мм · 6d+2 (3) pi-</notes>
 	<ranged_weapon>
 		<damage>6d+2 (3) pi-</damage>
 		<strength>10†</strength>
@@ -1941,9 +1941,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham WAVE 4mm</description>
 	<value>7600</value>
-	<weight>10.2</weight>
+	<weight>10.2/1.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $7 600 · 10.2 фн · КЛ3 · 4mm · 6d+2(3) pi-</notes>
+	<notes>ТУ10 · $7 600 · 10.2/1.4 фн · КЛ3 · 4mm · 6d+2(3) pi-</notes>
 	<ranged_weapon>
 		<damage>6d+2(3) pi-</damage>
 		<strength>10†</strength>
@@ -2032,9 +2032,9 @@
 <equipment version="3" state="not carried">
 	<description>DELL AXXES</description>
 	<value>8000</value>
-	<weight>10</weight>
+	<weight>10/2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $8 000 · 10 фн · КЛ2 · 4 мм · 6d+3 (3) pi</notes>
+	<notes>ТУ10 · $8 000 · 10/2 фн · КЛ2 · 4 мм · 6d+3 (3) pi</notes>
 	<ranged_weapon>
 		<damage>6d+3 (3) pi</damage>
 		<strength>12†</strength>
@@ -2123,9 +2123,9 @@
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm Railman</description>
 	<value>5000</value>
-	<weight>12</weight>
+	<weight>12/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $5 000 · 12 фн · КЛ3 · 12 мм · 8d pi++</notes>
+	<notes>ТУ10 · $5 000 · 12/0.5 фн · КЛ3 · 12 мм · 8d pi++</notes>
 	<ranged_weapon>
 		<damage>8d pi++</damage>
 		<strength>11</strength>
@@ -2214,9 +2214,9 @@
 <equipment version="3" state="not carried">
 	<description>QBZ LEI-TING 4mm</description>
 	<value>7100</value>
-	<weight>8.5</weight>
+	<weight>8.5/1.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $7 100 · 8.5 фн · КЛ3 · 4mm · 6d+2(3) pi-</notes>
+	<notes>ТУ10 · $7 100 · 8.5/1.4 фн · КЛ3 · 4mm · 6d+2(3) pi-</notes>
 	<ranged_weapon>
 		<damage>6d+2(3) pi-</damage>
 		<strength>10†</strength>
@@ -2305,9 +2305,9 @@
 <equipment version="3" state="not carried">
 	<description>TESCLER HAVOC</description>
 	<value>9000</value>
-	<weight>10</weight>
+	<weight>10/2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $9 000 · 10 фн · КЛ1 · 7 мм · 8d (2) pi</notes>
+	<notes>ТУ11 · $9 000 · 10/2 фн · КЛ1 · 7 мм · 8d (2) pi</notes>
 	<ranged_weapon>
 		<damage>8d (2) pi</damage>
 		<strength>11†</strength>
@@ -2396,9 +2396,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX Harmattan</description>
 	<value>3100</value>
-	<weight>6</weight>
+	<weight>6/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 100 · 6 фн · КЛ2 · 3 мм · 2d+1 (3) pi-</notes>
+	<notes>ТУ10 · $3 100 · 6/1 фн · КЛ2 · 3 мм · 2d+1 (3) pi-</notes>
 	<ranged_weapon>
 		<damage>2d+1 (3) pi-</damage>
 		<strength>8†</strength>
@@ -2487,9 +2487,9 @@
 <equipment version="3" state="not carried">
 	<description>Taiga БУРАН 7mm</description>
 	<value>19000</value>
-	<weight>17</weight>
+	<weight>17/0.93</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $19 000 · 17 фн · КЛ3 · 7mm · 6dx2(3) pi</notes>
+	<notes>ТУ9 · $19 000 · 17/0.93 фн · КЛ3 · 7mm · 6dx2(3) pi</notes>
 	<ranged_weapon>
 		<damage>6dx2(3) pi</damage>
 		<strength>11B†</strength>
@@ -2578,9 +2578,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetra NEEDLE 3mm</description>
 	<value>2900</value>
-	<weight>5</weight>
+	<weight>5/0.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 900 · 5 фн · КЛ3 · 3mm · 2d+1(3) pi-</notes>
+	<notes>ТУ10 · $2 900 · 5/0.8 фн · КЛ3 · 3mm · 2d+1(3) pi-</notes>
 	<ranged_weapon>
 		<damage>2d+1(3) pi-</damage>
 		<strength>8†</strength>
@@ -2669,9 +2669,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA TEMPEST 3mm</description>
 	<value>3300</value>
-	<weight>6.6</weight>
+	<weight>6.6/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 300 · 6.6 фн · КЛ3 · 3mm · 2d+1(3) pi-</notes>
+	<notes>ТУ10 · $3 300 · 6.6/1 фн · КЛ3 · 3mm · 2d+1(3) pi-</notes>
 	<ranged_weapon>
 		<damage>2d+1(3) pi-</damage>
 		<strength>8†</strength>
@@ -2764,9 +2764,9 @@
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. COIL 18mm</description>
 	<value>2200</value>
-	<weight>3.4</weight>
+	<weight>3.4/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 200 · 3.4 фн · КЛ3 · 18.5mm · 8d pi++</notes>
+	<notes>ТУ10 · $2 200 · 3.4/0.4 фн · КЛ3 · 18.5mm · 8d pi++</notes>
 	<ranged_weapon>
 		<damage>8d pi++</damage>
 		<strength>10</strength>
@@ -2855,9 +2855,9 @@
 <equipment version="3" state="not carried">
 	<description>TESCLER LIGHTNING 18mm</description>
 	<value>2800</value>
-	<weight>11</weight>
+	<weight>11/1.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 800 · 11 фн · КЛ3 · 18.5mm · 8d pi++</notes>
+	<notes>ТУ10 · $2 800 · 11/1.2 фн · КЛ3 · 18.5mm · 8d pi++</notes>
 	<ranged_weapon>
 		<damage>8d pi++</damage>
 		<strength>10†</strength>
@@ -2950,9 +2950,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham R85</description>
 	<value>18000</value>
-	<weight>20</weight>
+	<weight>20/1.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $18 000 · 20 фн · КЛ1 · 7 мм · 6d x2 (3) pi</notes>
+	<notes>ТУ9 · $18 000 · 20/1.4 фн · КЛ1 · 7 мм · 6d x2 (3) pi</notes>
 	<ranged_weapon>
 		<damage>6d x2 (3) pi</damage>
 		<strength>11B†</strength>
@@ -3041,9 +3041,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Take-2</description>
 	<value>18000</value>
-	<weight>20</weight>
+	<weight>20/1.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $18 000 · 20 фн · КЛ1 · 10 мм · 5d x3 (3) pi+</notes>
+	<notes>ТУ10 · $18 000 · 20/1.5 фн · КЛ1 · 10 мм · 5d x3 (3) pi+</notes>
 	<ranged_weapon>
 		<damage>5d x3 (3) pi+</damage>
 		<strength>10†</strength>
@@ -3132,9 +3132,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetravalle Linear particle accelerator</description>
 	<value>100000</value>
-	<weight>32</weight>
+	<weight>32/4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $100 000 · 32 фн · КЛ1 · 20 мм · 6d x6 (3) pi-</notes>
+	<notes>ТУ10 · $100 000 · 32/4 фн · КЛ1 · 20 мм · 6d x6 (3) pi-</notes>
 	<ranged_weapon>
 		<damage>6d x6 (3) pi-</damage>
 		<strength>11B†</strength>
@@ -3227,9 +3227,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Devotion M85</description>
 	<value>13000</value>
-	<weight>20</weight>
+	<weight>20/7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $13 000 · 20 фн · КЛ2 · 4 мм · 8d+2 (3) pi-</notes>
+	<notes>ТУ10 · $13 000 · 20/7 фн · КЛ2 · 4 мм · 8d+2 (3) pi-</notes>
 	<ranged_weapon>
 		<damage>8d+2 (3) pi-</damage>
 		<strength>12B†</strength>
@@ -3318,9 +3318,9 @@
 <equipment version="3" state="not carried">
 	<description>FN DYNAMO 4mm</description>
 	<value>12000</value>
-	<weight>18</weight>
+	<weight>18/5.83</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $12 000 · 18 фн · КЛ2 · 4mm · 6d+2(3) pi-</notes>
+	<notes>ТУ10 · $12 000 · 18/5.83 фн · КЛ2 · 4mm · 6d+2(3) pi-</notes>
 	<ranged_weapon>
 		<damage>6d+2(3) pi-</damage>
 		<strength>12B†</strength>
@@ -3413,9 +3413,9 @@
 <equipment version="3" state="not carried">
 	<description>AESIR TYPHOON 7mm</description>
 	<value>42000</value>
-	<weight>58</weight>
+	<weight>58/20</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $42 000 · 58 фн · КЛ1 · 7mm · 16d(3) pi</notes>
+	<notes>ТУ10 · $42 000 · 58/20 фн · КЛ1 · 7mm · 16d(3) pi</notes>
 	<ranged_weapon>
 		<damage>16d(3) pi</damage>
 		<strength>20M</strength>
@@ -3504,9 +3504,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham VORTEX 4mm</description>
 	<value>44000</value>
-	<weight>60</weight>
+	<weight>60/20</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $44 000 · 60 фн · КЛ1 · 4mm · 10d(3) pi-</notes>
+	<notes>ТУ10 · $44 000 · 60/20 фн · КЛ1 · 4mm · 10d(3) pi-</notes>
 	<ranged_weapon>
 		<damage>10d(3) pi-</damage>
 		<strength>20M</strength>
@@ -3595,9 +3595,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX Za'am Ha'el</description>
 	<value>30000</value>
-	<weight>32</weight>
+	<weight>32/8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $30 000 · 32 фн · КЛ1 · 4 мм · 6d+3 (3) pi-</notes>
+	<notes>ТУ10 · $30 000 · 32/8 фн · КЛ1 · 4 мм · 6d+3 (3) pi-</notes>
 	<ranged_weapon>
 		<damage>6d+3 (3) pi-</damage>
 		<strength>12M†</strength>
@@ -3694,9 +3694,9 @@
 <equipment version="3" state="not carried">
 	<description>AESIR BANDEIRA 357</description>
 	<value>1140</value>
-	<weight>3</weight>
+	<weight>3/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 140 · 3 фн · КЛ3 · .357Magnum · 4d+2 pi</notes>
+	<notes>ТУ10 · $1 140 · 3/0.3 фн · КЛ3 · .357Magnum · 4d+2 pi</notes>
 	<ranged_weapon>
 		<damage>4d+2 pi</damage>
 		<strength>10</strength>
@@ -3785,9 +3785,9 @@
 <equipment version="3" state="not carried">
 	<description>AESIR LADON 12mm</description>
 	<value>200</value>
-	<weight>1.4</weight>
+	<weight>1.4/0.11</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $200 · 1.4 фн · КЛ3 · 1d+2 pi</notes>
+	<notes>ТУ10 · $200 · 1.4/0.11 фн · КЛ3 · 1d+2 pi</notes>
 	<ranged_weapon>
 		<damage>1d+2 pi</damage>
 		<strength>11</strength>
@@ -3875,9 +3875,9 @@
 <equipment version="3" state="not carried">
 	<description>Arisaka Tsuba</description>
 	<value>900</value>
-	<weight>2</weight>
+	<weight>2/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 2 фн · КЛ3 · 7.5mmCLP · 3d+3 pi-</notes>
+	<notes>ТУ10 · $900 · 2/0.5 фн · КЛ3 · 7.5mmCLP · 3d+3 pi-</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi-</damage>
 		<strength>9</strength>
@@ -3966,9 +3966,9 @@
 <equipment version="3" state="not carried">
 	<description>Armacham BACK UP 9mm</description>
 	<value>700</value>
-	<weight>1.4</weight>
+	<weight>1.4/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $700 · 1.4 фн · КЛ3 · .380ACP · 2d+2 pi</notes>
+	<notes>ТУ10 · $700 · 1.4/0.3 фн · КЛ3 · .380ACP · 2d+2 pi</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi</damage>
 		<strength>8</strength>
@@ -4059,9 +4059,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham 10mm</description>
 	<value>1080</value>
-	<weight>2.5</weight>
+	<weight>2.5/0.7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 080 · 2.5 фн · КЛ3 · 10mmCLP · 4d+2 pi+</notes>
+	<notes>ТУ10 · $1 080 · 2.5/0.7 фн · КЛ3 · 10mmCLP · 4d+2 pi+</notes>
 	<ranged_weapon>
 		<damage>4d+2 pi+</damage>
 		<strength>10</strength>
@@ -4150,9 +4150,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Center Contender 11mm</description>
 	<value>1120</value>
-	<weight>3.5</weight>
+	<weight>3.5/0.026</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 120 · 3.5 фн · КЛ3 · .223Remington · 6d pi</notes>
+	<notes>ТУ10 · $1 120 · 3.5/0.026 фн · КЛ3 · .223Remington · 6d pi</notes>
 	<ranged_weapon>
 		<damage>6d pi</damage>
 		<strength>11</strength>
@@ -4243,9 +4243,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Magnum Classic Rhino .357</description>
 	<value>1200</value>
-	<weight>3</weight>
+	<weight>3/0.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 200 · 3 фн · КЛ3 · .357Magnum · 5d+2 pi</notes>
+	<notes>ТУ10 · $1 200 · 3/0.2 фн · КЛ3 · .357Magnum · 5d+2 pi</notes>
 	<ranged_weapon>
 		<damage>5d+2 pi</damage>
 		<strength>10</strength>
@@ -4336,9 +4336,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Mr.Smarty</description>
 	<value>1100</value>
-	<weight>2.5</weight>
+	<weight>2.5/0.7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 100 · 2.5 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
+	<notes>ТУ10 · $1 100 · 2.5/0.7 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>8</strength>
@@ -4427,9 +4427,9 @@
 <equipment version="3" state="not carried">
 	<description>CHIPARM SOLOVEV</description>
 	<value>900</value>
-	<weight>2.9</weight>
+	<weight>2.9/0.7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 2.9 фн · КЛ3 · 9x21mm · 4d-1 (2) pi-</notes>
+	<notes>ТУ10 · $900 · 2.9/0.7 фн · КЛ3 · 9x21mm · 4d-1 (2) pi-</notes>
 	<ranged_weapon>
 		<damage>4d-1 (2) pi-</damage>
 		<strength>9</strength>
@@ -4520,9 +4520,9 @@
 <equipment version="3" state="not carried">
 	<description>Cobra DVI 7 mm</description>
 	<value>960</value>
-	<weight>1.7</weight>
+	<weight>1.7/0.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $960 · 1.7 фн · КЛ3 · .32ACP · 2d+2 pi-</notes>
+	<notes>ТУ10 · $960 · 1.7/0.2 фн · КЛ3 · .32ACP · 2d+2 pi-</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi-</damage>
 		<strength>7</strength>
@@ -4613,9 +4613,9 @@
 <equipment version="3" state="not carried">
 	<description>Cobra IZNANKA 9mm</description>
 	<value>700</value>
-	<weight>1.2</weight>
+	<weight>1.2/0.17</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $700 · 1.2 фн · КЛ3 · .38Special · 2d+2 pi</notes>
+	<notes>ТУ10 · $700 · 1.2/0.17 фн · КЛ3 · .38Special · 2d+2 pi</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi</damage>
 		<strength>9</strength>
@@ -4704,9 +4704,9 @@
 <equipment version="3" state="not carried">
 	<description>FN PICCOLO 6mm</description>
 	<value>320</value>
-	<weight>0.8</weight>
+	<weight>0.8/0.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $320 · 0.8 фн · КЛ3 · .25ACP · 1d+2 pi-</notes>
+	<notes>ТУ10 · $320 · 0.8/0.2 фн · КЛ3 · .25ACP · 1d+2 pi-</notes>
 	<ranged_weapon>
 		<damage>1d+2 pi-</damage>
 		<strength>7</strength>
@@ -4795,9 +4795,9 @@
 <equipment version="3" state="not carried">
 	<description>FN-Valag 10mm</description>
 	<value>1500</value>
-	<weight>1.7</weight>
+	<weight>1.7/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 500 · 1.7 фн · КЛ3 · 5.7x28mm · 3d+3 (2) pi-</notes>
+	<notes>ТУ10 · $1 500 · 1.7/0.4 фн · КЛ3 · 5.7x28mm · 3d+3 (2) pi-</notes>
 	<ranged_weapon>
 		<damage>3d+3 (2) pi-</damage>
 		<strength>8</strength>
@@ -4886,9 +4886,9 @@
 <equipment version="3" state="not carried">
 	<description>Glock M2121</description>
 	<value>1200</value>
-	<weight>1.9</weight>
+	<weight>1.9/0.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 200 · 1.9 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
+	<notes>ТУ10 · $1 200 · 1.9/0.6 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>8</strength>
@@ -4979,9 +4979,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K NEREIDA P-14</description>
 	<value>3000</value>
-	<weight>2.6</weight>
+	<weight>2.6/1.1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 000 · 2.6 фн · КЛ3 · 7.62x36mm · 1d+1 imp</notes>
+	<notes>ТУ10 · $3 000 · 2.6/1.1 фн · КЛ3 · 7.62x36mm · 1d+1 imp</notes>
 	<ranged_weapon>
 		<damage>1d+1 imp</damage>
 		<strength>9</strength>
@@ -5070,9 +5070,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K USP NG4</description>
 	<value>1540</value>
-	<weight>2.3</weight>
+	<weight>2.3/0.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 540 · 2.3 фн · КЛ3 · .40S&amp;W · 3d+3 pi+</notes>
+	<notes>ТУ10 · $1 540 · 2.3/0.6 фн · КЛ3 · .40S&amp;W · 3d+3 pi+</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi+</damage>
 		<strength>9</strength>
@@ -5161,9 +5161,9 @@
 <equipment version="3" state="not carried">
 	<description>HAWON SIPAI 11mm</description>
 	<value>600</value>
-	<weight>2.7</weight>
+	<weight>2.7/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $600 · 2.7 фн · КЛ3 · .455Webley · 2d+2 pi+</notes>
+	<notes>ТУ10 · $600 · 2.7/0.3 фн · КЛ3 · .455Webley · 2d+2 pi+</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi+</damage>
 		<strength>10</strength>
@@ -5252,9 +5252,9 @@
 <equipment version="3" state="not carried">
 	<description>Lobanov KORTIK-3</description>
 	<value>200</value>
-	<weight>1.4</weight>
+	<weight>1.4/0.053</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $200 · 1.4 фн · КЛ3 · 7.62x42mm · 4d-2 pi-</notes>
+	<notes>ТУ10 · $200 · 1.4/0.053 фн · КЛ3 · 7.62x42mm · 4d-2 pi-</notes>
 	<ranged_weapon>
 		<damage>4d-2 pi-</damage>
 		<strength>8</strength>
@@ -5343,9 +5343,9 @@
 <equipment version="3" state="not carried">
 	<description>Lobanov PITON 357</description>
 	<value>1700</value>
-	<weight>2.9</weight>
+	<weight>2.9/0.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 700 · 2.9 фн · КЛ3 · .357Magnum · 4d+2 pi</notes>
+	<notes>ТУ10 · $1 700 · 2.9/0.2 фн · КЛ3 · .357Magnum · 4d+2 pi</notes>
 	<ranged_weapon>
 		<damage>4d+2 pi</damage>
 		<strength>10</strength>
@@ -5434,9 +5434,9 @@
 <equipment version="3" state="not carried">
 	<description>Lorcin L-125 Girly</description>
 	<value>160</value>
-	<weight>0.9</weight>
+	<weight>0.9/0.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $160 · 0.9 фн · КЛ3 · .25ACP · 1d+2 pi-</notes>
+	<notes>ТУ9 · $160 · 0.9/0.2 фн · КЛ3 · .25ACP · 1d+2 pi-</notes>
 	<ranged_weapon>
 		<damage>1d+2 pi-</damage>
 		<strength>5</strength>
@@ -5527,9 +5527,9 @@
 <equipment version="3" state="not carried">
 	<description>PDW Colonist 44s</description>
 	<value>1600</value>
-	<weight>3.3</weight>
+	<weight>3.3/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $1 600 · 3.3 фн · КЛ3 · .44Magnum · 5d+1 pi+</notes>
+	<notes>ТУ11 · $1 600 · 3.3/0.3 фн · КЛ3 · .44Magnum · 5d+1 pi+</notes>
 	<ranged_weapon>
 		<damage>5d+1 pi+</damage>
 		<strength>11</strength>
@@ -5618,9 +5618,9 @@
 <equipment version="3" state="not carried">
 	<description>Pardino SP HI-TECH</description>
 	<value>1700</value>
-	<weight>2.8</weight>
+	<weight>2.8/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 700 · 2.8 фн · КЛ3 · .45ACP · 3d pi+</notes>
+	<notes>ТУ10 · $1 700 · 2.8/0.5 фн · КЛ3 · .45ACP · 3d pi+</notes>
 	<ranged_weapon>
 		<damage>3d pi+</damage>
 		<strength>10</strength>
@@ -5711,9 +5711,9 @@
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. FRONTERA 11mm</description>
 	<value>1000</value>
-	<weight>3</weight>
+	<weight>3/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 000 · 3 фн · КЛ3 · .45LongColt · 4d-1 pi+</notes>
+	<notes>ТУ10 · $1 000 · 3/0.3 фн · КЛ3 · .45LongColt · 4d-1 pi+</notes>
 	<ranged_weapon>
 		<damage>4d-1 pi+</damage>
 		<strength>11</strength>
@@ -5802,9 +5802,9 @@
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. Nomad 10mm</description>
 	<value>2500</value>
-	<weight>4.6</weight>
+	<weight>4.6/0.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 500 · 4.6 фн · КЛ3 · .50AE · 6d pi+</notes>
+	<notes>ТУ10 · $2 500 · 4.6/0.6 фн · КЛ3 · .50AE · 6d pi+</notes>
 	<ranged_weapon>
 		<damage>6d pi+</damage>
 		<strength>12</strength>
@@ -5893,9 +5893,9 @@
 <equipment version="3" state="not carried">
 	<description>R-SH 22 VItyas 12,7mm</description>
 	<value>1500</value>
-	<weight>3.6</weight>
+	<weight>3.6/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 500 · 3.6 фн · КЛ3 · .454Casull · 8d pi+</notes>
+	<notes>ТУ10 · $1 500 · 3.6/0.4 фн · КЛ3 · .454Casull · 8d pi+</notes>
 	<ranged_weapon>
 		<damage>8d pi+</damage>
 		<strength>12</strength>
@@ -5986,9 +5986,9 @@
 <equipment version="3" state="not carried">
 	<description>SAFETY POSTOVOY 9mm</description>
 	<value>1000</value>
-	<weight>2</weight>
+	<weight>2/0.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 000 · 2 фн · КЛ3 · .38Special · 3d pi</notes>
+	<notes>ТУ10 · $1 000 · 2/0.2 фн · КЛ3 · .38Special · 3d pi</notes>
 	<ranged_weapon>
 		<damage>3d pi</damage>
 		<strength>9</strength>
@@ -6077,9 +6077,9 @@
 <equipment version="3" state="not carried">
 	<description>SIG Millenium</description>
 	<value>1680</value>
-	<weight>2.4</weight>
+	<weight>2.4/0.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 680 · 2.4 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
+	<notes>ТУ10 · $1 680 · 2.4/0.6 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>9</strength>
@@ -6168,9 +6168,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX RUAH 7mm</description>
 	<value>480</value>
-	<weight>1</weight>
+	<weight>1/0.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $480 · 1 фн · КЛ3 · 7.5mmCLP · 3d pi-</notes>
+	<notes>ТУ10 · $480 · 1/0.2 фн · КЛ3 · 7.5mmCLP · 3d pi-</notes>
 	<ranged_weapon>
 		<damage>3d pi-</damage>
 		<strength>6</strength>
@@ -6259,9 +6259,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetravalle VENDETTA 92 9mm</description>
 	<value>1400</value>
-	<weight>2.8</weight>
+	<weight>2.8/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 400 · 2.8 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
+	<notes>ТУ10 · $1 400 · 2.8/0.5 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>9</strength>
@@ -6350,9 +6350,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA Freelancer 10mm</description>
 	<value>1740</value>
-	<weight>3</weight>
+	<weight>3/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 740 · 3 фн · КЛ3 · 15mmCLP · 7d-2 pi++</notes>
+	<notes>ТУ10 · $1 740 · 3/1 фн · КЛ3 · 15mmCLP · 7d-2 pi++</notes>
 	<ranged_weapon>
 		<damage>7d-2 pi++</damage>
 		<strength>11</strength>
@@ -6441,9 +6441,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA MAYAK 9mm</description>
 	<value>500</value>
-	<weight>1.8</weight>
+	<weight>1.8/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $500 · 1.8 фн · КЛ3 · 9x18mm · 3d pi</notes>
+	<notes>ТУ10 · $500 · 1.8/0.3 фн · КЛ3 · 9x18mm · 3d pi</notes>
 	<ranged_weapon>
 		<damage>3d pi</damage>
 		<strength>8</strength>
@@ -6532,9 +6532,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA PDW 9mm</description>
 	<value>1440</value>
-	<weight>1.9</weight>
+	<weight>1.9/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 440 · 1.9 фн · КЛ3 · .40S&amp;W · 4d-2 pi+</notes>
+	<notes>ТУ10 · $1 440 · 1.9/0.4 фн · КЛ3 · .40S&amp;W · 4d-2 pi+</notes>
 	<ranged_weapon>
 		<damage>4d-2 pi+</damage>
 		<strength>8</strength>
@@ -6629,9 +6629,9 @@
 <equipment version="3" state="not carried">
 	<description>AEC 10C</description>
 	<value>1800</value>
-	<weight>6.5</weight>
+	<weight>6.5/1.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 800 · 6.5 фн · КЛ3 · .45ACP · 4d-2 pi+</notes>
+	<notes>ТУ10 · $1 800 · 6.5/1.6 фн · КЛ3 · .45ACP · 4d-2 pi+</notes>
 	<ranged_weapon>
 		<damage>4d-2 pi+</damage>
 		<strength>8†</strength>
@@ -6722,9 +6722,9 @@
 <equipment version="3" state="not carried">
 	<description>AEC INGVAR M10 9mm</description>
 	<value>850</value>
-	<weight>7.5</weight>
+	<weight>7.5/1.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $850 · 7.5 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
+	<notes>ТУ10 · $850 · 7.5/1.3 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>8†</strength>
@@ -6813,9 +6813,9 @@
 <equipment version="3" state="not carried">
 	<description>AESIR UZEL-21 9mm</description>
 	<value>1200</value>
-	<weight>8.8</weight>
+	<weight>8.8/1.1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 200 · 8.8 фн · КЛ3 · 9x19mm · 4d pi</notes>
+	<notes>ТУ10 · $1 200 · 8.8/1.1 фн · КЛ3 · 9x19mm · 4d pi</notes>
 	<ranged_weapon>
 		<damage>4d pi</damage>
 		<strength>9†</strength>
@@ -6904,9 +6904,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Cyclone SMG</description>
 	<value>1500</value>
-	<weight>3</weight>
+	<weight>3/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 500 · 3 фн · КЛ3 · 10mmCLP · 4d+2 pi+</notes>
+	<notes>ТУ10 · $1 500 · 3/1 фн · КЛ3 · 10mmCLP · 4d+2 pi+</notes>
 	<ranged_weapon>
 		<damage>4d+2 pi+</damage>
 		<strength>10</strength>
@@ -6997,9 +6997,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Ms.Smarty</description>
 	<value>700</value>
-	<weight>4.5</weight>
+	<weight>4.5/1.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $700 · 4.5 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
+	<notes>ТУ10 · $700 · 4.5/1.4 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>10</strength>
@@ -7088,9 +7088,9 @@
 <equipment version="3" state="not carried">
 	<description>FN-CCG 9mm</description>
 	<value>1500</value>
-	<weight>4.8</weight>
+	<weight>4.8/1.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 500 · 4.8 фн · КЛ3 · 9x21mm · 4d (2) pi-</notes>
+	<notes>ТУ10 · $1 500 · 4.8/1.2 фн · КЛ3 · 9x21mm · 4d (2) pi-</notes>
 	<ranged_weapon>
 		<damage>4d (2) pi-</damage>
 		<strength>8†</strength>
@@ -7181,9 +7181,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K KASKAD 9mm</description>
 	<value>3000</value>
-	<weight>7.5</weight>
+	<weight>7.5/1.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 000 · 7.5 фн · КЛ3 · 9x19mm · 4d pi</notes>
+	<notes>ТУ10 · $3 000 · 7.5/1.2 фн · КЛ3 · 9x19mm · 4d pi</notes>
 	<ranged_weapon>
 		<damage>4d pi</damage>
 		<strength>8†</strength>
@@ -7272,9 +7272,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K KASKAD-K KURZ 9mm</description>
 	<value>2800</value>
-	<weight>5.6</weight>
+	<weight>5.6/1.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 800 · 5.6 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
+	<notes>ТУ10 · $2 800 · 5.6/1.2 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>9†</strength>
@@ -7363,9 +7363,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K KASKAD-SD WHISPER 9mm</description>
 	<value>4800</value>
-	<weight>8.7</weight>
+	<weight>8.7/1.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $4 800 · 8.7 фн · КЛ3 · 9x19mm · 3d pi</notes>
+	<notes>ТУ10 · $4 800 · 8.7/1.2 фн · КЛ3 · 9x19mm · 3d pi</notes>
 	<ranged_weapon>
 		<damage>3d pi</damage>
 		<strength>8†</strength>
@@ -7454,9 +7454,9 @@
 <equipment version="3" state="not carried">
 	<description>HAWON KHAN</description>
 	<value>900</value>
-	<weight>7.4</weight>
+	<weight>7.4/2.25</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 7.4 фн · КЛ3 · 9x18mm · 3d pi</notes>
+	<notes>ТУ10 · $900 · 7.4/2.25 фн · КЛ3 · 9x18mm · 3d pi</notes>
 	<ranged_weapon>
 		<damage>3d pi</damage>
 		<strength>8†</strength>
@@ -7545,9 +7545,9 @@
 <equipment version="3" state="not carried">
 	<description>MIAO 8mm</description>
 	<value>2400</value>
-	<weight>3.8</weight>
+	<weight>3.8/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 400 · 3.8 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
+	<notes>ТУ10 · $2 400 · 3.8/1 фн · КЛ3 · 9x19mm · 3d+3 pi</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>8†</strength>
@@ -7638,9 +7638,9 @@
 <equipment version="3" state="not carried">
 	<description>TECSLER SQC</description>
 	<value>3000</value>
-	<weight>4.4</weight>
+	<weight>4.4/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 000 · 4.4 фн · КЛ3 · 4.6x30mm · 7d-2 pi-</notes>
+	<notes>ТУ10 · $3 000 · 4.4/0.5 фн · КЛ3 · 4.6x30mm · 7d-2 pi-</notes>
 	<ranged_weapon>
 		<damage>7d-2 pi-</damage>
 		<strength>7†</strength>
@@ -7731,9 +7731,9 @@
 <equipment version="3" state="not carried">
 	<description>TESCLER ZHALO 8mm</description>
 	<value>700</value>
-	<weight>3.7</weight>
+	<weight>3.7/0.9</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $700 · 3.7 фн · КЛ3 · .32ACP · 2d+2 pi-</notes>
+	<notes>ТУ10 · $700 · 3.7/0.9 фн · КЛ3 · .32ACP · 2d+2 pi-</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi-</damage>
 		<strength>7†</strength>
@@ -7822,9 +7822,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetravalle G99 9mm</description>
 	<value>3300</value>
-	<weight>6.6</weight>
+	<weight>6.6/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 300 · 6.6 фн · КЛ3 · 5.7x28mm · 4d (2) pi-</notes>
+	<notes>ТУ10 · $3 300 · 6.6/1 фн · КЛ3 · 5.7x28mm · 4d (2) pi-</notes>
 	<ranged_weapon>
 		<damage>4d (2) pi-</damage>
 		<strength>8†</strength>
@@ -7915,9 +7915,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA ESCADRON PDW</description>
 	<value>2000</value>
-	<weight>4.5</weight>
+	<weight>4.5/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 000 · 4.5 фн · КЛ3 · 5.7mmCL · 6d pi-</notes>
+	<notes>ТУ10 · $2 000 · 4.5/1 фн · КЛ3 · 5.7mmCL · 6d pi-</notes>
 	<ranged_weapon>
 		<damage>6d pi-</damage>
 		<strength>9†</strength>
@@ -8012,9 +8012,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>AK 2047 Flatline 8mm</description>
 	<value>3600</value>
-	<weight>8</weight>
+	<weight>8/2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 600 · 8 фн · КЛ3 · 10mmCL · 10d+2 pi+</notes>
+	<notes>ТУ10 · $3 600 · 8/2 фн · КЛ3 · 10mmCL · 10d+2 pi+</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi+</damage>
 		<strength>10†</strength>
@@ -8103,9 +8103,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Arisaka SANPACHI 6mm</description>
 	<value>1400</value>
-	<weight>9.4</weight>
+	<weight>9.4/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 400 · 9.4 фн · КЛ3 · 9d pi</notes>
+	<notes>ТУ10 · $1 400 · 9.4/0.3 фн · КЛ3 · 9d pi</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>10†</strength>
@@ -8193,9 +8193,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham BALLAST 25mm</description>
 	<value>16000</value>
-	<weight>38</weight>
+	<weight>38/10</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $16 000 · 38 фн · КЛ3 · 25mmCL · 15d pi++</notes>
+	<notes>ТУ10 · $16 000 · 38/10 фн · КЛ3 · 25mmCL · 15d pi++</notes>
 	<ranged_weapon>
 		<damage>15d pi++</damage>
 		<strength>12B†</strength>
@@ -8284,9 +8284,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham FN EVO 8mm</description>
 	<value>2400</value>
-	<weight>11</weight>
+	<weight>11/1.7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 400 · 11 фн · КЛ3 · 7.62x51mm · 11d+2 pi</notes>
+	<notes>ТУ10 · $2 400 · 11/1.7 фн · КЛ3 · 7.62x51mm · 11d+2 pi</notes>
 	<ranged_weapon>
 		<damage>11d+2 pi</damage>
 		<strength>10†</strength>
@@ -8375,9 +8375,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham M1 Fundator</description>
 	<value>5400</value>
-	<weight>10</weight>
+	<weight>10/1.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $5 400 · 10 фн · КЛ3 · 10mmCLR · 13d+2 pi+</notes>
+	<notes>ТУ9 · $5 400 · 10/1.2 фн · КЛ3 · 10mmCLR · 13d+2 pi+</notes>
 	<ranged_weapon>
 		<damage>13d+2 pi+</damage>
 		<strength>10†</strength>
@@ -8468,9 +8468,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham Patriot 5mm</description>
 	<value>1900</value>
-	<weight>7.3</weight>
+	<weight>7.3/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 900 · 7.3 фн · КЛ3 · 5.56x45mm · 6d+3 pi</notes>
+	<notes>ТУ10 · $1 900 · 7.3/1 фн · КЛ3 · 5.56x45mm · 6d+3 pi</notes>
 	<ranged_weapon>
 		<damage>6d+3 pi</damage>
 		<strength>9†</strength>
@@ -8561,9 +8561,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham RETROGRAD 5mm</description>
 	<value>1100</value>
-	<weight>7.2</weight>
+	<weight>7.2/0.7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 100 · 7.2 фн · КЛ3 · .223Remington · 7d+2 pi</notes>
+	<notes>ТУ10 · $1 100 · 7.2/0.7 фн · КЛ3 · .223Remington · 7d+2 pi</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>8†</strength>
@@ -8652,9 +8652,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>H&amp;K G-311 CASELESS 5mm</description>
 	<value>4200</value>
-	<weight>9.3</weight>
+	<weight>9.3/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $4 200 · 9.3 фн · КЛ3 · 4.73x33mm · 6d+3 pi</notes>
+	<notes>ТУ10 · $4 200 · 9.3/1 фн · КЛ3 · 4.73x33mm · 6d+3 pi</notes>
 	<ranged_weapon>
 		<damage>6d+3 pi</damage>
 		<strength>9†</strength>
@@ -8743,9 +8743,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>H&amp;K G301</description>
 	<value>2200</value>
-	<weight>9</weight>
+	<weight>9/1.1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 200 · 9 фн · КЛ3 · 5.56x45mm · 7d+2 pi</notes>
+	<notes>ТУ10 · $2 200 · 9/1.1 фн · КЛ3 · 5.56x45mm · 7d+2 pi</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>9†</strength>
@@ -8834,9 +8834,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>HAWON ALBION 5mm</description>
 	<value>2600</value>
-	<weight>11.2</weight>
+	<weight>11.2/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 600 · 11.2 фн · КЛ3 · 5.56x45mm · 7d+2 pi</notes>
+	<notes>ТУ10 · $2 600 · 11.2/1 фн · КЛ3 · 5.56x45mm · 7d+2 pi</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>9†</strength>
@@ -8925,9 +8925,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Lobanov ГЛУБИНА AP-6</description>
 	<value>1500</value>
-	<weight>8.2</weight>
+	<weight>8.2/2.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 500 · 8.2 фн · КЛ3 · 5.66x39mm · 5d imp</notes>
+	<notes>ТУ10 · $1 500 · 8.2/2.8 фн · КЛ3 · 5.66x39mm · 5d imp</notes>
 	<ranged_weapon>
 		<damage>5d imp</damage>
 		<strength>9†</strength>
@@ -9016,9 +9016,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Lobanov ТИШИНА VL-9</description>
 	<value>1500</value>
-	<weight>7</weight>
+	<weight>7/1.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 500 · 7 фн · КЛ3 · 9x39mm · 4d+2 (2) pi-</notes>
+	<notes>ТУ10 · $1 500 · 7/1.4 фн · КЛ3 · 9x39mm · 4d+2 (2) pi-</notes>
 	<ranged_weapon>
 		<damage>4d+2 (2) pi-</damage>
 		<strength>8†</strength>
@@ -9107,9 +9107,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. RANCHERO 5mm</description>
 	<value>1310</value>
-	<weight>7.5</weight>
+	<weight>7.5/0.9</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 310 · 7.5 фн · КЛ3 · .223Remington · 7d+2 pi</notes>
+	<notes>ТУ10 · $1 310 · 7.5/0.9 фн · КЛ3 · .223Remington · 7d+2 pi</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>8†</strength>
@@ -9198,9 +9198,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. Repeater</description>
 	<value>1780</value>
-	<weight>8.8</weight>
+	<weight>8.8/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 780 · 8.8 фн · КЛ3 · .300WM · 13d-2 pi</notes>
+	<notes>ТУ10 · $1 780 · 8.8/0.4 фн · КЛ3 · .300WM · 13d-2 pi</notes>
 	<ranged_weapon>
 		<damage>13d-2 pi</damage>
 		<strength>10†</strength>
@@ -9291,9 +9291,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>QBZ Tactic 5mm</description>
 	<value>950</value>
-	<weight>8.6</weight>
+	<weight>8.6/1.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $950 · 8.6 фн · КЛ3 · 5.8x42mm · 7d+2 pi</notes>
+	<notes>ТУ10 · $950 · 8.6/1.4 фн · КЛ3 · 5.8x42mm · 7d+2 pi</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>9†</strength>
@@ -9382,9 +9382,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>RG-62 2100 SVO 5mm</description>
 	<value>3200</value>
-	<weight>7</weight>
+	<weight>7/1.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 200 · 7 фн · КЛ3 · 7mmCL · 9d pi</notes>
+	<notes>ТУ10 · $3 200 · 7/1.5 фн · КЛ3 · 7mmCL · 9d pi</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>9†</strength>
@@ -9473,9 +9473,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>TEX KARMEL ARM 5mm</description>
 	<value>2200</value>
-	<weight>11.3</weight>
+	<weight>11.3/1.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 200 · 11.3 фн · КЛ3 · .223Remington · 7d pi</notes>
+	<notes>ТУ10 · $2 200 · 11.3/1.8 фн · КЛ3 · .223Remington · 7d pi</notes>
 	<ranged_weapon>
 		<damage>7d pi</damage>
 		<strength>9†</strength>
@@ -9564,9 +9564,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>TEX Zayin 8mm</description>
 	<value>3000</value>
-	<weight>11.4</weight>
+	<weight>11.4/1.7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 000 · 11.4 фн · КЛ3 · 7.62x51mm · 9d+3 pi</notes>
+	<notes>ТУ10 · $3 000 · 11.4/1.7 фн · КЛ3 · 7.62x51mm · 9d+3 pi</notes>
 	<ranged_weapon>
 		<damage>9d+3 pi</damage>
 		<strength>10†</strength>
@@ -9655,9 +9655,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Taiga PROMYSEL 7mm</description>
 	<value>1600</value>
-	<weight>7</weight>
+	<weight>7/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 600 · 7 фн · КЛ3 · 7mmCL · 10d-2 pi</notes>
+	<notes>ТУ10 · $1 600 · 7/0.3 фн · КЛ3 · 7mmCL · 10d-2 pi</notes>
 	<ranged_weapon>
 		<damage>10d-2 pi</damage>
 		<strength>9†</strength>
@@ -9746,9 +9746,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Tetra AUGUR-X 5mm</description>
 	<value>2500</value>
-	<weight>9</weight>
+	<weight>9/1.1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 500 · 9 фн · КЛ3 · 5.56x45mm · 7d+2 pi</notes>
+	<notes>ТУ10 · $2 500 · 9/1.1 фн · КЛ3 · 5.56x45mm · 7d+2 pi</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>9†</strength>
@@ -9837,9 +9837,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA LEGACY 8mm</description>
 	<value>900</value>
-	<weight>11.3</weight>
+	<weight>11.3/1.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 11.3 фн · КЛ3 · 7.62x39mm · 8d pi</notes>
+	<notes>ТУ10 · $900 · 11.3/1.8 фн · КЛ3 · 7.62x39mm · 8d pi</notes>
 	<ranged_weapon>
 		<damage>8d pi</damage>
 		<strength>9†</strength>
@@ -9928,9 +9928,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA LEGACY-74 5mm</description>
 	<value>800</value>
-	<weight>9.1</weight>
+	<weight>9.1/1.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $800 · 9.1 фн · КЛ3 · 5.45x39mm · 6d+3 pi</notes>
+	<notes>ТУ10 · $800 · 9.1/1.2 фн · КЛ3 · 5.45x39mm · 6d+3 pi</notes>
 	<ranged_weapon>
 		<damage>6d+3 pi</damage>
 		<strength>9†</strength>
@@ -10023,9 +10023,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>AESIR BRAZILLA 12mm</description>
 	<value>660</value>
-	<weight>4</weight>
+	<weight>4/0.7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $660 · 4 фн · КЛ3 · 18.5mmPC · 6d pi++</notes>
+	<notes>ТУ10 · $660 · 4/0.7 фн · КЛ3 · 18.5mmPC · 6d pi++</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>10</strength>
@@ -10116,9 +10116,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>AK Orkestra 12mm</description>
 	<value>1900</value>
-	<weight>9.8</weight>
+	<weight>9.8/0.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 900 · 9.8 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $1 900 · 9.8/0.8 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -10209,9 +10209,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham M7 Super 12mm</description>
 	<value>2000</value>
-	<weight>8.2</weight>
+	<weight>8.2/0.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 000 · 8.2 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $2 000 · 8.2/0.8 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -10302,9 +10302,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham Peacemaker 12mm</description>
 	<value>660</value>
-	<weight>7.6</weight>
+	<weight>7.6/0.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $660 · 7.6 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $660 · 7.6/0.6 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -10395,9 +10395,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham TUNDER 15mm</description>
 	<value>1200</value>
-	<weight>10.6</weight>
+	<weight>10.6/1.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 200 · 10.6 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $1 200 · 10.6/1.3 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>11†</strength>
@@ -10488,9 +10488,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham UB-18 Underbarrel</description>
 	<value>600</value>
-	<weight>1.5</weight>
+	<weight>1.5/0.75</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $600 · 1.5 фн · КЛ3 · 18.5mmPC · 6d pi++</notes>
+	<notes>ТУ10 · $600 · 1.5/0.75 фн · КЛ3 · 18.5mmPC · 6d pi++</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>10†</strength>
@@ -10578,9 +10578,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>EVE MUMBAI 20mm</description>
 	<value>1600</value>
-	<weight>10</weight>
+	<weight>10/1.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 600 · 10 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $1 600 · 10/1.5 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>11†</strength>
@@ -10671,9 +10671,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>HAWON ULTRAS 15mm</description>
 	<value>2600</value>
-	<weight>14.2</weight>
+	<weight>14.2/2.1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 600 · 14.2 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $2 600 · 14.2/2.1 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>11†</strength>
@@ -10764,9 +10764,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. OKOP 12mm</description>
 	<value>1100</value>
-	<weight>8.6</weight>
+	<weight>8.6/0.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 100 · 8.6 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $1 100 · 8.6/0.6 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>11†</strength>
@@ -10855,9 +10855,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>SAFETY R-MSB-56 12mm</description>
 	<value>800</value>
-	<weight>5</weight>
+	<weight>5/0.2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $800 · 5 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $800 · 5/0.2 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>9†</strength>
@@ -10948,9 +10948,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA Bullhouse 12mm</description>
 	<value>900</value>
-	<weight>7</weight>
+	<weight>7/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 7 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $900 · 7/0.4 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -11041,9 +11041,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA OBYVATEL 18mm</description>
 	<value>900</value>
-	<weight>6</weight>
+	<weight>6/0.75</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 6 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
+	<notes>ТУ10 · $900 · 6/0.75 фн · КЛ3 · 18.5mmPC · 8d-1 pi++</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -11136,9 +11136,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Arisaka Genesis 8mm</description>
 	<value>1200</value>
-	<weight>10.9</weight>
+	<weight>10.9/1.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 200 · 10.9 фн · КЛ3 · 7.62x51mm · 10d+2 pi</notes>
+	<notes>ТУ10 · $1 200 · 10.9/1.6 фн · КЛ3 · 7.62x51mm · 10d+2 pi</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>10†</strength>
@@ -11229,9 +11229,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham Carber 15mm</description>
 	<value>16000</value>
-	<weight>30</weight>
+	<weight>30/2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $16 000 · 30 фн · КЛ3 · 15mmCL · 22d+2 pi++</notes>
+	<notes>ТУ9 · $16 000 · 30/2 фн · КЛ3 · 15mmCL · 22d+2 pi++</notes>
 	<ranged_weapon>
 		<damage>22d+2 pi++</damage>
 		<strength>12B†</strength>
@@ -11322,9 +11322,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham TAC 505 8mm</description>
 	<value>15550</value>
-	<weight>35</weight>
+	<weight>35/4.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $15 550 · 35 фн · КЛ3 · .50Browning · 9d x2 pi+</notes>
+	<notes>ТУ9 · $15 550 · 35/4.4 фн · КЛ3 · .50Browning · 9d x2 pi+</notes>
 	<ranged_weapon>
 		<damage>9d x2 pi+</damage>
 		<strength>13B†</strength>
@@ -11415,9 +11415,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>H&amp;K TSU</description>
 	<value>900</value>
-	<weight>7.8</weight>
+	<weight>7.8/0.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $900 · 7.8 фн · КЛ3 · 7.62x51mm · 10d+2 pi</notes>
+	<notes>ТУ11 · $900 · 7.8/0.3 фн · КЛ3 · 7.62x51mm · 10d+2 pi</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>11†</strength>
@@ -11508,9 +11508,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Lobanov AKULA 500</description>
 	<value>1800</value>
-	<weight>10.1</weight>
+	<weight>10.1/0.7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 800 · 10.1 фн · КЛ3 · 10d+2 pi</notes>
+	<notes>ТУ10 · $1 800 · 10.1/0.7 фн · КЛ3 · 10d+2 pi</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>10†</strength>
@@ -11600,9 +11600,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Taiga Export</description>
 	<value>19000</value>
-	<weight>16.4</weight>
+	<weight>16.4/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $19 000 · 16.4 фн · КЛ3 · .600NE · 7d+2 x2 pi++</notes>
+	<notes>ТУ10 · $19 000 · 16.4/0.4 фн · КЛ3 · .600NE · 7d+2 x2 pi++</notes>
 	<ranged_weapon>
 		<damage>7d+2 x2 pi++</damage>
 		<strength>14†</strength>
@@ -11693,9 +11693,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Tetra AWM 21 8mm</description>
 	<value>9400</value>
-	<weight>15</weight>
+	<weight>15/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $9 400 · 15 фн · КЛ3 · 7.62x51mm · 10d+2 pi</notes>
+	<notes>ТУ10 · $9 400 · 15/1 фн · КЛ3 · 7.62x51mm · 10d+2 pi</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>11B†</strength>
@@ -11790,9 +11790,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham GEAR M-101 8mm</description>
 	<value>6000</value>
-	<weight>15</weight>
+	<weight>15/5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $6 000 · 15 фн · КЛ2 · 7mmCL · 9d pi</notes>
+	<notes>ТУ10 · $6 000 · 15/5 фн · КЛ2 · 7mmCL · 9d pi</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>9B†</strength>
@@ -11881,9 +11881,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham MINIMI 5mm</description>
 	<value>6600</value>
-	<weight>22.6</weight>
+	<weight>22.6/7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $6 600 · 22.6 фн · КЛ2 · 5.56x45mm · 7d+2 pi</notes>
+	<notes>ТУ10 · $6 600 · 22.6/7 фн · КЛ2 · 5.56x45mm · 7d+2 pi</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>11B†</strength>
@@ -11972,9 +11972,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham SUPERHORNET</description>
 	<value>28000</value>
-	<weight>33</weight>
+	<weight>33/10</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $28 000 · 33 фн · КЛ1 · 7mmCL · 9d pi</notes>
+	<notes>ТУ10 · $28 000 · 33/10 фн · КЛ1 · 7mmCL · 9d pi</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>15M</strength>
@@ -12063,9 +12063,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>EVE KOSA 8mm</description>
 	<value>6800</value>
-	<weight>30.5</weight>
+	<weight>30.5/5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $6 800 · 30.5 фн · КЛ2 · 7.92x57mm · 10d pi</notes>
+	<notes>ТУ10 · $6 800 · 30.5/5 фн · КЛ2 · 7.92x57mm · 10d pi</notes>
 	<ranged_weapon>
 		<damage>10d pi</damage>
 		<strength>12B†</strength>
@@ -12154,9 +12154,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>FN MAGNAT 8mm</description>
 	<value>13800</value>
-	<weight>30.5</weight>
+	<weight>30.5/6.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $13 800 · 30.5 фн · КЛ2 · 7.62x51mm · 10d+2 pi</notes>
+	<notes>ТУ10 · $13 800 · 30.5/6.6 фн · КЛ2 · 7.62x51mm · 10d+2 pi</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>12B†</strength>
@@ -12245,9 +12245,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>H&amp;K MG 21</description>
 	<value>11600</value>
-	<weight>26.2</weight>
+	<weight>26.2/7.9</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $11 600 · 26.2 фн · КЛ2 · 7.62x51mm · 9d+3 pi</notes>
+	<notes>ТУ10 · $11 600 · 26.2/7.9 фн · КЛ2 · 7.62x51mm · 9d+3 pi</notes>
 	<ranged_weapon>
 		<damage>9d+3 pi</damage>
 		<strength>11B†</strength>
@@ -12336,9 +12336,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>QBZ DO-FANG 8mm</description>
 	<value>5000</value>
-	<weight>28.4</weight>
+	<weight>28.4/8.6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $5 000 · 28.4 фн · КЛ2 · 11d pi</notes>
+	<notes>ТУ10 · $5 000 · 28.4/8.6 фн · КЛ2 · 11d pi</notes>
 	<ranged_weapon>
 		<damage>11d pi</damage>
 		<strength>11B†</strength>
@@ -12426,9 +12426,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>RPK 2100 8mm</description>
 	<value>3000</value>
-	<weight>16.3</weight>
+	<weight>16.3/5.3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 000 · 16.3 фн · КЛ2 · 7.62x39mm · 9d pi</notes>
+	<notes>ТУ10 · $3 000 · 16.3/5.3 фн · КЛ2 · 7.62x39mm · 9d pi</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>10B†</strength>
@@ -12517,9 +12517,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA ESCADRON LSW</description>
 	<value>4800</value>
-	<weight>10</weight>
+	<weight>10/2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $4 800 · 10 фн · КЛ2 · 5.7mmCL · 6d pi-</notes>
+	<notes>ТУ10 · $4 800 · 10/2 фн · КЛ2 · 5.7mmCL · 6d pi-</notes>
 	<ranged_weapon>
 		<damage>6d pi-</damage>
 		<strength>9†</strength>
@@ -12612,9 +12612,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham STARUHA 12,7mm</description>
 	<value>30000</value>
-	<weight>84</weight>
+	<weight>84/35</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $30 000 · 84 фн · КЛ1 · .50Browning · 10d+2 x2 pi+</notes>
+	<notes>ТУ10 · $30 000 · 84/35 фн · КЛ1 · .50Browning · 10d+2 x2 pi+</notes>
 	<ranged_weapon>
 		<damage>10d+2 x2 pi+</damage>
 		<strength>21M</strength>
@@ -12703,9 +12703,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham ULTRASAW 8mm Gatling</description>
 	<value>40000</value>
-	<weight>61</weight>
+	<weight>61/322</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $40 000 · 61 фн · КЛ1 · 7.62x51mm · 10d+2 pi</notes>
+	<notes>ТУ10 · $40 000 · 61/322 фн · КЛ1 · 7.62x51mm · 10d+2 pi</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>20M</strength>
@@ -12794,9 +12794,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA SKALA 12,7mm</description>
 	<value>28000</value>
-	<weight>55</weight>
+	<weight>55/16.9</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $28 000 · 55 фн · КЛ1 · 12.7x108mm · 10d+2 x2 pi+</notes>
+	<notes>ТУ10 · $28 000 · 55/16.9 фн · КЛ1 · 12.7x108mm · 10d+2 x2 pi+</notes>
 	<ranged_weapon>
 		<damage>10d+2 x2 pi+</damage>
 		<strength>19M</strength>
@@ -12889,9 +12889,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham AUTOCANNON</description>
 	<value>34000</value>
-	<weight>40</weight>
+	<weight>40/12</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $34 000 · 40 фн · КЛ1 · 25mmCL · 15d pi++</notes>
+	<notes>ТУ10 · $34 000 · 40/12 фн · КЛ1 · 25mmCL · 15d pi++</notes>
 	<ranged_weapon>
 		<damage>15d pi++</damage>
 		<strength>20M</strength>
@@ -12980,9 +12980,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham KANDALY 15mm</description>
 	<value>68000</value>
-	<weight>75</weight>
+	<weight>75/12</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $68 000 · 75 фн · КЛ1 · 15mmCL · 22d+2 pi++</notes>
+	<notes>ТУ10 · $68 000 · 75/12 фн · КЛ1 · 15mmCL · 22d+2 pi++</notes>
 	<ranged_weapon>
 		<damage>22d+2 pi++</damage>
 		<strength>20M</strength>
@@ -13079,9 +13079,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>ARMAHAM EXXTREME</description>
 	<value>1200</value>
-	<weight>1</weight>
+	<weight>1/0.4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $1 200 · 1 фн · КЛ3 · 15 мм · 6d pi++</notes>
+	<notes>ТУ9 · $1 200 · 1/0.4 фн · КЛ3 · 15 мм · 6d pi++</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>9</strength>
@@ -13170,9 +13170,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>BAEC BULLDOG</description>
 	<value>3200</value>
-	<weight>1.5</weight>
+	<weight>1.5/0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 200 · 1.5 фн · КЛ3 · 6d pi++</notes>
+	<notes>ТУ10 · $3 200 · 1.5/0.5 фн · КЛ3 · 6d pi++</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>10</strength>
@@ -13264,9 +13264,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>ARMAHAM Yankee</description>
 	<value>2000</value>
-	<weight>4</weight>
+	<weight>4/1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $2 000 · 4 фн · КЛ2 · 15 мм · 6d pi++</notes>
+	<notes>ТУ9 · $2 000 · 4/1 фн · КЛ2 · 15 мм · 6d pi++</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>7†</strength>
@@ -13359,9 +13359,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>ARMAHAM M20 “CHAINSAW”</description>
 	<value>6400</value>
-	<weight>12</weight>
+	<weight>12/3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $6 400 · 12 фн · КЛ2 · 15 мм · 6d pi++</notes>
+	<notes>ТУ10 · $6 400 · 12/3 фн · КЛ2 · 15 мм · 6d pi++</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>11†</strength>

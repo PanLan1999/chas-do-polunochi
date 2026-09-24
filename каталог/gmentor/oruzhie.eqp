@@ -11,9 +11,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Defender</description>
 	<value>1700</value>
-	<weight>2</weight>
+	<weight>2/0.5</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 0.5 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>3d (3) pi-</damage>
 		<strength>9</strength>
@@ -102,9 +102,9 @@
 <equipment version="3" state="not carried">
 	<description>CHIPARM CRICKET 3mm</description>
 	<value>900</value>
-	<weight>0.12</weight>
+	<weight>0.12/0.04</weight>
 	<quantity>1</quantity>
-	<notes>3 мм · 3mm · снаряжение 0.04 фн</notes>
+	<notes>3 мм · 3mm</notes>
 	<ranged_weapon>
 		<damage>1d(3) pi-</damage>
 		<strength>3</strength>
@@ -193,9 +193,9 @@
 <equipment version="3" state="not carried">
 	<description>Cobra DISCHARGE 4mm</description>
 	<value>1500</value>
-	<weight>1.6</weight>
+	<weight>1.6/0.4</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 0.4 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>3d(3) pi-</damage>
 		<strength>8</strength>
@@ -284,9 +284,9 @@
 <equipment version="3" state="not carried">
 	<description>FN ORAGE 4mm</description>
 	<value>2200</value>
-	<weight>2</weight>
+	<weight>2/0.5</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 0.5 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>4d (3) pi-</damage>
 		<strength>9</strength>
@@ -375,9 +375,9 @@
 <equipment version="3" state="not carried">
 	<description>SIG TESLA 4mm</description>
 	<value>1900</value>
-	<weight>2.2</weight>
+	<weight>2.2/0.6</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 0.6 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>3d(3) pi-</damage>
 		<strength>9</strength>
@@ -466,9 +466,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX VZ</description>
 	<value>800</value>
-	<weight>0.1</weight>
+	<weight>0.1/0.3</weight>
 	<quantity>1</quantity>
-	<notes>2 мм · снаряжение 0.3 фн</notes>
+	<notes>2 мм</notes>
 	<ranged_weapon>
 		<damage>1d (3) pi-</damage>
 		<strength>3</strength>
@@ -561,9 +561,9 @@
 <equipment version="3" state="not carried">
 	<description>AEC KATOD 4mm</description>
 	<value>3900</value>
-	<weight>4.2</weight>
+	<weight>4.2/1.25</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 1.25 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>4d(3) pi-</damage>
 		<strength>9†</strength>
@@ -652,9 +652,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Commander</description>
 	<value>1700</value>
-	<weight>3</weight>
+	<weight>3/0.5</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 0.5 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>3d (3) pi-</damage>
 		<strength>9</strength>
@@ -743,9 +743,9 @@
 <equipment version="3" state="not carried">
 	<description>EVE PULSE 4mm</description>
 	<value>3400</value>
-	<weight>5.4</weight>
+	<weight>5.4/0.75</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 0.75 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>4d(3) pi-</damage>
 		<strength>9†</strength>
@@ -834,9 +834,9 @@
 <equipment version="3" state="not carried">
 	<description>FN - Quadra 4mm</description>
 	<value>6000</value>
-	<weight>4</weight>
+	<weight>4/1</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 1 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>4d(4) pi-</damage>
 		<strength>10</strength>
@@ -925,9 +925,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K VOLT</description>
 	<value>4200</value>
-	<weight>3</weight>
+	<weight>3/1</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 1 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>4d+3 (3) pi-</damage>
 		<strength>10</strength>
@@ -1016,9 +1016,9 @@
 <equipment version="3" state="not carried">
 	<description>HAWON ANODE 3mm</description>
 	<value>2200</value>
-	<weight>1.8</weight>
+	<weight>1.8/0.6</weight>
 	<quantity>1</quantity>
-	<notes>3 мм · 3mm · снаряжение 0.6 фн</notes>
+	<notes>3 мм · 3mm</notes>
 	<ranged_weapon>
 		<damage>2d(3) pi-</damage>
 		<strength>7†</strength>
@@ -1107,9 +1107,9 @@
 <equipment version="3" state="not carried">
 	<description>Lobanov ИСКРА 4mm</description>
 	<value>2400</value>
-	<weight>2.6</weight>
+	<weight>2.6/0.5</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 0.5 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>3d(3) pi-</damage>
 		<strength>9</strength>
@@ -1198,9 +1198,9 @@
 <equipment version="3" state="not carried">
 	<description>QBZ Chōng-chuáng</description>
 	<value>2000</value>
-	<weight>2</weight>
+	<weight>2/0.5</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 0.5 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>3d (3) pi-</damage>
 		<strength>9</strength>
@@ -1289,9 +1289,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX Zion</description>
 	<value>2000</value>
-	<weight>1.5</weight>
+	<weight>1.5/0.4</weight>
 	<quantity>1</quantity>
-	<notes>2 мм · снаряжение 0.4 фн</notes>
+	<notes>2 мм</notes>
 	<ranged_weapon>
 		<damage>3d+3 (3) pi-</damage>
 		<strength>7†</strength>
@@ -1380,9 +1380,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetra PDW</description>
 	<value>3600</value>
-	<weight>4.6</weight>
+	<weight>4.6/0.4</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 0.4 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>4d (3) pi-</damage>
 		<strength>7†</strength>
@@ -1471,9 +1471,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetravalle SOLENOID 4mm</description>
 	<value>2900</value>
-	<weight>3.6</weight>
+	<weight>3.6/0.62</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 0.62 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>3d(3) pi-</damage>
 		<strength>9</strength>
@@ -1566,9 +1566,9 @@
 <equipment version="3" state="not carried">
 	<description>Arisaka RAIDEN 4mm</description>
 	<value>7800</value>
-	<weight>9.2</weight>
+	<weight>9.2/1.68</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 1.68 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>6d+2(3) pi-</damage>
 		<strength>10†</strength>
@@ -1657,9 +1657,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham BREACH 10mm</description>
 	<value>19000</value>
-	<weight>22</weight>
+	<weight>22/1.2</weight>
 	<quantity>1</quantity>
-	<notes>10 мм · 10mm · снаряжение 1.2 фн</notes>
+	<notes>10 мм · 10mm</notes>
 	<ranged_weapon>
 		<damage>5dx3(3) pi+</damage>
 		<strength>10†</strength>
@@ -1748,9 +1748,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham NAILGUN</description>
 	<value>8000</value>
-	<weight>9</weight>
+	<weight>9/1.5</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · снаряжение 1.5 фн</notes>
+	<notes>7 мм</notes>
 	<ranged_weapon>
 		<damage>6d+2 (2) pi</damage>
 		<strength>10†</strength>
@@ -1839,9 +1839,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham STORM</description>
 	<value>7100</value>
-	<weight>8.5</weight>
+	<weight>8.5/1.4</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 1.4 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>6d+2 (3) pi-</damage>
 		<strength>10†</strength>
@@ -1930,9 +1930,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham WAVE 4mm</description>
 	<value>7600</value>
-	<weight>10.2</weight>
+	<weight>10.2/1.4</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 1.4 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>6d+2(3) pi-</damage>
 		<strength>10†</strength>
@@ -2021,9 +2021,9 @@
 <equipment version="3" state="not carried">
 	<description>DELL AXXES</description>
 	<value>8000</value>
-	<weight>10</weight>
+	<weight>10/2</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 2 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>6d+3 (3) pi</damage>
 		<strength>12†</strength>
@@ -2112,9 +2112,9 @@
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm Railman</description>
 	<value>5000</value>
-	<weight>12</weight>
+	<weight>12/0.5</weight>
 	<quantity>1</quantity>
-	<notes>12 мм · снаряжение 0.5 фн</notes>
+	<notes>12 мм</notes>
 	<ranged_weapon>
 		<damage>8d pi++</damage>
 		<strength>11</strength>
@@ -2203,9 +2203,9 @@
 <equipment version="3" state="not carried">
 	<description>QBZ LEI-TING 4mm</description>
 	<value>7100</value>
-	<weight>8.5</weight>
+	<weight>8.5/1.4</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 1.4 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>6d+2(3) pi-</damage>
 		<strength>10†</strength>
@@ -2294,9 +2294,9 @@
 <equipment version="3" state="not carried">
 	<description>TESCLER HAVOC</description>
 	<value>9000</value>
-	<weight>10</weight>
+	<weight>10/2</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · снаряжение 2 фн</notes>
+	<notes>7 мм</notes>
 	<ranged_weapon>
 		<damage>8d (2) pi</damage>
 		<strength>11†</strength>
@@ -2385,9 +2385,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX Harmattan</description>
 	<value>3100</value>
-	<weight>6</weight>
+	<weight>6/1</weight>
 	<quantity>1</quantity>
-	<notes>3 мм · снаряжение 1 фн</notes>
+	<notes>3 мм</notes>
 	<ranged_weapon>
 		<damage>2d+1 (3) pi-</damage>
 		<strength>8†</strength>
@@ -2476,9 +2476,9 @@
 <equipment version="3" state="not carried">
 	<description>Taiga БУРАН 7mm</description>
 	<value>19000</value>
-	<weight>17</weight>
+	<weight>17/0.93</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · 7mm · снаряжение 0.93 фн</notes>
+	<notes>7 мм · 7mm</notes>
 	<ranged_weapon>
 		<damage>6dx2(3) pi</damage>
 		<strength>11B†</strength>
@@ -2567,9 +2567,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetra NEEDLE 3mm</description>
 	<value>2900</value>
-	<weight>5</weight>
+	<weight>5/0.8</weight>
 	<quantity>1</quantity>
-	<notes>3 мм · 3mm · снаряжение 0.8 фн</notes>
+	<notes>3 мм · 3mm</notes>
 	<ranged_weapon>
 		<damage>2d+1(3) pi-</damage>
 		<strength>8†</strength>
@@ -2658,9 +2658,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA TEMPEST 3mm</description>
 	<value>3300</value>
-	<weight>6.6</weight>
+	<weight>6.6/1</weight>
 	<quantity>1</quantity>
-	<notes>3 мм · 3mm · снаряжение 1.0 фн</notes>
+	<notes>3 мм · 3mm</notes>
 	<ranged_weapon>
 		<damage>2d+1(3) pi-</damage>
 		<strength>8†</strength>
@@ -2753,9 +2753,9 @@
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. COIL 18mm</description>
 	<value>2200</value>
-	<weight>3.4</weight>
+	<weight>3.4/0.4</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mm · снаряжение 0.4 фн</notes>
+	<notes>18.5 мм · 18.5mm</notes>
 	<ranged_weapon>
 		<damage>8d pi++</damage>
 		<strength>10</strength>
@@ -2844,9 +2844,9 @@
 <equipment version="3" state="not carried">
 	<description>TESCLER LIGHTNING 18mm</description>
 	<value>2800</value>
-	<weight>11</weight>
+	<weight>11/1.2</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mm · снаряжение 1.2 фн</notes>
+	<notes>18.5 мм · 18.5mm</notes>
 	<ranged_weapon>
 		<damage>8d pi++</damage>
 		<strength>10†</strength>
@@ -2939,9 +2939,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham R85</description>
 	<value>18000</value>
-	<weight>20</weight>
+	<weight>20/1.4</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · снаряжение 1.4 фн</notes>
+	<notes>7 мм</notes>
 	<ranged_weapon>
 		<damage>6d x2 (3) pi</damage>
 		<strength>11B†</strength>
@@ -3030,9 +3030,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Take-2</description>
 	<value>18000</value>
-	<weight>20</weight>
+	<weight>20/1.5</weight>
 	<quantity>1</quantity>
-	<notes>10 мм · снаряжение 1.5 фн</notes>
+	<notes>10 мм</notes>
 	<ranged_weapon>
 		<damage>5d x3 (3) pi+</damage>
 		<strength>10†</strength>
@@ -3121,9 +3121,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetravalle Linear particle accelerator</description>
 	<value>100000</value>
-	<weight>32</weight>
+	<weight>32/4</weight>
 	<quantity>1</quantity>
-	<notes>20 мм · снаряжение 4 фн</notes>
+	<notes>20 мм</notes>
 	<ranged_weapon>
 		<damage>6d x6 (3) pi-</damage>
 		<strength>11B†</strength>
@@ -3216,9 +3216,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Devotion M85</description>
 	<value>13000</value>
-	<weight>20</weight>
+	<weight>20/7</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 7 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>8d+2 (3) pi-</damage>
 		<strength>12B†</strength>
@@ -3307,9 +3307,9 @@
 <equipment version="3" state="not carried">
 	<description>FN DYNAMO 4mm</description>
 	<value>12000</value>
-	<weight>18</weight>
+	<weight>18/5.83</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 5.83 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>6d+2(3) pi-</damage>
 		<strength>12B†</strength>
@@ -3402,9 +3402,9 @@
 <equipment version="3" state="not carried">
 	<description>AESIR TYPHOON 7mm</description>
 	<value>42000</value>
-	<weight>58</weight>
+	<weight>58/20</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · 7mm · снаряжение 20.0 фн</notes>
+	<notes>7 мм · 7mm</notes>
 	<ranged_weapon>
 		<damage>16d(3) pi</damage>
 		<strength>20M</strength>
@@ -3493,9 +3493,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham VORTEX 4mm</description>
 	<value>44000</value>
-	<weight>60</weight>
+	<weight>60/20</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · 4mm · снаряжение 20.0 фн</notes>
+	<notes>4 мм · 4mm</notes>
 	<ranged_weapon>
 		<damage>10d(3) pi-</damage>
 		<strength>20M</strength>
@@ -3584,9 +3584,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX Za'am Ha'el</description>
 	<value>30000</value>
-	<weight>32</weight>
+	<weight>32/8</weight>
 	<quantity>1</quantity>
-	<notes>4 мм · снаряжение 8 фн</notes>
+	<notes>4 мм</notes>
 	<ranged_weapon>
 		<damage>6d+3 (3) pi-</damage>
 		<strength>12M†</strength>
@@ -3683,9 +3683,9 @@
 <equipment version="3" state="not carried">
 	<description>AESIR BANDEIRA 357</description>
 	<value>1140</value>
-	<weight>3</weight>
+	<weight>3/0.3</weight>
 	<quantity>1</quantity>
-	<notes>9.07 мм · .357Magnum · снаряжение 0.3 фн</notes>
+	<notes>9.07 мм · .357Magnum</notes>
 	<ranged_weapon>
 		<damage>4d+2 pi</damage>
 		<strength>10</strength>
@@ -3773,9 +3773,8 @@
 <equipment version="3" state="not carried">
 	<description>AESIR LADON 12mm</description>
 	<value>200</value>
-	<weight>1.4</weight>
+	<weight>1.4/0.11</weight>
 	<quantity>1</quantity>
-	<notes>снаряжение 0.11 фн</notes>
 	<ranged_weapon>
 		<damage>1d+2 pi</damage>
 		<strength>11</strength>
@@ -3862,9 +3861,9 @@
 <equipment version="3" state="not carried">
 	<description>Arisaka Tsuba</description>
 	<value>900</value>
-	<weight>2</weight>
+	<weight>2/0.5</weight>
 	<quantity>1</quantity>
-	<notes>7.5 мм · 7.5mmCLP · снаряжение 0.5 фн</notes>
+	<notes>7.5 мм · 7.5mmCLP</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi-</damage>
 		<strength>9</strength>
@@ -3953,9 +3952,9 @@
 <equipment version="3" state="not carried">
 	<description>Armacham BACK UP 9mm</description>
 	<value>700</value>
-	<weight>1.4</weight>
+	<weight>1.4/0.3</weight>
 	<quantity>1</quantity>
-	<notes>9.65 мм · .380ACP · снаряжение 0.3 фн</notes>
+	<notes>9.65 мм · .380ACP</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi</damage>
 		<strength>8</strength>
@@ -4046,9 +4045,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham 10mm</description>
 	<value>1080</value>
-	<weight>2.5</weight>
+	<weight>2.5/0.7</weight>
 	<quantity>1</quantity>
-	<notes>10 мм · 10mmCLP · снаряжение 0.7 фн</notes>
+	<notes>10 мм · 10mmCLP</notes>
 	<ranged_weapon>
 		<damage>4d+2 pi+</damage>
 		<strength>10</strength>
@@ -4137,9 +4136,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Center Contender 11mm</description>
 	<value>1120</value>
-	<weight>3.5</weight>
+	<weight>3.5/0.026</weight>
 	<quantity>1</quantity>
-	<notes>5.66 мм · .223Remington · снаряжение 0.026 фн</notes>
+	<notes>5.66 мм · .223Remington</notes>
 	<ranged_weapon>
 		<damage>6d pi</damage>
 		<strength>11</strength>
@@ -4230,9 +4229,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Magnum Classic Rhino .357</description>
 	<value>1200</value>
-	<weight>3</weight>
+	<weight>3/0.2</weight>
 	<quantity>1</quantity>
-	<notes>9.07 мм · .357Magnum · снаряжение 0.2 фн</notes>
+	<notes>9.07 мм · .357Magnum</notes>
 	<ranged_weapon>
 		<damage>5d+2 pi</damage>
 		<strength>10</strength>
@@ -4323,9 +4322,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Mr.Smarty</description>
 	<value>1100</value>
-	<weight>2.5</weight>
+	<weight>2.5/0.7</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 0.7 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>8</strength>
@@ -4414,9 +4413,9 @@
 <equipment version="3" state="not carried">
 	<description>CHIPARM SOLOVEV</description>
 	<value>900</value>
-	<weight>2.9</weight>
+	<weight>2.9/0.7</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x21mm · снаряжение 0.7 фн</notes>
+	<notes>9 мм · 9x21mm</notes>
 	<ranged_weapon>
 		<damage>4d-1 (2) pi-</damage>
 		<strength>9</strength>
@@ -4507,9 +4506,9 @@
 <equipment version="3" state="not carried">
 	<description>Cobra DVI 7 mm</description>
 	<value>960</value>
-	<weight>1.7</weight>
+	<weight>1.7/0.2</weight>
 	<quantity>1</quantity>
-	<notes>8.13 мм · .32ACP · снаряжение 0.2 фн</notes>
+	<notes>8.13 мм · .32ACP</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi-</damage>
 		<strength>7</strength>
@@ -4600,9 +4599,9 @@
 <equipment version="3" state="not carried">
 	<description>Cobra IZNANKA 9mm</description>
 	<value>700</value>
-	<weight>1.2</weight>
+	<weight>1.2/0.17</weight>
 	<quantity>1</quantity>
-	<notes>9.65 мм · .38Special · снаряжение 0.17 фн</notes>
+	<notes>9.65 мм · .38Special</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi</damage>
 		<strength>9</strength>
@@ -4690,9 +4689,9 @@
 <equipment version="3" state="not carried">
 	<description>FN PICCOLO 6mm</description>
 	<value>320</value>
-	<weight>0.8</weight>
+	<weight>0.8/0.2</weight>
 	<quantity>1</quantity>
-	<notes>6.35 мм · .25ACP · снаряжение 0.2 фн</notes>
+	<notes>6.35 мм · .25ACP</notes>
 	<ranged_weapon>
 		<damage>1d+2 pi-</damage>
 		<strength>7</strength>
@@ -4780,9 +4779,9 @@
 <equipment version="3" state="not carried">
 	<description>FN-Valag 10mm</description>
 	<value>1500</value>
-	<weight>1.7</weight>
+	<weight>1.7/0.4</weight>
 	<quantity>1</quantity>
-	<notes>5.7 мм · 5.7x28mm · снаряжение 0.4 фн</notes>
+	<notes>5.7 мм · 5.7x28mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 (2) pi-</damage>
 		<strength>8</strength>
@@ -4871,9 +4870,9 @@
 <equipment version="3" state="not carried">
 	<description>Glock M2121</description>
 	<value>1200</value>
-	<weight>1.9</weight>
+	<weight>1.9/0.6</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 0.6 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>8</strength>
@@ -4964,9 +4963,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K NEREIDA P-14</description>
 	<value>3000</value>
-	<weight>2.6</weight>
+	<weight>2.6/1.1</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x36mm · снаряжение 1.1 фн</notes>
+	<notes>7.62 мм · 7.62x36mm</notes>
 	<ranged_weapon>
 		<damage>1d+1 imp</damage>
 		<strength>9</strength>
@@ -5055,9 +5054,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K USP NG4</description>
 	<value>1540</value>
-	<weight>2.3</weight>
+	<weight>2.3/0.6</weight>
 	<quantity>1</quantity>
-	<notes>10.16 мм · .40S&amp;W · снаряжение 0.6 фн</notes>
+	<notes>10.16 мм · .40S&amp;W</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi+</damage>
 		<strength>9</strength>
@@ -5146,9 +5145,9 @@
 <equipment version="3" state="not carried">
 	<description>HAWON SIPAI 11mm</description>
 	<value>600</value>
-	<weight>2.7</weight>
+	<weight>2.7/0.3</weight>
 	<quantity>1</quantity>
-	<notes>11.56 мм · .455Webley · снаряжение 0.3 фн</notes>
+	<notes>11.56 мм · .455Webley</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi+</damage>
 		<strength>10</strength>
@@ -5236,9 +5235,9 @@
 <equipment version="3" state="not carried">
 	<description>Lobanov KORTIK-3</description>
 	<value>200</value>
-	<weight>1.4</weight>
+	<weight>1.4/0.053</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x42mm · снаряжение 0.053 фн</notes>
+	<notes>7.62 мм · 7.62x42mm</notes>
 	<ranged_weapon>
 		<damage>4d-2 pi-</damage>
 		<strength>8</strength>
@@ -5326,9 +5325,9 @@
 <equipment version="3" state="not carried">
 	<description>Lobanov PITON 357</description>
 	<value>1700</value>
-	<weight>2.9</weight>
+	<weight>2.9/0.2</weight>
 	<quantity>1</quantity>
-	<notes>9.07 мм · .357Magnum · снаряжение 0.2 фн</notes>
+	<notes>9.07 мм · .357Magnum</notes>
 	<ranged_weapon>
 		<damage>4d+2 pi</damage>
 		<strength>10</strength>
@@ -5416,9 +5415,9 @@
 <equipment version="3" state="not carried">
 	<description>Lorcin L-125 Girly</description>
 	<value>160</value>
-	<weight>0.9</weight>
+	<weight>0.9/0.2</weight>
 	<quantity>1</quantity>
-	<notes>6.35 мм · .25ACP · снаряжение 0.2 фн</notes>
+	<notes>6.35 мм · .25ACP</notes>
 	<ranged_weapon>
 		<damage>1d+2 pi-</damage>
 		<strength>5</strength>
@@ -5509,9 +5508,9 @@
 <equipment version="3" state="not carried">
 	<description>PDW Colonist 44s</description>
 	<value>1600</value>
-	<weight>3.3</weight>
+	<weight>3.3/0.3</weight>
 	<quantity>1</quantity>
-	<notes>11.18 мм · .44Magnum · снаряжение 0.3 фн</notes>
+	<notes>11.18 мм · .44Magnum</notes>
 	<ranged_weapon>
 		<damage>5d+1 pi+</damage>
 		<strength>11</strength>
@@ -5600,9 +5599,9 @@
 <equipment version="3" state="not carried">
 	<description>Pardino SP HI-TECH</description>
 	<value>1700</value>
-	<weight>2.8</weight>
+	<weight>2.8/0.5</weight>
 	<quantity>1</quantity>
-	<notes>11.43 мм · .45ACP · снаряжение 0.5 фн</notes>
+	<notes>11.43 мм · .45ACP</notes>
 	<ranged_weapon>
 		<damage>3d pi+</damage>
 		<strength>10</strength>
@@ -5693,9 +5692,9 @@
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. FRONTERA 11mm</description>
 	<value>1000</value>
-	<weight>3</weight>
+	<weight>3/0.3</weight>
 	<quantity>1</quantity>
-	<notes>11.43 мм · .45LongColt · снаряжение 0.3 фн</notes>
+	<notes>11.43 мм · .45LongColt</notes>
 	<ranged_weapon>
 		<damage>4d-1 pi+</damage>
 		<strength>11</strength>
@@ -5783,9 +5782,9 @@
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. Nomad 10mm</description>
 	<value>2500</value>
-	<weight>4.6</weight>
+	<weight>4.6/0.6</weight>
 	<quantity>1</quantity>
-	<notes>12.7 мм · .50AE · снаряжение 0.6 фн</notes>
+	<notes>12.7 мм · .50AE</notes>
 	<ranged_weapon>
 		<damage>6d pi+</damage>
 		<strength>12</strength>
@@ -5874,9 +5873,9 @@
 <equipment version="3" state="not carried">
 	<description>R-SH 22 VItyas 12,7mm</description>
 	<value>1500</value>
-	<weight>3.6</weight>
+	<weight>3.6/0.4</weight>
 	<quantity>1</quantity>
-	<notes>11.53 мм · .454Casull · снаряжение 0.4 фн</notes>
+	<notes>11.53 мм · .454Casull</notes>
 	<ranged_weapon>
 		<damage>8d pi+</damage>
 		<strength>12</strength>
@@ -5967,9 +5966,9 @@
 <equipment version="3" state="not carried">
 	<description>SAFETY POSTOVOY 9mm</description>
 	<value>1000</value>
-	<weight>2</weight>
+	<weight>2/0.2</weight>
 	<quantity>1</quantity>
-	<notes>9.65 мм · .38Special · снаряжение 0.2 фн</notes>
+	<notes>9.65 мм · .38Special</notes>
 	<ranged_weapon>
 		<damage>3d pi</damage>
 		<strength>9</strength>
@@ -6057,9 +6056,9 @@
 <equipment version="3" state="not carried">
 	<description>SIG Millenium</description>
 	<value>1680</value>
-	<weight>2.4</weight>
+	<weight>2.4/0.6</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 0.6 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>9</strength>
@@ -6148,9 +6147,9 @@
 <equipment version="3" state="not carried">
 	<description>TEX RUAH 7mm</description>
 	<value>480</value>
-	<weight>1</weight>
+	<weight>1/0.2</weight>
 	<quantity>1</quantity>
-	<notes>7.5 мм · 7.5mmCLP · снаряжение 0.2 фн</notes>
+	<notes>7.5 мм · 7.5mmCLP</notes>
 	<ranged_weapon>
 		<damage>3d pi-</damage>
 		<strength>6</strength>
@@ -6238,9 +6237,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetravalle VENDETTA 92 9mm</description>
 	<value>1400</value>
-	<weight>2.8</weight>
+	<weight>2.8/0.5</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 0.5 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>9</strength>
@@ -6328,9 +6327,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA Freelancer 10mm</description>
 	<value>1740</value>
-	<weight>3</weight>
+	<weight>3/1</weight>
 	<quantity>1</quantity>
-	<notes>15 мм · 15mmCLP · снаряжение 1 фн</notes>
+	<notes>15 мм · 15mmCLP</notes>
 	<ranged_weapon>
 		<damage>7d-2 pi++</damage>
 		<strength>11</strength>
@@ -6419,9 +6418,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA MAYAK 9mm</description>
 	<value>500</value>
-	<weight>1.8</weight>
+	<weight>1.8/0.3</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x18mm · снаряжение 0.3 фн</notes>
+	<notes>9 мм · 9x18mm</notes>
 	<ranged_weapon>
 		<damage>3d pi</damage>
 		<strength>8</strength>
@@ -6509,9 +6508,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA PDW 9mm</description>
 	<value>1440</value>
-	<weight>1.9</weight>
+	<weight>1.9/0.4</weight>
 	<quantity>1</quantity>
-	<notes>10.16 мм · .40S&amp;W · снаряжение 0.4 фн</notes>
+	<notes>10.16 мм · .40S&amp;W</notes>
 	<ranged_weapon>
 		<damage>4d-2 pi+</damage>
 		<strength>8</strength>
@@ -6606,9 +6605,9 @@
 <equipment version="3" state="not carried">
 	<description>AEC 10C</description>
 	<value>1800</value>
-	<weight>6.5</weight>
+	<weight>6.5/1.6</weight>
 	<quantity>1</quantity>
-	<notes>11.43 мм · .45ACP · снаряжение 1.6 фн</notes>
+	<notes>11.43 мм · .45ACP</notes>
 	<ranged_weapon>
 		<damage>4d-2 pi+</damage>
 		<strength>8†</strength>
@@ -6699,9 +6698,9 @@
 <equipment version="3" state="not carried">
 	<description>AEC INGVAR M10 9mm</description>
 	<value>850</value>
-	<weight>7.5</weight>
+	<weight>7.5/1.3</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 1.3 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>8†</strength>
@@ -6789,9 +6788,9 @@
 <equipment version="3" state="not carried">
 	<description>AESIR UZEL-21 9mm</description>
 	<value>1200</value>
-	<weight>8.8</weight>
+	<weight>8.8/1.1</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 1.1 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>4d pi</damage>
 		<strength>9†</strength>
@@ -6879,9 +6878,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Cyclone SMG</description>
 	<value>1500</value>
-	<weight>3</weight>
+	<weight>3/1</weight>
 	<quantity>1</quantity>
-	<notes>10 мм · 10mmCLP · снаряжение 1 фн</notes>
+	<notes>10 мм · 10mmCLP</notes>
 	<ranged_weapon>
 		<damage>4d+2 pi+</damage>
 		<strength>10</strength>
@@ -6972,9 +6971,9 @@
 <equipment version="3" state="not carried">
 	<description>Armaham Ms.Smarty</description>
 	<value>700</value>
-	<weight>4.5</weight>
+	<weight>4.5/1.4</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 1.4 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>10</strength>
@@ -7063,9 +7062,9 @@
 <equipment version="3" state="not carried">
 	<description>FN-CCG 9mm</description>
 	<value>1500</value>
-	<weight>4.8</weight>
+	<weight>4.8/1.2</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x21mm · снаряжение 1.2 фн</notes>
+	<notes>9 мм · 9x21mm</notes>
 	<ranged_weapon>
 		<damage>4d (2) pi-</damage>
 		<strength>8†</strength>
@@ -7156,9 +7155,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K KASKAD 9mm</description>
 	<value>3000</value>
-	<weight>7.5</weight>
+	<weight>7.5/1.2</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 1.2 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>4d pi</damage>
 		<strength>8†</strength>
@@ -7246,9 +7245,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K KASKAD-K KURZ 9mm</description>
 	<value>2800</value>
-	<weight>5.6</weight>
+	<weight>5.6/1.2</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 1.2 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>9†</strength>
@@ -7336,9 +7335,9 @@
 <equipment version="3" state="not carried">
 	<description>H&amp;K KASKAD-SD WHISPER 9mm</description>
 	<value>4800</value>
-	<weight>8.7</weight>
+	<weight>8.7/1.2</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 1.2 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d pi</damage>
 		<strength>8†</strength>
@@ -7427,9 +7426,9 @@
 <equipment version="3" state="not carried">
 	<description>HAWON KHAN</description>
 	<value>900</value>
-	<weight>7.4</weight>
+	<weight>7.4/2.25</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x18mm · снаряжение 2.25 фн</notes>
+	<notes>9 мм · 9x18mm</notes>
 	<ranged_weapon>
 		<damage>3d pi</damage>
 		<strength>8†</strength>
@@ -7518,9 +7517,9 @@
 <equipment version="3" state="not carried">
 	<description>MIAO 8mm</description>
 	<value>2400</value>
-	<weight>3.8</weight>
+	<weight>3.8/1</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x19mm · снаряжение 1 фн</notes>
+	<notes>9 мм · 9x19mm</notes>
 	<ranged_weapon>
 		<damage>3d+3 pi</damage>
 		<strength>8†</strength>
@@ -7611,9 +7610,9 @@
 <equipment version="3" state="not carried">
 	<description>TECSLER SQC</description>
 	<value>3000</value>
-	<weight>4.4</weight>
+	<weight>4.4/0.5</weight>
 	<quantity>1</quantity>
-	<notes>4.6 мм · 4.6x30mm · снаряжение 0.5 фн</notes>
+	<notes>4.6 мм · 4.6x30mm</notes>
 	<ranged_weapon>
 		<damage>7d-2 pi-</damage>
 		<strength>7†</strength>
@@ -7704,9 +7703,9 @@
 <equipment version="3" state="not carried">
 	<description>TESCLER ZHALO 8mm</description>
 	<value>700</value>
-	<weight>3.7</weight>
+	<weight>3.7/0.9</weight>
 	<quantity>1</quantity>
-	<notes>8.13 мм · .32ACP · снаряжение 0.9 фн</notes>
+	<notes>8.13 мм · .32ACP</notes>
 	<ranged_weapon>
 		<damage>2d+2 pi-</damage>
 		<strength>7†</strength>
@@ -7794,9 +7793,9 @@
 <equipment version="3" state="not carried">
 	<description>Tetravalle G99 9mm</description>
 	<value>3300</value>
-	<weight>6.6</weight>
+	<weight>6.6/1</weight>
 	<quantity>1</quantity>
-	<notes>5.7 мм · 5.7x28mm · снаряжение 1 фн</notes>
+	<notes>5.7 мм · 5.7x28mm</notes>
 	<ranged_weapon>
 		<damage>4d (2) pi-</damage>
 		<strength>8†</strength>
@@ -7887,9 +7886,9 @@
 <equipment version="3" state="not carried">
 	<description>VOLIA ESCADRON PDW</description>
 	<value>2000</value>
-	<weight>4.5</weight>
+	<weight>4.5/1</weight>
 	<quantity>1</quantity>
-	<notes>5.7 мм · 5.7mmCL · снаряжение 1 фн</notes>
+	<notes>5.7 мм · 5.7mmCL</notes>
 	<ranged_weapon>
 		<damage>6d pi-</damage>
 		<strength>9†</strength>
@@ -7984,9 +7983,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>AK 2047 Flatline 8mm</description>
 	<value>3600</value>
-	<weight>8</weight>
+	<weight>8/2</weight>
 	<quantity>1</quantity>
-	<notes>10 мм · 10mmCL · снаряжение 2 фн</notes>
+	<notes>10 мм · 10mmCL</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi+</damage>
 		<strength>10†</strength>
@@ -8075,9 +8074,8 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Arisaka SANPACHI 6mm</description>
 	<value>1400</value>
-	<weight>9.4</weight>
+	<weight>9.4/0.3</weight>
 	<quantity>1</quantity>
-	<notes>снаряжение 0.3 фн</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>10†</strength>
@@ -8164,9 +8162,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham BALLAST 25mm</description>
 	<value>16000</value>
-	<weight>38</weight>
+	<weight>38/10</weight>
 	<quantity>1</quantity>
-	<notes>25 мм · 25mmCL · снаряжение 10 фн</notes>
+	<notes>25 мм · 25mmCL</notes>
 	<ranged_weapon>
 		<damage>15d pi++</damage>
 		<strength>12B†</strength>
@@ -8254,9 +8252,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham FN EVO 8mm</description>
 	<value>2400</value>
-	<weight>11</weight>
+	<weight>11/1.7</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x51mm · снаряжение 1.7 фн</notes>
+	<notes>7.62 мм · 7.62x51mm</notes>
 	<ranged_weapon>
 		<damage>11d+2 pi</damage>
 		<strength>10†</strength>
@@ -8345,9 +8343,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham M1 Fundator</description>
 	<value>5400</value>
-	<weight>10</weight>
+	<weight>10/1.2</weight>
 	<quantity>1</quantity>
-	<notes>10 мм · 10mmCLR · снаряжение 1.2 фн</notes>
+	<notes>10 мм · 10mmCLR</notes>
 	<ranged_weapon>
 		<damage>13d+2 pi+</damage>
 		<strength>10†</strength>
@@ -8438,9 +8436,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham Patriot 5mm</description>
 	<value>1900</value>
-	<weight>7.3</weight>
+	<weight>7.3/1</weight>
 	<quantity>1</quantity>
-	<notes>5.56 мм · 5.56x45mm · снаряжение 1 фн</notes>
+	<notes>5.56 мм · 5.56x45mm</notes>
 	<ranged_weapon>
 		<damage>6d+3 pi</damage>
 		<strength>9†</strength>
@@ -8531,9 +8529,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham RETROGRAD 5mm</description>
 	<value>1100</value>
-	<weight>7.2</weight>
+	<weight>7.2/0.7</weight>
 	<quantity>1</quantity>
-	<notes>5.66 мм · .223Remington · снаряжение 0.7 фн</notes>
+	<notes>5.66 мм · .223Remington</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>8†</strength>
@@ -8621,9 +8619,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>H&amp;K G-311 CASELESS 5mm</description>
 	<value>4200</value>
-	<weight>9.3</weight>
+	<weight>9.3/1</weight>
 	<quantity>1</quantity>
-	<notes>4.73 мм · 4.73x33mm · снаряжение 1 фн</notes>
+	<notes>4.73 мм · 4.73x33mm</notes>
 	<ranged_weapon>
 		<damage>6d+3 pi</damage>
 		<strength>9†</strength>
@@ -8711,9 +8709,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>H&amp;K G301</description>
 	<value>2200</value>
-	<weight>9</weight>
+	<weight>9/1.1</weight>
 	<quantity>1</quantity>
-	<notes>5.56 мм · 5.56x45mm · снаряжение 1.1 фн</notes>
+	<notes>5.56 мм · 5.56x45mm</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>9†</strength>
@@ -8802,9 +8800,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>HAWON ALBION 5mm</description>
 	<value>2600</value>
-	<weight>11.2</weight>
+	<weight>11.2/1</weight>
 	<quantity>1</quantity>
-	<notes>5.56 мм · 5.56x45mm · снаряжение 1 фн</notes>
+	<notes>5.56 мм · 5.56x45mm</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>9†</strength>
@@ -8892,9 +8890,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Lobanov ГЛУБИНА AP-6</description>
 	<value>1500</value>
-	<weight>8.2</weight>
+	<weight>8.2/2.8</weight>
 	<quantity>1</quantity>
-	<notes>5.66 мм · 5.66x39mm · снаряжение 2.8 фн</notes>
+	<notes>5.66 мм · 5.66x39mm</notes>
 	<ranged_weapon>
 		<damage>5d imp</damage>
 		<strength>9†</strength>
@@ -8983,9 +8981,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Lobanov ТИШИНА VL-9</description>
 	<value>1500</value>
-	<weight>7</weight>
+	<weight>7/1.4</weight>
 	<quantity>1</quantity>
-	<notes>9 мм · 9x39mm · снаряжение 1.4 фн</notes>
+	<notes>9 мм · 9x39mm</notes>
 	<ranged_weapon>
 		<damage>4d+2 (2) pi-</damage>
 		<strength>8†</strength>
@@ -9074,9 +9072,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. RANCHERO 5mm</description>
 	<value>1310</value>
-	<weight>7.5</weight>
+	<weight>7.5/0.9</weight>
 	<quantity>1</quantity>
-	<notes>5.66 мм · .223Remington · снаряжение 0.9 фн</notes>
+	<notes>5.66 мм · .223Remington</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>8†</strength>
@@ -9164,9 +9162,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. Repeater</description>
 	<value>1780</value>
-	<weight>8.8</weight>
+	<weight>8.8/0.4</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · .300WM · снаряжение 0.4 фн</notes>
+	<notes>7.62 мм · .300WM</notes>
 	<ranged_weapon>
 		<damage>13d-2 pi</damage>
 		<strength>10†</strength>
@@ -9257,9 +9255,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>QBZ Tactic 5mm</description>
 	<value>950</value>
-	<weight>8.6</weight>
+	<weight>8.6/1.4</weight>
 	<quantity>1</quantity>
-	<notes>5.8 мм · 5.8x42mm · снаряжение 1.4 фн</notes>
+	<notes>5.8 мм · 5.8x42mm</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>9†</strength>
@@ -9348,9 +9346,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>RG-62 2100 SVO 5mm</description>
 	<value>3200</value>
-	<weight>7</weight>
+	<weight>7/1.5</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · 7mmCL · снаряжение 1.5 фн</notes>
+	<notes>7 мм · 7mmCL</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>9†</strength>
@@ -9439,9 +9437,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>TEX KARMEL ARM 5mm</description>
 	<value>2200</value>
-	<weight>11.3</weight>
+	<weight>11.3/1.8</weight>
 	<quantity>1</quantity>
-	<notes>5.66 мм · .223Remington · снаряжение 1.8 фн</notes>
+	<notes>5.66 мм · .223Remington</notes>
 	<ranged_weapon>
 		<damage>7d pi</damage>
 		<strength>9†</strength>
@@ -9529,9 +9527,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>TEX Zayin 8mm</description>
 	<value>3000</value>
-	<weight>11.4</weight>
+	<weight>11.4/1.7</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x51mm · снаряжение 1.7 фн</notes>
+	<notes>7.62 мм · 7.62x51mm</notes>
 	<ranged_weapon>
 		<damage>9d+3 pi</damage>
 		<strength>10†</strength>
@@ -9620,9 +9618,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Taiga PROMYSEL 7mm</description>
 	<value>1600</value>
-	<weight>7</weight>
+	<weight>7/0.3</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · 7mmCL · снаряжение 0.3 фн</notes>
+	<notes>7 мм · 7mmCL</notes>
 	<ranged_weapon>
 		<damage>10d-2 pi</damage>
 		<strength>9†</strength>
@@ -9710,9 +9708,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Tetra AUGUR-X 5mm</description>
 	<value>2500</value>
-	<weight>9</weight>
+	<weight>9/1.1</weight>
 	<quantity>1</quantity>
-	<notes>5.56 мм · 5.56x45mm · снаряжение 1.1 фн</notes>
+	<notes>5.56 мм · 5.56x45mm</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>9†</strength>
@@ -9800,9 +9798,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA LEGACY 8mm</description>
 	<value>900</value>
-	<weight>11.3</weight>
+	<weight>11.3/1.8</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x39mm · снаряжение 1.8 фн</notes>
+	<notes>7.62 мм · 7.62x39mm</notes>
 	<ranged_weapon>
 		<damage>8d pi</damage>
 		<strength>9†</strength>
@@ -9890,9 +9888,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA LEGACY-74 5mm</description>
 	<value>800</value>
-	<weight>9.1</weight>
+	<weight>9.1/1.2</weight>
 	<quantity>1</quantity>
-	<notes>5.45 мм · 5.45x39mm · снаряжение 1.2 фн</notes>
+	<notes>5.45 мм · 5.45x39mm</notes>
 	<ranged_weapon>
 		<damage>6d+3 pi</damage>
 		<strength>9†</strength>
@@ -9984,9 +9982,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>AESIR BRAZILLA 12mm</description>
 	<value>660</value>
-	<weight>4</weight>
+	<weight>4/0.7</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.7 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>10</strength>
@@ -10077,9 +10075,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>AK Orkestra 12mm</description>
 	<value>1900</value>
-	<weight>9.8</weight>
+	<weight>9.8/0.8</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.8 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -10170,9 +10168,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham M7 Super 12mm</description>
 	<value>2000</value>
-	<weight>8.2</weight>
+	<weight>8.2/0.8</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.8 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -10263,9 +10261,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham Peacemaker 12mm</description>
 	<value>660</value>
-	<weight>7.6</weight>
+	<weight>7.6/0.6</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.6 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -10356,9 +10354,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham TUNDER 15mm</description>
 	<value>1200</value>
-	<weight>10.6</weight>
+	<weight>10.6/1.3</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 1.3 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>11†</strength>
@@ -10449,9 +10447,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham UB-18 Underbarrel</description>
 	<value>600</value>
-	<weight>1.5</weight>
+	<weight>1.5/0.75</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.75 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>10†</strength>
@@ -10538,9 +10536,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>EVE MUMBAI 20mm</description>
 	<value>1600</value>
-	<weight>10</weight>
+	<weight>10/1.5</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 1.5 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>11†</strength>
@@ -10631,9 +10629,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>HAWON ULTRAS 15mm</description>
 	<value>2600</value>
-	<weight>14.2</weight>
+	<weight>14.2/2.1</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 2.1 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>11†</strength>
@@ -10724,9 +10722,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Phoenix Arm. OKOP 12mm</description>
 	<value>1100</value>
-	<weight>8.6</weight>
+	<weight>8.6/0.6</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.6 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>11†</strength>
@@ -10814,9 +10812,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>SAFETY R-MSB-56 12mm</description>
 	<value>800</value>
-	<weight>5</weight>
+	<weight>5/0.2</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.2 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>9†</strength>
@@ -10907,9 +10905,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA Bullhouse 12mm</description>
 	<value>900</value>
-	<weight>7</weight>
+	<weight>7/0.4</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.4 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -11000,9 +10998,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA OBYVATEL 18mm</description>
 	<value>900</value>
-	<weight>6</weight>
+	<weight>6/0.75</weight>
 	<quantity>1</quantity>
-	<notes>18.5 мм · 18.5mmPC · снаряжение 0.75 фн</notes>
+	<notes>18.5 мм · 18.5mmPC</notes>
 	<ranged_weapon>
 		<damage>8d-1 pi++</damage>
 		<strength>10†</strength>
@@ -11094,9 +11092,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Arisaka Genesis 8mm</description>
 	<value>1200</value>
-	<weight>10.9</weight>
+	<weight>10.9/1.6</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x51mm · снаряжение 1.6 фн</notes>
+	<notes>7.62 мм · 7.62x51mm</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>10†</strength>
@@ -11187,9 +11185,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham Carber 15mm</description>
 	<value>16000</value>
-	<weight>30</weight>
+	<weight>30/2</weight>
 	<quantity>1</quantity>
-	<notes>15 мм · 15mmCL · снаряжение 2 фн</notes>
+	<notes>15 мм · 15mmCL</notes>
 	<ranged_weapon>
 		<damage>22d+2 pi++</damage>
 		<strength>12B†</strength>
@@ -11280,9 +11278,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham TAC 505 8mm</description>
 	<value>15550</value>
-	<weight>35</weight>
+	<weight>35/4.4</weight>
 	<quantity>1</quantity>
-	<notes>12.7 мм · .50Browning · снаряжение 4.4 фн</notes>
+	<notes>12.7 мм · .50Browning</notes>
 	<ranged_weapon>
 		<damage>9d x2 pi+</damage>
 		<strength>13B†</strength>
@@ -11373,9 +11371,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>H&amp;K TSU</description>
 	<value>900</value>
-	<weight>7.8</weight>
+	<weight>7.8/0.3</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x51mm · снаряжение 0.3 фн</notes>
+	<notes>7.62 мм · 7.62x51mm</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>11†</strength>
@@ -11466,9 +11464,8 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Lobanov AKULA 500</description>
 	<value>1800</value>
-	<weight>10.1</weight>
+	<weight>10.1/0.7</weight>
 	<quantity>1</quantity>
-	<notes>снаряжение 0.7 фн</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>10†</strength>
@@ -11558,9 +11555,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Taiga Export</description>
 	<value>19000</value>
-	<weight>16.4</weight>
+	<weight>16.4/0.4</weight>
 	<quantity>1</quantity>
-	<notes>15.24 мм · .600NE · снаряжение 0.4 фн</notes>
+	<notes>15.24 мм · .600NE</notes>
 	<ranged_weapon>
 		<damage>7d+2 x2 pi++</damage>
 		<strength>14†</strength>
@@ -11651,9 +11648,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Tetra AWM 21 8mm</description>
 	<value>9400</value>
-	<weight>15</weight>
+	<weight>15/1</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x51mm · снаряжение 1 фн</notes>
+	<notes>7.62 мм · 7.62x51mm</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>11B†</strength>
@@ -11748,9 +11745,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham GEAR M-101 8mm</description>
 	<value>6000</value>
-	<weight>15</weight>
+	<weight>15/5</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · 7mmCL · снаряжение 5 фн</notes>
+	<notes>7 мм · 7mmCL</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>9B†</strength>
@@ -11839,9 +11836,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham MINIMI 5mm</description>
 	<value>6600</value>
-	<weight>22.6</weight>
+	<weight>22.6/7</weight>
 	<quantity>1</quantity>
-	<notes>5.56 мм · 5.56x45mm · снаряжение 7 фн</notes>
+	<notes>5.56 мм · 5.56x45mm</notes>
 	<ranged_weapon>
 		<damage>7d+2 pi</damage>
 		<strength>11B†</strength>
@@ -11930,9 +11927,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham SUPERHORNET</description>
 	<value>28000</value>
-	<weight>33</weight>
+	<weight>33/10</weight>
 	<quantity>1</quantity>
-	<notes>7 мм · 7mmCL · снаряжение 10 фн</notes>
+	<notes>7 мм · 7mmCL</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>15M</strength>
@@ -12021,9 +12018,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>EVE KOSA 8mm</description>
 	<value>6800</value>
-	<weight>30.5</weight>
+	<weight>30.5/5</weight>
 	<quantity>1</quantity>
-	<notes>7.92 мм · 7.92x57mm · снаряжение 5 фн</notes>
+	<notes>7.92 мм · 7.92x57mm</notes>
 	<ranged_weapon>
 		<damage>10d pi</damage>
 		<strength>12B†</strength>
@@ -12111,9 +12108,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>FN MAGNAT 8mm</description>
 	<value>13800</value>
-	<weight>30.5</weight>
+	<weight>30.5/6.6</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x51mm · снаряжение 6.6 фн</notes>
+	<notes>7.62 мм · 7.62x51mm</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>12B†</strength>
@@ -12201,9 +12198,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>H&amp;K MG 21</description>
 	<value>11600</value>
-	<weight>26.2</weight>
+	<weight>26.2/7.9</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x51mm · снаряжение 7.9 фн</notes>
+	<notes>7.62 мм · 7.62x51mm</notes>
 	<ranged_weapon>
 		<damage>9d+3 pi</damage>
 		<strength>11B†</strength>
@@ -12292,9 +12289,8 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>QBZ DO-FANG 8mm</description>
 	<value>5000</value>
-	<weight>28.4</weight>
+	<weight>28.4/8.6</weight>
 	<quantity>1</quantity>
-	<notes>снаряжение 8.6 фн</notes>
 	<ranged_weapon>
 		<damage>11d pi</damage>
 		<strength>11B†</strength>
@@ -12382,9 +12378,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>RPK 2100 8mm</description>
 	<value>3000</value>
-	<weight>16.3</weight>
+	<weight>16.3/5.3</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x39mm · снаряжение 5.3 фн</notes>
+	<notes>7.62 мм · 7.62x39mm</notes>
 	<ranged_weapon>
 		<damage>9d pi</damage>
 		<strength>10B†</strength>
@@ -12473,9 +12469,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA ESCADRON LSW</description>
 	<value>4800</value>
-	<weight>10</weight>
+	<weight>10/2</weight>
 	<quantity>1</quantity>
-	<notes>5.7 мм · 5.7mmCL · снаряжение 2 фн</notes>
+	<notes>5.7 мм · 5.7mmCL</notes>
 	<ranged_weapon>
 		<damage>6d pi-</damage>
 		<strength>9†</strength>
@@ -12568,9 +12564,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham STARUHA 12,7mm</description>
 	<value>30000</value>
-	<weight>84</weight>
+	<weight>84/35</weight>
 	<quantity>1</quantity>
-	<notes>12.7 мм · .50Browning · снаряжение 35 фн</notes>
+	<notes>12.7 мм · .50Browning</notes>
 	<ranged_weapon>
 		<damage>10d+2 x2 pi+</damage>
 		<strength>21M</strength>
@@ -12658,9 +12654,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham ULTRASAW 8mm Gatling</description>
 	<value>40000</value>
-	<weight>61</weight>
+	<weight>61/322</weight>
 	<quantity>1</quantity>
-	<notes>7.62 мм · 7.62x51mm · снаряжение 322 фн</notes>
+	<notes>7.62 мм · 7.62x51mm</notes>
 	<ranged_weapon>
 		<damage>10d+2 pi</damage>
 		<strength>20M</strength>
@@ -12749,9 +12745,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>VOLIA SKALA 12,7mm</description>
 	<value>28000</value>
-	<weight>55</weight>
+	<weight>55/16.9</weight>
 	<quantity>1</quantity>
-	<notes>12.7 мм · 12.7x108mm · снаряжение 16.9 фн</notes>
+	<notes>12.7 мм · 12.7x108mm</notes>
 	<ranged_weapon>
 		<damage>10d+2 x2 pi+</damage>
 		<strength>19M</strength>
@@ -12843,9 +12839,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham AUTOCANNON</description>
 	<value>34000</value>
-	<weight>40</weight>
+	<weight>40/12</weight>
 	<quantity>1</quantity>
-	<notes>25 мм · 25mmCL · снаряжение 12 фн</notes>
+	<notes>25 мм · 25mmCL</notes>
 	<ranged_weapon>
 		<damage>15d pi++</damage>
 		<strength>20M</strength>
@@ -12934,9 +12930,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>Armaham KANDALY 15mm</description>
 	<value>68000</value>
-	<weight>75</weight>
+	<weight>75/12</weight>
 	<quantity>1</quantity>
-	<notes>15 мм · 15mmCL · снаряжение 12 фн</notes>
+	<notes>15 мм · 15mmCL</notes>
 	<ranged_weapon>
 		<damage>22d+2 pi++</damage>
 		<strength>20M</strength>
@@ -13032,9 +13028,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>ARMAHAM EXXTREME</description>
 	<value>1200</value>
-	<weight>1</weight>
+	<weight>1/0.4</weight>
 	<quantity>1</quantity>
-	<notes>15 мм · снаряжение 0.4 фн</notes>
+	<notes>15 мм</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>9</strength>
@@ -13123,9 +13119,8 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>BAEC BULLDOG</description>
 	<value>3200</value>
-	<weight>1.5</weight>
+	<weight>1.5/0.5</weight>
 	<quantity>1</quantity>
-	<notes>снаряжение 0.5 фн</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>10</strength>
@@ -13217,9 +13212,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>ARMAHAM Yankee</description>
 	<value>2000</value>
-	<weight>4</weight>
+	<weight>4/1</weight>
 	<quantity>1</quantity>
-	<notes>15 мм · снаряжение 1 фн</notes>
+	<notes>15 мм</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>7†</strength>
@@ -13312,9 +13307,9 @@ PDW винтовочного патрона: Max 4500, есть пулемётн
 <equipment version="3" state="not carried">
 	<description>ARMAHAM M20 “CHAINSAW”</description>
 	<value>6400</value>
-	<weight>12</weight>
+	<weight>12/3</weight>
 	<quantity>1</quantity>
-	<notes>15 мм · снаряжение 3 фн</notes>
+	<notes>15 мм</notes>
 	<ranged_weapon>
 		<damage>6d pi++</damage>
 		<strength>11†</strength>

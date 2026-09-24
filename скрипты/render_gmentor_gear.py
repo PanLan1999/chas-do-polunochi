@@ -322,17 +322,34 @@ def gun_defaults(w):
     return NLI.join(rows)
 
 
+def weight_book(weight):
+    """Вес по Basic Set стр. 270: «снаряжённый/магазин» через косую черту.
+
+    Одно число отдаём как есть; пара «ствол, магазин» склеивается в строку
+    «3/0.5». Нули и пустоты справа не пишутся: у ствола без сменного
+    магазина косой черты в книге нет.
+    """
+    if not isinstance(weight, (list, tuple)):
+        return weight
+    parts = [x for x in weight if x not in (None, "")]
+    if not parts:
+        return None
+    text = "/".join(f"{x:g}" if isinstance(x, (int, float)) else str(x)
+                    for x in parts[:2])
+    return text
+
+
 def render_weapon(w):
     rng = w.get("range")
     if isinstance(rng, (list, tuple)):
         rng = "/".join(str(x) for x in rng)
 
-    # Вес в данных — пара «ствол, снаряжение». Ментор считает вес одним
-    # числом, поэтому второй уезжает в заметку, а не теряется.
-    weight = w.get("weight")
-    ammo_weight = None
-    if isinstance(weight, (list, tuple)):
-        weight, ammo_weight = (list(weight) + [None, None])[:2]
+    # Вес в данных — пара «снаряжённый ствол, один полный магазин».
+    # Пишем его, как Basic Set стр. 270: «2/0.5» — вес с магазином, косая
+    # черта, вес запасного магазина. Ментор читает из такой строки первое
+    # число (в сумме веса группы «2/0.5» считается за 2), а второе остаётся
+    # на виду у игрока — там, где его ищет всякий, кто открывал книгу.
+    weight = weight_book(w.get("weight"))
 
     ranged = ["\t<ranged_weapon>"]
     if w.get("dmg"):
@@ -364,9 +381,6 @@ def render_weapon(w):
         notes.append(str(w["cartridge"]))
     if w.get("barrel"):
         notes.append(f"ствол {w['barrel']}")
-    if ammo_weight:
-        notes.append(f"снаряжение {ammo_weight} фн")
-
     # В карточку идёт сначала проза, потом техническая пометка: игрок
     # читает описание, ГМ — приписку вроде «ручная пушка, решение 0005».
     about = [PROSE.get(w["id"]), w.get("note")]

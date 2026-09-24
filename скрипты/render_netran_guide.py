@@ -41,6 +41,14 @@ FOOTER = "ЧАС ДО ПОЛУНОЧИ  ·  НЕТРАН  ·  "
 NARROW_COLS = 3
 NARROW_CHARS = 46
 
+# Возврат в две колонки сразу после широкой таблицы, а не при следующем
+# «#»-заголовке. Для Нетрана выключено — его вёрстка уже утверждена;
+# руководство по погоням включает флаг у себя.
+BACK_TO_COLS = False
+# Нижняя граница веса колонки таблицы в знаках: узкие числовые столбцы
+# («6d−1») при 4 рвутся на две строки в широких таблицах.
+MIN_COL = 4
+
 LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 SEP_CELL = re.compile(r"^:?-{2,}:?$")
 COMMENT = re.compile(r"<!--.*?-->", re.S)
@@ -140,7 +148,7 @@ def col_weights(rows):
     out = []
     for c in range(n):
         longest = max(len(re.sub(r"[*`]", "", r[c])) for r in rows)
-        out.append(min(max(longest, 4), 38))
+        out.append(min(max(longest, MIN_COL), 38))
     return out
 
 
@@ -200,6 +208,9 @@ def emit_quote(buf):
             if not buf[i].strip():
                 i += 1
                 continue
+            if is_table(buf[i]) or is_rule(buf[i]):
+                i += 1
+                continue
             text, i = take_paragraph(buf, i)
             text = clean(text)
             italic = text.startswith("*") and text.endswith("*")
@@ -225,6 +236,12 @@ def emit_quote(buf):
         elif is_numbered(line):
             text, i = take_item(buf, i, r"^\s*\d+\.\s+")
             lines.append(("b", clean(text)))
+        elif is_table(line) or is_rule(line):
+            # таблицу внутри врезки box() не умеет; иначе take_paragraph
+            # вернёт пустую строку, не сдвинув i, и цикл зависнет
+            rows, i = take_table(buf, i) if is_table(line) else ([], i + 1)
+            for r in rows:
+                lines.append(("b", clean("  ·  ".join(c for c in r if c))))
         else:
             text, i = take_paragraph(buf, i)
             lines.append(clean(text))
@@ -293,6 +310,11 @@ def render(text):
             wide_state = False
             i += 1
             continue
+
+        if BACK_TO_COLS and wide_state and not (
+                is_table(line) or line.startswith("```")):
+            cols(2)
+            wide_state = False
 
         if line.startswith("## "):
             h2(clean(line[3:]))

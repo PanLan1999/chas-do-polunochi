@@ -1,125 +1,129 @@
-# Дэйл Кроу, «Мосол» — машиночитаемый лист.
-# Проза, биография и снаряжение — персонажи/mosol.md
-# Система хрома — Хром 2.0, решения 0008 и 0033.
-name: "Дэйл Кроу, «Мосол»"
-player:
-points_total: 250
-template: "Action 1 «Shooter» стр. 14 + линза «Criminal» стр. 4"
-status: -1
-wealth: Average
-age: 45
+# Мосол — машиночитаемый лист.
+# Источник: лист GMentor f3092833665783925895bb83342be40d,
+# изменён 21.09.2026 12:43, игрок Никита. Перенесён 21.09.2026.
+# Система хрома — Хром 2.0, решения 0008, 0033, 0045.
+#
+# ВНИМАНИЕ, два расхождения с менторским листом (оба разобраны в
+# аудит/otchet-mosol-mentor.md):
+#   1. Подкожная броня в менторе выставлена как DR 12 (Ограниченная) + DR 4
+#      = 36 очков. Книга UT211 дословно: «DR 8 (Limited, Piercing and
+#      Cutting, -20%; Tough Skin, -40%) [16]; DR 4 (Tough Skin, -40%) [12].
+#      28 points». Здесь стоит книжное 28 — ГЛАВНОЕ ПРАВИЛО, CLAUDE.md.
+#   2. Сумма листа 236 при лимите 250. Четырнадцать очков не потрачены,
+#      и валидатор об этом скажет. Это правда, а не ошибка переноса.
+name: "Мосол"
+player: "Никита"
+points_total: 236          # лимит кампании 250, свободно 14
+source_sheet: "https://gmentor.ru/f3092833665783925895bb83342be40d"
+tech_level: 10
 
-attributes: {st: 11, dx: 16, iq: 11, ht: 14}
+attributes: {st: 13, dx: 11, iq: 12, ht: 12}
 
 secondary:
-  hp: 11            # = ST, шаблонное
-  fp: 14            # = HT
-  will: 11          # = IQ
-  per: 12           # IQ+1, из шаблона Shooter
-  basic_speed: 7.5  # (DX 16 + HT 14) / 4
-  basic_move: 7
+  hp: 15            # ST 13 + 2, куплено 4 очка
+  fp: 12            # = HT
+  will: 12          # = IQ
+  per: 12           # = IQ
+  basic_speed: 5.75 # (DX 11 + HT 12) / 4, не поднят
+  basic_move: 5
+  # Уклонение 8 (B17: Basic Speed + 3, дроби отбрасываются) + 1 от
+  # Combat Reflexes = 9.
 
 advantages:
-  - {name: "Gunslinger",            points: 25}   # шаблон
-  - {name: "Удача (Luck)",          points: 15}   # шаблон
-  # HT +2 (до 14) — тоже из 30 свободных очков шаблона, 20 очков.
-  # Отдельной строкой здесь НЕ стоит: он уже посчитан в attributes.ht.
-  - {name: "Живучий (Hard to Kill) 3", points: 6} # из 30 свободных
-  - {name: "Фирменное снаряжение (обрез) B85", points: 4}  # из 30 свободных
-  - {name: "Контакт: фиксер (навык 15, 9−, отчасти надёжен) B44", points: 2}  # из линзы
-  - {name: "Репутация +2 среди улицы и наёмной сцены ЛА B26", points: 5}      # из очков причуд
+  - {name: "Контакт-группа: Ангелы Ада (умение 12, 9−, отчасти надёжен) B44", points: 5}
+  - {name: "Живучий (Hard to Kill) 1 B58",        points: 2}
+  - {name: "Стойкий (Hard to Subdue) 1 B59",      points: 2}
+  - {name: "Везунчик (Serendipity) 1 B83",        points: 15}
+  - {name: "Абсолютное чувство времени B35",      points: 2}
+  - {name: "Здоровяк (Fit) B55",                  points: 5}
+  - {name: "Боевые рефлексы (Combat Reflexes) B43", points: 15}
+  - {name: "Чувство опасности (Danger Sense) B47", points: 15}
+  - {name: "Удача (Luck) B66",                    points: 15}
+  - {name: "Сорвиголова (Daredevil) B47",         points: 15}
 
 disadvantages:
-  - {name: "Репутация −4 у копов, Рейнджеров, Маршалов и корп-СБ B26", points: -10}
+  - {name: "Кошмары (Nightmares, CR12) B144",              points: -5}
+  - {name: "Пиромания (Pyromania, CR12) B150",             points: -5}
   - {name: "Судимость (Social Stigma, Criminal Record) B155", points: -5}
-  - {name: "Отличительная черта (Trademark) B164",            points: -10}
-  - {name: "Кодекс чести («Stay bought») Action 1 стр. 14",   points: -5}
-  - {name: "Алкоголизм B122",                                 points: -15}
-  - {name: "Одиночка (Loner, CR12) B142",                     points: -5}
+  - {name: "Жажда крови (Bloodlust, CR12) B125",           points: -10}
+  - {name: "Паранойя (Paranoia) B148",                     points: -10}
+  - {name: "На грани (On the Edge, CR12) B146",            points: -15}
 
-# Черты дуги распада (Callous, Bad Temper) сюда НЕ входят: по §3.3
-# Хрома 2.0 приобретённые черты — внутриигровые раны, они не возвращают
-# очки персонажа и в лимит −50 не идут.
+# Черты дуги распада сюда НЕ входят: по §3.3 Хрома 2.0 приобретённое
+# безумие — внутриигровая рана, очков не возвращает и в лимит −50 не идёт.
+# Ни один из недостатков выше на дуге МЯСНИКА не стоит (см. chrome.arc),
+# так что двойного счёта нет.
 
 quirks:
-  - "Не садится спиной к двери"
-  - "Зовёт всех младше сорока «пацан»"
-  - "Чинит чужое оружие бесплатно, своё — никогда"
-  - "Не произносит название клуба вслух"
-  - "Считает патроны вслух"
+  - "Бред причудового уровня (B164), формулировка не записана"
+# Взята одна причуда из пяти. Свободны ещё 4 очка.
 
 skills:
-  # --- основные, шаблон Shooter
-  - {name: "Быстрое извлечение (боеприпас)", attr: dx, difficulty: E, level: 16, points: 1}
-  - {name: "Взлом (Forced Entry)",           attr: dx, difficulty: E, level: 16, points: 1}
-  - {name: "Прыжки",                         attr: dx, difficulty: E, level: 16, points: 1}
-  - {name: "Акробатика",                     attr: dx, difficulty: H, level: 16, points: 4}
-  - {name: "Дробовик (Guns/Shotgun)",        attr: dx, difficulty: E, level: 18, points: 4}
-  # Семь стволов куплены ОТ ДЕФОЛТА первой специальности Guns (шаблон, стр. 14):
-  # по 1 очку за уровень DX+1. Валидатор дефолты не моделирует, поэтому attr
-  # и level у них не указаны — иначе он посчитает их по прямой цене и соврёт.
-  - {name: "Пистолет (Guns/Pistol) 17",         points: 1}
-  - {name: "Винтовка (Guns/Rifle) 17",          points: 1}
-  - {name: "ПП (Guns/SMG) 17",                  points: 1}
-  - {name: "Ручной пулемёт (Guns/LMG) 17",      points: 1}
-  - {name: "Быстрое извлечение (длинноствол)", attr: dx, difficulty: E, level: 16, points: 1}
-  - {name: "Гранатомёт (Guns/Grenade Launcher)", attr: dx, difficulty: E, level: 16, points: 1}
-  - {name: "Метание",                        attr: dx, difficulty: A, level: 15, points: 1}
-  # --- вторичные, шаблон Shooter
-  - {name: "Драка (Brawling)",               attr: dx, difficulty: E, level: 17, points: 2}
-  - {name: "Борьба (Wrestling)",             attr: dx, difficulty: A, level: 16, points: 2}
-  - {name: "Вождение (мотоцикл)",            attr: dx, difficulty: A, level: 15, points: 1}
-  - {name: "Скрытность",                     attr: dx, difficulty: A, level: 15, points: 1}
-  - {name: "Оружейник (стрелковое)",         attr: iq, difficulty: A, level: 12, points: 4}
-  - {name: "Скрытое ношение (Holdout)",      attr: iq, difficulty: A, level: 12, points: 4}
-  - {name: "Бег",                            attr: ht, difficulty: A, level: 14, points: 2}
-  # --- линза Criminal, 18 очков в навыки (2 ушли в Контакт-фиксера)
-  - {name: "Знание улиц (Streetwise)",       attr: iq, difficulty: A, level: 12, points: 4}
-  - {name: "Запугивание (Intimidation)",     difficulty: A, level: 12, points: 4}   # от Воли 11
-  - {name: "Городское выживание",            difficulty: A, level: 12, points: 2}   # от Per 12
-  - {name: "Кутёж (Carousing)",              attr: ht, difficulty: E, level: 15, points: 2}
-  - {name: "Азартные игры",                  attr: iq, difficulty: A, level: 11, points: 2}
-  - {name: "Знание этикета (мафия)",         attr: iq, difficulty: E, level: 12, points: 2}
-  - {name: "Кража (Filch)",                  attr: dx, difficulty: A, level: 16, points: 2}
-  # --- фоновый, шаблон Shooter
-  - {name: "Работа с компьютером",           attr: iq, difficulty: E, level: 11, points: 1}
+  # --- стрелковое
+  - {name: "Дробовик (Guns/Shotgun)",        attr: dx, difficulty: E, level: 12, points: 3}  # 1 очко впустую: DX+1 стоит 2
+  - {name: "Пистолет (Guns/Pistol)",         attr: dx, difficulty: E, level: 13, points: 4}
+  - {name: "Гранатомёт (Guns/Grenade Launcher)", attr: dx, difficulty: E, level: 13, points: 4}
+  # --- подрывное ремесло
+  - {name: "Взрывное дело (подрыв)",         attr: iq, difficulty: A, level: 15, points: 12}
+  - {name: "Взрывное дело (пиротехника)",    attr: iq, difficulty: A, level: 12, points: 3}  # 1 очко впустую: IQ стоит 2
+  - {name: "Ловушки (Traps)",                attr: iq, difficulty: A, level: 13, points: 4}
+  - {name: "Химия",                          attr: iq, difficulty: H, level: 12, points: 4}
+  - {name: "Архитектура",                    attr: iq, difficulty: A, level: 12, points: 2}
+  - {name: "Маскировка (Camouflage)",        attr: iq, difficulty: E, level: 13, points: 2}
+  # --- руки
+  - {name: "Электрик",                       attr: iq, difficulty: A, level: 12, points: 2}
+  - {name: "Станочник (Machinist)",          attr: iq, difficulty: A, level: 12, points: 2}
+  - {name: "Оружейник (стрелковое)",         attr: iq, difficulty: A, level: 12, points: 2}
+  - {name: "Механик (мотоцикл)",             attr: iq, difficulty: A, level: 12, points: 2}
+  - {name: "Механик (автомобиль)",           attr: iq, difficulty: A, level: 12, points: 2}
+  # --- тело
+  - {name: "Бокс",                           attr: dx, difficulty: A, level: 12, points: 4}
+  - {name: "Скрытность",                     attr: dx, difficulty: A, level: 12, points: 4}
+  - {name: "Лазание",                        attr: dx, difficulty: A, level: 11, points: 2}
+  - {name: "Прыжки",                         attr: dx, difficulty: E, level: 11, points: 1}
+  - {name: "Взлом (Forced Entry)",           attr: dx, difficulty: E, level: 11, points: 1}
+  - {name: "Бег",                            attr: ht, difficulty: A, level: 12, points: 2}
+  - {name: "Подъём (Lifting)",               attr: ht, difficulty: A, level: 12, points: 2}
+  - {name: "Кутёж (Carousing)",              attr: ht, difficulty: E, level: 13, points: 2}
+  # --- улица
+  - {name: "Знание улиц (Streetwise)",       attr: iq, difficulty: A, level: 12, points: 2}
+  - {name: "Контрабанда (Smuggling)",        attr: iq, difficulty: A, level: 12, points: 2}
+  - {name: "Скрытое ношение (Holdout)",      attr: iq, difficulty: A, level: 12, points: 2}
+  - {name: "Знание этикета (мафия)",         attr: iq, difficulty: E, level: 13, points: 2}
+  - {name: "Запугивание (Intimidation)",     difficulty: A, level: 12, points: 2}   # от Воли 12
+  - {name: "Городское выживание",            difficulty: A, level: 12, points: 2}   # от Восприятия 12
+  - {name: "Барахольщик (Scrounging)",       difficulty: E, level: 13, points: 2}   # от Восприятия 12
 
-# ------------------------------------------------------------------ Хром 3.0
+techniques:
+  - {name: "Установка ловушек (Set Trap) B233", difficulty: H, level: 14, points: 2}
+    # дефолт — Взрывное дело (подрыв) −2 = 13; потолок = уровень навыка, 15
+
+# ------------------------------------------------------------------ Хром 2.0
 # Решение 0045: два независимых счёта. Рассудок считает сырую сумму очков
 # (ХРОМ) против Порога = Воля × 3. Тело считает ту же сумму с множителем
-# по классу детали, против Телесного порога = HT × 4 + иммик.
+# по классу детали против Телесного порога = HT × 4 + бонус иммика.
 chrome:
-  # --- рассудок (правила/03-kiberpsihoz.md). Никаких множителей.
-  chrome_load: 110      # сырая сумма очков имплантов
-  threshold: 33         # Воля 11 × 3
-  drift: 4              # ⌈(110 − 33) / 25⌉ — месячный прирост Диссонанса, 4d ≈ 14
+  # --- рассудок
+  chrome_load: 35       # 28 + 5 + 2
+  threshold: 36         # Воля 12 × 3
+  drift: 0              # ХРОМ ниже Порога — превышения нет
   dissonance: 0         # H147: стартовый Диссонанс равен нулю, если не куплен
-  # --- тело (правила/07-ottorzhenie.md). Весь хром уличный, множитель ×1,5
-  load_body: 165        # 110 × 1,5
-  body_threshold: 66    # HT 14 × 4 = 56, плюс Имплантинекс (класс II) +10
-  tier: 4               # ⌈(165 − 66) / 25⌉ — шкала отторжения
-  by_category: {боевой: 49, телесный: 43, сенсорный: 11, нейро: 7}
-  dominant: боевой      # дуга ХИЩНИКА, по ХРОМу
-  secondary_arc: телесный   # 43 ≥ половины от 49 → дуга МЯСНИКА со стадии IV
-  susceptible_to_disease: 4 # min(Тир 4, 5, HT−3 = 11)
-  immik: "Имплантинекс, класс II, $250/нед"
-  immik_class: 2            # +10 к Телесному порогу, +2 к недельному броску
-  rejection_target: 10      # 10 + Тир 4 − 4 = 10 → 50 %
-  # Все импланты — ТУ9, уличного класса, поставлены в 2096–2104.
-  # Boosted Reflexes переключаемый (Costs Fatigue 2 FP) → в ХРОМ вполовину.
+  # --- тело
+  load_body: 35         # весь хром стандартного класса, множитель ×1,0
+  body_threshold: 48    # HT 12 × 4, иммика нет
+  tier: 0
+  immik_class: 0        # иммики не нужны: Тир 0
+  by_category: {телесный: 33, боевой: 2}
+  dominant: телесный    # дуга МЯСНИКА
+  secondary_arc: null   # боевой 2 < половины от 33 — вторичной дуги нет
+  # Класс хрома выведен из цен на менторском листе: подкожная броня $2 000
+  # и бионическая рука $12 000 — это книжные цены, то есть стандартный класс.
+  # Уличный дал бы −50 % цены и множитель ×1,5 (Нагрузка 53, Тир 1).
+  # Подтвердить у ГМ — открытый вопрос 1 в .md.
   implants:
-    - {id: combine-battlefield-controller, points: 34, category: боевой, class: уличный}
-    - {id: boosted-reflexes,   points: 9,  category: боевой, class: уличный, switchable: true, full: 18}
-    - {id: cyber-claws,        points: 6,  category: боевой, class: уличный}
-    - {id: podkozhnaya-bronya, points: 28, category: телесный, class: уличный}
-    - {id: one-bionic-arm,     points: 5,  category: телесный, class: уличный}   # левая, UT209
-    - {id: gyrobalance,        points: 10, category: телесный, class: уличный}
-    - {id: advanced-bionic-ears, points: 11, category: сенсорный, class: уличный}
-    - {id: implant-radio,      points: 7,  category: нейро, class: уличный}
-  # Стартовая позиция на дуге — решение ГМ, см. открытый вопрос 2 в .md
-  arc_traits:
-    - {name: "Callous B125", points: 5, note: "очков персонажа не стоит"}
-    - {name: "Bad Temper (CR15) B124", points: 10, note: "очков персонажа не стоит"}
-  stage: "II — Оцепенение (реакция −1)"
+    - {id: podkozhnaya-bronya,                 points: 28, category: телесный, class: стандартный}
+    - {id: one-bionic-arm,                     points: 5,  category: телесный, class: стандартный}
+    - {id: bionicheskoe-vzhivlennoe-oruzhie,   points: 2,  category: боевой,   class: стандартный}
+  arc_traits: []
+  stage: "Чистый"
   bank_remaining: 0
-  dissonance: 13

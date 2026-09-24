@@ -8,10 +8,14 @@
 Два листа: весь Большой Лос-Анджелес и отдельно плотное ядро, где на
 общем плане названия не помещаются. Две версии: светлая для бумаги и
 тёмная для экрана или плаката."""
-import io, json, re, math
+import io, json, re, math, os
 import pymupdf
 
-SRC = 'site_index.html'
+SRC = 'index.html'                  # собранная страница; в каталоге сборки — site_index.html
+if not os.path.exists(SRC) and os.path.exists('site_index.html'): SRC = 'site_index.html'
+OUT = {'svetlaya': 'Час до Полуночи — карта (печать).pdf',
+       'temnaya': 'Час до Полуночи — карта (тёмная).pdf',
+       'bandy-temnaya': 'Час до Полуночи — карта банд (тёмная).pdf'}
 MM = 72 / 25.4                      # миллиметр в пунктах PDF
 KMU = 0.11132                       # мировая единица в километрах
 LON0, LAT0, K, KX = -120.45, 34.90, 1000.0, 0.835
@@ -92,12 +96,20 @@ def rgb(h):
 
 _g = src[src.index('const GANGS='):src.index('const NOMADS=')]
 GANGS = []
-for gid, gn, grp, col, terr in re.findall(
-        r"\{id:'([a-z0-9_-]+)',n:'([^']*)'.*?grp:'([a-z]+)'.*?col:'(#[0-9a-fA-F]{6})'"
-        r".*?terr:\[([^\]]*)\]", _g):
-    tl = [t.strip().strip("'") for t in terr.split(',') if t.strip()]
-    if tl:                                     # банда без района на карте не видна
-        GANGS.append({'id': gid, 'n': gn, 'grp': grp, 'col': rgb(col), 'terr': tl})
+_heads = list(re.finditer(r"\{id:'([a-z0-9_-]+)',n:'([^']*)'", _g))
+for k, m in enumerate(_heads):                 # запись — от её id до следующего id:
+    e = _g[m.start():_heads[k + 1].start() if k + 1 < len(_heads) else len(_g)]
+    def fld(name, default=''):                 # поля могут стоять на разных строках
+        mm = re.search(name + r":'([^']*)'", e)
+        return mm.group(1) if mm else default
+    def lst(name):
+        mm = re.search(name + r':\[([^\]]*)\]', e)
+        return [t.strip().strip("'") for t in mm.group(1).split(',') if t.strip()] if mm else []
+    grp, col, terr, spots = fld('grp'), fld('col'), lst('terr'), lst('spots')
+    if not grp or not col: continue
+    if terr or spots:                          # банда без района и без точки на карте не видна
+        GANGS.append({'id': m.group(1), 'n': m.group(2), 'alt': fld('alt'), 'grp': grp,
+                      'col': rgb(col), 'terr': terr, 'spots': spots})
 GGRP = dict(re.findall(r"(\w+):'([^']+)'",
                        re.search(r'const GGROUPS=\{(.*?)\};', src, re.S).group(1)))
 GORD = ['lat', 'afr', 'asi', 'wht', 'net', 'wst']
@@ -105,8 +117,14 @@ DGANG = {}                                     # район → банды, по
 for g in GANGS:
     for t in g['terr']:
         DGANG.setdefault(t, []).append(g)
-print('банд с территорией %d · районов под ними %d · спорных %d'
-      % (len(GANGS), len(DGANG), sum(1 for v in DGANG.values() if len(v) > 1)))
+_p = src[src.index('const POIS='):]
+_p = _p[:_p.index('\nconst ', 10)]
+POI = {a: {'n': b, 'k': c, 'at': (float(d), float(e))} for a, b, c, d, e in re.findall(
+    r"\{id:'([a-z0-9_-]+)',n:'([^']*)',k:'(\w+)',at:\[(-?[\d.]+),(-?[\d.]+)\]", _p)}
+SPOTS = [(g, POI[sid]) for g in GANGS for sid in g['spots'] if sid in POI]
+print('банд на карте %d · с территорией %d · районов под ними %d · спорных %d · точек банд %d'
+      % (len(GANGS), sum(1 for g in GANGS if g['terr']), len(DGANG),
+         sum(1 for v in DGANG.values() if len(v) > 1), len(SPOTS)))
 
 # ── палитры ──────────────────────────────────────────────────────
 LIGHT = dict(
@@ -258,8 +276,12 @@ def draw_sheet(doc, box, pal, title, sub, size_names, want_secondary, index_titl
         w, h = 420 * MM, 594 * MM                      # A2 книжная
     else:
         w, h = 594 * MM, 420 * MM                      # A2 альбомная
-    # легенде банд нужна вся нижняя полоса: 23 названия в четыре столбца
-    s = Sheet(doc, w, h, box, pal, bottom=(58 if mode == 'gangs' else 36) * MM)
+    # легенде банд нужна вся нижняя полоса: столбец на группу, строка на банду
+    GROWS = max(sum(1 for g in GANGS if g['grp'] == k) for k in GORD)
+    GSTEP = 3.4 * MM                                   # шаг строки в легенде банд
+    LEG_H = 6 * MM + GROWS * GSTEP                     # заголовок группы + строки
+    bottom = (LEG_H + 18 * MM) if mode == 'gangs' else 36 * MM
+    s = Sheet(doc, w, h, box, pal, bottom=bottom)
 
     s.polys(LAY.get('ocean', []), fill=pal['sea'], color=None)
     s.polys(LAY.get('isles', []), fill=pal['isle'], color=None)
@@ -313,6 +335,17 @@ def draw_sheet(doc, box, pal, title, sub, size_names, want_secondary, index_titl
 
     numbered = []
     here = []                                          # чьи фишки попали на лист
+    dots = []                                          # свои точки банд: клуб, порт, улица
+    if mode == 'gangs':
+        for g, q in SPOTS:
+            wp = P(*q['at'])
+            if not s.inside(wp): continue
+            c = s.pt(wp)
+            s.sh.draw_circle(c, 2.4)
+            s.sh.finish(color=pal['paper'], fill=g['col'], width=0.6, fill_opacity=1)
+            s.hold(c.x - 2.4, c.y - 2.4, 4.8, 4.8)     # подписи районов точку обойдут
+            dots.append((g, q, c, s.taken[-1]))
+            if g not in here: here.append(g)          # так в легенду попадает и банда без района
     order = sorted(DIST, key=lambda d: -(DAREA.get(d['id']) or 0))
     for d in order:
         gs = DGANG.get(d['id'], []) if mode == 'gangs' else []
@@ -354,6 +387,24 @@ def draw_sheet(doc, box, pal, title, sub, size_names, want_secondary, index_titl
     s.sh.commit()                                      # фигуры ложатся раньше цифр,
     for i, p in marks:                                 # иначе заливка съест номер
         s.text((p.x, p.y + 2.1), str(i), size=6, font='uib')
+    for g, q, c, own in dots:                          # имя точки — где есть место
+        nm = q['n'].split(' · ')[0]
+        sz = 5.8
+        tw, th = FONT['reg'].text_length(nm, sz), sz * 1.1
+        s.taken.remove(own)                            # свою точку подпись не считает помехой
+        for x, y in ((c.x + 3.6, c.y + sz * 0.38), (c.x - 3.6 - tw, c.y + sz * 0.38),
+                     (c.x - tw / 2, c.y + 3.4 + sz), (c.x - tw / 2, c.y - 3.8),
+                     (c.x + 3.0, c.y + 3.0 + sz), (c.x - 3.0 - tw, c.y + 3.0 + sz),
+                     (c.x + 3.0, c.y - 3.2), (c.x - 3.0 - tw, c.y - 3.2)):
+            if x < s.frame.x0 + 2 or x + tw > s.frame.x1 - 2: continue
+            if y - th < s.frame.y0 + 2 or y > s.frame.y1 - 2: continue
+            if not s.free(x, y - th, tw, th): continue
+            s.text((x, y), nm, size=sz, center=False)
+            s.hold(x, y - th, tw, th)
+            break
+        else:
+            print('  %s: точке «%s» не нашлось места для подписи' % (title, nm))
+        s.taken.append(own)
 
     # ── шапка ────────────────────────────────────────────────────
     x0 = 16 * MM
@@ -363,24 +414,44 @@ def draw_sheet(doc, box, pal, title, sub, size_names, want_secondary, index_titl
                        fontname='reg', color=pal['dim'])
 
     # ── легенда ──────────────────────────────────────────────────
-    ly = s.H - (54 if mode == 'gangs' else 32) * MM
+    ly = s.H - bottom + 4 * MM
     sh = s.page.new_shape()
     if mode == 'gangs':
         s.page.insert_text(pymupdf.Point(x0, ly), 'КТО ДЕРЖИТ РАЙОН', fontsize=7,
                            fontname='uib', color=pal['dim'])
-        colw = 60 * MM
-        for ci, gk in enumerate([k for k in GORD if any(g['grp'] == k for g in here)]):
-            cx = x0 + ci * colw
+
+        def legend_name(g):
+            """Имя как на экране и русское рядом, если оно есть и не повторяет имя."""
+            alt = (g['alt'] or '').split(' · ')[0].strip()
+            return g['n'], (alt if alt and alt.lower() != g['n'].lower() else '')
+
+        cx = x0
+        for gk in [k for k in GORD if any(g['grp'] == k for g in here)]:
             gy = ly + 6 * MM
             s.page.insert_text(pymupdf.Point(cx, gy), GGRP.get(gk, gk).upper(),
                                fontsize=6.2, fontname='uib', color=pal['dim'])
+            colw = FONT['uib'].text_length(GGRP.get(gk, gk).upper(), 6.2)
             for g in [g for g in here if g['grp'] == gk]:
-                gy += 3.7 * MM
-                sh.draw_rect(pymupdf.Rect(cx, gy - 2.1 * MM, cx + 3 * MM, gy + 0.4 * MM))
+                gy += GSTEP
+                if g['terr']:                          # квадрат — держит район
+                    sh.draw_rect(pymupdf.Rect(cx, gy - 2.1 * MM, cx + 3 * MM, gy + 0.4 * MM))
+                else:                                  # кружок — только своя точка
+                    sh.draw_circle(pymupdf.Point(cx + 1.5 * MM, gy - 0.85 * MM), 1.25 * MM)
                 sh.finish(color=pal['paper'], fill=g['col'], width=0.35)
-                s.page.insert_text(pymupdf.Point(cx + 4.2 * MM, gy), g['n'],
+                nm, alt = legend_name(g)
+                tx = cx + 4.2 * MM
+                s.page.insert_text(pymupdf.Point(tx, gy), nm,
                                    fontsize=6.6, fontname='reg', color=pal['ink'])
-        kx, ky, step = x0 + 4 * colw + 6 * MM, ly + 6 * MM, 6 * MM
+                tw = FONT['reg'].text_length(nm, 6.6)
+                if alt:
+                    s.page.insert_text(pymupdf.Point(tx + tw + 1.2 * MM, gy), alt,
+                                       fontsize=6.0, fontname='reg', color=pal['dim'])
+                    tw += 1.2 * MM + FONT['reg'].text_length(alt, 6.0)
+                colw = max(colw, 4.2 * MM + tw)
+            cx += colw + 7 * MM                        # столбец шириной в своё самое длинное имя
+        kx, ky, step = cx + 4 * MM, ly + 6 * MM, 6 * MM
+        if kx + 118 * MM > s.W - 66 * MM:              # справа ещё линейка масштаба и север
+            print('  ! легенда банд не влезает в ширину листа: %d мм' % (kx / MM))
     else:
         s.page.insert_text(pymupdf.Point(x0, ly), 'УРОВЕНЬ УГРОЗЫ', fontsize=7,
                            fontname='uib', color=pal['dim'])
@@ -414,7 +485,8 @@ def draw_sheet(doc, box, pal, title, sub, size_names, want_secondary, index_titl
     if mode == 'gangs':
         s.page.insert_text(pymupdf.Point(kx, ky + 2 * step + 1 * MM),
                            'Квадратики у названия района — все банды, которые на него '
-                           'претендуют. Заливка — по первой из них.',
+                           'претендуют. Заливка — по первой из них. Точка в цвете банды — '
+                           'её собственное место: клуб, порт, улица.',
                            fontsize=6.2, fontname='reg', color=pal['dim'])
 
     # масштабная линейка
@@ -441,8 +513,8 @@ def draw_sheet(doc, box, pal, title, sub, size_names, want_secondary, index_titl
     sh.commit()
 
     # индекс ненадписанных районов
-    iy = s.H - 10 * MM if mode == 'gangs' else ly + 17 * MM
-    cy = s.H - 5.5 * MM if mode == 'gangs' else ly + 22 * MM
+    iy = s.H - 9.5 * MM if mode == 'gangs' else ly + 17 * MM
+    cy = s.H - 5 * MM if mode == 'gangs' else ly + 22 * MM
     if numbered:
         def item(i, d):
             gs = DGANG.get(d['id'], []) if mode == 'gangs' else []
@@ -493,8 +565,7 @@ for tag, pal, mode in (('svetlaya', LIGHT, 'danger'), ('temnaya', DARK, 'danger'
                       ('банды Большого Лос-Анджелеса 2121' if gang
                        else 'Большой Лос-Анджелес 2121'),
                       'subject': 'Печатная карта сеттинга', 'creator': 'Hour Before Midnight map'})
-    out = 'karta-pechat-%s.pdf' % tag
+    out = OUT[tag]
     doc.save(out, deflate=True, garbage=4)
-    import os
     print('%s · %d КБ · номерами на листах: %d и %d'
           % (out, os.path.getsize(out) // 1024, n1, n2))
