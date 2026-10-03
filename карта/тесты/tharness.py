@@ -48,7 +48,14 @@ def open_map(browser, hash='', vw=1440, vh=900, ctx=None, url=None, intro=True):
     def con(m):
         if m.type == 'error': errs.append('console.error: ' + m.text)
     page.on('console', con)
-    page.goto((url or URL) + hash, wait_until='load')
+    # Google Fonts изредка отвечают по 30 с и обрываются (так было и с v21):
+    # карта от них не зависит, поэтому ждём разбор страницы, а полную
+    # загрузку со шрифтами — не дольше 10 с
+    page.goto((url or URL) + hash, wait_until='domcontentloaded')
+    try:
+        page.wait_for_load_state('load', timeout=10000)
+    except Exception:
+        pass
     page.wait_for_selector('#boot.gone', timeout=30000)
     if intro and page.locator('#intro').is_visible():   # со второго раза её нет
         page.click('#introGo')

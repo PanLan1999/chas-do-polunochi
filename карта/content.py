@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """Аудит содержимого: пустые карточки, потерянные поля, задвоенные имена,
 следы черновика, битая типографика."""
-import io, re, json
+import io, re, json, sys
 
-src = io.open('la2121.html', encoding='utf-8').read()
+# по умолчанию — файл из каталога сборки; в репозитории его нет, поэтому
+# обычно запускают так: python content.py index.html
+src = io.open(sys.argv[1] if len(sys.argv) > 1 else 'la2121.html', encoding='utf-8-sig').read()
 
 
 def block(name):

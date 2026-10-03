@@ -1,0 +1,109 @@
+# Мосол в молодости — машиночитаемый лист флешбэка.
+# Лето 2095-го: Дэйлу Кроу 19, он проспект клуба, хрома ещё нет
+# (квента: прозвище дали в 19, броню Кутила вшили в 20).
+# Лист для ментора: персонажи/mosol-molodoy.gmentor.xml, грузится кнопкой
+# «Перезаписать» на пустом листе. Закуп — персонажи/mosol-molodoy-zakup.md.
+# Собран 26.09.2026 по просьбе ГМ: «лист Мосола в молодости, на 125 очков».
+# Портрет — картинка ГМ от 26.09.2026, вшита в лист ментора.
+#
+# Рамка флешбэка — решение 0101:
+#   - бюджет 125 задал ГМ; недостатки до −50 и причуды до 5 — как в кампании;
+#   - ТУ9: в 2095-м ТУ10 до лёгкого оружия ещё не дошёл
+#     (лор/10-hronologiya.md: «2100-е | ТУ10: умные системы наведения
+#     доходят до лёгкого оружия»);
+#   - деньги по B27 для ТУ9: $30 000, у «Бедного» пятая часть — $6 000.
+name: "Мосол, 19 лет"
+player: "Никита"
+points_total: 125
+start_points: 125              # бюджет флешбэка, слово ГМ
+start_points_decision: "0101"  # без живой ссылки на решение валидатор роняет лист
+source_file: "персонажи/mosol-molodoy.gmentor.xml"
+tech_level: 9
+year: 2095
+age: 19
+
+attributes: {st: 11, dx: 11, iq: 13, ht: 11}
+
+secondary:
+  hp: 11            # = ST
+  fp: 11            # = HT
+  will: 13          # = IQ
+  per: 13           # = IQ
+  basic_speed: 5.5  # (DX 11 + HT 11) / 4
+  basic_move: 6     # 5 + 1 за 5 очков: B19 предлагает так отыграть худобу
+  # Уклонение 8 (B17). Урон thr 1d−1 / sw 1d+1, BL 24 фунта.
+  # Рост 190 см, вес 59 кг: Skinny при ST 11 — 85–130 фунтов (B18).
+
+advantages:
+  - {name: "Удача (Luck) B66",                   points: 15}
+  - {name: "Сорвиголова (Daredevil) B47",        points: 15}
+  - {name: "Здоровяк (Fit) B55",                 points: 5}
+  - {name: "Фирменное снаряжение (Signature Gear): байк «Поросёнок», $13 700 из $15 000 B85", points: 1}
+    # Очко — половина среднего стартового капитала кампании (B85, решение
+    # 0036). Во флешбэке это $30 000 на ТУ9 (B27), значит $15 000 за очко.
+
+disadvantages:
+  - {name: "Статус −2 (Status) B28",                          points: -10}
+    # лор/08-obschestvo-i-straty.md: Статус −2 — «кочевники»; жизнь $100 (B265)
+  - {name: "Бедный (Wealth: Poor) B25",                       points: -15}
+    # B516: при отрицательном Статусе обычно на уровень Богатства ниже
+    # за каждый уровень. $30 000 × 0,2 = $6 000.
+  - {name: "Импульсивность (Impulsiveness, CR12) B139",       points: -10}
+  - {name: "Пиромания (Pyromania, CR12) B150",                points: -5}
+  - {name: "Кодекс чести пирата (Code of Honor, Pirate's) B127", points: -5}
+    # B127: «подходит для разбойников, байкеров и т. п.»
+  - {name: "Худой (Skinny) B18",                              points: -5}
+
+# Чего у молодого нет из взрослого листа и почему:
+#   На грани, Паранойя, Жажда крови — это Хром и тюрьма, они впереди;
+#   Судимость — обе ходки впереди; Боевые рефлексы — опыт, которого нет;
+#   Контакт-группа — связи, которые он наработает позже. Какой клуб
+#   принял его в 2095-м, квента не называет, и лист тоже не называет.
+
+quirks:
+  # Первые три — те же, что у взрослого (записи взяты с его листа).
+  - "«Можно же просто взорвать!» (\"You can just blow it up!\")"
+  - "Анархист (Anarchist)"
+  - "Тянет к «плохим» девушкам (Attracted To \"Bad\" Women)"
+  - "Навязчивая идея: нашивка клуба (Obsession, B164)"
+  - "Привычка: прячет еду по карманам — голод 2092–95 (Habits, B164)"
+
+skills:
+  # --- огонь
+  - {name: "Взрывное дело (пиротехника)",   attr: iq, difficulty: A, level: 14, points: 4}
+  - {name: "Взрывное дело (подрыв)",        attr: iq, difficulty: A, level: 13, points: 2}
+  - {name: "Химия",                         attr: iq, difficulty: H, level: 11, points: 1}
+  - {name: "Ловушки (Traps)",               attr: iq, difficulty: A, level: 12, points: 1}
+  # --- руки
+  - {name: "Механик (мотоцикл)",            attr: iq, difficulty: A, level: 14, points: 4}
+  - {name: "Оружейник (стрелковое)",        attr: iq, difficulty: A, level: 12, points: 1}
+  - {name: "Станочник (Machinist)",         attr: iq, difficulty: A, level: 12, points: 1}
+  # --- дорога
+  - {name: "Вождение (мотоцикл)",           attr: dx, difficulty: A, level: 12, points: 4}
+  - {name: "Навигация (наземная)",          attr: iq, difficulty: A, level: 12, points: 1}
+  - {name: "Знание местности (Южная Калифорния)", attr: iq, difficulty: E, level: 13, points: 1}
+  # --- драка
+  - {name: "Драка (Brawling)",              attr: dx, difficulty: E, level: 12, points: 2}
+  - {name: "Нож",                           attr: dx, difficulty: E, level: 11, points: 1}
+  - {name: "Дробовик (Guns/Shotgun)",       attr: dx, difficulty: E, level: 12, points: 2}
+  - {name: "Метание (Throwing)",            attr: dx, difficulty: A, level: 11, points: 2}
+    # Молотов и шашку бросают в цель, а не «в район»: B277 даёт гранатам
+    # Метание (DX−3). По решётке двигателя ещё −3 (High-Tech, стр. 191).
+  # --- кочевье
+  - {name: "Выживание (пустыня)",           difficulty: A, level: 13, points: 2}   # от Восприятия 13
+  - {name: "Барахольщик (Scrounging)",      difficulty: E, level: 13, points: 1}   # от Восприятия 13
+  - {name: "Первая помощь",                 attr: iq, difficulty: E, level: 13, points: 1}
+  - {name: "Скрытность",                    attr: dx, difficulty: A, level: 10, points: 1}
+  - {name: "Лазание",                       attr: dx, difficulty: A, level: 10, points: 1}
+  - {name: "Прыжки",                        attr: dx, difficulty: E, level: 11, points: 1}
+  - {name: "Взлом (Forced Entry)",          attr: dx, difficulty: E, level: 11, points: 1}
+  # --- улица
+  - {name: "Знание улиц (Streetwise)",      attr: iq, difficulty: A, level: 12, points: 1}
+  - {name: "Контрабанда (Smuggling)",       attr: iq, difficulty: A, level: 12, points: 1}
+  - {name: "Кутёж (Carousing)",             attr: ht, difficulty: E, level: 11, points: 1}
+  - {name: "Азартные игры (Gambling)",      attr: iq, difficulty: A, level: 12, points: 1}
+
+# ------------------------------------------------------------------ импланты
+# Хрома нет: броню Кутила вошьют в 2096-м (квента).
+# Хром 2.0 на тесте и не учитывается, пока ГМ его не включит (26.09.2026).
+implants: []

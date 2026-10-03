@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Целостность уличной сети: строим тот же граф, что и линейка на карте,
 и смотрим, всё ли связано и не разорван ли город на куски."""
+import os
 import math, re, io, collections
 import sim_city as S
 
@@ -8,14 +9,15 @@ BLX, BLY, AVX, AVY = S.BLX, S.BLY, S.AVX, S.AVY
 SX, SY = BLX * AVX, BLY * AVY
 
 
-def district_boxes():
+def frame_boxes():
+    """Рамки кадров уличной сетки: у каждого кадра свой угол (frames.py)."""
     bb = {}
     for cy in range(S.GNY):
-        row = S.GRID[cy]
+        row = S.FGRID[cy] & 127
         nz = row.nonzero()[0]
         if not len(nz): continue
         for cx in nz:
-            did = S.DORDER[row[cx] - 1]
+            did = 'f%d' % row[cx]
             x, y = cx * S.GC, cy * S.GC
             b = bb.get(did)
             if b is None: bb[did] = [x, y, x + S.GC, y + S.GC]
@@ -40,7 +42,7 @@ def bridge_ok(x0, y0, x1, y1):
 def build():
     X, Y, DID, NI, NJ = [], [], [], [], []
     key = {}
-    for did, (x0, y0, x1, y1) in district_boxes().items():
+    for did, (x0, y0, x1, y1) in frame_boxes().items():
         F = S.FRM.get(did)
         if not F: continue
         fx0 = fy0 = 1e9; fx1 = fy1 = -1e9
@@ -53,8 +55,7 @@ def build():
             i = math.floor((fx0 - pad) / SX) * AVX
             while S.gcx(i) <= fx1 + pad:
                 wx, wy = S.fw(F, S.gcx(i), S.gcy(j))
-                v = S.cellAt(wx, wy)
-                if v and S.DORDER[v - 1] == did:
+                if S.frameAt(wx, wy) == F['n']:
                     key[(did, i, j)] = len(X)
                     X.append(wx); Y.append(wy); DID.append(did); NI.append(i); NJ.append(j)
                 i += AVX
@@ -68,8 +69,7 @@ def build():
             b = key.get((did, i2, j2))
             if b is None: continue
             mx, my = S.fw(F, (S.gcx(i) + S.gcx(i2)) / 2, (S.gcy(j) + S.gcy(j2)) / 2)
-            v = S.cellAt(mx, my)
-            if not v or S.DORDER[v - 1] != did: continue
+            if S.frameAt(mx, my) != F['n']: continue
             w = math.hypot(X[b] - X[n], Y[b] - Y[n])
             adj[n].append((b, w)); adj[b].append((n, w)); edges += 1
     CS = 6.0
@@ -187,7 +187,7 @@ X, Y, DID, adj, edges, seams, H, CS, NI, NJ = build()
 print('── целостность уличной сети ──')
 print('  узлов (перекрёстки проспектов):', len(X))
 print('  рёбер вдоль проспектов        :', edges)
-print('  сшивок между районами         :', seams)
+print('  сшивок между кадрами сетки    :', seams)
 
 seen = [0] * len(X)
 comps = []
@@ -206,17 +206,19 @@ print('  крупнейший кусок              : %d узлов (%.1f%%)'
 main = set(comps[0])
 lost = collections.Counter()
 for c in comps[1:]:
-    for n in c: lost[DID[n]] += 1
+    for n in c: lost[S.FRM[DID[n]]['did'] if DID[n] in S.FRM else DID[n]] += 1
 if lost:
     print('  отрезаны от основной сети:')
-    tot = collections.Counter(DID)
+    tot = collections.Counter(S.FRM[d]['did'] if d in S.FRM else d for d in DID)
     for did, cnt in lost.most_common():
         print('     %-14s %3d из %3d узлов' % (did, cnt, tot[did]))
 else:
     print('  вся сеть связна: из любой точки города есть путь в любую другую')
 
 # ── пробные маршруты между реальными объектами ──────────────────
-src = io.open('la2121.html', encoding='utf-8').read()
+# в каталоге сборки лежит la2121.html, в репозитории — только собранный index.html
+src = io.open('la2121.html' if os.path.exists('la2121.html') else 'index.html',
+              encoding='utf-8-sig').read()
 POI = {}
 for m in re.finditer(r"\{id:'([^']+)',n:'((?:[^'\\]|\\.)*)',k:'\w+',at:\[(-?[\d.]+),(-?[\d.]+)\]", src):
     POI[m.group(1)] = (m.group(2), S.Pw(float(m.group(3)), float(m.group(4))))

@@ -2,7 +2,7 @@
 """Прогон браузерных тестов карты. python run_tests.py [подстрока]"""
 import sys, time, io, os, traceback
 from tharness import TESTS, Fail, serve, SHOTS
-import t_core, t_ruler, t_party, t_misc          # noqa: F401  — регистрируют тесты
+import t_core, t_ruler, t_party, t_misc, t_ux, t_city, t_poi    # noqa: F401  — регистрируют тесты
 from playwright.sync_api import sync_playwright
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith('-')]
