@@ -57,6 +57,8 @@ EXPECTED = {
     "programmy.eqp": ("equipment", "software"),
     # Компьютеры: сборки считаются из моделей и опций (решение 0091).
     "kompyutery.eqp": ("equipment", "computers"),
+    # Медицина: снаряжение и препараты медика ТУ10 (решение 0103).
+    "medicina.eqp": ("equipment", "items"),
     # Сводная библиотека: то же самое одним файлом, для одного листа-склада.
     "chas-do-polunochi.xml": ("advantage_container", "implants"),
 }
@@ -110,6 +112,7 @@ pairs = [
     ("hrom-2.0.adq", "advantage_container", "implants.yaml", "implants"),
     ("oruzhie.eqp", "equipment", "weapons.yaml", "weapons"),
     ("bronya.eqp", "equipment", "armor.yaml", "armor"),
+    ("medicina.eqp", "equipment", "medicine.yaml", "items"),
     ("chas-do-polunochi.xml", "advantage_container", "implants.yaml", "implants"),
 ]
 
@@ -150,7 +153,7 @@ else:
     want = 0
     for src in ("oruzhie.eqp", "bronya.eqp", "granaty.eqp",
                 "boepripasy.eqp", "obvesy.eqp", "blizhniy-boy.eqp",
-                "programmy.eqp", "kompyutery.eqp"):
+                "programmy.eqp", "kompyutery.eqp", "medicina.eqp"):
         p = LIBDIR / src
         if p.exists():
             want += len(list(parse(p)[0].iter("equipment")))
@@ -166,7 +169,7 @@ else:
     # Оружие с решения 0041 идёт не одним разделом, а по семейству метания:
     # «Гаусс Пушки», «Пули и Порох», «Гирганы» — сразу на верхнем уровне.
     for title in ("Гаусс Пушки", "Пули и Порох", "Броня", "Гранаты",
-                  "Боеприпасы", "Обвесы", "Ближнебойное оружие"):
+                  "Боеприпасы", "Обвесы", "Ближнебойное оружие", "Медицина"):
         if title not in tops:
             fail(f"chas-do-polunochi.xml: нет раздела «{title}» на верхнем уровне")
 
@@ -184,6 +187,8 @@ LIBRARIES = {
     # с боеприпасом и модулями отдельно, броня и носимое отдельно.
     "biblioteka-oruzhie.xml": ("equipment_list", None, None),
     "biblioteka-snaryazhenie.xml": ("equipment_list", None, None),
+    # Решение 0103: медицина отдельной библиотекой — её открывает медик.
+    "biblioteka-medicina.xml": ("equipment_list", "medicine.yaml", "items"),
 }
 
 for name, (need, yamlname, key) in LIBRARIES.items():

@@ -112,6 +112,7 @@ snaryazhenie:
     Метательное: 3
     Программы: 1
     Компьютеры: 4
+    Медицина: 5      # зелёный — зелёный крест, решение 0103
 
 # Программы (данные/software.yaml, решение 0090). Ключ — раздел из
 # meta.razdely того же файла.
@@ -125,3 +126,27 @@ programmy:
     obuchenie: 5    # зелёный — обучение во сне
     rabota:    14   # серый — работа и быт
     chipy:     8    # янтарный — чипы в слот
+
+# Медицина (решение 0103): метка раздела библиотеки biblioteka-medicina.xml.
+# Снаряжение зелёное, препараты голубые, допросная химия бордовая,
+# всё вне нормы ТУ10 — серое, чтобы его было видно издалека.
+medicina:
+  razdely:
+    nabory:             5    # зелёный
+    perevyazka:         5
+    dostavka:           5
+    diagnostika:        5
+    avtomatika:         5
+    zhizneobespechenie: 5
+    krov:               5
+    klinika:            5
+    bol:                4    # голубой
+    rany:               4
+    soznanie:           4
+    sedaciya:           4
+    infekcii:           4
+    nanosimbionty:      4
+    yady:               4
+    spec:               12   # бордовый — КЛ2
+    tu11:               14   # серый — опытные образцы
+    sverhnauka:         14   # серый — только по слову ГМ

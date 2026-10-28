@@ -1,0 +1,1433 @@
+# Медицина — снаряжение и препараты медика ТУ10. Решение 0103.
+#
+# Цифры живут здесь. Каталог `каталог/медицина.md` собирает
+# скрипты/render_medicine.py, библиотеку Ментора —
+# скрипты/render_gmentor_medicine.py. Руками их не править.
+# Полные описания и словарь терминов — данные/medicine_opisaniya.yaml.
+#
+# Всё взято из книг со страницей. Проверяет скрипты/validate_medicine.py:
+# английское имя записи должно стоять на указанной странице индекса
+# аудит/books_index/, а цена — на ней или на следующей. Чего книга
+# не даёт (ТУ, цена, КЛ), то не додумано, а записано в `gaps`
+# пометкой [НЕ НАЙДЕНО].
+#
+# Поля записи:
+#   name, name_en   русское имя и книжное (оно же ищется на странице)
+#   category        раздел, см. categories
+#   tl, cost, weight, lc   как в книге; weight 0 — «negligible» в книге
+#   per             хвост цены, если она не за штуку: «за дозу»
+#   cost_permanent  у наносимбионтов — цена постоянного варианта
+#   power           батарея по Ultra-Tech стр. 18-19, «B/10 ч»
+#   form            форма препарата, если книга её называет
+#   bonus           короткая строка в заметку листа
+#   lc_free         КЛ в книге нет — значит, не контролируется (meta.lc_rule)
+#   source, also    книга и страница; also — где ещё описано
+#   alt             версия другой книги, если цифры расходятся
+#   derived         число посчитано по правилу книги, а не напечатано
+#   gaps            чего в книге нет
+
+meta:
+  campaign_tl: 10
+  reshenie: "0103"
+  source_priority: >-
+    Где Ultra-Tech и Bio-Tech описывают одно и то же разными числами,
+    старшинство даёт сам Ultra-Tech (стр. 4): «since GURPS Bio-Tech
+    covered genetics, biomods, and drugs, this book emphasizes hard tech —
+    cybernetics, ultra-tech medical equipment». Снаряжение ТУ9+ берётся
+    по Ultra-Tech, препараты — по Bio-Tech. Вторая версия не выброшена:
+    она лежит в поле alt рядом с основной.
+  price_note: >-
+    Цены книжные, как у брони. Правило кампании «ТУ9 вдвое дешевле,
+    ТУ11 вдвое дороже» (правила/00-snaryazhenie-obschee.md) применяется
+    за столом, в данные оно не вписано.
+  lc_rule: >-
+    Где книга не даёт КЛ, стоит lc_free: по Basic Set стр. 267 класс
+    ставится только тому, что вероятно контролируют, а Ultra-Tech стр. 17
+    говорит прямо: нет КЛ — предмет не контролирует даже самый жёсткий
+    режим.
+  # Батареи. Цена прибора их не включает, вес — включает (Ultra-Tech стр. 17).
+  cells:
+    source: {book: ultra-tech, page: 19}
+    A: {cost: 2, weight: 0.005, size: "с часовую батарейку"}
+    B: {cost: 3, weight: 0.05, size: "с пистолетный патрон"}
+    C: {cost: 10, weight: 0.5, size: "с пистолетный магазин"}
+    D: {cost: 100, weight: 5, size: "с толстую книгу в мягкой обложке"}
+    E: {cost: 2000, weight: 20, size: "с рюкзак"}
+  lc_classes:
+    source: {book: basic-set, page: 267}
+    4: "открыто: в большинстве обществ продаётся свободно, ограничить могут только жёсткие режимы"
+    3: "по лицензии: в большинстве обществ вещь регистрируют у властей, с пошлиной или экзаменом; преступникам и несовершеннолетним могут отказать"
+    2: "ограничено: в большинстве обществ только у военных, полиции и спецслужб; отдельным лицензированным гражданам могут разрешить держать у себя"
+    1: "военное: только у армии и тайных служб"
+    0: "запрещено: держат только армии отдельных государств и не выпускают из рук"
+
+categories:
+  nabory:             "Аптечки и наборы"
+  perevyazka:         "Перевязка"
+  dostavka:           "Инъекторы и доставка"
+  diagnostika:        "Диагностика"
+  avtomatika:         "Автоматические медики"
+  zhizneobespechenie: "Жизнеобеспечение и перевозка"
+  krov:               "Кровь и инфузии"
+  klinika:            "Клиника и операционная"
+  bol:                "Обезболивание и анестезия"
+  rany:               "Кровотечение и заживление"
+  soznanie:           "Сознание и бодрость"
+  sedaciya:           "Седация"
+  infekcii:           "Инфекции и болезни"
+  nanosimbionty:      "Наносимбионты, курс"
+  yady:               "Яды, антидоты, радиация"
+  spec:               "Спецпрепараты: допрос и память"
+  tu11:               "ТУ11 — опытные образцы"
+  sverhnauka:         "Сверхнаука"
+
+items:
+
+  # ---------------- Аптечки и наборы ----------------
+
+  - id: first-aid-kit
+    name: "Аптечка первой помощи"
+    name_en: "First Aid Kit"
+    category: nabory
+    tl: 9
+    cost: 50
+    weight: 2
+    lc: 4
+    bonus: "+1 Первая помощь, +2 при кровотечении"
+    source: {book: ultra-tech, page: 198}
+    also:
+      - {book: bio-tech, page: 124}
+      - {book: basic-set, page: 289}
+
+  - id: crash-kit
+    name: "Реанимационный набор"
+    name_en: "Crash Kit"
+    category: nabory
+    tl: 9
+    cost: 200
+    weight: 10
+    lc: 4
+    bonus: "+2 Первая помощь, Хирургия −5"
+    source: {book: ultra-tech, page: 198}
+    also:
+      - {book: bio-tech, page: 124}
+      - {book: basic-set, page: 289}
+
+  - id: surgical-instruments
+    name: "Хирургический набор"
+    name_en: "Surgical Instruments"
+    category: nabory
+    tl: 9
+    cost: 300
+    weight: 15
+    lc: 4
+    power: "5B/20 ч"
+    bonus: "базовое для Хирургии, +4 на ТУ10"
+    source: {book: ultra-tech, page: 199}
+    also:
+      - {book: bio-tech, page: 138}
+      - {book: basic-set, page: 289}
+
+  - id: medical-supplies
+    name: "Расходники врача"
+    name_en: "Medical Supplies"
+    category: nabory
+    tl: 9
+    cost: 500
+    weight: 5
+    lc: 4
+    bonus: "+1 Врачебное дело, 50 пациенто-дней"
+    source: {book: ultra-tech, page: 199}
+    alt:
+      source: {book: bio-tech, page: 130}
+      note: >-
+        Bio-Tech: 20 пациенто-дней на ТУ6-8, 50 на ТУ9-10; без расходников
+        врач работает как ТУ5, а не ТУ6.
+
+  - id: anti-toxin-kit
+    name: "Набор антидота"
+    name_en: "Anti-Toxin Kit"
+    category: nabory
+    tl: 9
+    cost: 25
+    weight: 0.5
+    lc: 4
+    bonus: "10 применений, один токсин"
+    source: {book: ultra-tech, page: 196}
+    also:
+      - {book: basic-set, page: 289}
+
+  - id: trach-kit
+    name: "Набор для трахеотомии"
+    name_en: "Trach Kit"
+    category: nabory
+    tl: 5
+    cost: 150
+    weight: 0.5
+    lc: 4
+    source: {book: bio-tech, page: 124}
+
+  - id: bag-mask
+    name: "Мешок Амбу"
+    name_en: "Bag Mask"
+    category: nabory
+    tl: 6
+    cost: 15
+    weight: 1
+    lc: 4
+    source: {book: bio-tech, page: 124}
+
+  - id: intubation-kit
+    name: "Набор для интубации"
+    name_en: "Intubation Kit"
+    category: nabory
+    tl: 6
+    cost: 200
+    weight: 2
+    lc: 4
+    source: {book: bio-tech, page: 124}
+
+  # ---------------- Перевязка ----------------
+
+  - id: plasti-skin
+    name: "Пластикожа, полевой пакет"
+    name_en: "Plasti-Skin"
+    category: perevyazka
+    tl: 9
+    cost: 2
+    per: "за 4 повязки"
+    weight: 0.125
+    lc: 4
+    bonus: "перевязка за 20 с, кровь стоп"
+    source: {book: ultra-tech, page: 198}
+    also:
+      - {book: bio-tech, page: 124}
+
+  - id: bandage-spray-single
+    name: "Спрей-повязка, разовый"
+    name_en: "One-Use Bandage Spray"
+    category: perevyazka
+    tl: 9
+    cost: 3
+    weight: 0.1
+    lc: 4
+    bonus: "+2 Первая помощь, 5 с на ТУ10"
+    source: {book: ultra-tech, page: 197}
+    alt:
+      source: {book: bio-tech, page: 124}
+      cost: 15
+      note: >-
+        Bio-Tech: малый баллон на одно применение $15 и 0,1 фн, большой
+        на 10 применений $150 и 1 фн; +2 к Первой помощи только для
+        перевязки.
+
+  - id: bandage-spray-can
+    name: "Спрей-повязка, баллон"
+    name_en: "Bandage Spray Can"
+    category: perevyazka
+    tl: 9
+    cost: 15
+    per: "за 6 применений"
+    weight: 0.5
+    lc: 4
+    bonus: "+2 Первая помощь, 5 с на ТУ10"
+    source: {book: ultra-tech, page: 197}
+    alt:
+      source: {book: bio-tech, page: 124}
+      cost: 150
+      note: >-
+        Bio-Tech: большой баллон на 10 применений — $150, 1 фн.
+
+  - id: smart-bandage
+    name: "Умная диагностическая повязка"
+    name_en: "Diagnostic Smart Bandage"
+    category: perevyazka
+    tl: 9
+    cost: 20
+    per: "за 4 повязки"
+    weight: 0.4
+    lc: 4
+    bonus: "+2 к перевязке, шок сама с Первой помощью-12"
+    source: {book: ultra-tech, page: 199}
+    alt:
+      source: {book: bio-tech, page: 124}
+      cost: 40
+      note: >-
+        Bio-Tech, «Smart Diagnostic Bandage»: пластикожа-компьютер,
+        датчики пульса, температуры и давления, Диагностика-10 только
+        по поверхности под повязкой; сама повязка — экран, на ТУ10+ ещё
+        и динамик. $40 и 0,02 фн, с программой $90, солнечное питание.
+
+  - id: smart-bandage-spray
+    name: "Умная повязка-спрей"
+    name_en: "Diagnostic Smart Bandage Spray"
+    category: perevyazka
+    tl: 10
+    cost: 5
+    weight: 0.1
+    lc: 4
+    bonus: "как умная повязка, за 3 с"
+    source: {book: ultra-tech, page: 199}
+
+  - id: phage-bandages
+    name: "Фаговые повязки"
+    name_en: "Phage-Impregnated Bandages"
+    category: perevyazka
+    tl: 7
+    cost: 10
+    weight: 0
+    lc: 4
+    bonus: "антибиотик от инфекции, с ТУ9 ещё +3"
+    source: {book: bio-tech, page: 124}
+
+  # ---------------- Инъекторы и доставка ----------------
+
+  - id: pneumohypo
+    name: "Пневмоинъектор"
+    name_en: "Pneumohypo"
+    category: dostavka
+    tl: 9
+    cost: 20
+    weight: 0.1
+    lc: 4
+    bonus: "1 доза; как оружие — Нож, пробивает DR 1"
+    source: {book: ultra-tech, page: 199}
+
+  - id: disposable-hypo
+    name: "Одноразовый инъектор"
+    name_en: "Disposable Hypo"
+    category: dostavka
+    tl: 9
+    cost: 0.5
+    per: "плюс цена дозы"
+    weight: 0.01
+    lc: 4
+    bonus: "бесплатно к препарату от $5"
+    source: {book: ultra-tech, page: 197}
+
+  - id: inhaler
+    name: "Одноразовый ингалятор"
+    name_en: "inhaler"
+    category: dostavka
+    tl: 8
+    cost: 5
+    weight: 0
+    lc: null
+    lc_free: true
+    bonus: "действует сразу"
+    source: {book: bio-tech, page: 167}
+
+  - id: biomonitor-autoinjector
+    name: "Биомонитор с автоинъектором"
+    name_en: "Biomonitor Autoinjector"
+    category: dostavka
+    tl: 9
+    cost: 200
+    per: "плюс цена доз"
+    weight: 0.15
+    lc: 4
+    power: "A/100 ч"
+    bonus: "10 доз, колет сам по триггеру"
+    source: {book: ultra-tech, page: 197}
+
+  # ---------------- Диагностика ----------------
+
+  - id: biomonitor-bracelet
+    name: "Браслет-биомонитор"
+    name_en: "Biomonitor Bracelet"
+    category: diagnostika
+    tl: 9
+    cost: 50
+    weight: 0.1
+    lc: 4
+    power: "A/100 ч"
+    bonus: "+1 Диагностика, +1 Врачебное дело через сутки"
+    source: {book: ultra-tech, page: 197}
+    also:
+      - {book: ultra-tech, page: 199}
+
+  - id: diagnostic-sensors
+    name: "Диагностические датчики"
+    name_en: "Diagnostic Sensors"
+    category: diagnostika
+    tl: 9
+    cost: 500
+    weight: 0.5
+    lc: 4
+    power: "2B/1 000 ч"
+    bonus: "+2 Диагностика"
+    source: {book: ultra-tech, page: 197}
+
+  - id: biomedical-sensors-armor
+    name: "Биомедицинские датчики брони"
+    name_en: "Biomedical Sensors"
+    category: diagnostika
+    tl: 9
+    cost: 200
+    weight: 0.2
+    lc: 4
+    power: "A/24 ч"
+    bonus: "+1 Диагностика, заочно −2"
+    source: {book: ultra-tech, page: 187}
+
+  - id: clinical-analyzer
+    name: "Портативный анализатор крови"
+    name_en: "Portable Clinical Analyzer"
+    category: diagnostika
+    tl: 8
+    cost: 5000
+    weight: 3
+    lc: 4
+    bonus: "+2 Диагностика"
+    source: {book: bio-tech, page: 127}
+
+  - id: test-kit
+    name: "Экспресс-тест"
+    name_en: "Disposable Test Kit"
+    category: diagnostika
+    tl: 9
+    cost: 5
+    weight: 0.1
+    lc: 4
+    bonus: "без навыка"
+    source: {book: ultra-tech, page: 197}
+    alt:
+      source: {book: bio-tech, page: 129}
+      tl: 8
+      note: >-
+        Bio-Tech ставит экспресс-тест на ТУ8; цена та же, $5.
+
+  - id: diagnostic-probes
+    name: "Диагностические зонды"
+    name_en: "Diagnostic Probes"
+    category: diagnostika
+    tl: 9
+    cost: 200
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "+3 Диагностика через 2 часа"
+    source: {book: ultra-tech, page: 197}
+    also:
+      - {book: bio-tech, page: 129}
+    gaps:
+      - "[НЕ НАЙДЕНО] вес дозы в книге не указан"
+
+  - id: diagnostic-bionet
+    name: "Диагностический бионет"
+    name_en: "Diagnostic Bionet"
+    category: diagnostika
+    tl: 10
+    cost: 1000
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "+3 Диагностика, отчёт постоянно"
+    source: {book: bio-tech, page: 129}
+    gaps:
+      - "[НЕ НАЙДЕНО] вес дозы в книге не указан"
+
+  # ---------------- Автоматические медики ----------------
+
+  - id: pocket-medic
+    name: "Карманный медик"
+    name_en: "Pocket Medic"
+    category: avtomatika
+    tl: 9
+    cost: 1200
+    weight: 2
+    lc: 4
+    power: "B/10 ч"
+    bonus: "Первая помощь-13 на ТУ10"
+    source: {book: ultra-tech, page: 200}
+
+  - id: suitcase-doc
+    name: "Доктор-чемодан"
+    name_en: "Suitcase Doc"
+    category: avtomatika
+    tl: 10
+    cost: 10000
+    weight: 20
+    lc: 3
+    power: "2C/10 ч"
+    bonus: "Диагностика-10, Первая помощь-12, Врачебное дело-10, Хирургия-10"
+    source: {book: ultra-tech, page: 201}
+
+  - id: paramedical-swarm
+    name: "Парамедицинский рой"
+    name_en: "Paramedical Swarm"
+    category: avtomatika
+    tl: 10
+    cost: 6000
+    per: "за кв. ярд"
+    weight: null
+    lc: 3
+    bonus: "Диагностика-10, Первая помощь-10"
+    source: {book: ultra-tech, page: 201}
+    gaps:
+      - "[НЕ НАЙДЕНО] вес роя на этой странице не указан, см. Swarmbots, Ultra-Tech стр. 35-37"
+
+  - id: suit-doc
+    name: "Костюмный доктор"
+    name_en: "Suit Doc"
+    category: avtomatika
+    tl: 10
+    cost: 5000
+    weight: 5
+    lc: 3
+    power: "C/100 ч"
+    bonus: "уход за носителем с Врачебным делом-10"
+    source: {book: ultra-tech, page: 199}
+
+  # ---------------- Жизнеобеспечение и перевозка ----------------
+
+  - id: suitcase-esu
+    name: "Чемоданный блок жизнеобеспечения"
+    name_en: "Suitcase ESU"
+    category: zhizneobespechenie
+    tl: 10
+    cost: 5000
+    weight: 12
+    lc: 4
+    power: "D/50 ч"
+    bonus: "смертельная рана: бросок раз в сутки"
+    source: {book: ultra-tech, page: 198}
+
+  - id: transport-esu
+    name: "Транспортный блок жизнеобеспечения"
+    name_en: "Transport ESU"
+    category: zhizneobespechenie
+    tl: 9
+    cost: 10000
+    weight: 60
+    lc: 4
+    power: "2D/100 ч"
+    bonus: "+1 к Врачебному делу или HT при поддержании"
+    source: {book: ultra-tech, page: 198}
+
+  - id: cryocase
+    name: "Криокейс"
+    name_en: "Cryocase"
+    category: zhizneobespechenie
+    tl: 8
+    cost: 2000
+    weight: 10
+    lc: 4
+    bonus: "органы, 24 ч на батарее"
+    source: {book: bio-tech, page: 145}
+
+  - id: hibernation-case
+    name: "Кейс гибернации"
+    name_en: "Hibernation Case"
+    category: zhizneobespechenie
+    tl: 10
+    cost: 10000
+    weight: 125
+    lc: 3
+    power: "5D/1 мес."
+    bonus: "живой груз до SM −1"
+    source: {book: ultra-tech, page: 198}
+
+  - id: brain-pod
+    name: "Переносная капсула для мозга"
+    name_en: "Portable Brain Pod"
+    category: zhizneobespechenie
+    tl: 10
+    cost: 20000
+    weight: 40
+    lc: 4
+    bonus: "мозг живым до месяца"
+    source: {book: bio-tech, page: 147}
+    derived: >-
+      Bio-Tech стр. 147: $40 000 и 80 фн на ТУ9, «Weight and cost are
+      halved at TL10» — на ТУ10 $20 000 и 40 фн.
+
+  # ---------------- Кровь и инфузии ----------------
+
+  - id: iv-saline
+    name: "Физраствор, капельница"
+    name_en: "Saline"
+    category: krov
+    tl: 6
+    cost: 4
+    per: "за мешок"
+    weight: 2
+    lc: 4
+    bonus: "нужен для +2 при лечении шока"
+    source: {book: bio-tech, page: 132}
+    also:
+      - {book: bio-tech, page: 131}
+
+  - id: iv-dextrose
+    name: "Декстроза, капельница"
+    name_en: "Dextrose"
+    category: krov
+    tl: 6
+    cost: 3
+    per: "за мешок"
+    weight: 2
+    lc: 4
+    bonus: "капельница-еда"
+    source: {book: bio-tech, page: 132}
+
+  - id: whole-blood
+    name: "Цельная кровь"
+    name_en: "Whole Blood"
+    category: krov
+    tl: 6
+    cost: 150
+    per: "за пинту"
+    weight: 1
+    lc: null
+    lc_free: true
+    bonus: "группа должна совпасть"
+    source: {book: bio-tech, page: 130}
+
+  - id: plasma
+    name: "Сухая плазма"
+    name_en: "Plasma"
+    category: krov
+    tl: 6
+    cost: 200
+    per: "за пинту"
+    weight: 0.5
+    lc: null
+    lc_free: true
+    source: {book: bio-tech, page: 130}
+
+  - id: perflubron-blood
+    name: "Перфлуброновая кровь"
+    name_en: "Perflubron Blood"
+    category: krov
+    tl: 8
+    cost: null
+    weight: null
+    lc: null
+    lc_free: true
+    bonus: "без подбора группы"
+    source: {book: bio-tech, page: 131}
+    gaps:
+      - "[НЕ НАЙДЕНО] цена перфлуброновой крови в книге не указана"
+      - "[НЕ НАЙДЕНО] вес в книге не указан"
+
+  # ---------------- Клиника и операционная ----------------
+
+  - id: portable-surgery
+    name: "Полевая операционная"
+    name_en: "Portable Surgery"
+    category: klinika
+    tl: 9
+    cost: 50000
+    weight: 250
+    lc: 4
+    power: "5C/40 ч"
+    bonus: "+1 Хирургия, +2 Первая помощь"
+    source: {book: ultra-tech, page: 200}
+    also:
+      - {book: bio-tech, page: 138}
+    alt:
+      source: {book: bio-tech, page: 138}
+      weight: 500
+      note: >-
+        Bio-Tech: та же цена, но 500 фн и сборы «полчаса — обычное дело».
+
+  - id: specialized-portable-surgery
+    name: "Специализированная полевая операционная"
+    name_en: "Specialized Portable Surgery"
+    category: klinika
+    tl: 9
+    cost: 100000
+    weight: 250
+    lc: 4
+    power: "5C/40 ч"
+    bonus: "+2 Хирургия в своей специализации"
+    source: {book: ultra-tech, page: 200}
+
+  - id: operating-theater
+    name: "Операционная"
+    name_en: "Operating Theater"
+    category: klinika
+    tl: 9
+    cost: 200000
+    weight: 1000
+    lc: 4
+    power: "20C/40 ч"
+    bonus: "+2 Хирургия, восстановление вдвое быстрее"
+    source: {book: ultra-tech, page: 200}
+    also:
+      - {book: bio-tech, page: 138}
+
+  - id: automed
+    name: "Автомед"
+    name_en: "Automed"
+    category: klinika
+    tl: 9
+    cost: 100000
+    weight: 250
+    lc: 4
+    power: "E/200 ч"
+    bonus: "на ТУ10 Диагностика-14, Первая помощь-15, Хирургия-15"
+    source: {book: ultra-tech, page: 196}
+    also:
+      - {book: bio-tech, page: 139}
+
+  - id: diagnostic-bed
+    name: "Диагностический стол"
+    name_en: "Diagnostic Bed"
+    category: klinika
+    tl: 9
+    cost: 25000
+    weight: 250
+    lc: 4
+    power: "E/100 ч"
+    bonus: "+3 Диагностика, с зондами или анализами +ТУ/2"
+    source: {book: ultra-tech, page: 197}
+    also:
+      - {book: bio-tech, page: 128}
+
+  - id: medical-bed
+    name: "Медицинская кровать"
+    name_en: "Medical Bed"
+    category: klinika
+    tl: 9
+    cost: 10000
+    weight: 100
+    lc: 4
+    power: "D/100 ч"
+    bonus: "+3 Врачебное дело, 3 броска ухода в день"
+    source: {book: ultra-tech, page: 199}
+
+  - id: hospital-esu
+    name: "Больничный блок жизнеобеспечения"
+    name_en: "Hospital ESU"
+    category: klinika
+    tl: 9
+    cost: 15000
+    weight: 120
+    lc: 4
+    power: "4D/200 ч"
+    bonus: "+2 к Врачебному делу или HT при поддержании"
+    source: {book: ultra-tech, page: 198}
+    also:
+      - {book: bio-tech, page: 136}
+
+  - id: portable-hymri
+    name: "Портативный ГиМРТ"
+    name_en: "Portable HyMRI"
+    category: klinika
+    tl: 10
+    cost: 25000
+    weight: 50
+    lc: 3
+    power: "2D/1 ч"
+    bonus: "снимок мозга и позвоночника, только голова"
+    source: {book: ultra-tech, page: 198}
+    also:
+      - {book: bio-tech, page: 129}
+
+  - id: regeneration-tank
+    name: "Регенерационная ванна"
+    name_en: "Regeneration Tank"
+    category: klinika
+    tl: 10
+    cost: 500000
+    weight: 600
+    lc: 3
+    power: "2E/200 ч"
+    bonus: "1 HP за 12 ч, конечность за 6 недель"
+    source: {book: ultra-tech, page: 201}
+    also:
+      - {book: bio-tech, page: 133}
+    alt:
+      source: {book: bio-tech, page: 133}
+      weight: 500
+      note: >-
+        Bio-Tech: та же цена, 500 фн вместо 600.
+
+  # ---------------- Обезболивание и анестезия ----------------
+
+  - id: painaway
+    name: "Пейнэвей"
+    name_en: "Painaway"
+    category: bol
+    tl: 9
+    cost: 10
+    per: "за 100 таблеток"
+    weight: null
+    lc: 4
+    form: "таблетки"
+    bonus: "−1 или −2 к штрафу от боли"
+    source: {book: bio-tech, page: 149}
+    gaps:
+      - "[НЕ НАЙДЕНО] вес упаковки в книге не указан"
+
+  - id: analgine
+    name: "Анальгин"
+    name_en: "Analgine"
+    category: bol
+    tl: 9
+    cost: 2
+    per: "за дозу"
+    weight: null
+    lc: 3
+    form: "таблетка (30 минут) или инъекция"
+    bonus: "Высокий болевой порог, сонливость"
+    source: {book: bio-tech, page: 149}
+    alt:
+      source: {book: ultra-tech, page: 205}
+      cost: 50
+      note: >-
+        Ultra-Tech: маскирует боль на половину HT в часах, но на то же
+        время даёт Нет осязания; $50 за дозу, КЛ3.
+
+  - id: narcotic-painkillers
+    name: "Наркотический анальгетик"
+    name_en: "Narcotic Painkillers"
+    category: bol
+    tl: 5
+    cost: 3
+    per: "за дозу"
+    weight: null
+    lc: 3
+    form: "внутрь (20 минут) или инъекция (сразу)"
+    bonus: "болевой порог и невозмутимость, ценой эйфории"
+    source: {book: bio-tech, page: 149}
+
+  - id: lidocaine
+    name: "Лидокаин"
+    name_en: "Lidocaine"
+    category: bol
+    tl: null
+    cost: 20
+    per: "за тюбик на 20 доз"
+    weight: 0.1
+    lc: 4
+    bonus: "местное обезболивание"
+    source: {book: bio-tech, page: 135}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ лидокаина в книге не указан; по тексту — в ходу после 1948 года"
+
+  - id: neural-inhibitor
+    name: "Нейроингибитор"
+    name_en: "Neural Inhibitor"
+    category: bol
+    tl: 10
+    cost: 200
+    weight: 0.1
+    lc: 3
+    power: "A/10 ч"
+    bonus: "+1 к лечению шока, заменяет наркоз"
+    source: {book: ultra-tech, page: 201}
+    also:
+      - {book: bio-tech, page: 136}
+
+  # ---------------- Кровотечение и заживление ----------------
+
+  - id: hypercoagulin
+    name: "Гиперкоагулин"
+    name_en: "Hypercoagulin"
+    category: rany
+    tl: 9
+    cost: 25
+    per: "за дозу"
+    weight: null
+    lc: 3
+    form: "только инъекция или контакт"
+    bonus: "кровь стоп за 1d+4 с"
+    source: {book: bio-tech, page: 151}
+
+  - id: ascepaline
+    name: "Асцепалин"
+    name_en: "Ascepaline"
+    category: rany
+    tl: 10
+    cost: 20
+    per: "за дозу"
+    weight: null
+    lc: 3
+    bonus: "1 HP каждые 4 часа, сутки"
+    source: {book: bio-tech, page: 152}
+    also:
+      - {book: ultra-tech, page: 205}
+
+  - id: reattachers
+    name: "Наносшиватели"
+    name_en: "Reattachers"
+    category: rany
+    tl: 10
+    cost: 6500
+    weight: 0
+    lc: 3
+    bonus: "пришить отрубленное до 12 часов"
+    source: {book: bio-tech, page: 133}
+
+  # ---------------- Сознание и бодрость ----------------
+
+  - id: revive
+    name: "Капсулы «Ревайв»"
+    name_en: "Revive Capsules"
+    category: soznanie
+    tl: 9
+    cost: 5
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "капсула под нос"
+    bonus: "HT+5, чтобы очнуться"
+    source: {book: bio-tech, page: 152}
+
+  - id: hyperstim
+    name: "Гиперстим"
+    name_en: "Hyperstim"
+    category: soznanie
+    tl: 9
+    cost: 100
+    per: "за дозу"
+    weight: null
+    lc: 2
+    bonus: "будит при любых HP и FP"
+    source: {book: ultra-tech, page: 205}
+    gaps:
+      - "[НЕ НАЙДЕНО] длительность действия в книге не указана"
+
+  - id: superstim
+    name: "Суперстим"
+    name_en: "Superstim"
+    category: soznanie
+    tl: 9
+    cost: 10
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "любая"
+    bonus: "сразу снимает 1d FP, в долг"
+    source: {book: bio-tech, page: 152}
+
+  - id: wideawake
+    name: "Вайдэвейк"
+    name_en: "Wideawake"
+    category: soznanie
+    tl: 10
+    cost: 20
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "любая"
+    bonus: "Не Нуждается во Сне на неделю"
+    source: {book: bio-tech, page: 152}
+
+  - id: deep-sleep
+    name: "Дипслип"
+    name_en: "Deep-Sleep"
+    category: soznanie
+    tl: 10
+    cost: 5
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "2 часа сна за ночь"
+    source: {book: bio-tech, page: 158}
+
+  # ---------------- Седация ----------------
+
+  - id: morphazine
+    name: "Морфазин"
+    name_en: "Morphazine"
+    category: sedaciya
+    tl: 9
+    cost: 10
+    per: "за дозу"
+    weight: null
+    lc: 3
+    form: "таблетка; инъекция действует за секунду"
+    bonus: "HT−3 или сон на 8 ч × провал"
+    source: {book: ultra-tech, page: 205}
+
+  - id: soothe
+    name: "Сузин"
+    name_en: "Soothe"
+    category: sedaciya
+    tl: 9
+    cost: 15
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "эйфория и болевой порог, без памяти"
+    source: {book: ultra-tech, page: 205}
+
+  - id: torpine
+    name: "Торпин"
+    name_en: "Torpine"
+    category: sedaciya
+    tl: 9
+    cost: 20
+    per: "за дозу"
+    weight: null
+    lc: 3
+    bonus: "транс, похожий на смерть"
+    source: {book: bio-tech, page: 157}
+
+  # ---------------- Инфекции и болезни ----------------
+
+  - id: genericillin
+    name: "Генерициллин"
+    name_en: "Genericillin"
+    category: infekcii
+    tl: 10
+    cost: 25
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "+5 HT против бактерий на неделю"
+    source: {book: bio-tech, page: 150}
+
+  - id: broad-spectrum-antibiotic
+    name: "Антибиотик широкого спектра"
+    name_en: "Broad-Spectrum Antibiotic"
+    category: infekcii
+    tl: 8
+    cost: 10
+    per: "за курс 2 недели"
+    weight: null
+    lc: 3
+    bonus: "+3 HT, ежедневно две недели"
+    source: {book: bio-tech, page: 150}
+
+  - id: enzyme-blockers
+    name: "Ферментные блокаторы"
+    name_en: "Enzyme-Blocking Drugs"
+    category: infekcii
+    tl: 8
+    cost: 10
+    per: "за курс"
+    weight: null
+    lc: null
+    lc_free: true
+    bonus: "против вирусов: +8 узкий, +3 широкий"
+    source: {book: bio-tech, page: 151}
+
+  - id: tailored-immune-machines
+    name: "Адресные иммунные наномашины"
+    name_en: "Tailored Immune Machines"
+    category: infekcii
+    tl: 10
+    cost: 50
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "инъекция или таблетка"
+    bonus: "лечит за 3d часов, если диагноз верный"
+    source: {book: bio-tech, page: 162}
+    also:
+      - {book: ultra-tech, page: 205}
+
+  - id: antiallergens
+    name: "Антиаллергены"
+    name_en: "Antiallergens"
+    category: infekcii
+    tl: null
+    cost: 2
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "таблетки или назальный спрей"
+    bonus: "снимают аллергию на сутки"
+    source: {book: bio-tech, page: 150}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ антиаллергенов в книге не указан"
+
+  # ---------------- Наносимбионты, курс ----------------
+  # Временный курс: капсула-программатор, срок от суток до двух недель
+  # задаётся раз и навсегда, действует через час (Bio-Tech стр. 164).
+  # Постоянный вариант — в 50 раз дороже и даёт черту насовсем.
+
+  - id: panimmunity-2
+    name: "Паниммунитет, ступень 2"
+    name_en: "Level 2 Panimmunity"
+    category: nanosimbionty
+    tl: 10
+    cost: 250
+    per: "за курс"
+    cost_permanent: 12500
+    weight: null
+    lc: 4
+    bonus: "Устойчивость к болезням (+8)"
+    source: {book: bio-tech, page: 165}
+    also:
+      - {book: bio-tech, page: 164}
+
+  - id: virus-hunters
+    name: "Охотники на вирусы"
+    name_en: "Virus Hunters"
+    category: nanosimbionty
+    tl: 10
+    cost: 250
+    per: "за курс"
+    cost_permanent: 12500
+    weight: null
+    lc: 4
+    bonus: "Иммунитет к известным вирусам"
+    source: {book: bio-tech, page: 166}
+
+  - id: nano-bacteriophages
+    name: "Нанобактериофаги"
+    name_en: "Nano-Bacteriophages"
+    category: nanosimbionty
+    tl: 10
+    cost: 250
+    per: "за курс"
+    cost_permanent: 12500
+    weight: null
+    lc: 4
+    bonus: "Иммунитет к известным бактериям"
+    source: {book: bio-tech, page: 165}
+
+  - id: guardians
+    name: "Стражи"
+    name_en: "Guardians"
+    category: nanosimbionty
+    tl: 10
+    cost: 100
+    per: "за курс"
+    cost_permanent: 5000
+    weight: null
+    lc: 3
+    bonus: "+8 против чужих наномашин"
+    source: {book: bio-tech, page: 165}
+
+  - id: lung-cleaners
+    name: "Чистильщики лёгких"
+    name_en: "Lung Cleaners"
+    category: nanosimbionty
+    tl: 10
+    cost: 250
+    per: "за курс"
+    cost_permanent: 12500
+    weight: null
+    lc: 4
+    bonus: "Фильтрация воздуха"
+    source: {book: bio-tech, page: 165}
+
+  - id: blood-cops
+    name: "Кровяные копы"
+    name_en: "Blood Cops"
+    category: nanosimbionty
+    tl: 10
+    cost: 850
+    per: "за курс"
+    cost_permanent: 42500
+    weight: null
+    lc: 4
+    bonus: "Устойчивость к метаболическим угрозам (+8)"
+    source: {book: bio-tech, page: 165}
+
+  # ---------------- Яды, антидоты, радиация ----------------
+
+  - id: antitox
+    name: "Антитокс"
+    name_en: "Antitox"
+    category: yady
+    tl: 10
+    cost: 400
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "инъекция"
+    bonus: "ещё бросок HT+8 против яда"
+    source: {book: bio-tech, page: 161}
+
+  - id: neurovine
+    name: "Нейровин"
+    name_en: "Neurovine"
+    category: yady
+    tl: 10
+    cost: 30
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "таблетка или инъекция"
+    bonus: "+3 HT против нервного яда"
+    source: {book: bio-tech, page: 157}
+
+  - id: activated-charcoal
+    name: "Активированный уголь"
+    name_en: "Activated Charcoal"
+    category: yady
+    tl: 6
+    cost: 1
+    per: "за дозу"
+    weight: 0
+    lc: 4
+    bonus: "+3 HT против проглоченного яда"
+    source: {book: bio-tech, page: 131}
+
+  - id: chelating-drugs
+    name: "Хелатирующие препараты"
+    name_en: "Chelating Drugs"
+    category: yady
+    tl: 6
+    cost: 3
+    per: "за дозу"
+    weight: 0
+    lc: 4
+    bonus: "+5 HT против металлов на ТУ10"
+    source: {book: bio-tech, page: 131}
+
+  - id: purge
+    name: "Пурж"
+    name_en: "Purge"
+    category: yady
+    tl: 10
+    cost: 20
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "вычищает действующие препараты за 2d минут"
+    source: {book: ultra-tech, page: 205}
+
+  - id: sobriety-pill
+    name: "Таблетка трезвости"
+    name_en: "Sobriety Pill"
+    category: yady
+    tl: 9
+    cost: 2
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "только таблетка"
+    bonus: "снимает опьянение"
+    source: {book: bio-tech, page: 158}
+
+  - id: antirad
+    name: "Антирад"
+    name_en: "Antirad"
+    category: yady
+    tl: 9
+    cost: 50
+    per: "за дозу"
+    weight: null
+    lc: 3
+    form: "инъекция или таблетка"
+    bonus: "Устойчивость к радиации 5 на ТУ10, сутки"
+    source: {book: bio-tech, page: 152}
+    alt:
+      source: {book: ultra-tech, page: 205}
+      cost: 150
+      note: >-
+        Ultra-Tech: доза вдвое снижает рады нового облучения, вторая —
+        ещё вдвое; только профилактика, лучевой урон не лечит. $150.
+
+  # ---------------- Спецпрепараты: допрос и память ----------------
+
+  - id: crediline
+    name: "Кредилин"
+    name_en: "Crediline"
+    category: spec
+    tl: 9
+    cost: 24
+    per: "за дозу"
+    weight: null
+    lc: 2
+    bonus: "HT−3 или эйфория и Доверчивость (9)"
+    source: {book: bio-tech, page: 157}
+    alt:
+      source: {book: ultra-tech, page: 205}
+      cost: 240
+      note: >-
+        Ultra-Tech: препарат для допросов и психотерапии; HT−3 или
+        Доверчивость (9) на (25 − HT) минут, без эйфории. $240, КЛ2.
+
+  - id: verazene
+    name: "Веразин"
+    name_en: "Verazene"
+    category: spec
+    tl: 10
+    cost: 16
+    per: "за дозу"
+    weight: null
+    lc: 2
+    form: "только инъекция"
+    bonus: "HT−4 или Правдивость (6)"
+    source: {book: bio-tech, page: 162}
+
+  - id: lethe
+    name: "Лета"
+    name_en: "Lethe"
+    category: spec
+    tl: 10
+    cost: 24
+    per: "за дозу"
+    weight: null
+    lc: 2
+    bonus: "HT−2 или Амнезия (Частичная)"
+    source: {book: bio-tech, page: 157}
+
+  - id: anti-sed
+    name: "Антисед"
+    name_en: "Anti-Sed"
+    category: spec
+    tl: 9
+    cost: 50
+    per: "за дозу"
+    weight: null
+    lc: 2
+    bonus: "+6 HT против седативных и сывороток, сутки"
+    source: {book: bio-tech, page: 157}
+
+  # ---------------- ТУ11 — опытные образцы ----------------
+
+  - id: quickheal
+    name: "Квикхил"
+    name_en: "Quickheal"
+    category: tu11
+    tl: 11
+    cost: 100
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "1d HP через час"
+    source: {book: ultra-tech, page: 206}
+
+  - id: critical-repair-nano
+    name: "Нано критического ремонта"
+    name_en: "Critical Repair Nano"
+    category: tu11
+    tl: 11
+    cost: 10000
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "снимает Рану или возвращает HT после смертельной"
+    source: {book: ultra-tech, page: 206}
+
+  - id: respirocytes
+    name: "Респироциты"
+    name_en: "Respirocytes"
+    category: tu11
+    tl: 11
+    cost: 500
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "+2 FP и запас кислорода ×25"
+    source: {book: ultra-tech, page: 206}
+
+  - id: programmable-immune-machines
+    name: "Программируемые иммунные наномашины"
+    name_en: "Programmable Immune Machines"
+    category: tu11
+    tl: 11
+    cost: 500
+    per: "за дозу"
+    weight: null
+    lc: 3
+    bonus: "настраиваются на любую известную болезнь"
+    source: {book: ultra-tech, page: 205}
+    also:
+      - {book: bio-tech, page: 162}
+
+  - id: torpine-ut
+    name: "Торпин, лечебный транс"
+    name_en: "Torpine"
+    category: tu11
+    tl: 11
+    cost: 250
+    per: "за дозу"
+    weight: null
+    lc: 3
+    bonus: "сутки без сознания — и всё вылечено"
+    source: {book: ultra-tech, page: 206}
+
+  - id: chrysalis-machine
+    name: "Кокон"
+    name_en: "Chrysalis Machine"
+    category: tu11
+    tl: 11
+    cost: 500000
+    weight: 600
+    lc: 2
+    power: "2E/200 ч"
+    bonus: "1 HP в час, оживляет мёртвых"
+    source: {book: ultra-tech, page: 201}
+    also:
+      - {book: bio-tech, page: 133}
+    alt:
+      source: {book: bio-tech, page: 133}
+      lc: 3
+      note: >-
+        Bio-Tech: та же цена и вес, КЛ3 вместо КЛ2.
+
+  # ---------------- Сверхнаука ----------------
+
+  - id: medscanner
+    name: "Медсканер"
+    name_en: "Medscanner"
+    category: sverhnauka
+    tl: 10
+    superscience: true
+    cost: 1000
+    weight: 0.25
+    lc: 4
+    power: "B/10 ч"
+    bonus: "+3 Диагностика с ярда"
+    source: {book: ultra-tech, page: 200}
+
+# Что в книгах есть, но в библиотеку не взято. Ссылки проверяются тем же
+# валидатором: исключение тоже должно указывать на настоящую страницу.
+excluded:
+  - {name_en: "Aspirin", source: {book: bio-tech, page: 149},
+     why: "Пейнэвей (ТУ9) делает то же надёжнее и вдвое дольше"}
+  - {name_en: "Acetaminophen", source: {book: bio-tech, page: 149},
+     why: "то же, что аспирин; Пейнэвей перекрывает"}
+  - {name_en: "Penicillin", source: {book: bio-tech, page: 150},
+     why: "антибиотик широкого спектра на ТУ9+ стоит те же $10 за курс и берёт больше инфекций"}
+  - {name_en: "Sulfanilamide", source: {book: bio-tech, page: 150},
+     why: "фаговые повязки и антибиотики ТУ8-10 перекрывают"}
+  - {name_en: "Chitosan Hemostatic Bandages", source: {book: bio-tech, page: 124},
+     why: "пластикожа: 20 секунд вместо 30, кровь стоп сразу, $2 за четыре против $20"}
+  - {name_en: "Defibrillator", source: {book: bio-tech, page: 124},
+     why: "$8 000 и 40 фн; дефибриллятор уже лежит в реанимационном наборе ТУ9"}
+  - {name_en: "Stethoscope", source: {book: bio-tech, page: 126},
+     why: "диагностические датчики ТУ9 дают пульс, ЭКГ, давление и дыхание с +2"}
+  - {name_en: "Sphygmomanometer", source: {book: bio-tech, page: 126},
+     why: "то же — диагностические датчики"}
+  - {name_en: "Electrocardiograph", source: {book: bio-tech, page: 127},
+     why: "$18 000 и 60 фн; ЭКГ есть в диагностических датчиках"}
+  - {name_en: "Smelling Salts", source: {book: bio-tech, page: 152},
+     why: "капсулы «Ревайв» дают HT+5 вместо простого HT"}
+  - {name_en: "Modafinil", source: {book: bio-tech, page: 152},
+     why: "Вайдэвейк: неделя вместо суток и без побочек"}
+  - {name_en: "Chloral Hydrate", source: {book: bio-tech, page: 152},
+     why: "Морфазин надёжнее и действует за секунду"}
+  - {name_en: "Flunitrazepam", source: {book: bio-tech, page: 152},
+     why: "сон даёт Морфазин, амнезию — Лета"}
+  - {name_en: "Portable Anesthesia Machine", source: {book: bio-tech, page: 135},
+     why: "наркоз входит в полевую операционную, нейроингибитор заменяет аппарат"}
+  - {name_en: "Ventilator", source: {book: bio-tech, page: 136},
+     why: "дыхание держат блоки жизнеобеспечения ТУ9-10"}
+  - {name_en: "Interferon", source: {book: bio-tech, page: 151},
+     why: "терапия на 4-12 месяцев в стационаре, не снаряжение медика"}
+  - {name_en: "Erythropoietin", source: {book: bio-tech, page: 154},
+     why: "допинг, не лечение"}
+  - {name_en: "Adders", source: {book: bio-tech, page: 155},
+     why: "боевая фарма, а не лекарство; просится в отдельную библиотеку"}
+  - {name_en: "Basic", source: {book: bio-tech, page: 156},
+     why: "боевой препарат, КЛ1"}
+  - {name_en: "Tempo", source: {book: bio-tech, page: 156},
+     why: "боевой препарат"}
+  - {name_en: "Wearable Life Support Unit", source: {book: ultra-tech, page: 198},
+     why: "служит только Смягчением для Смертельной болезни — покупка пациента при создании персонажа"}
+  - {name_en: "Hospital HyMRI", source: {book: ultra-tech, page: 198},
+     why: "больничный аппарат на 500 фн; в клинику медика — шлем"}
+  - {name_en: "Specialized Operating Theater", source: {book: ultra-tech, page: 200},
+     why: "$1 000 000 — оборудование корпоративной больницы"}
+  - {name_en: "Hibernation Chamber", source: {book: ultra-tech, page: 198},
+     why: "стационар на 200 фн; переносной — кейс гибернации"}
+  - {name_en: "Nanostasis Tank", source: {book: ultra-tech, page: 200},
+     why: "консервация на века, пять часов на погружение — не для спасения"}
+  - {name_en: "Rejuvenation Tank", source: {book: ultra-tech, page: 201},
+     why: "омоложение, а не помощь раненому"}
+  - {name_en: "Nursebot", source: {book: ultra-tech, page: 202},
+     why: "робот — персонаж на 209 очков, а не предмет"}
+  - {name_en: "immunosuppressant", source: {book: bio-tech, page: 141},
+     why: "в книге это режим с модификатором к броску отторжения, а не товар с ценой; иммики Хрома 2.0 — отдельная подсистема, она на тесте"}

@@ -213,6 +213,20 @@ gear_blocks.append(
     f'</equipment_container>'
 )
 
+# ── медицина: свой генератор, свой контейнер ──────────────────────────
+# Снаряжение и препараты медика ТУ10 из книг со страницей (решение 0103).
+med_raw = run("render_gmentor_medicine.py", [])
+med_body = section(med_raw, "equipment_list", "render_gmentor_medicine.py")
+n_med = count_equipment(med_body)
+gear_counts.append(("Медицина", n_med))
+gear_blocks.append(
+    f'<equipment_container open="no"{color_razdela("Медицина")}>\n'
+    f'\t<description>Медицина</description>\n'
+    f'\t<notes>{n_med} шт.</notes>\n'
+    f'{med_body}\n'
+    f'</equipment_container>'
+)
+
 gear_note = ", ".join(f"{t.lower()} {n}" for t, n in gear_counts)
 notes = (f"Библиотека кампании «Час до Полуночи». Собрано из данные/*.yaml. "
          f"Импланты: {n_implants} шт., очки книжные. "
