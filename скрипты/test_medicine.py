@@ -45,7 +45,13 @@ def plain(data):
     """Обычная книжная запись: цена числом, не посчитанная, ТУ10 и ниже."""
     return pick(data, cost=lambda c: isinstance(c, (int, float)) and c >= 20,
                 derived=None, tl=lambda t: isinstance(t, int) and t <= 10,
-                superscience=None)
+                superscience=None, homerule=None)
+
+
+def immik(data):
+    """Иммик сеттинга с обеими системами — хоумрул со ссылкой на файл."""
+    return pick(data, homerule=True, hrom=lambda h: bool(h),
+                shiza=lambda s: bool(s and s.get("quote")))
 
 
 def m_name(d):
@@ -73,9 +79,28 @@ def m_category(d):
 
 
 def m_tl11(d):
-    it = pick(d, tl=10, category=lambda c: c not in ("tu11", "sverhnauka"))
+    it = pick(d, tl=10, category=lambda c: c not in ("tu11", "sverhnauka"),
+              homerule=None)
     it["tl"] = 11
     return it["id"]
+
+
+# Хоумрулы: пометка, цитата, сверка с таблицей правил.
+def m_homerule_flag(d):
+    it = immik(d); del it["homerule"]; return it["id"]
+
+
+def m_shiza_quote(d):
+    it = immik(d); it["shiza"]["quote"] = "Снижает ШИЗУ на 99 очков и лечит всё"; return it["id"]
+
+
+def m_hrom_klass(d):
+    it = immik(d); it["hrom"]["klass"] = it["hrom"]["klass"] % 4 + 1; return it["id"]
+
+
+def m_klassy(d):
+    d["meta"]["hrom_klassy"][2]["porog"] += 5
+    return "meta/hrom_klassy"
 
 
 def m_tl_gap(d):
@@ -111,6 +136,10 @@ CASES = [
     ("нет описания", m_no_text),
     ("термин не из словаря", m_bad_term),
     ("термин не с той страницы", m_term_page),
+    ("хоумрул без пометки", m_homerule_flag),
+    ("иммик: цитаты нет в документе", m_shiza_quote),
+    ("иммик: класс не как в правилах", m_hrom_klass),
+    ("классы иммиков разошлись с правилами", m_klassy),
 ]
 
 

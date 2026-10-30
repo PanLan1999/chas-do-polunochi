@@ -215,7 +215,9 @@ gear_blocks.append(
 
 # ── медицина: свой генератор, свой контейнер ──────────────────────────
 # Снаряжение и препараты медика ТУ10 из книг со страницей (решение 0103).
-med_raw = run("render_gmentor_medicine.py", [])
+# Без иммиков: здесь лежат импланты, а решение 0079 убрало отсюда Хром 2.0;
+# иммики с описанием под Хром 2.0 — только в biblioteka-medicina.xml (0104).
+med_raw = run("render_gmentor_medicine.py", ["--svodnaya"])
 med_body = section(med_raw, "equipment_list", "render_gmentor_medicine.py")
 n_med = count_equipment(med_body)
 gear_counts.append(("Медицина", n_med))

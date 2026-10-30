@@ -25,10 +25,44 @@
 #   alt             версия другой книги, если цифры расходятся
 #   derived         число посчитано по правилу книги, а не напечатано
 #   gaps            чего в книге нет
+#   superscience    сверхнаука; tl: null при ней — книга пишет «TL^» без ступени
+#
+# Иммики сеттинга (раздел immiki, решение 0104) — хоумрул, а не книга:
+#   homerule        true; без него ссылка на файл проекта — ошибка S0
+#   source          {file, page, quote}: цитата из исходного документа
+#                   (карта/pdf-tekst.txt), валидатор ищет её буквально
+#   shiza           старая система ШИЗЫ: snizhaet N | delit N | net,
+#                   zavisimost и quote — строка документа с ценой и КЛ
+#   hrom            Хром 2.0: row — начало строки таблицы §6.4
+#                   правил/03-kiberpsihoz.md, с которой сверяются klass,
+#                   priyom, mitigator, dependency, addiction, цена и КЛ
 
 meta:
   campaign_tl: 10
   reshenie: "0103"
+  reshenie_preparaty: "0104"
+  # Статус двух систем, под которые описаны иммики. Генератор ставит
+  # строку в начало каждого блока, чтобы игрок видел её на листе.
+  homerule_status:
+    shiza: >-
+      Отменена решением 0008 (директива ГМ, 12.08.2026). Изложено по
+      исходному документу сеттинга, стр. 85-92, — так иммики работали
+      до отмены.
+    hrom: >-
+      На тесте с 26.09.2026: до слова ГМ в листы и закупы не идёт.
+  # Хром 2.0: что даёт класс иммика. Генератор пишет по этой таблице
+  # блок «Хром 2.0» в карточке; валидатор сверяет её с текстом правил:
+  # nedelnyy, peregruz, maska — правила/03-kiberpsihoz.md §6.1;
+  # otorzhenie — правила/07-ottorzhenie.md §2.2; porog — там же, §5.
+  # Разделы, которых нет в сводной библиотеке chas-do-polunochi.xml: в ней
+  # лежат импланты, а решение 0079 (директива ГМ) убрало оттуда всё, что
+  # относится к Хрому 2.0. Иммики живут только в biblioteka-medicina.xml.
+  ne_v_svodnuyu: [immiki]
+  hrom_klassy:
+    1: {nedelnyy: 1, peregruz: 2, maska: 15, otorzhenie: -3, porog: 5}
+    2: {nedelnyy: 2, peregruz: 4, maska: 30, otorzhenie: -4, porog: 10}
+    3: {nedelnyy: 3, peregruz: 6, maska: 45, otorzhenie: -5, porog: 20}
+    4: {nedelnyy: 4, peregruz: 8, maska: 60, otorzhenie: -6, porog: 30}
   source_priority: >-
     Где Ultra-Tech и Bio-Tech описывают одно и то же разными числами,
     старшинство даёт сам Ultra-Tech (стр. 4): «since GURPS Bio-Tech
@@ -77,7 +111,13 @@ categories:
   infekcii:           "Инфекции и болезни"
   nanosimbionty:      "Наносимбионты, курс"
   yady:               "Яды, антидоты, радиация"
-  spec:               "Спецпрепараты: допрос и память"
+  spec:               "Спецпрепараты: допрос, память, шпионаж"
+  boevye:             "Боевые и на задание"
+  kursy:              "Курсы и допинг"
+  ulichnye:           "Уличные и ради кайфа"
+  obraz-zhizni:       "Образ жизни"
+  dolgoletie:         "Долголетие"
+  immiki:             "Иммики сеттинга — хоумрул"
   tu11:               "ТУ11 — опытные образцы"
   sverhnauka:         "Сверхнаука"
 
@@ -792,6 +832,7 @@ items:
     form: "внутрь (20 минут) или инъекция (сразу)"
     bonus: "болевой порог и невозмутимость, ценой эйфории"
     source: {book: bio-tech, page: 149}
+    also: [{book: basic-set, page: 441}]
 
   - id: lidocaine
     name: "Лидокаин"
@@ -1372,6 +1413,764 @@ items:
     bonus: "+3 Диагностика с ярда"
     source: {book: ultra-tech, page: 200}
 
+  # ======================================================================
+  # Препараты не для лечения — решение 0104. Bio-Tech стр. 154-162,
+  # Ultra-Tech стр. 205, Basic Set стр. 440-441, Horror стр. 146,
+  # Pyramid: Bio-Tech стр. 28-30.
+  # ======================================================================
+
+  # ---------------- Спецпрепараты: допрос, память, шпионаж (дополнение) ----
+
+  - id: dmso
+    name: "ДМСО (диметилсульфоксид)"
+    name_en: "Dimethyl Sulfoxide"
+    category: spec
+    tl: 7
+    cost: 1
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "жидкость, наносится на кожу вместе с другим препаратом"
+    bonus: "проводит другой препарат сквозь кожу"
+    source: {book: bio-tech, page: 157}
+
+  - id: mnemosin
+    name: "Мнемозин"
+    name_en: "Mnemosin"
+    category: spec
+    tl: 9
+    cost: 20
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "таблетки"
+    bonus: "Фотографическая память на (25 − HT) минут"
+    source: {book: bio-tech, page: 155}
+
+  - id: memory-beta
+    name: "Мемори-бета"
+    name_en: "Memory-Beta"
+    category: spec
+    tl: 10
+    cost: 250
+    per: "за дозу"
+    weight: null
+    lc: 3
+    bonus: "вспомнить почти что угодно — бросок IQ"
+    source: {book: ultra-tech, page: 205}
+
+  - id: scroll-lock
+    name: "Скролл-лок"
+    name_en: "Scroll-Lock"
+    category: spec
+    tl: 9
+    cost: 50
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "+1 очко в Скорочтение за дозу, до 8; близорукость"
+    source: {book: pyramid-bio-tech, page: 28}
+
+  - id: algosinol
+    name: "Алгосинол"
+    name_en: "Algosinol"
+    category: spec
+    tl: 9
+    cost: 100
+    per: "за дозу"
+    weight: null
+    lc: 2
+    bonus: "заставляет заново пережить старую боль"
+    source: {book: pyramid-bio-tech, page: 28}
+
+  - id: memine
+    name: "Мемин"
+    name_en: "Memine"
+    category: spec
+    tl: 10
+    cost: 120
+    per: "за дозу"
+    weight: null
+    lc: 1
+    bonus: "эйфория и Доверчивость (9) к одной идее на (25 − HT) часов"
+    source: {book: pyramid-bio-tech, page: 29}
+
+  - id: destruct-nano
+    name: "Нанодеструктор"
+    name_en: "Destruct Nano"
+    category: spec
+    tl: 10
+    cost: 100
+    per: "за дозу под свой спусковой сигнал"
+    weight: null
+    lc: 1
+    form: "инъекция, нанопрепарат"
+    bonus: "спящий яд: после сигнала 1d в минуту"
+    source: {book: bio-tech, page: 162}
+
+  # ---------------- Боевые и на задание ----------------
+
+  - id: adders
+    name: "Аддеры"
+    name_en: "Adders"
+    category: boevye
+    tl: 9
+    cost: 25
+    per: "за дозу"
+    weight: null
+    lc: 3
+    form: "таблетка или инъекция"
+    bonus: "+1 к атрибуту за дозу на (25 − HT)/4 ч, потом откат"
+    source: {book: bio-tech, page: 155}
+
+  - id: basic
+    name: "Бейсик"
+    name_en: "Basic"
+    category: boevye
+    tl: 10
+    cost: 12
+    per: "за дозу"
+    weight: null
+    lc: 1
+    bonus: "Боевые рефлексы и глушит Пацифизм на (25 − HT)/4 минут"
+    source: {book: bio-tech, page: 156}
+
+  - id: tempo
+    name: "Темпо"
+    name_en: "Tempo"
+    category: boevye
+    tl: 10
+    cost: 45
+    per: "за дозу"
+    weight: null
+    lc: 2
+    form: "только инъекция, действует сразу"
+    bonus: "Обострённое чувство времени на (25 − HT) минут"
+    source: {book: bio-tech, page: 156}
+
+  - id: aware
+    name: "Эвейр"
+    name_en: "Aware"
+    category: boevye
+    tl: 9
+    cost: 50
+    per: "за дозу"
+    weight: null
+    lc: 4
+    bonus: "+2 к Восприятию на сутки"
+    source: {book: bio-tech, page: 157}
+
+  - id: focus
+    name: "Фокус"
+    name_en: "Focus"
+    category: boevye
+    tl: 10
+    cost: 160
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "таблетка, нанопрепарат"
+    bonus: "Восприятие +2, Бесстрашие 2, Осторожность"
+    source: {book: bio-tech, page: 162}
+
+  - id: hypoxyline
+    name: "Гипоксилин"
+    name_en: "Hypoxyline"
+    category: boevye
+    tl: 10
+    cost: 50
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "только инъекция, доза на сутки"
+    bonus: "плотная атмосфера и сжатый воздух без вреда"
+    source: {book: bio-tech, page: 156}
+
+  - id: bodyheat
+    name: "Бодихит"
+    name_en: "BodyHeat"
+    category: boevye
+    tl: 10
+    cost: 1100
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "инъекция, нанопрепарат, на сутки"
+    bonus: "Терпимость к холоду 2; DX −1, ест вдвое больше"
+    source: {book: bio-tech, page: 161}
+
+  # ---------------- Курсы и допинг ----------------
+
+  - id: anabolic-steroids
+    name: "Анаболические стероиды"
+    name_en: "Anabolic Steroids"
+    category: kursy
+    tl: 7
+    cost: 3
+    per: "в день, если законны; на чёрном рынке $5-30"
+    weight: null
+    lc: 3
+    form: "внутрь или инъекция, курсами"
+    bonus: "ST, FP и навыки от HT качаются вдвое быстрее"
+    source: {book: bio-tech, page: 154}
+
+  - id: super-steroids
+    name: "Суперстероиды"
+    name_en: "Super-Steroids"
+    category: kursy
+    tl: 9
+    cost: 50
+    per: "в день и дороже, до $100"
+    weight: null
+    lc: 3
+    bonus: "ST, FP и навыки от HT качаются вчетверо быстрее"
+    source: {book: bio-tech, page: 156}
+
+  - id: erythropoietin
+    name: "Эритропоэтин (ЭПО)"
+    name_en: "Erythropoietin"
+    category: kursy
+    tl: 8
+    cost: 500
+    per: "за дозу"
+    weight: null
+    lc: 3
+    bonus: "+1 FP и вдвое быстрее отдых на 4 недели"
+    source: {book: bio-tech, page: 154}
+
+  - id: nerv
+    name: "НЕРВ"
+    name_en: "NERV"
+    category: kursy
+    tl: 10
+    cost: 2000
+    per: "в неделю, курс 20 недель; уличный вдвое дешевле, КЛ2"
+    weight: null
+    lc: 3
+    bonus: "+1 DX навсегда после 20 недель"
+    source: {book: bio-tech, page: 156}
+
+  - id: bone-stimulation
+    name: "Стимуляция костей"
+    name_en: "Bone Stimulation"
+    category: kursy
+    tl: 9
+    cost: 10000
+    per: "за курс в две недели"
+    weight: null
+    lc: null
+    lc_free: true
+    bonus: "+1 HP навсегда"
+    source: {book: bio-tech, page: 155}
+
+  - id: nootropics
+    name: "Ноотропы"
+    name_en: "Nootropic Drugs"
+    category: kursy
+    tl: 8
+    cost: 20
+    per: "в неделю"
+    weight: null
+    lc: 4
+    form: "таблетки или назальный спрей, каждый день"
+    bonus: "Смягчение для Рассеянности, Тугодумия и прочего"
+    source: {book: bio-tech, page: 154}
+
+  - id: psychiatric-drugs
+    name: "Психиатрические препараты"
+    name_en: "Psychiatric Drugs"
+    category: kursy
+    tl: 7
+    cost: null
+    weight: null
+    lc: 3
+    form: "каждый день, только по рецепту"
+    bonus: "Смягчение −55 % для психического недостатка"
+    source: {book: horror, page: 146}
+    gaps:
+      - "[НЕ НАЙДЕНО] цена: Horror пишет только, что она сильно разнится от страховки, дженериков и состава"
+
+  # ---------------- Уличные и ради кайфа ----------------
+
+  - id: stimulants
+    name: "Стимуляторы (амфетамин)"
+    name_en: "Stimulants"
+    category: ulichnye
+    tl: null
+    cost: null
+    weight: null
+    lc: null
+    bonus: "+1d FP, без сна и Самоуверенность; потом откат"
+    source: {book: basic-set, page: 440}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ, цена и КЛ: Basic Set описывает класс препаратов, а не товар. Цену задаёт только ступень Addiction — «дёшево», а законность решает мир"
+
+  - id: hallucinogens
+    name: "Галлюциногены (ЛСД, мескалин)"
+    name_en: "Hallucinogens"
+    category: ulichnye
+    tl: null
+    cost: null
+    weight: null
+    lc: null
+    form: "внутрь, действие через 20 минут"
+    bonus: "галлюцинации на часы"
+    source: {book: basic-set, page: 440}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ, цена и КЛ: Basic Set описывает класс препаратов, а не товар; законность решает мир"
+
+  - id: sedatives
+    name: "Седативные (снотворные, транквилизаторы)"
+    name_en: "Sedatives"
+    category: ulichnye
+    tl: null
+    cost: null
+    weight: null
+    lc: null
+    form: "внутрь, действие через 20 минут"
+    bonus: "сонливость на часы; с привычкой нужно всё больше"
+    source: {book: basic-set, page: 441}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ, цена и КЛ: Basic Set описывает класс препаратов, а не товар. Цену задаёт только ступень Addiction — «дёшево», а законность решает мир"
+
+  - id: heroin
+    name: "Героин"
+    name_en: "Heroin"
+    category: ulichnye
+    tl: null
+    cost: null
+    weight: null
+    lc: null
+    form: "обычно инъекция, действует сразу"
+    bonus: "экстаз: выключен на часы; Addiction −40"
+    source: {book: basic-set, page: 441}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ, цена и КЛ: Basic Set даёт только ступень Addiction — «очень дорого» и незаконно"
+
+  - id: aphrozine
+    name: "Афрозин"
+    name_en: "Aphrozine"
+    category: ulichnye
+    tl: 9
+    cost: 20
+    per: "за дозу"
+    weight: null
+    lc: 3
+    bonus: "как биомод «Эрос плюс» на час"
+    source: {book: bio-tech, page: 158}
+
+  - id: atman
+    name: "Атман"
+    name_en: "Atman"
+    category: ulichnye
+    tl: 10
+    cost: 500
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "таблетка, нанопрепарат, на сутки; устоять — HT−6"
+    bonus: "Эмпатия к животным и бред, будто говоришь с ними"
+    source: {book: bio-tech, page: 161}
+
+  - id: morlock
+    name: "Морлок"
+    name_en: "Morlock"
+    category: ulichnye
+    tl: 10
+    cost: 450
+    per: "за дозу"
+    weight: null
+    lc: 2
+    form: "таблетка, нанопрепарат, (25 − HT)/4 ч; устоять — HT−6"
+    bonus: "Звериное поведение; каждый приём бьёт по мозгу"
+    source: {book: bio-tech, page: 162}
+
+  # ---------------- Образ жизни ----------------
+
+  - id: oral-contraceptives
+    name: "Противозачаточные таблетки"
+    name_en: "Oral Contraceptive Pills"
+    category: obraz-zhizni
+    tl: 7
+    cost: 20
+    per: "на месяц"
+    weight: null
+    lc: 4
+    form: "таблетки"
+    source: {book: bio-tech, page: 157}
+
+  - id: male-contraceptives
+    name: "Мужские противозачаточные"
+    name_en: "Male Contraceptive Pills"
+    category: obraz-zhizni
+    tl: 9
+    cost: 20
+    per: "на месяц"
+    weight: null
+    lc: 4
+    form: "таблетки"
+    source: {book: bio-tech, page: 158}
+
+  - id: vitamins
+    name: "Витамины"
+    name_en: "Vitamins"
+    category: obraz-zhizni
+    tl: 7
+    cost: 0.10
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "таблетки"
+    bonus: "жить на водорослях и микопротеине"
+    source: {book: bio-tech, page: 157}
+
+  - id: melatan
+    name: "Мелатан"
+    name_en: "Melatan"
+    category: obraz-zhizni
+    tl: 9
+    cost: 50
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "жидкость, мажут или распыляют на кожу"
+    bonus: "настоящий загар за 48 часов"
+    source: {book: bio-tech, page: 158}
+
+  - id: musk
+    name: "Муск"
+    name_en: "Musk"
+    category: obraz-zhizni
+    tl: 9
+    cost: 5
+    per: "за дозу; маскировка запаха или от насекомых — $10"
+    weight: null
+    lc: 4
+    form: "таблетки на 12 часов"
+    bonus: "маскировка запаха: −3 к выслеживанию по нюху"
+    source: {book: bio-tech, page: 158}
+
+  - id: sex-pheromones
+    name: "Секс-феромоны"
+    name_en: "Sex Pheromones"
+    category: obraz-zhizni
+    tl: 9
+    cost: 60
+    per: "за дозу"
+    weight: null
+    lc: 3
+    form: "аэрозоль, на кожу как духи, на 2 часа"
+    bonus: "Похотливость (12) у всех в ярде, кто провалит HT"
+    source: {book: bio-tech, page: 158}
+
+  - id: targeted-pheromones
+    name: "Генетически нацеленные феромоны"
+    name_en: "Genetically Targeted Pheromones"
+    category: obraz-zhizni
+    tl: 10
+    cost: 1000
+    per: "за дозу, плюс анализ ДНК цели — $2 000 и неделя"
+    weight: null
+    lc: 1
+    bonus: "Похотливость (6) у одной цели, устоять — HT−4"
+    source: {book: bio-tech, page: 158}
+
+  - id: hepaclean
+    name: "Гепаклин"
+    name_en: "Hepaclean"
+    category: obraz-zhizni
+    tl: 10
+    cost: 30
+    per: "за дозу"
+    weight: null
+    lc: 4
+    form: "таблетка, нанопрепарат"
+    bonus: "снимает похмелье за 30 минут"
+    source: {book: bio-tech, page: 162}
+
+  # ---------------- Долголетие ----------------
+
+  - id: life-extension
+    name: "Препараты продления жизни"
+    name_en: "Life Extension Drugs"
+    category: dolgoletie
+    tl: 9
+    cost: 30000
+    per: "в год"
+    weight: null
+    lc: 3
+    form: "инъекции или таблетки"
+    bonus: "стареешь вдвое медленнее"
+    source: {book: bio-tech, page: 159}
+
+  - id: longevity-drugs
+    name: "Препараты долголетия"
+    name_en: "Longevity Drugs"
+    category: dolgoletie
+    tl: 10
+    cost: 3000
+    per: "за дозу, доза в месяц"
+    weight: null
+    lc: 3
+    form: "инъекции или таблетки"
+    bonus: "Долголетие, пока курс идёт"
+    source: {book: bio-tech, page: 159}
+
+  # ---------------- Сверхнаука (дополнение): книга пишет TL^ ----------------
+
+  - id: upspeed
+    name: "Апспид"
+    name_en: "Upspeed"
+    category: sverhnauka
+    tl: null
+    superscience: true
+    cost: 450
+    per: "за дозу"
+    weight: null
+    lc: 1
+    bonus: "Изменённая скорость времени; доза старит на год"
+    source: {book: pyramid-bio-tech, page: 29}
+
+  - id: ultramemine
+    name: "Ультрамемин"
+    name_en: "Ultramemine"
+    category: sverhnauka
+    tl: null
+    superscience: true
+    cost: 240
+    per: "за дозу"
+    weight: null
+    lc: 1
+    bonus: "Мемин, у которого идея уже внутри"
+    source: {book: pyramid-bio-tech, page: 30}
+
+  - id: tomoranow
+    name: "Томоранау"
+    name_en: "Tomoranow"
+    category: sverhnauka
+    tl: null
+    superscience: true
+    cost: 2000
+    per: "за дозу, доза в месяц"
+    weight: null
+    lc: 3
+    bonus: "Долголетие ценой памяти старше 75 лет"
+    source: {book: pyramid-bio-tech, page: 30}
+
+  - id: insenium
+    name: "Инсениум"
+    name_en: "Insenium"
+    category: sverhnauka
+    tl: null
+    superscience: true
+    cost: 25000
+    per: "за дозу — год без старости"
+    weight: null
+    lc: 2
+    form: "любая"
+    bonus: "доза — год без старения; бросишь — догонит"
+    source: {book: bio-tech, page: 159}
+
+  - id: stasine
+    name: "Стазин"
+    name_en: "Stasine"
+    category: sverhnauka
+    tl: null
+    superscience: true
+    cost: 10000
+    per: "за дозу, укол в месяц"
+    weight: null
+    lc: 3
+    form: "инъекция раз в месяц"
+    bonus: "старение стоит, пока идут уколы"
+    source: {book: bio-tech, page: 159}
+
+  # ======================================================================
+  # Иммики сеттинга — ХОУМРУЛ, решение 0104. Не книга: исходный документ
+  # «Час до Полуночи», стр. 90-92 (система ШИЗЫ, отменена решением 0008),
+  # и правила/03-kiberpsihoz.md §6.4 (Хром 2.0, на тесте). Цены и КЛ
+  # в обеих системах одни.
+  # ======================================================================
+
+  - id: neirokovordiz
+    name: "Нейроковордиз"
+    category: immiki
+    homerule: true
+    tl: null
+    cost: 50
+    per: "в месяц"
+    weight: null
+    lc: 4
+    form: "капсулы супер-таблеток, 4 в упаковке на месячный курс"
+    bonus: "аптечный; Хром 2.0 — класс I; ШИЗУ не снижает"
+    source: {file: "карта/pdf-tekst.txt", page: 91,
+             quote: "Нейроковордиз - это и есть самые простые иммуносупрессоры"}
+    also: [{file: "правила/03-kiberpsihoz.md", section: "6.4"}]
+    shiza:
+      net: true
+      zavisimost: "«доступное 5, еженедельно ×2» — по Basic Set стр. 130 это −5 × 2 = −10 очков"
+      quote: '(доступное 5 еженедельно х2). цена 50$\Мес КЛ 4'
+    hrom: {row: "Нейроковордиз", klass: 1, priyom: "неделя", mitigator: -65,
+           dependency: "Very Common, Weekly [−10]", addiction: "не вызывает"}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ: исходный документ называет ТУ только у XENO (ТУ11)"
+
+  - id: implantinex
+    name: "Имплантинекс"
+    category: immiki
+    homerule: true
+    tl: null
+    cost: 250
+    per: "в неделю"
+    weight: null
+    lc: 3
+    bonus: "рецептурный; Хром 2.0 — класс II; ШИЗА −10"
+    source: {file: "карта/pdf-tekst.txt", page: 91,
+             quote: "Имплантинекс - рецептурная версия предыдущего препарата"}
+    also: [{file: "правила/03-kiberpsihoz.md", section: "6.4"}]
+    shiza:
+      snizhaet: 10
+      zavisimost: "«распространённое 10, еженедельно ×2» — по Basic Set стр. 130 это −10 × 2 = −20 очков"
+      quote: 'Имплантинекс - КЛ3 и стоят 250$\Нед снижая ШИЗУ на 10 очков (Распространенное 10, еженедельно х2)'
+    hrom: {row: "Имплантинекс", klass: 2, priyom: "неделя", mitigator: -60,
+           dependency: "Common, Weekly [−20]", addiction: "не вызывает"}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ: исходный документ называет ТУ только у XENO (ТУ11)"
+
+  - id: augotex
+    name: "Ауготекс"
+    category: immiki
+    homerule: true
+    tl: null
+    cost: 150
+    per: "в неделю"
+    weight: null
+    lc: 3
+    bonus: "индийский дженерик; Хром 2.0 — класс II; ШИЗА −10; сутки без вкуса"
+    source: {file: "карта/pdf-tekst.txt", page: 91,
+             quote: "Ауготекс - самый популярный Индийский аналог"}
+    also: [{file: "правила/03-kiberpsihoz.md", section: "6.4"}]
+    shiza:
+      snizhaet: 10
+      zavisimost: "«распространённое 10, ежемесячно ×1» — по Basic Set стр. 130 это −10 очков"
+      quote: 'Ауготекс - КЛ3 цена 150$\Нед. Снижает Шизу на 10 очков. (Распространенное 10, ежемесячно х1)'
+    hrom: {row: "Ауготекс", klass: 2, priyom: "неделя", mitigator: -60,
+           dependency: "Common, Weekly [−20]", addiction: "не вызывает"}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ: исходный документ называет ТУ только у XENO (ТУ11)"
+
+  - id: neurosyncrozin
+    name: "Нейросинкрозин"
+    category: immiki
+    homerule: true
+    tl: null
+    cost: 1250
+    per: "в месяц"
+    weight: null
+    lc: 2
+    form: "внутримышечные инъекции или супер-таблетки (+20 % к цене); в месячном курсе 2 дозы по полмесяца"
+    bonus: "наркотический; Хром 2.0 — класс III; ШИЗА −20"
+    source: {file: "карта/pdf-tekst.txt", page: 91,
+             quote: "Нейросинкрозин - Вот это уже реальная вещица"}
+    also: [{file: "правила/03-kiberpsihoz.md", section: "6.4"}]
+    shiza:
+      snizhaet: 20
+      zavisimost: "«редкое 20, ежемесячно ×1» — −20 очков"
+      quote: 'Нейросинкрозин - КЛ2, цена 1250$\Мес снижая ШИЗУ на 20 очков (Редкое 20, ежемесячно х1)'
+    hrom: {row: "Нейросинкрозин", klass: 3, priyom: "2 недели", mitigator: -55,
+           dependency: "Occasional + нелег., Weekly [−50]", addiction: "−20"}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ: исходный документ называет ТУ только у XENO (ТУ11)"
+
+  - id: tetraneurosyncrozin
+    name: "Тетранейросинкрозин"
+    category: immiki
+    homerule: true
+    tl: null
+    cost: 2500
+    per: "в месяц"
+    weight: null
+    lc: 2
+    form: "как у Нейросинкрозина: инъекции или супер-таблетки, 2 дозы по полмесяца"
+    bonus: "наркотический; Хром 2.0 — класс III; ШИЗА −30"
+    source: {file: "карта/pdf-tekst.txt", page: 91,
+             quote: 'Тетранейросинкрозин - КЛ2, цена 2500$\Мес'}
+    also: [{file: "правила/03-kiberpsihoz.md", section: "6.4"}]
+    shiza:
+      snizhaet: 30
+      zavisimost: "«редкое 20, ежемесячно ×1» — −20 очков"
+      quote: 'Тетранейросинкрозин - КЛ2, цена 2500$\Мес. Снижает шизу на 30 очков. (Редкое 20, ежемесячно х1)'
+    hrom: {row: "Тетранейросинкрозин", klass: 3, priyom: "2 недели", mitigator: -55,
+           dependency: "[−50]", addiction: "−25"}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ: исходный документ называет ТУ только у XENO (ТУ11)"
+
+  - id: cybermite
+    name: "Кибермайт (USCMS M-1)"
+    category: immiki
+    homerule: true
+    tl: null
+    cost: 6250
+    per: "в месяц"
+    weight: null
+    lc: 2
+    form: "супер-таблетки, 2 в упаковке, или инъекции; доза на 15 дней"
+    bonus: "военный; Хром 2.0 — класс III; ШИЗА делится на 3"
+    source: {file: "карта/pdf-tekst.txt", page: 91,
+             quote: "КИБЕРМАЙТ (USCMS M-1) - Эта штука не игрушка"}
+    also: [{file: "правила/03-kiberpsihoz.md", section: "6.4"}]
+    shiza:
+      delit: 3
+      zavisimost: "у военных иммиков «−30, ежемесячно ×1»; у самого Кибермайта документ её отдельно не пишет"
+      quote: 'Кибермайт-3 КЛ2, цена 6250$\Мес. Их очень непросто достать. Они делят уровень ШИЗЫ на 3 (округлять вверх).'
+    hrom: {row: "Кибермайт", klass: 3, priyom: "15 дней", mitigator: -55,
+           dependency: "[−50]", addiction: "−25"}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ: исходный документ называет ТУ только у XENO (ТУ11)"
+
+  - id: chrome-valkyrie
+    name: "Хром-Валькирия (CV-15)"
+    category: immiki
+    homerule: true
+    tl: null
+    cost: 5000
+    per: "в неделю"
+    weight: null
+    lc: 2
+    form: "серебряная супер-капсула из двух частей или инъекция; доза на неделю"
+    bonus: "нелегальный; Хром 2.0 — класс IV; ШИЗА делится на 5; Высокий болевой порог"
+    source: {file: "карта/pdf-tekst.txt", page: 92,
+             quote: "нелегальный вид Иммуносупрессоров о котором по большей части ходят легенды"}
+    also: [{file: "правила/03-kiberpsihoz.md", section: "6.4"}]
+    shiza:
+      delit: 5
+      quote: 'КЛ 2, Цена 5000$\нед. Препарат делит уровень Шизы на 5 (округлять вверх).'
+    hrom: {row: "Хром-Валькирия", klass: 4, priyom: "неделя", mitigator: -55,
+           dependency: "Rare + нелег., Weekly [−70]", addiction: "−40"}
+    gaps:
+      - "[НЕ НАЙДЕНО] ТУ: исходный документ называет ТУ только у XENO (ТУ11)"
+
+  - id: xeno
+    name: "XENO"
+    category: immiki
+    homerule: true
+    tl: 11
+    cost: 25000
+    per: "в месяц"
+    weight: null
+    lc: 2
+    form: "вакцинация вирусом XENO — $10 000, затем таблетки-активатор раз в месяц"
+    bonus: "нано, ТУ11; Хром 2.0 — класс IV; ШИЗА делится на 10"
+    source: {file: "карта/pdf-tekst.txt", page: 92,
+             quote: "XENO - Это нано-иммуносупрессор"}
+    also: [{file: "правила/03-kiberpsihoz.md", section: "6.4"}]
+    shiza:
+      delit: 10
+      zavisimost: "у нано-иммуносупрессоров «−40, ежемесячно ×1»"
+      quote: 'КЛ2 и ТУ11. Цена 25.000$\Мес они делят показатель ШИЗЫ на 10.'
+    hrom: {row: "XENO", klass: 4, priyom: "месяц", mitigator: -60,
+           dependency: "Rare + нелег., Monthly [−35]", addiction: "−30"}
+
 # Что в книгах есть, но в библиотеку не взято. Ссылки проверяются тем же
 # валидатором: исключение тоже должно указывать на настоящую страницу.
 excluded:
@@ -1407,14 +2206,6 @@ excluded:
      why: "дыхание держат блоки жизнеобеспечения ТУ9-10"}
   - {name_en: "Interferon", source: {book: bio-tech, page: 151},
      why: "терапия на 4-12 месяцев в стационаре, не снаряжение медика"}
-  - {name_en: "Erythropoietin", source: {book: bio-tech, page: 154},
-     why: "допинг, не лечение"}
-  - {name_en: "Adders", source: {book: bio-tech, page: 155},
-     why: "боевая фарма, а не лекарство; просится в отдельную библиотеку"}
-  - {name_en: "Basic", source: {book: bio-tech, page: 156},
-     why: "боевой препарат, КЛ1"}
-  - {name_en: "Tempo", source: {book: bio-tech, page: 156},
-     why: "боевой препарат"}
   - {name_en: "Wearable Life Support Unit", source: {book: ultra-tech, page: 198},
      why: "служит только Смягчением для Смертельной болезни — покупка пациента при создании персонажа"}
   - {name_en: "Hospital HyMRI", source: {book: ultra-tech, page: 198},
@@ -1429,5 +2220,77 @@ excluded:
      why: "омоложение, а не помощь раненому"}
   - {name_en: "Nursebot", source: {book: ultra-tech, page: 202},
      why: "робот — персонаж на 209 очков, а не предмет"}
-  - {name_en: "immunosuppressant", source: {book: bio-tech, page: 141},
-     why: "в книге это режим с модификатором к броску отторжения, а не товар с ценой; иммики Хрома 2.0 — отдельная подсистема, она на тесте"}
+
+  # --- Препараты (решение 0104): что из глав Bio-Tech и Pyramid не взято
+  - {name_en: "Chloroform", source: {book: bio-tech, page: 149},
+     why: "наркоз ТУ5; на ТУ10 его дают нейроингибитор и полевая операционная"}
+  - {name_en: "Ether", source: {book: bio-tech, page: 149},
+     why: "то же, что хлороформ"}
+  - {name_en: "Arsenic", source: {book: bio-tech, page: 153},
+     why: "ядовитое лекарство ТУ5 — лечили тем, что опаснее болезни, чем больному"}
+  - {name_en: "Calomel", source: {book: bio-tech, page: 153},
+     why: "ядовитое лекарство ТУ5"}
+  - {name_en: "Quinine", source: {book: bio-tech, page: 153},
+     why: "лекарство ТУ5; инфекции ТУ10 берут антибиотики и наносимбионты"}
+  - {name_en: "Tartar Emetic", source: {book: bio-tech, page: 153},
+     why: "ядовитое рвотное ТУ5; отравление ТУ10 лечат Антитоксом и Пуржем"}
+  - {name_en: "Ursaline", source: {book: bio-tech, page: 151},
+     why: "от атрофии в невесомости; кампания идёт на Земле"}
+  - {name_en: "Growth Hormone", source: {book: bio-tech, page: 154},
+     why: "лечит карликовость у ребёнка уколами каждый день до конца роста; взрослому персонажу не нужен"}
+  - {name_en: "Peter Pan Process", source: {book: bio-tech, page: 155},
+     why: "гормоны, которые не дают ребёнку взрослеть; не препарат для персонажей"}
+  - {name_en: "Gravanol", source: {book: bio-tech, page: 157},
+     why: "от повышенной тяжести; в мире кампании её нет"}
+  - {name_en: "Truth Serum", source: {book: bio-tech, page: 157},
+     why: "«сыворотка правды» ТУ6 ненадёжна; на ТУ10 допрашивают Веразином"}
+  - {name_en: "Blocker", source: {book: bio-tech, page: 160},
+     why: "пси-препарат, TL^: действует только на пси-способности, которых в данных проекта нет"}
+  - {name_en: "Boosters", source: {book: bio-tech, page: 160},
+     why: "пси-препарат, TL^"}
+  - {name_en: "Muffler", source: {book: bio-tech, page: 160},
+     why: "пси-препарат, TL^"}
+  - {name_en: "Window", source: {book: bio-tech, page: 160},
+     why: "пси-препарат, TL^"}
+  - {name_en: "Disassembly Nanovirus", source: {book: bio-tech, page: 163},
+     why: "ТУ12 — выше потолка кампании ТУ11"}
+  - {name_en: "Reassembly", source: {book: bio-tech, page: 163},
+     why: "ТУ12"}
+  - {name_en: "Reanimation", source: {book: bio-tech, page: 163},
+     why: "ТУ12"}
+  - {name_en: "Fast Regeneration Nano", source: {book: ultra-tech, page: 206},
+     why: "ТУ12"}
+  - {name_en: "Aegis Nanobots", source: {book: ultra-tech, page: 206},
+     why: "постоянный щит от чужих наномашин, ТУ11; это защита, а не препарат"}
+  - {name_en: "Level 1 Panimmunity", source: {book: bio-tech, page: 165},
+     why: "в библиотеке уже уровень 2 — ТУ10, вдвое сильнее"}
+  - {name_en: "Artery Cleaners", source: {book: bio-tech, page: 165},
+     why: "постоянный симбионт для здоровья сосудов — покупка на всю жизнь, а не препарат и не помощь раненому"}
+  - {name_en: "Carcinophages", source: {book: bio-tech, page: 165},
+     why: "постоянный симбионт против рака — то же"}
+  - {name_en: "Microgravity Biochemistry", source: {book: bio-tech, page: 165},
+     why: "для невесомости; кампания идёт на Земле"}
+  - {name_en: "Pore Cleaners", source: {book: bio-tech, page: 165},
+     why: "косметический симбионт"}
+  - {name_en: "Tooth Cleaners", source: {book: bio-tech, page: 166},
+     why: "косметический симбионт"}
+  - {name_en: "Brain Boosters", source: {book: bio-tech, page: 166},
+     why: "постоянный симбионт ТУ11 — модификация тела, а не препарат"}
+  - {name_en: "Cell Surgeons", source: {book: bio-tech, page: 166},
+     why: "постоянный симбионт ТУ11"}
+  - {name_en: "Electroreceptors", source: {book: bio-tech, page: 166},
+     why: "постоянный симбионт ТУ11 — новое чувство, а не препарат"}
+  - {name_en: "DNA Repair", source: {book: bio-tech, page: 166},
+     why: "постоянный симбионт ТУ11"}
+  - {name_en: "Metabolic Regulators", source: {book: bio-tech, page: 166},
+     why: "постоянный симбионт ТУ11"}
+  - {name_en: "Cell Communion", source: {book: bio-tech, page: 166},
+     why: "ТУ12"}
+  - {name_en: "Xenoimmunosuppressant", source: {book: pyramid-bio-tech, page: 31},
+     why: "иммуносупрессор для инопланетных тканей; инопланетян в мире нет. Иммики сеттинга стоят на Bio-Tech стр. 141-142"}
+  - {name_en: "Firscon", source: {book: pyramid-bio-tech, page: 31},
+     why: "для инопланетных тканей, как и выше"}
+  - {name_en: "Geever", source: {book: pyramid-bio-tech, page: 31},
+     why: "для инопланетных тканей, как и выше"}
+  - {name_en: "Rosetta", source: {book: pyramid-bio-tech, page: 31},
+     why: "для инопланетных тканей, TL^"}

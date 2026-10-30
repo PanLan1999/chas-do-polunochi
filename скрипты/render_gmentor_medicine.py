@@ -9,7 +9,7 @@
 Результат — `каталог/gmentor/medicina.eqp`, фрагмент того же покроя,
 что kompyutery.eqp и programmy.eqp. Полный документ библиотеки
 (`biblioteka-medicina.xml`) из этого же build() делает
-render_gmentor_library.py. Решение 0103.
+render_gmentor_library.py. Решения 0103 и 0104.
 
 ## Карточка самодостаточна
 
@@ -59,15 +59,16 @@ def one_line(text):
 
 def reference(item):
     refs = [item["source"]] + list(item.get("also") or [])
-    codes = [f"{M.BOOK_CODE.get(s['book'], s['book'])}{s['page']}" for s in refs]
-    return ", ".join(dict.fromkeys(codes))
+    return ", ".join(dict.fromkeys(M.ref_code(s) for s in refs))
 
 
 def notes_line(item):
     """Единый покрой: ТУ · деньги · вес · КЛ · особое."""
     bits = []
-    if item.get("tl") is not None:
-        bits.append(f"ТУ{item['tl']}" + ("^" if item.get("superscience") else ""))
+    if item.get("tl") is not None or item.get("superscience"):
+        bits.append("ТУ" + M.tl_text(item))
+    if item.get("homerule"):
+        bits.append("хоумрул")
     if item.get("cost") is not None:
         price = M.money(item["cost"], comma=False)
         if item.get("per"):
@@ -89,8 +90,14 @@ def notes_line(item):
 def description_html(item, data, opis):
     """Карточка в HTML: абзацы через пустую строку, термины списком."""
     c = M.card(item, data, opis)
-    blocks = [f"<b>{esc(c['name_en'])}</b> — {esc(c['refs'])}"]
+    who = c["name_en"] or "Хоумрул сеттинга"
+    blocks = [f"<b>{esc(who)}</b> — {esc(c['refs'])}"]
     blocks += [esc(p) for p in c["paras"]]
+    for title, part in (("Система ШИЗЫ", c["shiza"]), ("Хром 2.0", c["hrom"])):
+        if part:
+            status, line, paras = part
+            blocks.append(f"<b>{title}.</b> <i>{esc(status)}</i>" + BR + esc(line))
+            blocks += [esc(p) for p in paras]
     if c["form"]:
         blocks.append(f"<b>Форма.</b> {esc(c['form'])}.")
     if c["derived"]:
@@ -129,16 +136,21 @@ def render(item, razdel, data, opis):
     return xml.replace("</equipment>", block + "</equipment>", 1)
 
 
-def build():
+def build(svodnaya=False):
+    """svodnaya — для chas-do-polunochi.xml: без разделов meta.ne_v_svodnuyu.
+    Там лежат импланты, а решение 0079 убрало оттуда Хром 2.0 (решение 0104)."""
     data, opis = M.load()
     try:
         cveta = (M.yaml.safe_load((M.DATA / "gmentor_cveta.yaml").read_text(encoding="utf-8"))
                  .get("medicina") or {}).get("razdely") or {}
     except FileNotFoundError:
         cveta = {}
+    skip = set(data["meta"].get("ne_v_svodnuyu") or []) if svodnaya else set()
 
     blocks, total = [], 0
     for key, title in data["categories"].items():
+        if key in skip:
+            continue
         group = [i for i in data["items"] if i.get("category") == key]
         if not group:
             continue
@@ -146,11 +158,14 @@ def build():
         blocks += container(title, f"{len(kids)} шт.", kids, color=cveta.get(key))
         total += len(kids)
 
-    note = (f"Медицина из данные/medicine.yaml: {total} позиций снаряжения "
-            f"и препаратов медика ТУ10, всё по книгам со страницей; у каждой "
-            f"позиции полное описание и расшифровка терминов "
-            f"(решение {data['meta']['reshenie']}).")
-    out = header("Час до Полуночи: медицина", note)
+    meta = data["meta"]
+    note = (f"Медицина и препараты из данные/medicine.yaml: {total} позиций. "
+            f"Снаряжение и препараты медика ТУ10, боевые, допинг, уличные "
+            f"и прочие препараты — по книгам со страницей; иммики сеттинга — "
+            f"хоумрул, с описанием под систему ШИЗЫ и под Хром 2.0. У каждой "
+            f"позиции полное описание и расшифровка терминов (решения "
+            f"{meta['reshenie']}, {meta['reshenie_preparaty']}).")
+    out = header("Час до Полуночи: медицина и препараты", note)
     out += blocks
     out += footer()
     return "\n".join(out) + "\n", total
@@ -159,8 +174,10 @@ def build():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stdout", action="store_true")
+    ap.add_argument("--svodnaya", action="store_true",
+                    help="для сводной библиотеки: без разделов meta.ne_v_svodnuyu")
     args = ap.parse_args()
-    text, total = build()
+    text, total = build(svodnaya=args.svodnaya)
     if args.stdout:
         sys.stdout.write(text)
         return

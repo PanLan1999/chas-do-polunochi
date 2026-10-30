@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Общее для медицины: данные, описания и полная карточка позиции. Решение 0103.
+"""Общее для медицины: данные, описания и полная карточка позиции.
+Решения 0103 (медицина) и 0104 (препараты и иммики).
 
 Цифры лежат в данные/medicine.yaml, текст — в данные/medicine_opisaniya.yaml.
 Карточку из них собирают два рендера: каталог (render_medicine.py)
@@ -12,6 +13,12 @@
 «Питание» (что значит «2C/10 ч» и сколько стоят батареи, Ultra-Tech
 стр. 17-19), строка КЛ (Basic Set стр. 267) и термины Basic Set, на
 которые статья ссылается.
+
+Иммики сеттинга — хоумрул, а не книга. Их источник — файл проекта
+(`{file, page, quote}` или `{file, section}`), а в карточке два блока:
+«Система ШИЗЫ» по исходному документу и «Хром 2.0» по правилам. Числа
+класса Хрома 2.0 генератор берёт из meta.hrom_klassy, а не из текста:
+валидатор сверяет эту таблицу с правилами.
 """
 import re
 from pathlib import Path
@@ -22,12 +29,18 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "данные"
 
 BOOK_RU = {"ultra-tech": "Ultra-Tech", "bio-tech": "Bio-Tech",
-           "basic-set": "Basic Set", "action-2-exploits": "Action 2"}
+           "basic-set": "Basic Set", "action-2-exploits": "Action 2",
+           "horror": "Horror", "pyramid-bio-tech": "Pyramid: Bio-Tech"}
 BOOK_CODE = {"ultra-tech": "UT", "bio-tech": "BT", "basic-set": "B",
-             "action-2-exploits": "A2"}
+             "action-2-exploits": "A2", "horror": "H", "pyramid-bio-tech": "PyBT"}
+# Файлы проекта, на которые ссылаются хоумрулы: как их называть в карточке.
+FILE_RU = {"карта/pdf-tekst.txt": ("исходный документ «Час до Полуночи»", "ЧдП"),
+           "правила/03-kiberpsihoz.md": ("правила/03-kiberpsihoz.md", "03"),
+           "правила/07-ottorzhenie.md": ("правила/07-ottorzhenie.md", "07")}
 
 POWER_RE = re.compile(r"^(\d*)([A-F])/(.+)$")
 NUM_RU = {1: "одна", 2: "две", 3: "три", 4: "четыре", 5: "пять", 20: "двадцать"}
+ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV"}
 
 
 def load(data_path=None, opis_path=None):
@@ -38,7 +51,20 @@ def load(data_path=None, opis_path=None):
 
 
 def ref_ru(src):
+    if src.get("file"):
+        name = FILE_RU.get(src["file"], (src["file"], ""))[0]
+        if src.get("section"):
+            return f"{name} §{src['section']}"
+        return f"{name}, стр. {src['page']}" if src.get("page") else name
     return f"{BOOK_RU.get(src['book'], src['book'])} стр. {src['page']}"
+
+
+def ref_code(src):
+    """Короткая ссылка для поля reference листа: UT205, ЧдП91, 03§6.4."""
+    if src.get("file"):
+        code = FILE_RU.get(src["file"], ("", src["file"]))[1]
+        return f"{code}§{src['section']}" if src.get("section") else f"{code}{src.get('page', '')}"
+    return f"{BOOK_CODE.get(src['book'], src['book'])}{src['page']}"
 
 
 def refs_line(item):
@@ -106,14 +132,63 @@ def lc_line(item, meta):
     return f"КЛ{lc} — {text} (Basic Set стр. 267)." if text else f"КЛ{lc}."
 
 
+def shiza_line(item):
+    """Что иммик делает по системе ШИЗЫ — из полей shiza, без пересказа."""
+    s = item.get("shiza")
+    if not s:
+        return None
+    if s.get("delit"):
+        effect = f"Делит ШИЗУ на {s['delit']}, с округлением вверх."
+    elif s.get("snizhaet"):
+        effect = f"Снижает ШИЗУ на {s['snizhaet']} очков."
+    else:
+        effect = "ШИЗУ не снижает: безрецептурные иммики нужны только для того, чтобы бионика работала."
+    dep = (f" Зависимость по документу: {s['zavisimost']}." if s.get("zavisimost")
+           else " Зависимость для этого препарата документ не называет.")
+    return effect + dep
+
+
+def signed(n):
+    """−4, +10: типографский минус, как во всём тексте."""
+    return f"−{-n}" if n < 0 else f"+{n}"
+
+
+def hrom_line(item, meta):
+    """Что иммик делает по Хрому 2.0. Числа — из meta.hrom_klassy по классу."""
+    h = item.get("hrom")
+    if not h:
+        return None
+    k = h["klass"]
+    t = (meta.get("hrom_klassy") or {}).get(k) or {}
+    doza = {"неделя": "неделю"}.get(h["priyom"], h["priyom"])
+    epizod = (f"эпизод отторжения гасит недельный бросок HT+{k}"
+              + ("; класс IV гасит его сам за 1d дней" if k == 4 else ""))
+    return (f"Класс {ROMAN[k]}, доза — на {doza}. "
+            f"Тело: {signed(t['otorzhenie'])} к броску отторжения и {signed(t['porog'])} "
+            f"к Телесному порогу, пока курс идёт; {epizod}. "
+            f"Рассудок: {signed(t['nedelnyy'])} к недельному броску, при приёме снимает "
+            f"{t['peregruz']} Перегруза и маскирует {t['maska']} очков кристаллизованных "
+            f"черт дуги. Для справки, очков в этой системе не стоят: Mitigator "
+            f"{signed(h['mitigator'])} %, Dependency {h['dependency']}, "
+            f"Addiction {h['addiction']}.")
+
+
 def card(item, data, opis):
     """Полная карточка позиции: словарь частей, которые рендеры раскладывают сами."""
     meta = data.get("meta") or {}
     entry = (opis.get("opisaniya") or {}).get(item["id"]) or {}
     terminy = opis.get("terminy") or {}
     alt = item.get("alt")
+    status = meta.get("homerule_status") or {}
+    shiza = shiza_line(item)
+    hrom = hrom_line(item, meta)
     return {
-        "name_en": item["name_en"],
+        "name_en": item.get("name_en"),
+        "homerule": bool(item.get("homerule")),
+        "shiza": ((" ".join(str(status.get("shiza", "")).split()), shiza,
+                   paragraphs(entry.get("shiza"))) if shiza else None),
+        "hrom": ((" ".join(str(status.get("hrom", "")).split()), hrom,
+                  paragraphs(entry.get("hrom"))) if hrom else None),
         "refs": refs_line(item),
         "paras": paragraphs(entry.get("text")),
         "form": (item["form"][:1].upper() + item["form"][1:]) if item.get("form") else None,
@@ -126,6 +201,13 @@ def card(item, data, opis):
                    " ".join(str(terminy[key]["text"]).split()))
                   for key in entry.get("terms") or [] if key in terminy],
     }
+
+
+def tl_text(item):
+    """ТУ для таблиц: 10, 10^, ^ — когда книга пишет TL^ без ступени."""
+    if item.get("tl") is None:
+        return "^" if item.get("superscience") else "—"
+    return f"{item['tl']}" + ("^" if item.get("superscience") else "")
 
 
 def slug(text):

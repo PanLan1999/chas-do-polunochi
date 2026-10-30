@@ -157,6 +157,20 @@ else:
         p = LIBDIR / src
         if p.exists():
             want += len(list(parse(p)[0].iter("equipment")))
+    # Иммики в сводную не идут: в ней импланты, а решение 0079 убрало оттуда
+    # Хром 2.0 (решение 0104). Их разделы вычитаются из medicina.eqp по
+    # списку meta.ne_v_svodnuyu, а не молча.
+    med = yaml.safe_load((DATA / "medicine.yaml").read_text(encoding="utf-8"))
+    skip = {med["categories"][k] for k in med["meta"].get("ne_v_svodnuyu") or []}
+    p = LIBDIR / "medicina.eqp"
+    if skip and p.exists():
+        for box in parse(p)[0].iter("equipment_container"):
+            if box.findtext("description") in skip:
+                want -= len(list(box.iter("equipment")))
+        names = {c.findtext("description") for c in root.iter("equipment_container")}
+        for title in skip & names:
+            fail(f"chas-do-polunochi.xml: раздел «{title}» попал в сводную, "
+                 f"а meta.ne_v_svodnuyu его оттуда исключает (решение 0104)")
     if got != want:
         fail(f"chas-do-polunochi.xml: предметов снаряжения {got}, "
              f"а в отдельных библиотеках {want} — склейка потеряла раздел")

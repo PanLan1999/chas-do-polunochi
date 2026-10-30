@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Собирает `каталог/медицина.md` из данные/medicine.yaml и
-данные/medicine_opisaniya.yaml. Решение 0103.
+данные/medicine_opisaniya.yaml. Решения 0103 и 0104.
 
     python скрипты/render_medicine.py
     python скрипты/render_medicine.py --stdout
@@ -43,6 +43,15 @@ Ultra-Tech (стр. 187, 196-206), Bio-Tech (стр. 123-167), Basic Set
 (стр. 289, 424-425) и Action 2 (стр. 40-41). Ранние ТУ оставлены там, где
 им нет замены на ТУ9-10: мешок Амбу, капельница, активированный уголь,
 морфин. То, что на ТУ10 вытеснено, вынесено в конец с причиной.
+
+Рядом — препараты не для лечения (решение 0104): боевые, допинг, курсы,
+память и допрос, уличные наркотики, образ жизни, долголетие. Это Bio-Tech
+стр. 154-162, Ultra-Tech стр. 205, Basic Set стр. 440-441 (стимуляторы,
+галлюциногены, депрессанты), Horror стр. 146 и Pyramid: Bio-Tech
+стр. 28-30. И отдельный раздел — **иммики сеттинга**. Это хоумрул,
+а не книга: у каждого описано, что он делает в старой системе ШИЗЫ
+(исходный документ, стр. 85-92; отменена решением 0008) и в Хроме 2.0
+(`правила/03-kiberpsihoz.md`, `правила/07-ottorzhenie.md`; на тесте).
 
 Описание каждой позиции — перевод её статьи целиком, а где о ней пишут
 обе книги, — сведённый текст обеих. Правила Basic Set, на которые статьи
@@ -97,16 +106,30 @@ def glossary(opis):
     out = ["## Словарь", "",
            "Правила, на которые ссылаются описания. У каждого — страница книги.", ""]
     for key, t in (opis.get("terminy") or {}).items():
-        out += [f"### {t['name']}", "",
-                f"{one_line(t['text'])} *({M.ref_ru(t['source'])}, {t['name_en']})*", ""]
+        where = M.ref_ru(t["source"]) + (f", {t['name_en']}" if t.get("name_en") else "")
+        out += [f"### {t['name']}", "", f"{one_line(t['text'])} *({where})*", ""]
+    return out
+
+
+def system_block(title, part):
+    """«Система ШИЗЫ» или «Хром 2.0» у иммика: статус, что делает, подробности."""
+    status, line, paras = part
+    out = [f"**{title}.** *{status}* {line}", ""]
+    for p in paras:
+        out += [p, ""]
     return out
 
 
 def item_block(item, data, opis):
     c = M.card(item, data, opis)
-    out = [f"#### {item['name']}", "", f"*{c['name_en']} — {c['refs']}*", ""]
+    who = c["name_en"] or "Хоумрул сеттинга"
+    out = [f"#### {item['name']}", "", f"*{who} — {c['refs']}*", ""]
     for p in c["paras"]:
         out += [p, ""]
+    if c["shiza"]:
+        out += system_block("Система ШИЗЫ", c["shiza"])
+    if c["hrom"]:
+        out += system_block("Хром 2.0", c["hrom"])
     if c["form"]:
         out += [f"**Форма.** {c['form']}.", ""]
     if c["derived"]:
@@ -132,10 +155,10 @@ def build():
     meta = data["meta"]
 
     out = ["<!-- СГЕНЕРИРОВАНО скриптом скрипты/render_medicine.py — руками не править. -->",
-           "", "# Медицина", "",
+           "", "# Медицина и препараты", "",
            f"Цифры живут в `данные/medicine.yaml`, текст — в "
            f"`данные/medicine_opisaniya.yaml`. Правишь YAML — гоняешь скрипт. "
-           f"Решение {meta['reshenie']}.", "",
+           f"Решения {meta['reshenie']} и {meta['reshenie_preparaty']}.", "",
            INTRO, "",
            f"**Какая книга старше.** {one_line(meta['source_priority'])}", "",
            f"**Цены.** {one_line(meta['price_note'])}", "",
@@ -157,9 +180,7 @@ def build():
                 price += f" {it['per']}"
             if it.get("cost_permanent"):
                 price += f"; навсегда {money(it['cost_permanent'])}"
-            tl = f"{it['tl']}" if it.get("tl") is not None else "—"
-            if it.get("superscience"):
-                tl += "^"
+            tl = M.tl_text(it)
             lc = f"{it['lc']}" if it.get("lc") is not None else "—"
             out.append(f"| {it['name']} | {tl} | {price} | {weight(it.get('weight'))} "
                        f"| {lc} | {one_line(it.get('bonus')) or '—'} | {M.ref_ru(it['source'])} |")
@@ -181,7 +202,8 @@ def build():
     gaps = [(i, g) for i in items for g in (i.get("gaps") or [])]
     if gaps:
         out += ["## Чего книга не говорит", "",
-                "Поля оставлены пустыми, а не додуманы. Решает ГМ.", ""]
+                "Поля оставлены пустыми, а не додуманы. Решает ГМ. У иммиков "
+                "вместо книги — исходный документ сеттинга.", ""]
         for it, g in gaps:
             out.append(f"- **{it['name']}** — {g.replace('[НЕ НАЙДЕНО] ', '')}. `[НЕ НАЙДЕНО]`")
         out.append("")
@@ -189,8 +211,8 @@ def build():
     excluded = data.get("excluded") or []
     if excluded:
         out += ["## Чего здесь нет и почему", "",
-                "Есть в книгах, но медику ТУ10 не нужно: вытеснено, стационарно "
-                "или не лечение.", "",
+                "Есть в книгах, но в библиотеку не взято: на ТУ10 вытеснено, "
+                "стационарно, не для этого мира или ТУ12.", "",
                 "| Что | Книга | Почему нет |", "|---|---|---|"]
         for it in excluded:
             out.append(f"| {it['name_en']} | {M.ref_ru(it['source'])} | {one_line(it['why'])} |")
