@@ -10,7 +10,7 @@
 при каждом запуске, править его бессмысленно.
 
 Запуск:  python скрипты/render_netran_guide.py
-Выход:   Нетран-руководство.docx в корне проекта
+Выход:   издания/Нетран-руководство.docx
 """
 
 import re
@@ -29,7 +29,7 @@ from pyramid_layout import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "нетран" / "konsolnye-kovboi.md"
-OUT = ROOT / "Нетран-руководство.docx"
+OUT = ROOT / "издания" / "Нетран-руководство.docx"
 
 L = WD_ALIGN_PARAGRAPH.LEFT
 

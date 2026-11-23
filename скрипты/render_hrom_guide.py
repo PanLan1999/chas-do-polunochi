@@ -24,7 +24,7 @@
 таблицы на всю полосу.
 
 Запуск:  python скрипты/render_hrom_guide.py
-Выход:   Хром-2.0-руководство.docx в корне проекта
+Выход:   издания/Хром-2.0-руководство.docx
 """
 
 # Решение 0045: снять только вместе с переписыванием текста руководства.
@@ -2214,6 +2214,7 @@ para(
 for section in doc.sections[1:]:
     section.footer.is_linked_to_previous = True
 
-out = Path(__file__).resolve().parent.parent / "Хром-2.0-руководство.docx"
+out = Path(__file__).resolve().parent.parent / "издания" / "Хром-2.0-руководство.docx"
+out.parent.mkdir(parents=True, exist_ok=True)
 doc.save(out)
 print(f"OK: {out}")

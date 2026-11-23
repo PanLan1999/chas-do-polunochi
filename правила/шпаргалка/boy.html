@@ -1,0 +1,1118 @@
+<title>Боевая шпаргалка GURPS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=PT+Sans+Narrow:wght@400;700&family=Unbounded:wght@700;800&display=swap">
+<style>
+/* Четыре листа A4 альбомом, 297×210 мм. Печать и широкий экран — те же листы;
+   на узком экране колонки каждого листа встают в одну ленту.
+   Палитра и шрифты — из карты ЛА 2121 (карта/index.html): void, неон, циан, натрий. */
+:root {
+  --bg: #06040f;
+  --sheet: #0b0818;
+  --panel: #120d25;
+  --panel-2: #170f2e;
+  --line: #2c2448;
+  --line-2: #43386b;
+  --ink: #eeebf7;
+  --dim: #b4adcd;
+  --faint: #8a83a6;
+  --neon: #ff2fa0;
+  --cyan: #22d3ee;
+  --amber: #ffb020;
+  --alarm: #ff3d6e;
+  --violet: #b377ff;
+  --glow-neon: 0 0 7px rgb(255 47 160 / .6);
+  --glow-cyan: 0 0 6px rgb(34 211 238 / .5);
+  --shadow: 0 18px 60px rgb(0 0 0 / .55);
+  --scan: rgb(255 255 255 / .035);
+  --f-display: "Unbounded", "Trebuchet MS", sans-serif;
+  --f-text: "PT Sans Narrow", "Arial Narrow", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+/* «Бумага»: тот же лист для чёрно-белой или экономной печати */
+:root[data-theme="light"] {
+  --bg: #e6e3ee;
+  --sheet: #ffffff;
+  --panel: #f4f2f9;
+  --panel-2: #efecf6;
+  --line: #d4cee3;
+  --line-2: #a99fc6;
+  --ink: #15111f;
+  --dim: #433c58;
+  --faint: #686184;
+  --neon: #c2137a;
+  --cyan: #08707f;
+  --amber: #965000;
+  --alarm: #bf1250;
+  --violet: #6a2ad6;
+  --glow-neon: none;
+  --glow-cyan: none;
+  --shadow: 0 10px 30px rgb(30 20 60 / .18);
+  --scan: transparent;
+  color-scheme: light;
+}
+
+@page { size: A4 landscape; margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-text);
+  line-height: 1.22;
+  font-variant-numeric: tabular-nums;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+img { max-width: 100%; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; text-wrap: balance; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 0; text-align: left; vertical-align: top; font-weight: 400; }
+figure { margin: 0; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ── экранная обвязка ─────────────────────────────── */
+.deck {
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+  padding-block: 18px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar {
+  width: 297mm; max-width: 100%;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px;
+  font-family: var(--f-mono); font-size: 12px; color: var(--faint);
+}
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.bar a { color: var(--dim); text-decoration: none; letter-spacing: .04em; }
+.bar a:hover { color: var(--cyan); }
+.theme { display: inline-flex; border: 1px solid var(--line-2); }
+.theme button {
+  font: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 12px; border: 0; background: transparent; color: var(--dim); cursor: pointer;
+}
+.theme button[aria-pressed="true"] { background: var(--neon); color: var(--sheet); }
+
+/* ── лист ─────────────────────────────────────────── */
+.sheet {
+  position: relative; overflow: hidden;
+  width: 297mm; height: 210mm;
+  padding: 6mm 7mm 4mm;
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow);
+  font-size: 7.4pt;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  row-gap: 3mm;
+}
+.sheet::before {           /* развёртка — тонкие строки поверх всего листа */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: repeating-linear-gradient(to bottom, var(--scan) 0 1px, transparent 1px 3px);
+}
+
+/* шапка листа: текст слева, кадр справа */
+.banner { display: grid; grid-template-columns: minmax(0, 1fr) 110mm; height: 29mm; position: relative; }
+.banner-text { display: grid; grid-template-columns: 15mm 1fr; column-gap: 3mm; align-content: center; }
+.banner-text .ico { width: 15mm; height: 15mm; grid-row: span 4; align-self: center; object-fit: contain; }
+.refs-line { font-family: var(--f-mono); font-size: 6.2pt; letter-spacing: .04em; color: var(--faint); margin-top: 1.1mm; }
+.kicker { font-family: var(--f-mono); font-size: 6.2pt; letter-spacing: .14em; color: var(--neon); text-transform: uppercase; text-shadow: var(--glow-neon); }
+.banner h2, .main-head h2 {
+  font-family: var(--f-display); font-weight: 800; font-size: 17pt; line-height: 1.02;
+  letter-spacing: .01em; text-transform: uppercase;
+}
+.lede { color: var(--dim); font-size: 8pt; margin-top: 1mm; }
+.art { position: relative; overflow: hidden; border: 1px solid var(--line); }
+.art img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28%);
+}
+.art::before, .art::after {   /* уголки видоискателя */
+  content: ""; position: absolute; width: 5mm; height: 5mm; z-index: 2; pointer-events: none;
+  border-color: var(--cyan); border-style: solid;
+}
+.art::before { top: 1.5mm; right: 1.5mm; border-width: .5mm .5mm 0 0; }
+.art::after { bottom: 1.5mm; left: 30%; border-width: 0 0 .5mm .5mm; }
+.hud {
+  position: absolute; right: 3mm; bottom: 2mm; z-index: 2;
+  font-family: var(--f-mono); font-size: 6pt; letter-spacing: .08em; color: #eeebf7;
+  background: rgb(6 4 15 / .62); padding: .6mm 1.4mm;
+}
+
+/* колонки */
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 4mm; min-height: 0; }
+.col { display: flex; flex-direction: column; gap: 2.4mm; min-width: 0; }
+
+/* блок */
+.blk h3 {
+  position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 2mm;
+  font-family: var(--f-display); font-weight: 700; font-size: 7.3pt; letter-spacing: .05em; text-transform: uppercase;
+  padding-bottom: .8mm; margin-bottom: 1.1mm; border-bottom: .25mm solid var(--line-2);
+}
+.blk h3::after {
+  content: ""; position: absolute; left: 0; bottom: -.25mm; width: 7mm; height: .5mm;
+  background: var(--neon); box-shadow: var(--glow-neon);
+}
+.blk h4 {
+  font-family: var(--f-mono); font-weight: 600; font-size: 6pt; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--faint); margin: 1.2mm 0 .5mm;
+}
+.blk p + p, .blk p + ul, .blk ul + p { margin-top: .9mm; }
+.note { color: var(--dim); }
+.li > li { position: relative; padding-left: 2.6mm; }
+.li > li + li { margin-top: .55mm; }
+.li > li::before { content: ""; position: absolute; left: .3mm; top: .55em; width: 1.1mm; height: .35mm; background: var(--cyan); }
+
+/* значки */
+.en { font-family: var(--f-mono); font-weight: 800; text-transform: uppercase; letter-spacing: .01em; color: var(--amber); }
+.t { font-family: var(--f-mono); font-weight: 600; font-size: .9em; color: var(--amber); }
+.p, .m, .k { font-family: var(--f-mono); font-weight: 800; font-size: .95em; white-space: nowrap; }
+.p { color: var(--cyan); }
+.m { color: var(--neon); }
+.k { color: var(--ink); }
+.r { font-family: var(--f-mono); font-style: normal; font-size: 5.9pt; color: var(--faint); white-space: nowrap; letter-spacing: .02em; }
+.tag {
+  display: inline-block; font-family: var(--f-mono); font-weight: 600; font-size: 5.6pt; line-height: 1;
+  color: var(--violet); border: .2mm solid currentColor; padding: .3mm .6mm .2mm; vertical-align: .15em;
+}
+.stop { color: var(--alarm); font-weight: 700; }
+
+/* таблица модификаторов: подпись слева, число справа */
+.mods td { padding: .35mm 0; border-bottom: .2mm dotted var(--line); }
+.mods td:last-child { text-align: right; padding-left: 2mm; white-space: nowrap; font-family: var(--f-mono); font-weight: 800; }
+.mods tr:last-child td { border-bottom: 0; }
+
+/* обычная таблица */
+.tb th { font-family: var(--f-mono); font-size: 5.8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding: 0 1.2mm .6mm 0; border-bottom: .25mm solid var(--line-2); }
+.tb td { padding: .45mm 1.2mm .45mm 0; border-bottom: .2mm solid var(--line); }
+.tb tbody tr:nth-child(even) td { background: var(--panel); }
+.tb .c { text-align: center; }
+.num { font-family: var(--f-mono); font-weight: 800; white-space: nowrap; }
+
+/* ── лист 1 ───────────────────────────────────────── */
+.s1 { grid-template-columns: 72mm minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 5mm; }
+.s1 > .foot { grid-column: 1 / -1; }
+.cover { display: flex; flex-direction: column; gap: 2.6mm; min-height: 0; }
+.cover-art { position: relative; height: 92mm; overflow: hidden; border: 1px solid var(--line); flex: none; }
+.cover-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.cover-art .cover-hud { top: 2.4mm; left: 9.5mm; right: auto; bottom: auto; }
+.cover-art::before { content: ""; position: absolute; top: 2mm; left: 2mm; width: 6mm; height: 6mm; border: solid var(--cyan); border-width: .5mm 0 0 .5mm; z-index: 2; }
+.cover-title {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8mm 3.5mm 3mm;
+  background: linear-gradient(to bottom, transparent, var(--sheet) 62%);
+}
+.cover-title h1 {
+  font-family: var(--f-display); font-weight: 800; font-size: 19pt; line-height: .98; text-transform: uppercase;
+  letter-spacing: .005em; margin-top: 1mm;
+}
+.cover-title h1 span { color: var(--neon); text-shadow: var(--glow-neon); }
+.cover-title .sub { font-family: var(--f-mono); font-size: 6.4pt; color: var(--dim); margin-top: 1.4mm; letter-spacing: .04em; }
+.main { display: flex; flex-direction: column; gap: 2.6mm; min-height: 0; min-width: 0; }
+.main-head { display: grid; grid-template-columns: 13mm 1fr auto; column-gap: 3mm; align-items: center; height: 15mm; }
+.main-head .ico { width: 13mm; height: 13mm; object-fit: contain; }
+.main-head .lede { margin-top: .6mm; }
+.main-head .refs { font-family: var(--f-mono); font-size: 6.2pt; color: var(--faint); text-align: right; line-height: 1.5; }
+.mvs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4mm; min-height: 0; }
+
+/* путь атаки: пять шагов по дорожке платы */
+.path li { position: relative; padding: 0 0 1.6mm 6.5mm; }
+.path li::before {
+  content: attr(data-n); position: absolute; left: 0; top: 0; width: 4.3mm; height: 4.3mm;
+  display: grid; place-items: center; font-family: var(--f-mono); font-weight: 800; font-size: 6.2pt;
+  color: var(--sheet); background: var(--cyan); box-shadow: var(--glow-cyan);
+}
+.path li::after { content: ""; position: absolute; left: 2.05mm; top: 4.3mm; bottom: 0; width: .3mm; background: var(--cyan); opacity: .5; }
+.path li:last-child { padding-bottom: 0; }
+.path li:last-child::after { display: none; }
+.path b { font-weight: 700; }
+
+/* таблица манёвров */
+.mv caption {
+  caption-side: top; text-align: left; font-family: var(--f-display); font-weight: 700; font-size: 7.3pt;
+  letter-spacing: .05em; text-transform: uppercase; padding-bottom: .9mm;
+}
+.mv thead th {
+  font-family: var(--f-mono); font-size: 5.6pt; letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
+  padding: .5mm 1.3mm .6mm 0; border-top: .25mm solid var(--line-2); border-bottom: .25mm solid var(--line-2);
+}
+.mv col.c-name { width: 24.5mm; }
+.mv col.c-def { width: 15.5mm; }
+.mv col.c-mov { width: 13.5mm; }
+.mv tbody th, .mv tbody td { padding: .7mm 1.3mm .7mm 0; border-bottom: .2mm solid var(--line); }
+.mv tbody th .en { display: block; font-size: 7.1pt; line-height: 1.08; }
+.mv tbody th small { display: block; color: var(--faint); font-size: 6.4pt; margin-top: .3mm; }
+.mv td:nth-child(2), .mv td:nth-child(3) { color: var(--dim); font-size: 6.9pt; }
+.mv tr.head th, .mv tr.head td { border-bottom: 0; padding-bottom: .4mm; }
+.mv tr.opt th, .mv tr.opt td { padding-top: .25mm; padding-bottom: .25mm; border-bottom: 0; }
+.mv tr.opt th { padding-left: 2.4mm; font-family: var(--f-mono); font-weight: 600; font-size: 6.5pt; color: var(--amber); white-space: nowrap; }
+.mv tr.opt.last th, .mv tr.opt.last td { padding-bottom: .7mm; border-bottom: .2mm solid var(--line); }
+.mv tbody tr:last-child th, .mv tbody tr:last-child td { border-bottom: 0; }
+
+/* ── лист 3: линейка дальности ────────────────────── */
+.ruler { display: grid; grid-template-columns: 22mm repeat(24, minmax(0, 1fr)); border: .25mm solid var(--line-2); }
+.ruler > div { padding: .7mm .3mm; text-align: center; font-family: var(--f-mono); font-size: 6.4pt; border-left: .2mm solid var(--line); }
+.ruler .lab { text-align: left; padding-left: 1.4mm; border-left: 0; font-family: var(--f-text); font-size: 6.8pt; color: var(--dim); }
+.ruler .u { color: var(--ink); font-weight: 600; background: var(--panel); }
+.ruler .rg { color: var(--neon); font-weight: 800; }
+.ruler .sm { color: var(--cyan); font-weight: 800; border-top: .2mm solid var(--line); }
+.ruler .rg { border-top: .2mm solid var(--line); }
+.ruler .zero { color: var(--faint); }
+.ruler-note { display: flex; flex-wrap: wrap; gap: .6mm 5mm; margin-top: 1mm; color: var(--dim); font-size: 6.9pt; }
+
+/* ── лист 4: локации и криты ──────────────────────── */
+.s4 .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto 1fr; row-gap: 2.4mm; }
+.s4 .cols > :nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+.s4 .cols > :nth-child(2) { grid-column: 3; grid-row: 1 / 3; }
+.s4 .cols > :nth-child(3) { grid-column: 4; grid-row: 1 / 3; }
+.s4 .cols > :nth-child(4) { grid-column: 1; grid-row: 2; }
+.s4 .cols > :nth-child(5) { grid-column: 2; grid-row: 2; }
+.hl td:first-child { font-family: var(--f-mono); font-weight: 800; color: var(--cyan); white-space: nowrap; }
+.hl td:nth-child(2) { font-weight: 700; white-space: nowrap; }
+.hl td:nth-child(3) { font-family: var(--f-mono); font-weight: 800; color: var(--neon); white-space: nowrap; }
+.crit td:first-child { font-family: var(--f-mono); font-weight: 800; color: var(--cyan); white-space: nowrap; width: 9mm; }
+.crit.bad td:first-child { color: var(--neon); }
+.crit td { padding-top: .2mm; padding-bottom: .2mm; }
+.wm { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: .25mm solid var(--line-2); }
+.wm > div { text-align: center; padding: .7mm .2mm; border-left: .2mm solid var(--line); }
+.wm > div:nth-child(6n + 1) { border-left: 0; }
+.wm > div:nth-child(n + 7) { border-top: .2mm solid var(--line); }
+.wm b { display: block; font-family: var(--f-mono); font-weight: 800; color: var(--amber); font-size: 6.6pt; }
+.wm span { font-family: var(--f-mono); font-weight: 800; }
+.pipe { counter-reset: s; }
+.pipe li { counter-increment: s; position: relative; padding-left: 4.6mm; }
+.pipe li + li { margin-top: .6mm; }
+.pipe li::before { content: counter(s); position: absolute; left: 0; top: 0; font-family: var(--f-mono); font-weight: 800; color: var(--cyan); }
+
+/* подвал */
+.foot {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 4mm;
+  font-family: var(--f-mono); font-size: 5.4pt; letter-spacing: .03em; color: var(--faint);
+  border-top: .2mm solid var(--line); padding-top: 1.1mm;
+}
+.foot b { color: var(--neon); font-weight: 600; letter-spacing: .1em; }
+
+/* ── широкий экран: лист крупнее ──────────────────── */
+@media screen and (min-width: 1500px) { .sheet, .bar { zoom: 1.25; } }
+@media screen and (min-width: 1900px) { .sheet, .bar { zoom: 1.5; } }
+
+/* ── узкий экран: колонки в ленту ─────────────────── */
+@media screen and (max-width: 1179px) {
+  .bar { width: 100%; }
+  .sheet {
+    width: 100%; max-width: 760px; height: auto; overflow: visible;
+    padding: 16px; font-size: 14px; row-gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet > *, .blk, .cover, .main { min-width: 0; }
+  .en { overflow-wrap: anywhere; }
+  .sheet::before { display: none; }
+  .banner { grid-template-columns: 1fr; height: auto; row-gap: 12px; }
+  .banner-text { grid-template-columns: 52px 1fr; column-gap: 12px; }
+  .banner-text .ico { width: 52px; height: 52px; }
+  .banner h2, .main-head h2 { font-size: 24px; }
+  .kicker { font-size: 11px; }
+  .lede { font-size: 15px; }
+  .art { height: 110px; }
+  .art img { -webkit-mask-image: none; mask-image: none; }
+  .hud { font-size: 10px; }
+  .refs-line { font-size: 11px; }
+  .cols, .s4 .cols { display: flex; flex-direction: column; gap: 18px; }
+  .col { gap: 18px; }
+  .blk h3 { font-size: 13px; }
+  .blk h4 { font-size: 11px; }
+  .r { font-size: 11px; }
+  .tag { font-size: 10px; }
+  .foot { flex-direction: column; font-size: 10px; gap: 4px; }
+  .s1 { display: flex; flex-direction: column; }
+  .cover-art { height: 260px; }
+  .cover-title h1 { font-size: 28px; }
+  .cover-title .sub { font-size: 11px; }
+  .main-head { grid-template-columns: 44px 1fr; height: auto; row-gap: 6px; }
+  .main-head .ico { width: 44px; height: 44px; }
+  .main-head .refs { grid-column: 1 / -1; text-align: left; font-size: 11px; }
+  .mvs { display: flex; flex-direction: column; gap: 18px; }
+  .mv caption { font-size: 13px; }
+  .mv thead th { font-size: 10px; }
+  .mv col.c-name { width: 30%; }
+  .mv col.c-def, .mv col.c-mov { width: 16%; }
+  .mv tbody th .en { font-size: 13px; }
+  .mv tbody th small, .mv td:nth-child(2), .mv td:nth-child(3) { font-size: 12.5px; }
+  .mv tr.opt th { font-size: 12px; white-space: normal; }
+  .tw { overflow-x: auto; }
+  .ruler { min-width: 760px; }
+  .ruler > div { font-size: 11px; }
+  .ruler .lab { font-size: 11px; }
+  .ruler-note { font-size: 13px; }
+  .tb th { font-size: 10px; }
+  .wm b { font-size: 11px; }
+  .path li::before { width: 18px; height: 18px; font-size: 11px; }
+  .path li { padding-left: 26px; }
+  .path li::after { left: 8.5px; top: 18px; }
+  .li > li { padding-left: 12px; }
+  .li > li::before { width: 6px; height: 2px; }
+}
+
+@media print {
+  body { background: var(--sheet); }
+  .deck { display: block; padding: 0; }
+  .bar { display: none; }
+  .sheet { box-shadow: none; break-after: page; page-break-after: always; }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="deck">
+<div class="bar">
+  <nav aria-label="Листы">
+    <a href="#manevry">1 · Манёвры</a>
+    <a href="#blizhniy">2 · Ближний бой и защита</a>
+    <a href="#strelba">3 · Стрельба</a>
+    <a href="#uron">4 · Урон и раны</a>
+  </nav>
+  <div class="theme" role="group" aria-label="Оформление">
+    <button type="button" id="theme-screen" data-set-theme="dark" aria-pressed="true">Экран</button>
+    <button type="button" id="theme-paper" data-set-theme="light" aria-pressed="false">Бумага</button>
+  </div>
+</div>
+
+<!-- ═══════════════ ЛИСТ 1 · МАНЁВРЫ ═══════════════ -->
+<section class="sheet s1" id="manevry">
+  <aside class="cover">
+    <figure class="cover-art">
+      <img src="img/p1-oblozhka.jpg" alt="Наёмник с хромовыми пластинами на скуле и красными кибер-глазами на фоне розового неона">
+      <span class="hud cover-hud">ЧАС ДО ПОЛУНОЧИ · ЛА 2121</span>
+      <figcaption class="cover-title">
+        <h1>Боевая <span>шпаргалка</span></h1>
+        <div class="sub">GURPS 4e · Basic Set · Martial Arts · Ultra-Tech</div>
+      </figcaption>
+    </figure>
+
+    <div class="blk">
+      <h3><span>Ход</span><i class="r">B363–364</i></h3>
+      <ul class="li">
+        <li>Ходят по убыванию Basic Speed. Ничья — у кого выше DX, дальше жребий в начале боя. Порядок не меняется до конца боя.</li>
+        <li>Ход — секунда и один манёвр. Манёвр действует до твоего следующего хода и задаёт, чем ты защищаешься.</li>
+        <li>Атакован до первого хода — считаешься в <span class="t">Do Nothing</span>.</li>
+        <li><b>Шаг</b> — до 1/10 Move, минимум 1 ярд, или разворот. До или после действия.</li>
+        <li>Свободно: говорить, бросить предмет, присесть в начале хода.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <h3><span>Бросок 3d</span><i class="r">B343 · B347–348</i></h3>
+      <ul class="li">
+        <li>Успех — 3d не выше навыка. <b class="p">3–4</b> всегда успех, <b class="m">17–18</b> всегда провал.</li>
+        <li>Крит: <b class="p">3–4</b>; <b class="p">5</b> при навыке 15+; <b class="p">6</b> при 16+.</li>
+        <li>Крит. провал: <b class="m">18</b>; <b class="m">17</b> при навыке до 15; бросок на 10+ выше навыка.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <h3><span>Путь атаки</span><i class="r">B369–381 · B419</i></h3>
+      <ol class="path">
+        <li data-n="1"><b>Манёвр</b> — таблица на этом листе.</li>
+        <li data-n="2"><b>Атака</b>: 3d не выше навыка с модификаторами (листы 2 и 3). Крит — защиты нет.</li>
+        <li data-n="3"><b>Защита</b>: <span class="t">Dodge</span>, <span class="t">Parry</span> или <span class="t">Block</span>, 3d не выше защиты (лист 2).</li>
+        <li data-n="4"><b>Урон</b> − DR (÷ делитель) × модификатор раны = травма, минимум 1 (лист 4).</li>
+        <li data-n="5"><b>Последствия</b>: шок, крупная рана, нокдаун, калечение (лист 4).</li>
+      </ol>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="main-head">
+      <img class="ico" src="img/ico-manevry.png" alt="">
+      <div>
+        <div class="kicker">Лист 1 из 4</div>
+        <h2>Манёвры</h2>
+        <p class="lede">Один манёвр в ход. Он решает, что ты делаешь, как двигаешься и чем защищаешься до следующего хода.</p>
+      </div>
+      <div class="refs">B363–366 · B551<br>MA97–101 <span class="tag">MA</span> по решению ГМ</div>
+    </header>
+
+    <div class="mvs">
+      <table class="mv">
+        <caption>Атаковать</caption>
+        <colgroup><col class="c-name"><col class="c-def"><col class="c-mov"><col></colgroup>
+        <thead><tr><th scope="col">Манёвр</th><th scope="col">Защита</th><th scope="col">Движение</th><th scope="col">Что даёт</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="en">Attack</span><small>обычная атака</small></th>
+            <td>любая</td><td>шаг</td>
+            <td>Удар по цели в досягаемости или выстрел не дальше Max. Бонус <span class="t">Evaluate</span> или <span class="t">Aim</span> прошлого хода идёт в дело. <i class="r">B365</i></td>
+          </tr>
+          <tr class="head">
+            <th scope="row"><span class="en">All-Out Attack</span><small>всё в атаку</small></th>
+            <td><span class="stop">нет</span> до твоего хода</td><td>до ½ Move, только вперёд</td>
+            <td>Опцию называешь до броска. <i class="r">B365</i></td>
+          </tr>
+          <tr class="opt"><th scope="row">Determined</th><td colspan="3"><b class="p">+4</b> в ближнем бою, <b class="p">+1</b> в дальнем.</td></tr>
+          <tr class="opt"><th scope="row">Double</th><td colspan="3">Две атаки по одному врагу; вторым оружием в левой руке <b class="m">−4</b> без Ambidexterity. Ближний бой.</td></tr>
+          <tr class="opt"><th scope="row">Feint</th><td colspan="3">Финт и сразу атака — финт работает на неё. Ближний бой.</td></tr>
+          <tr class="opt"><th scope="row">Strong</th><td colspan="3"><b class="p">+2</b> к урону или <b class="p">+1</b> за кубик, что больше. Только урон от ST (thr, sw).</td></tr>
+          <tr class="opt"><th scope="row">Long <span class="tag">MA</span></th><td colspan="3"><b class="p">+1</b> ярд досягаемости; рубящий <b class="m">−2</b> к урону или <b class="m">−1</b> за кубик. Можно закончить в приседе (DX). <i class="r">MA97</i></td></tr>
+          <tr class="opt last"><th scope="row">Suppression</th><td colspan="3">Огонь по зоне в 2 ярда, RoF 5+, занимает весь ход (лист 3). <i class="r">B409</i></td></tr>
+          <tr>
+            <th scope="row"><span class="en">Move and Attack</span><small>атака на бегу</small></th>
+            <td><span class="t">Dodge</span> или <span class="t">Block</span>; без парирования и отступа</td><td>полное Move</td>
+            <td>Ближний бой <b class="m">−4</b>, итог не выше 9 (таран — без этого). Дальний <b class="m">−2</b> или −Bulk, что хуже; бонус <span class="t">Aim</span> пропадает. Броски против падения <b class="m">−2</b>. <i class="r">B365–366</i></td>
+          </tr>
+          <tr class="head">
+            <th scope="row"><span class="en">Feint</span><small>финт</small></th>
+            <td>любая</td><td>шаг</td>
+            <td>Быстрое состязание боевых навыков; враг может взять Cloak, Shield или DX. Твой перевес — штраф к его защите от твоей атаки в следующий ход. Только если он тебя видит; союзникам не достаётся. <i class="r">B365</i></td>
+          </tr>
+          <tr class="opt"><th scope="row">Beat <span class="tag">MA</span></th><td colspan="3">Сбить защиту силой: твой навык от ST против его навыка от DX или ST. Бьёт по одной защите — оружию, щиту, голым рукам; удерживаемого — по <span class="t">Dodge</span>. Штраф действует против атак любого до конца твоего следующего хода. <i class="r">MA100–101</i></td></tr>
+          <tr class="opt"><th scope="row">Ruse <span class="tag">MA</span></th><td colspan="3">Хитрость: навык от IQ против его Per, навыка от DX или Tactics. <i class="r">MA101</i></td></tr>
+          <tr class="opt last"><th scope="row">Defensive <span class="tag">MA</span></th><td colspan="3">Перевес штрафует его следующую атаку по тебе, а не защиту. <i class="r">MA101</i></td></tr>
+          <tr class="head">
+            <th scope="row"><span class="en">Committed Attack</span><small>напористая атака <span class="tag">MA</span></small></th>
+            <td><b class="m">−2</b>; без отступа</td><td>шаг или два</td>
+            <td>Ближний бой. Нельзя парировать атаковавшей рукой, блокировать атаковавшим щитом, уклоняться после пинка. Второй шаг <b class="m">−2</b> к попаданию. <i class="r">MA99–100</i></td>
+          </tr>
+          <tr class="opt"><th scope="row">Determined</th><td colspan="3"><b class="p">+2</b> к попаданию.</td></tr>
+          <tr class="opt last"><th scope="row">Strong</th><td colspan="3"><b class="p">+1</b> к урону от ST; по решению ГМ ещё <b class="p">+1</b> за каждые 2 полных кубика.</td></tr>
+          <tr>
+            <th scope="row"><span class="en">Defensive Attack</span><small>осторожная атака <span class="tag">MA</span></small></th>
+            <td>любая, с бонусом</td><td>шаг</td>
+            <td>Урон <b class="m">−2</b> или <b class="m">−1</b> за кубик, что хуже. До броска выбери: <b class="p">+1</b> к Parry одним оружием или <b class="p">+1</b> к Block. Несбалансированным (U) — <b class="p">+1</b> другому оружию или право парировать тем же без бонуса. <i class="r">MA100</i></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="mv">
+        <caption>Готовиться, ждать, держаться</caption>
+        <colgroup><col class="c-name"><col class="c-def"><col class="c-mov"><col></colgroup>
+        <thead><tr><th scope="col">Манёвр</th><th scope="col">Защита</th><th scope="col">Движение</th><th scope="col">Что даёт</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="en">Aim</span><small>прицеливание</small></th>
+            <td>любая, но сбивает прицел</td><td>шаг; с упором двуручного — нет</td>
+            <td>Весь ход, цель видна. Потом <span class="t">Attack</span> или <span class="t">All-Out Attack</span> тем же оружием по ней: <b class="p">+Acc</b>; упор <b class="p">+1</b> (мешок, стена, машина; пистолет двумя руками; винтовка лёжа на сошках). Целился 2 хода — сверх Acc <b class="p">+1</b>, 3 и больше — <b class="p">+2</b>. Прицелы вместе — не больше базового Acc. Ранили — бросок Will, иначе прицел сбит. <i class="r">B364</i></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="en">Evaluate</span><small>оценка врага</small></th>
+            <td>любая, не сбивает</td><td>шаг</td>
+            <td>Враг в досягаемости или в одном рывке: <b class="p">+1</b> за ход, максимум <b class="p">+3</b>, к Attack, Feint, All-Out Attack или Move and Attack по нему в следующий ход. <i class="r">B364–365</i></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="en">Ready</span><small>подготовка</small></th>
+            <td>любая</td><td>шаг</td>
+            <td>Достать, подобрать, перезарядить; вернуть в стойку несбалансированное оружие, сменить хват. Дверь, замок, включить или выключить преимущество. <i class="r">B366</i></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="en">Concentrate</span><small>концентрация</small></th>
+            <td>любая, но Will−3</td><td>шаг</td>
+            <td>Весь ход на умственную задачу: сенсоры, приказы, поиск невидимого, почти всё от IQ. Пришлось защищаться, упал, ранен, отвлёкся — Will−3, иначе начинай заново. <i class="r">B366</i></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="en">Wait</span><small>ожидание</small></th>
+            <td>любая; защищался — дальше только Attack</td><td>нет, потом по манёвру</td>
+            <td>Заранее называешь триггер и действие. Сработал — <span class="t">Attack</span>, <span class="t">Feint</span>, <span class="t">All-Out Attack</span> (опция заранее) или <span class="t">Ready</span>, вклиниваясь в чужой ход. Держать зону на мушке — Opportunity Fire (лист 3). Stop Thrust: колющим встречаешь бегущего на тебя, <b class="p">+1</b> к урону за каждые 2 полных ярда его разбега. <i class="r">B366</i></td>
+          </tr>
+          <tr class="head">
+            <th scope="row"><span class="en">All-Out Defense</span><small>глухая защита</small></th>
+            <td>с бонусом</td><td>шаг; Increased Dodge — до ½ Move</td>
+            <td>Атаковать нельзя. <i class="r">B366</i></td>
+          </tr>
+          <tr class="opt"><th scope="row">Increased</th><td colspan="3"><b class="p">+2</b> к одной защите — Dodge, Parry или Block — до твоего хода.</td></tr>
+          <tr class="opt last"><th scope="row">Double</th><td colspan="3">Провалил защиту — пробуй другую против той же атаки. Парирование другой рукой тоже считается другой.</td></tr>
+          <tr>
+            <th scope="row"><span class="en">Move</span><small>движение</small></th>
+            <td>любая</td><td>полное Move</td>
+            <td>Только движение и свободные действия. Бежишь вперёд вторую секунду и дальше — спринт, <b class="p">+20 %</b> к Move <i class="r">B354</i>. Вести машину — тоже Move. <i class="r">B364</i></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="en">Change Posture</span><small>смена позы</small></th>
+            <td>любая</td><td>нет</td>
+            <td>Из положения лёжа — сначала на колени, ползком или сидя, встать — ещё один манёвр. Колени ↔ стоя можно сделать вместо шага в любом манёвре с шагом. Присесть — свободно в начале хода. <i class="r">B364</i></td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="en">Do Nothing</span><small>ничего, прийти в себя</small></th>
+            <td>любая; оглушён — <b class="m">−4</b></td><td>нет</td>
+            <td>Обязателен при оглушении и внезапности. В конце хода HT (физическое оглушение) или IQ (ментальное); успех — со следующего хода действуешь. При HP 0 и ниже избавляет от броска HT на сознание, если ты ещё и не защищаешься. <i class="r">B364 · B419</i></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span><b>ЧАС ДО ПОЛУНОЧИ</b> · боевая шпаргалка · лист 1/4</span>
+    <span>B — Basic Set · MA — Martial Arts · UT — Ultra-Tech · <span class="tag">MA</span> и экстра-усилие — по решению ГМ</span>
+    <span>GURPS — товарный знак Steve Jackson Games · фанатская памятка, не для продажи · арт — слайды сессий кампании, иконки — Cyberpunk 2077</span>
+  </footer>
+</section>
+
+<!-- ═══════════════ ЛИСТ 2 · БЛИЖНИЙ БОЙ И ЗАЩИТА ═══════════════ -->
+<section class="sheet" id="blizhniy">
+  <header class="banner">
+    <div class="banner-text">
+      <img class="ico" src="img/ico-zashchita.png" alt="">
+      <div class="kicker">Лист 2 из 4</div>
+      <h2>Ближний бой и&nbsp;защита</h2>
+      <p class="lede">Модификаторы удара, активная защита, позы, бой вплотную и захват.</p>
+      <p class="refs-line">B357 · B369–377 · B391–392 · B547–551 · MA99–131</p>
+    </div>
+    <figure class="art">
+      <img src="img/p2-blizhniy.jpg" alt="Выдвинутые клинки богомола на фоне розовых неоновых букв">
+    </figure>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <div class="blk">
+        <h3><span>Модификаторы удара</span><i class="r">B547</i></h3>
+        <p class="note">Навык + модификаторы. Где *, итог не выше 9.</p>
+        <table class="mods">
+          <tr><td>All-Out Attack (Determined)</td><td class="p">+4</td></tr>
+          <tr><td>Evaluate, за ход, максимум +3</td><td class="p">+1</td></tr>
+          <tr><td>Move and Attack *</td><td class="m">−4</td></tr>
+          <tr><td>Ты ползком или лёжа (ползком — только оружие C)</td><td class="m">−4</td></tr>
+          <tr><td>Ты присел, на коленях, сидишь</td><td class="m">−2</td></tr>
+          <tr><td>Шок: за HP травмы прошлого хода, до −4</td><td class="m">−1</td></tr>
+          <tr><td>Тебя держат в захвате</td><td class="m">−4</td></tr>
+          <tr><td>ST ниже нужной оружию, за единицу</td><td class="m">−1</td></tr>
+          <tr><td>Плохая опора</td><td class="m">−2…</td></tr>
+          <tr><td>Помеха: горит часть одежды / вся одежда</td><td class="m">−2 / −3…</td></tr>
+          <tr><td>Удар в чужой бой вплотную</td><td class="m">−2</td></tr>
+          <tr><td>Не видишь врага * (знаешь место до ярда: −4)</td><td class="m">−6</td></tr>
+          <tr><td>Не видишь ничего * (привык к слепоте: −6)</td><td class="m">−10</td></tr>
+          <tr><td>Полутьма, туман, дым (видимость вместе до −10)</td><td class="m">−1…−9</td></tr>
+          <tr><td>По оружию: нож или пистолет / досягаемость 1 / 2+ или винтовка</td><td class="m">−5 / −4 / −3</td></tr>
+          <tr><td>Обезоружить не фехтовальным — ещё</td><td class="m">−2</td></tr>
+          <tr><td>В щель брони: торс / прочее</td><td class="m">−8 / −10</td></tr>
+        </table>
+        <p class="note">Локации — лист 4.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Опции атаки</span><i class="r">B369–370 · B547</i></h3>
+        <ul class="li">
+          <li><span class="en">Deceptive Attack</span>: <b class="m">−2</b> к навыку за <b class="m">−1</b> к защите врага, навык не ниже 10. Ближний бой.</li>
+          <li><span class="en">Rapid Strike</span>: в Attack или All-Out Attack — две атаки по <b class="m">−6</b> (<b class="m">−3</b> с Weapon Master или Trained by a Master), можно по разным целям.</li>
+          <li><span class="en">Dual-Weapon</span>: два оружия, <b class="m">−4</b> и <b class="m">−8</b> левой; с Ambidexterity <b class="m">−4</b> и <b class="m">−4</b>. Обе по одной цели — ей <b class="m">−1</b> к защите.</li>
+          <li>Левой рукой <b class="m">−4</b>, с Ambidexterity без штрафа.</li>
+          <li><span class="en">Wild Swing</span>: вбок, назад или по невидимому <b class="m">−5</b> *. <i class="r">B388</i></li>
+          <li><span class="en">Telegraphic</span> <span class="tag">MA</span>: <b class="p">+4</b> к попаданию, но защиты от неё <b class="p">+2</b>. Не с Deceptive, финтом и Evaluate; крит считается по навыку без +4. <i class="r">MA113</i></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <h3><span>Активная защита</span><i class="r">B374–376</i></h3>
+        <p>Одна защита против одной атаки. Не знал об атаке или по тебе крит — защиты нет.</p>
+        <h4>Dodge · уклонение</h4>
+        <p><b>Basic Speed + 3</b>, дробь отбросить, минус уровень нагрузки. От огнестрела обычно только он. Уклоняться можно от сколько угодно атак за ход.</p>
+        <p>Очередь: успех снимает одно попадание и ещё по одному за каждое очко успеха; крит — все. <i class="r">B375</i></p>
+        <h4>Parry · парирование</h4>
+        <p><b>3 + ½ навыка оружия</b>, дробь отбросить. Несбалансированным (U) — нельзя, если в этот ход им бил. Голыми руками — Boxing, Brawling, Judo, Karate или DX, если выше. <i class="r">B376</i></p>
+        <table class="mods" style="margin-top:.6mm">
+          <tr><td>Повторно той же рукой, накопительно (фехтовальным, с Weapon Master — вдвое меньше)</td><td class="m">−4</td></tr>
+          <tr><td>Левой рукой (с Ambidexterity 0)</td><td class="m">−2</td></tr>
+          <tr><td>Голыми руками против оружия (против укола, с Judo или Karate 0)</td><td class="m">−3</td></tr>
+          <tr><td>Ножом / кнутом / посохом</td><td><span class="m">−1</span> / <span class="m">−2</span> / <span class="p">+2</span></td></tr>
+          <tr><td>Метательное (легче 1 фунта −2)</td><td class="m">−1</td></tr>
+        </table>
+        <h4>Block · блок</h4>
+        <p><b>3 + ½ Shield или Cloak</b>, дробь отбросить, плюс DB щита (против огнестрела DB не работает). Один блок за ход. Пули и лучи не блокируют. <i class="r">B375 · B548</i></p>
+        <p class="note">Combat Reflexes и Enhanced Defenses повышают эти числа. <i class="r">B548</i></p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Опции защиты</span><i class="r">B375–377 · B357</i></h3>
+        <ul class="li">
+          <li><span class="en">Retreat</span> — шаг назад, только против ближней атаки: <b class="p">+3</b> к Dodge, <b class="p">+1</b> к Parry и Block; <b class="p">+3</b> к Parry с Boxing, Judo, Karate и фехтовальным оружием. Раз за ход; бонус — против всех атак этого врага до твоего хода. Нельзя сидя, на коленях, оглушённым и после спринта.</li>
+          <li><span class="en">Dodge and Drop</span> — <b class="p">+3</b> к Dodge против дальних атак, после — лежишь. Укрытие, за которое упал, работает со следующей атаки.</li>
+          <li><span class="en">Acrobatic Dodge</span> — раз за ход, нужно хоть одно очко в Acrobatics: успех броска <b class="p">+2</b> к Dodge, провал <b class="m">−2</b>. Можно с отступом.</li>
+          <li><span class="en">Feverish Defense</span> — 1 FP: <b class="p">+2</b> к одной защите. Не в All-Out Attack, <span class="tag">MA</span> и не в Committed Attack.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <h3><span>Модификаторы защиты</span><i class="r">B549</i></h3>
+        <table class="mods">
+          <tr><td>Ты сделал All-Out Attack</td><td class="stop">нет защиты</td></tr>
+          <tr><td>All-Out Defense (Increased), к одной</td><td class="p">+2</td></tr>
+          <tr><td>Ты сделал Move and Attack</td><td>Dodge, Block</td></tr>
+          <tr><td>Ты ползком или лёжа</td><td class="m">−3</td></tr>
+          <tr><td>Ты на коленях или сидишь</td><td class="m">−2</td></tr>
+          <tr><td>Выше атакующего на 3 / 4 / 5 футов</td><td class="p">+1 / +2 / +3</td></tr>
+          <tr><td>Ниже на 3 / 4 / 5 футов</td><td class="m">−1 / −2 / −3</td></tr>
+          <tr><td>Не видишь атакующего (блок и парирование — ещё Hearing−2)</td><td class="m">−4</td></tr>
+          <tr><td>Оглушён (и без отступа)</td><td class="m">−4</td></tr>
+          <tr><td>Нагрузка: к Dodge и к парированию Judo, Karate, фехтовальным</td><td class="m">−уровень</td></tr>
+          <tr><td>Плохая опора; отвлечение</td><td class="m">−1…</td></tr>
+          <tr><td>Атака сзади (с Peripheral Vision −2)</td><td class="stop">нет защиты</td></tr>
+          <tr><td>Атака сбоку (с Peripheral Vision 0)</td><td class="m">−2</td></tr>
+          <tr><td>Видишь точку лазерного прицела, к Dodge</td><td class="p">+1</td></tr>
+          <tr><td>Deceptive: за каждые −2 атакующего</td><td class="m">−1</td></tr>
+          <tr><td>Dual-Weapon, обе атаки по тебе</td><td class="m">−1</td></tr>
+          <tr><td>Удачный финт</td><td class="m">−перевес</td></tr>
+          <tr><td>Цеп: Parry / Block (фехтовальным не парировать)</td><td class="m">−4 / −2</td></tr>
+        </table>
+      </div>
+
+      <div class="blk">
+        <h3><span>Экстра-усилие</span><i class="r">B357 · MA131</i></h3>
+        <p class="note">По решению ГМ. FP тратишь до броска. Крит. провал — ещё 1 HP руке (атака, парирование, блок) или ноге (уклонение, пинок), DR не спасает.</p>
+        <ul class="li">
+          <li><span class="en">Flurry of Blows</span> — 1 FP за атаку: штраф Rapid Strike вдвое меньше.</li>
+          <li><span class="en">Mighty Blows</span> — 1 FP за атаку: урон All-Out Attack (Strong) в обычной Attack.</li>
+          <li><span class="en">Giant Step</span> <span class="tag">MA</span> — 1 FP: лишний шаг в Attack или Defensive Attack.</li>
+          <li><span class="en">Great Lunge</span> <span class="tag">MA</span> — 1 FP: эффект All-Out Attack (Long) без потери защиты.</li>
+          <li><span class="en">Heroic Charge</span> <span class="tag">MA</span> — 1 FP: Move and Attack в ближнем бою без −4 и потолка 9.</li>
+          <li><span class="en">Rapid Recovery</span> <span class="tag">MA</span> — 1 FP: парировать оружием, которым только что бил (U или после Move and Attack).</li>
+        </ul>
+        <p class="note">За ход — одна атакующая опция и одна защитная. <i class="r">MA131</i></p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <h3><span>Позы</span><i class="r">B551</i></h3>
+        <table class="tb">
+          <thead><tr><th scope="col">Поза</th><th scope="col" class="c">Удар</th><th scope="col" class="c">Защ.</th><th scope="col" class="c">По тебе</th><th scope="col">Ход</th></tr></thead>
+          <tbody>
+            <tr><td>Стоя</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td>полный, спринт</td></tr>
+            <tr><td>Присев</td><td class="c num m">−2</td><td class="c">0</td><td class="c num m">−2</td><td>2/3</td></tr>
+            <tr><td>На коленях</td><td class="c num m">−2</td><td class="c num m">−2</td><td class="c num m">−2</td><td>1/3</td></tr>
+            <tr><td>Ползком</td><td class="c num m">−4 C</td><td class="c num m">−3</td><td class="c num m">−2†</td><td>1/3</td></tr>
+            <tr><td>Сидя</td><td class="c num m">−2</td><td class="c num m">−2</td><td class="c num m">−2</td><td>нет</td></tr>
+            <tr><td>Лёжа</td><td class="c num m">−4</td><td class="c num m">−3</td><td class="c num m">−2†</td><td>1 ярд/с</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:.8mm">«Удар» — только ближний бой. «По тебе» — дальним атакам в торс, пах и ноги. † Стрелок не выше тебя и дальше своего роста: торс как полуприкрытый (−2), пах, ноги и стопы закрыты; голова опущена — ещё шея, глаза, лицо.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Вплотную</span><i class="r">B391–392</i></h3>
+        <ul class="li">
+          <li>Ты в гексе врага или проходишь через него.</li>
+          <li>Бить можно оружием досягаемости C. Стрелять — без штрафа дальности, но <b class="m">−Bulk</b>.</li>
+          <li>Ready в этой свалке — бросок DX; с Fast-Draw — ещё и он.</li>
+          <li>Dodge — как обычно. Парировать — пустой рукой или оружием C. Блока нет. Отступить можно, если тебя не держат.</li>
+          <li>Щит после первого хода — <b class="m">−DB</b> к атакам и броскам DX.</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <h3><span>Захват</span><i class="r">B370–371</i></h3>
+        <ul class="li">
+          <li><span class="en">Grapple</span>: Attack, All-Out Attack или Move and Attack, нужна свободная рука; бросок DX или Judo, Sumo, Wrestling. Враг защищается как обычно. Попал — у него <b class="m">−4</b> к DX, уйти не может.</li>
+          <li><span class="en">Grab</span> оружия в руке врага <b class="m">−4</b>; дальше каждый ход Regular Contest ST — отнять.</li>
+          <li><span class="en">Takedown</span>: Quick Contest лучшего из ST, DX, навыка захвата — враг на земле.</li>
+          <li><span class="en">Pin</span>: враг лежит, держишь торс — Regular Contest ST; <b class="p">+3</b> за единицу SM в твою пользу, <b class="p">+3</b> за больше свободных рук.</li>
+          <li><span class="en">Choke</span>: держишь шею — твоя ST против большей из его ST и HT; одной рукой <b class="m">−5</b>. Перевес — дробящий урон, DR в силе, шея <b class="k">×1,5</b>; прошло — удушье, 1 FP за ход.</li>
+          <li><span class="en">Break Free</span>: Quick Contest ST; держат двумя руками — им <b class="p">+5</b>; прижат — <b class="p">+10</b> двумя или <b class="p">+5</b> одной, попытка раз в 10 с.</li>
+          <li>Тебя держат: нельзя Move (без двойной ST), Aim, Feint, Concentrate, Wait и стрелять; бить — голыми руками или оружием C.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span><b>ЧАС ДО ПОЛУНОЧИ</b> · боевая шпаргалка · лист 2/4</span>
+    <span>* — итог навыка не выше 9 · C — досягаемость «вплотную» · U — несбалансированное оружие</span>
+    <span>GURPS — товарный знак Steve Jackson Games · фанатская памятка, не для продажи</span>
+  </footer>
+</section>
+
+<!-- ═══════════════ ЛИСТ 3 · СТРЕЛЬБА ═══════════════ -->
+<section class="sheet" id="strelba" style="grid-template-rows: auto auto 1fr auto;">
+  <header class="banner">
+    <div class="banner-text">
+      <img class="ico" src="img/ico-strelba.png" alt="">
+      <div class="kicker">Лист 3 из 4</div>
+      <h2>Стрельба</h2>
+      <p class="lede">Дальность, прицел, очереди, укрытия, гранаты и смартган-электроника.</p>
+      <p class="refs-line">B364 · B372–375 · B389–390 · B407–415 · B548–550 · B559 · UT149</p>
+    </div>
+    <figure class="art">
+      <img src="img/p3-strelba.jpg" alt="Лицо в тактических кибер-линзах с красными зрачками">
+    </figure>
+  </header>
+
+  <div class="blk">
+    <h3><span>Размер, дальность, скорость</span><i class="r">B550–551</i></h3>
+    <div class="tw">
+      <div class="ruler" role="table" aria-label="Таблица размера и дальности">
+        <div class="lab u" role="rowheader">Размер / дальность</div>
+        <div class="u">1 фут</div><div class="u">1,5 фута</div><div class="u">2 фута</div><div class="u">1 ярд</div><div class="u">1,5 ярда</div><div class="u">2</div><div class="u">3</div><div class="u">5</div><div class="u">7</div><div class="u">10</div><div class="u">15</div><div class="u">20</div><div class="u">30</div><div class="u">50</div><div class="u">70</div><div class="u">100</div><div class="u">150</div><div class="u">200</div><div class="u">300</div><div class="u">500</div><div class="u">700</div><div class="u">1000</div><div class="u">1500</div><div class="u">2000</div>
+        <div class="lab" role="rowheader">Дальность + скорость</div>
+        <div class="rg zero">0</div><div class="rg zero">0</div><div class="rg zero">0</div><div class="rg zero">0</div><div class="rg zero">0</div><div class="rg zero">0</div><div class="rg">−1</div><div class="rg">−2</div><div class="rg">−3</div><div class="rg">−4</div><div class="rg">−5</div><div class="rg">−6</div><div class="rg">−7</div><div class="rg">−8</div><div class="rg">−9</div><div class="rg">−10</div><div class="rg">−11</div><div class="rg">−12</div><div class="rg">−13</div><div class="rg">−14</div><div class="rg">−15</div><div class="rg">−16</div><div class="rg">−17</div><div class="rg">−18</div>
+        <div class="lab" role="rowheader">Размер цели, SM</div>
+        <div class="sm">−5</div><div class="sm">−4</div><div class="sm">−3</div><div class="sm">−2</div><div class="sm">−1</div><div class="sm">0</div><div class="sm">+1</div><div class="sm">+2</div><div class="sm">+3</div><div class="sm">+4</div><div class="sm">+5</div><div class="sm">+6</div><div class="sm">+7</div><div class="sm">+8</div><div class="sm">+9</div><div class="sm">+10</div><div class="sm">+11</div><div class="sm">+12</div><div class="sm">+13</div><div class="sm">+14</div><div class="sm">+15</div><div class="sm">+16</div><div class="sm">+17</div><div class="sm">+18</div>
+      </div>
+    </div>
+    <div class="ruler-note">
+      <span>Между значениями — бери большее: 8 ярдов = 10, <b class="m">−4</b>.</span>
+      <span>Быстрая цель: прибавь скорость в ярдах/с к дальности (2 мили/ч = 1 ярд/с).</span>
+      <span>Цель выше тебя: +1 ярд за ярд высоты; ты выше: −1 ярд за каждые 2 (не меньше ½ расстояния по земле).</span>
+      <span>SM — по длинной стороне; коробка или шар +2, вытянутое (машина) +1. Человек 0.</span>
+      <span>1 ярд = 0,91 м · 1 фут = 30 см</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="blk">
+        <h3><span>Модификаторы выстрела</span><i class="r">B548 · B364</i></h3>
+        <p class="note">Навык + SM + дальность + модификаторы. Где *, итог не выше 9. Видимость вместе — до −10.</p>
+        <table class="mods">
+          <tr><td>Aim один ход</td><td class="p">+Acc</td></tr>
+          <tr><td>Aim 2 хода / 3 и больше — сверх Acc</td><td class="p">+1 / +2</td></tr>
+          <tr><td>Упор, если стоял и целился</td><td class="p">+1</td></tr>
+          <tr><td>Лазерный прицел (точка видна тебе)</td><td class="p">+1</td></tr>
+          <tr><td>Оптика: за секунду Aim, до её бонуса</td><td class="p">+1</td></tr>
+          <tr><td>Все системы наведения вместе — не больше базового Acc</td><td></td></tr>
+          <tr><td>Чужое оружие или прицел</td><td class="m">−2</td></tr>
+          <tr><td>All-Out Attack (Determined)</td><td class="p">+1</td></tr>
+          <tr><td>Move and Attack: −2 или −Bulk, что хуже</td><td class="m">−2…</td></tr>
+          <tr><td>Pop-up из-за укрытия, без Aim</td><td class="m">−2</td></tr>
+          <tr><td>Вплотную: вместо дальности</td><td class="m">−Bulk</td></tr>
+          <tr><td>Шок: за HP травмы прошлого хода, до −4</td><td class="m">−1</td></tr>
+          <tr><td>ST ниже нужной оружию, за единицу</td><td class="m">−1</td></tr>
+          <tr><td>Не видишь цель * (знаешь место до ярда: −4)</td><td class="m">−6</td></tr>
+          <tr><td>Вслепую, полная тьма, невидимка *</td><td class="m">−10</td></tr>
+          <tr><td>Полутьма, туман, дым</td><td class="m">−1…−9</td></tr>
+          <tr><td>Цель в лёгкой маскировке (кусты)</td><td class="m">−2</td></tr>
+          <tr><td>Цель открыта частично</td><td class="m">−2</td></tr>
+          <tr><td>Цель присела, на коленях, лежит: по торсу, паху, ногам</td><td class="m">−2</td></tr>
+          <tr><td>За другим человеком, за каждого</td><td class="m">−4</td></tr>
+          <tr><td>Сквозь лёгкое укрытие</td><td class="m">−2</td></tr>
+        </table>
+        <h4>Opportunity Fire — Wait на зону</h4>
+        <table class="mods">
+          <tr><td>Опознать цель перед выстрелом</td><td class="m">−2</td></tr>
+          <tr><td>Гексов: 1 / 2 / 3–4 или линия / 5–6 / 7–10 / 11+</td><td><span class="z">0</span> <span class="m">−1 −2 −3 −4 −5</span></td></tr>
+        </table>
+        <h4>С машины, оружие в руках</h4>
+        <table class="mods">
+          <tr><td>Хорошая дорога / плохая / бездорожье</td><td class="m">−1 / −3 / −4</td></tr>
+          <tr><td colspan="2" class="note" style="text-align:left;font-family:inherit;font-weight:400">Acc, Aim, упор и наведение вместе — не больше SR машины.</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <h3><span>Очередь</span><i class="r">B373 · B375 · B408</i></h3>
+        <table class="tb">
+          <thead><tr><th scope="col">Выстрелов</th><th scope="col" class="c">2–4</th><th scope="col" class="c">5–8</th><th scope="col" class="c">9–12</th><th scope="col" class="c">13–16</th><th scope="col" class="c">17–24</th><th scope="col" class="c">25–49</th><th scope="col" class="c">50–99</th></tr></thead>
+          <tbody><tr><td>Бонус</td><td class="c num">0</td><td class="c num p">+1</td><td class="c num p">+2</td><td class="c num p">+3</td><td class="c num p">+4</td><td class="c num p">+5</td><td class="c num p">+6</td></tr></tbody>
+        </table>
+        <ul class="li" style="margin-top:1mm">
+          <li>Дальше каждое удвоение — ещё <b class="p">+1</b> (100–199: <b class="p">+7</b>).</li>
+          <li>Сколько стреляешь (до RoF) — объявляешь до броска.</li>
+          <li><b>Попадания</b>: одно, плюс по одному за каждое полное Rcl запаса успеха; не больше выпущенного. Rcl 2, успех на 5 — три пули.</li>
+          <li>Цель уклоняется: снимает одно попадание и ещё по одному за очко успеха; крит — все.</li>
+          <li>Неподвижная цель, SM гасит штраф дальности: попадает половина (вверх), успех на Rcl и больше — все.</li>
+          <li>RoF с «!» — только очередью, минимум ¼ RoF.</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <h3><span>Дробь</span><i class="r">B409</i></h3>
+        <p>RoF 3×9: выстрелы × 9 — это RoF для бонуса и попаданий. Ближе 10 % от 1/2D дробь не разлетается: RoF без множителя, зато урон и DR цели × половину множителя (вниз): ×9 → <b class="k">×4</b>.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span class="en">Spraying Fire</span><i class="r">B409</i></h3>
+        <p>RoF 5+ по нескольким целям в секторе 30°, по очереди слева направо или справа налево. Выстрелы на каждую — заранее. Между целями дальше ярда теряешь выстрелы: RoF 16 и меньше — по 1 за ярд, RoF 16+ — по 2; они могут задеть чужих. На каждую цель свой бросок; Rcl <b class="m">+1</b> на второй, <b class="m">+2</b> на третьей и так далее.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span class="en">Suppression Fire</span><i class="r">B409–410</i></h3>
+        <p><span class="t">All-Out Attack</span> на весь ход, RoF 5+. Зона 2 ярда; RoF 10+ — несколько соседних зон, не меньше 5 выстрелов в каждую. До твоего хода атакуешь каждого — своего и чужого, — кто войдёт в зону или в полосу ±1 ярд от линии огня. Модификаторы обычные, кроме видимости; бонус RoF — по выстрелам в зону. Итог не выше <b>6 + бонус RoF</b> (оружие на треноге или на креплении машины — 8 + бонус). Локация случайная.</p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <h3><span>Укрытие</span><i class="r">B407 · B548</i></h3>
+        <ul class="li">
+          <li>Чтобы видеть цель, открываешь череп, глаза, лицо и шею. Одноручным стреляешь — ещё руку и кисть; двуручным — обе руки и половину торса с органами, если это не бойница.</li>
+          <li>По укрытому: либо без штрафа со случайной локацией — в закрытую пуля бьёт в укрытие, в полузакрытую на 4–6 на 1d; либо целишься в открытую локацию, <b class="m">−2</b> если она открыта частично.</li>
+        </ul>
+        <h4>DR укрытия на дюйм толщины · B559</h4>
+        <table class="tb">
+          <tbody>
+            <tr><td>Дерево *</td><td class="num">0,5–1</td><td>Мешки с песком</td><td class="num">3</td></tr>
+            <tr><td>Кирпич *</td><td class="num">5–8</td><td>Стекло оконное ‡</td><td class="num">5–8</td></tr>
+            <tr><td>Бетон *</td><td class="num">6–9</td><td>Стекло бронестекло ‡</td><td class="num">10–20</td></tr>
+            <tr><td>Камень *</td><td class="num">8–13</td><td>Алюминий</td><td class="num">20–30</td></tr>
+            <tr><td>Железобетон *</td><td class="num">10–12</td><td>Железо</td><td class="num">40–60</td></tr>
+            <tr><td>Сталь мягкая</td><td class="num">50–60</td><td>Сталь твёрдая</td><td class="num">60–70</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:.8mm">* Повторные попадания в одно место снижают DR. ‡ Хрупкое. Дерево горит.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Выглянуть, держать, промазать</span><i class="r">B389–390</i></h3>
+        <ul class="li">
+          <li><span class="en">Pop-up</span>: выйти из укрытия, сдвинуться не больше чем на гекс, выстрелить и вернуться за один ход: <b class="m">−2</b>, без Aim. Лук и праща — нельзя. Кто держит твой гекс на Opportunity Fire, бьёт в ответ, и защита у тебя — только Dodge.</li>
+          <li><span class="en">Opportunity Fire</span>: Wait, стоишь, смотришь на зону, больше ничего не делаешь.</li>
+          <li><b>Промах в толпе</b>: провалил бросок — проверяй каждого на линии огня, ближнего первым: 9 или навык, нужный для выстрела по нему нарочно, что хуже. Защита у него — как от прицельного. Стоящие на коленях и лежащие не на линии, если ты не на их уровне.</li>
+          <li><b>Вслепую</b>: <b class="m">−10</b>, итог не выше 9, без Aim.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <h3><span>Смартган-электроника</span><i class="r">UT149 · решение 0002</i></h3>
+        <p>У всего огнестрела ТУ9+ даром: лазерный целеуказатель, HUD-линк, распознающая рукоять или кольцо, диагностический компьютер. Питание — встроенная батарея B.</p>
+        <ul class="li" style="margin-top:.9mm">
+          <li><b>Лазер</b>: <b class="p">+1</b> к навыку до 1/2D, если ты видишь точку. Видимый, ИК или УФ. Цель, видящая точку, <b class="p">+1</b> к Dodge.</li>
+          <li><b>HUD-линк</b> при HUD: <b class="p">+1</b> Acc до 300 ярдов, не вместе с Acc от других систем наведения. Показывает патроны, с лазером — дальность. Можно смотреть из-за угла, высунув только ствол.</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <h3><span>Взрывы</span><i class="r">B414–415</i></h3>
+        <ul class="li">
+          <li>Граната в точку на земле: <b class="p">+4</b>, защиты нет — можно броситься в укрытие (Dodge and Drop).</li>
+          <li>Промах — мимо на столько ярдов, на сколько провалил, но не больше ½ дистанции; направление — 1d.</li>
+          <li><b>Волна</b> бьёт всех в радиусе 2 ярда × кубики урона: урон ÷ (3 × ярды от центра), вниз. DR — по торсу; делитель брони на волну не действует.</li>
+          <li><b>Осколки</b> [Nd] летят на 5 ярдов × кубики. Кого граната задела прямо — бьют наверняка, остальных — навыком 15 с учётом только дальности от центра, позы и SM; <b class="p">+1</b> осколок за каждые 3 очка успеха. Защита — только броситься в укрытие.</li>
+          <li>Упал на гранату: тебе максимум урона, остальным твои DR торса + HP — как укрытие.</li>
+        </ul>
+      </div>
+
+      <div class="blk">
+        <h3><span>Отказ оружия</span><i class="r">B407</i></h3>
+        <p class="note">Опционально. Malf огнестрела ТУ6+ — 17; отличное +1, дешёвое −1. Чистый бросок атаки не ниже Malf — отказ вместо выстрела, 3d:</p>
+        <ul class="li" style="margin-top:.8mm">
+          <li><b class="num">3–4</b> неисправность: не стреляет. Найти причину — Ready и Armoury или навык от IQ; чинить — Armoury, час на попытку.</li>
+          <li><b class="num">5–8, 12–14</b> осечка: не стреляет. 3 Ready, две руки, Armoury+2 или навык от IQ; у револьвера просто следующий выстрел.</li>
+          <li><b class="num">9–11</b> задержка: один выстрел и клин. 3 Ready, две руки, Armoury или навык от IQ −4.</li>
+          <li><b class="num">15–18</b> неисправность и возможный взрыв.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span><b>ЧАС ДО ПОЛУНОЧИ</b> · боевая шпаргалка · лист 3/4</span>
+    <span>* — итог навыка не выше 9 · 1/2D — дальность половинного урона · Rcl — отдача</span>
+    <span>GURPS — товарный знак Steve Jackson Games · фанатская памятка, не для продажи</span>
+  </footer>
+</section>
+
+<!-- ═══════════════ ЛИСТ 4 · УРОН И РАНЫ ═══════════════ -->
+<section class="sheet s4" id="uron">
+  <header class="banner">
+    <div class="banner-text">
+      <img class="ico" src="img/ico-uron.png" alt="">
+      <div class="kicker">Лист 4 из 4</div>
+      <h2>Урон и раны</h2>
+      <p class="lede">От броска урона до проверки на смерть: локации, шок, нокдаун, криты.</p>
+      <p class="refs-line">B377–381 · B398–400 · B419–426 · B552 · B556–557</p>
+    </div>
+    <figure class="art">
+      <img src="img/p4-uron.jpg" alt="Стеклянный череп с мозгом в голубом свечении">
+    </figure>
+  </header>
+
+  <div class="cols">
+    <div class="blk wide">
+      <h3><span>Локации · человек</span><i class="r">B398–400 · B552</i></h3>
+      <table class="tb hl">
+        <thead><tr><th scope="col">3d</th><th scope="col">Куда</th><th scope="col">Штраф</th><th scope="col">Что особенного</th></tr></thead>
+        <tbody>
+          <tr><td>—</td><td>Глаз ¹</td><td>−9</td><td>Только imp, pi, узкий луч burn, спереди или сбоку. Травма больше HP/10 ослепляет глаз; иначе как череп, но без лишнего DR.</td></tr>
+          <tr><td>3–4</td><td>Череп ¹</td><td>−7</td><td>DR +2, рана <b class="k">×4</b>, нокдаун −10, криты по голове. На tox не действует.</td></tr>
+          <tr><td>5</td><td>Лицо ¹</td><td>−5</td><td>Нокдаун −5, криты по голове; открытый шлем не защищает. cor <b class="k">×1,5</b>, крупная рана — слепнет глаз. Случайное попадание сзади — в череп.</td></tr>
+          <tr><td>6–7</td><td>Правая нога</td><td>−2</td><td rowspan="2">Конечность: pi+, pi++, imp — <b class="k">×1</b>. Травма больше HP/2 калечит, остальное теряется. Рука со щитом — штраф вдвое.</td></tr>
+          <tr><td>8</td><td>Правая рука</td><td>−2</td></tr>
+          <tr><td>9–10</td><td>Торс</td><td>0</td><td>Ничего особенного.</td></tr>
+          <tr><td>11</td><td>Пах ¹</td><td>−3</td><td>Мужчине двойной шок от cr и нокдаун −5. Иначе как торс.</td></tr>
+          <tr><td>12</td><td>Левая рука</td><td>−2</td><td rowspan="2">Как правая.</td></tr>
+          <tr><td>13–14</td><td>Левая нога</td><td>−2</td></tr>
+          <tr><td>15</td><td>Кисть</td><td>−4</td><td rowspan="2">Калечит травма больше HP/3, остальное теряется. Какая — 1d: 1–3 правая, 4–6 левая. Кисть со щитом −8.</td></tr>
+          <tr><td>16</td><td>Стопа</td><td>−4</td></tr>
+          <tr><td>17–18</td><td>Шея ¹</td><td>−5</td><td>cr и cor <b class="k">×1,5</b>, cut <b class="k">×2</b>. Убит рубящим — ГМ может обезглавить.</td></tr>
+          <tr><td>—</td><td>Органы ¹</td><td>−3</td><td>Только imp и любой pi — <b class="k">×3</b>, узкий луч burn — <b class="k">×2</b>. Крупная рана — нокдаун −5.</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:.8mm">¹ Промах на 1 попадает в торс. Случайная локация — 3d по таблице: подавление, шальные пули, стрельба по укрытому без выбора локации.</p>
+    </div>
+
+    <div class="col tall">
+      <div class="blk">
+        <h3><span>Шок и нокдаун</span><i class="r">B419–420 · B59</i></h3>
+        <p><b>Шок</b>: в следующий ход DX и IQ (и навыки от них) <b class="m">−1</b> за HP травмы, до <b class="m">−4</b>. На защиту не влияет. При HP 20+ — <b class="m">−1</b> за каждые HP/10. High Pain Threshold — шока нет.</p>
+        <p><b>Крупная рана</b> — одна травма больше ½ HP или калечащая.</p>
+        <p><b>Нокдаун</b> — бросок HT при крупной ране и при травме в череп, лицо, глаз или органы, дающей шок. Крупная рана в лицо, органы, пах мужчины <b class="m">−5</b>; в череп или глаз <b class="m">−10</b>; HPT <b class="p">+3</b>, LPT <b class="m">−4</b>. Провал — оглушён, падаешь, роняешь всё из рук. Провал на 5+ или крит. провал — без сознания.</p>
+        <p><b>Оглушение</b>: следующий ход — Do Nothing; защищаться можно, но <b class="m">−4</b> и без отступа. В конце хода HT: успех — со следующего хода действуешь.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Калечение</span><i class="r">B420–422</i></h3>
+        <p>Рука, нога — травма больше HP/2; кисть, стопа — больше HP/3; глаз — больше HP/10. После боя HT: успех — временно, до полного HP; провал — 1d месяцев; крит. провал — навсегда.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Пороги HP</span><i class="r">B419 · B423</i></h3>
+        <table class="mods">
+          <tr><td>Меньше ⅓ HP: Move и Dodge вдвое (вверх)</td><td class="m">⅓</td></tr>
+          <tr><td>В начале каждого хода HT, −1 за каждое полное HP ниже нуля; провал — без сознания. Do Nothing без защиты — без броска</td><td class="m">0</td></tr>
+          <tr><td>Сразу HT или смерть (провал на 1–2 — умираешь, но жив); снова на −2×, −3×, −4×HP</td><td class="m">−1×</td></tr>
+          <tr><td>Смерть</td><td class="m">−5×</td></tr>
+          <tr><td>Тело уничтожено</td><td class="m">−10×</td></tr>
+        </table>
+      </div>
+
+      <div class="blk">
+        <h3><span>Пороги FP</span><i class="r">B426</i></h3>
+        <table class="mods">
+          <tr><td>Меньше ⅓ FP: Move, Dodge и ST вдвое (HP и урон от ST — нет)</td><td class="m">⅓</td></tr>
+          <tr><td>Каждое FP ещё и 1 HP; Will перед каждым манёвром, кроме Do Nothing, — иначе валишься</td><td class="m">0</td></tr>
+          <tr><td>Без сознания; ниже FP не падают, траты идут из HP</td><td class="m">−1×</td></tr>
+        </table>
+        <p class="note" style="margin-top:.8mm">Бой дольше 10 с — в конце 1–5 FP по нагрузке, в жару +1.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Кровотечение</span><i class="r">B420 · опционально</i></h3>
+        <p>Каждую минуту HT, <b class="m">−1</b> за каждые 5 потерянных HP: провал −1 HP, крит. провал −3 HP, крит — кровь остановилась. Три минуты подряд без потерь — остановилась.</p>
+      </div>
+    </div>
+
+    <div class="col tall">
+      <div class="blk">
+        <h3><span>Критическое попадание</span><i class="r">B556</i></h3>
+        <p class="note">Защиты нет. Удвоения — базового урона.</p>
+        <table class="tb crit">
+          <tbody>
+            <tr><td>3, 18</td><td>Урон <b class="k">×3</b>.</td></tr>
+            <tr><td>4, 17</td><td>DR цели вдвое (вниз), после делителя.</td></tr>
+            <tr><td>5, 16</td><td>Урон <b class="k">×2</b>.</td></tr>
+            <tr><td>6, 15</td><td>Максимальный урон.</td></tr>
+            <tr><td>7</td><td>Прошло хоть что-то — крупная рана.</td></tr>
+            <tr><td>8</td><td>Прошло — двойной шок (до −8); рука, нога, кисть, стопа искалечены на (16 − HT) с, минимум 2.</td></tr>
+            <tr><td>9–11</td><td>Обычный урон.</td></tr>
+            <tr><td>12</td><td>Обычный урон, цель роняет всё из рук.</td></tr>
+            <tr><td>13, 14</td><td>Прошло — крупная рана.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="blk">
+        <h3><span>Крит по голове</span><i class="r">B556</i></h3>
+        <p class="note">Череп, лицо, глаз.</p>
+        <table class="tb crit">
+          <tbody>
+            <tr><td>3</td><td>Максимальный урон, DR не действует.</td></tr>
+            <tr><td>4, 5</td><td>DR вдвое (вверх); прошло — крупная рана.</td></tr>
+            <tr><td>6, 7</td><td>Считается попаданием в глаз; если в глаз нельзя — как 4.</td></tr>
+            <tr><td>8</td><td>Обычный урон; следующий ход — Do Nothing, защищаться можно.</td></tr>
+            <tr><td>9–11</td><td>Обычный урон.</td></tr>
+            <tr><td>12, 13</td><td>Прошло: cr — глухота, иное — шрам (−1 к Appearance, burn и cor −2).</td></tr>
+            <tr><td>14</td><td>Обычный урон, роняет оружие.</td></tr>
+            <tr><td>15 · 16</td><td>Максимум · урон <b class="k">×2</b>.</td></tr>
+            <tr><td>17 · 18</td><td>DR вдвое (вверх) · урон <b class="k">×3</b>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="blk">
+        <h3><span>Критический промах</span><i class="r">B556–557</i></h3>
+        <table class="tb crit bad">
+          <tbody>
+            <tr><td>3, 4, 17, 18</td><td>Оружие сломано. Огнестрел (не лучевое и не ракеты), дробящее, отличное — перебросить: второй раз «сломано» — ломается, иначе роняешь.</td></tr>
+            <tr><td>5</td><td>Попал себе в руку или ногу. Колющим, pi или издалека — перебросить; снова «себе» — так и есть.</td></tr>
+            <tr><td>6</td><td>Как 5, половина урона.</td></tr>
+            <tr><td>7, 13</td><td>Потерял равновесие: до своего хода ничего, защита −2.</td></tr>
+            <tr><td>8, 12</td><td>Оружие провернулось: ещё один Ready.</td></tr>
+            <tr><td>9–11</td><td>Уронил оружие; дешёвое ломается.</td></tr>
+            <tr><td>14</td><td>Замах: оружие улетает на 1d ярдов. Укол, выстрел, парирование — просто уронил.</td></tr>
+            <tr><td>15</td><td>Потянул плечо: рука «искалечена» на 30 минут.</td></tr>
+            <tr><td>16</td><td>Упал; при выстреле — как 7.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <h3><span>От урона к травме</span><i class="r">B377–379</i></h3>
+        <ol class="pipe">
+          <li>Бросок урона.</li>
+          <li>Минус DR цели. Делитель (2) — DR ÷ 2 (вниз); (0,5) — DR ×2, (0,2) — ×5, (0,1) — ×10, и DR 0 тогда считается 1.</li>
+          <li>Остаток × модификатор раны по типу и локации.</li>
+          <li>Вниз, но не меньше 1, если прошло хоть очко. Это травма — минус HP.</li>
+        </ol>
+        <div class="wm" style="margin-top:1.2mm">
+          <div><b>pi-</b><span>×0,5</span></div><div><b>pi</b><span>×1</span></div><div><b>pi+</b><span>×1,5</span></div><div><b>pi++</b><span>×2</span></div><div><b>imp</b><span>×2</span></div><div><b>cut</b><span>×1,5</span></div>
+          <div><b>cr</b><span>×1</span></div><div><b>burn</b><span>×1</span></div><div><b>cor</b><span>×1</span></div><div><b>tox</b><span>×1</span></div><div><b>fat</b><span>×1 FP</span></div><div><b>⇣</b><span>мин. 1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="blk">
+        <h3><span>Машины, вещи, рой</span><i class="r">B380 · B552</i></h3>
+        <table class="tb">
+          <thead><tr><th scope="col"></th><th scope="col" class="c">imp, pi++</th><th scope="col" class="c">pi+</th><th scope="col" class="c">pi</th><th scope="col" class="c">pi-</th></tr></thead>
+          <tbody>
+            <tr><td>Unliving</td><td class="c num">×1</td><td class="c num">×½</td><td class="c num">×⅓</td><td class="c num">×⅕</td></tr>
+            <tr><td>Homogenous</td><td class="c num">×½</td><td class="c num">×⅓</td><td class="c num">×⅕</td><td class="c num">×1/10</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:.8mm">Unliving — дроны, роботы, машины: в глаз, череп, органы урон обычный. Homogenous — стены, мебель, оружие; Diffuse — рой, сеть: imp и pi не больше 1 HP, прочее не больше 2, взрыв и площадь — как обычно. У Homogenous и Diffuse нет особых шока, нокдауна и ран по локациям.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Гибкая броня</span><i class="r">B379</i></h3>
+        <p>Кевлар, кожанка остановили всё — 1 HP травмы за каждые полные 10 очков cut, imp, pi или 5 очков cr остановленного урона. Прошло хоть очко — этой травмы нет.</p>
+      </div>
+
+      <div class="blk">
+        <h3><span>Отбрасывание</span><i class="r">B378</i></h3>
+        <p>cr всегда, cut — если не пробил DR: 1 ярд за каждое полное (ST цели − 2) базового урона. Затем DX, Acrobatics или Judo, −1 за ярд после первого, иначе падает.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span><b>ЧАС ДО ПОЛУНОЧИ</b> · боевая шпаргалка · лист 4/4</span>
+    <span>HPT / LPT — High / Low Pain Threshold · burn, узкий луч — tight-beam burning</span>
+    <span>GURPS — товарный знак Steve Jackson Games · фанатская памятка, не для продажи</span>
+  </footer>
+</section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var KEY = "shpargalka-boy-theme";
+  var buttons = document.querySelectorAll("[data-set-theme]");
+  function current() { return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+  function paint() {
+    var t = current();
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-theme") === t)); });
+  }
+  function apply(t) {
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+    paint();
+  }
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  } catch (e) {}
+  buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-set-theme")); }); });
+  paint();
+})();
+</script>

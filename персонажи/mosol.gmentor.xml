@@ -40,91 +40,134 @@
 	<move>0</move>
 	<hp_lost total=""></hp_lost>
 	<fp_lost total=""></fp_lost>
-	
+
 <condition_list></condition_list>
 <advantage_list>
 <advantage_container color="4" open="no"><name>Контакты</name><advantage version="2">
-				<name>Contact (Ангелы Ада)</name>
-				<type>Social</type>
-				<modifier version="1" enabled="yes">
-					<name>Effective skill</name>
-					<cost type="points">1</cost>
-					<affects>total</affects>
-					<notes>12</notes>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Effective skill</name>
-					<cost type="points">2</cost>
-					<affects>total</affects>
-					<notes>15</notes>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Effective skill</name>
-					<cost type="points">3</cost>
-					<affects>total</affects>
-					<notes>18</notes>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Effective skill</name>
-					<cost type="points">4</cost>
-					<affects>total</affects>
-					<notes>21</notes>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Can obtain information using supernatural talents</name>
-					<cost type="points">1</cost>
-					<affects>total</affects>
-				</modifier>
-				<modifier version="1" enabled="yes">
-					<name>Group</name>
-					<cost type="multiplier">5</cost>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Appears almost all the time</name>
-					<cost type="multiplier">3</cost>
-					<notes>15-</notes>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Appears quite often</name>
-					<cost type="multiplier">2</cost>
-					<notes>12-</notes>
-				</modifier>
-				<modifier version="1" enabled="yes">
-					<name>Appears fairly often</name>
-					<cost type="multiplier">1</cost>
-					<notes>9-</notes>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Appears quite rarely</name>
-					<cost type="multiplier">0.5</cost>
-					<notes>6-</notes>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Completely reliable</name>
-					<cost type="multiplier">3</cost>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Usually reliable</name>
-					<cost type="multiplier">2</cost>
-				</modifier>
-				<modifier version="1" enabled="yes">
-					<name>Somewhat reliable</name>
-					<cost type="multiplier">1</cost>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Unreliable</name>
-					<cost type="multiplier">0.5</cost>
-				</modifier>
-				<modifier version="1" enabled="no">
-					<name>Favor</name>
-					<cost type="multiplier">0.2</cost>
-					<reference>B55</reference>
-				</modifier>
-				<reference>B44</reference>
-				<categories>
-					<category>Advantage</category>
-				</categories>
-			</advantage>
+	<name>Contact (Ангелы Ада)</name>
+	<name-loc>Контакты, группа контактов (Ангелы Ада)</name-loc>
+	<modifier version="1" enabled="yes" radiogroup="1">
+		<name>Уровень умения</name>
+		<notes>12</notes>
+		<cost type="points">1</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Уровень умения</name>
+		<notes>15</notes>
+		<cost type="points">2</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Уровень умения</name>
+		<notes>18</notes>
+		<cost type="points">3</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Уровень умения</name>
+		<notes>21</notes>
+		<cost type="points">4</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Может получать информацию используя сверхестественные способности</name>
+		<cost type="points">1</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Группа</name>
+		<cost type="multiplier">5</cost>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="2">
+		<name>Появляется почти всега</name>
+		<notes>15-</notes>
+		<cost type="multiplier">3</cost>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="2">
+		<name>Появляется часто</name>
+		<notes>12-</notes>
+		<cost type="multiplier">2</cost>
+	</modifier>
+	<modifier version="1" enabled="yes" radiogroup="2">
+		<name>Появляется переодически</name>
+		<notes>9-</notes>
+		<cost type="multiplier">1</cost>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="2">
+		<name>Появляется редко</name>
+		<notes>6-</notes>
+		<cost type="multiplier">0.5</cost>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="3">
+		<name>Полностью надежный</name>
+		<cost type="multiplier">3</cost>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="3">
+		<name>Обычно надежный</name>
+		<cost type="multiplier">2</cost>
+	</modifier>
+	<modifier version="1" enabled="yes" radiogroup="3">
+		<name>Не всегда надежный</name>
+		<cost type="multiplier">1</cost>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="3">
+		<name>Ненадежный</name>
+		<cost type="multiplier">0.5</cost>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Одноразовая услуга - Благосклонность (Favor)</name>
+		<cost type="multiplier">0.2</cost>
+		<reference>B55</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Social</type>
+	<reference>B44</reference>
+	<description-loc>Контакт – это неигровой персонаж вроде Союзника или Покровителя. Однако Контакт лишь предоставляет информацию или может оказать быструю, недорогую, неопасную помощь.
+Цена Контакта зависит от типа информации и его эффективного умения, и изменяется в зависимости от частоты, с которой он может предоставлять информацию, и надежности сведений.
+Эффективный навык контакта.
+Сначала определяется тип контакта. Им может быть кто угодно – от нищего из трущоб до главы государства, в зависимости от происхождения персонажа. Контакт имеет доступ к информации, он уже знаком с персонажем и находится с ним по большей части в хороших отношениях. (Конечно, предложить оплату в виде денег или помощи никогда не плохо. Контакт всегда отыгрывается и контролируется мастером, и любая запрошенная им оплата устанавливается мастером.)
+Затем устанавливается полезный рабочий навык контакта. Этот навык должен совпадать с происхождением Контакта (Знание улиц для мелкого преступника, Судебная экспертиза для эксперта-криминалиста и т.д.) Контакта. Поскольку Мастер кидает шансы найти информацию против этого навыка, вы должны выбрать навык, который может предоставить нужную информацию – если вам нужна баллистическая экспертиза, свяжитесь с криминалистами, а не с банкирами! В любом случае, Контакт может предоставить только ту информацию, которая касается его компетенции. Эксперт из лаборатории судебной экспертизы наверняка не обладает информацией о валютных переводах, а вице-президент местного банка наверное не сможет провести баллистическую экспертизу.
+Следующий шаг – определение эффективного навыка. Он отражает связи Контакта, его положение, прочие навыки и т.д. Обратите внимание, что эффективное умение это не обязательно действительное умение NPC; действительное умение определяется мастером, если неигровой персонаж принимает участие в обычной игре. Например, хозяин местного сталелитейного завода в действительности обладает умениями, связанными с бизнесом, на уровне 16-18, но его эффективное умение равняется 21, что увеличивает его цену еще на 4 очка, потому что он сам располагает неплохими связями!
+Уровень навыка определяет базовую стоимость Контакта.
+!Эффективный навык контакта|Цена
+|	12|	1
+|	15|	2
+|	18|	3
+|	21|	4
+	Эта стоимость увеличивается на 1, если контакт добывает информацию с помощью сверхъестественных способностей (ЭСВ (ESP), прорицания и т.д.). Этот вариант обычен для магов и духов.
+Частота помощи
+Частота означает вероятность того, что Контакт будет найден, когда это нужно. Стоимость модифицируется соответственно таблице Частоты появления (с. B36):
+Если во время приключения игровой персонаж хочет поговорить с Контактом, мастер бросает против указанного числа для этого Контакта. Неудачный бросок означает, что Контакт занят и с ним невозможно связаться в этот день. Если Контакт доступен, то мастер делает проверку против эффективного умения Контакта при попытке персонажа выяснить у него ответ на каждый серьезный вопрос.
+Если игровой персонаж терпит критическую неудачу при попытке связаться с Контактом, то этот Контакт будет недоступен в течение всего приключения.
+Ни с одним Контактом нельзя связаться более чем один раз в день, даже если несколько игровых персонажей располагают одним и тем же Контактом. Если персонажу нужно выяснить несколько вопросов, он должен помнить их все при первой встрече с Контактом. Контакт ответит на первый вопрос, используя полный уровень в умении, а на каждый последующий – с кумулятивным пенальти –2. Не злоупотребляйте своими Контактами!
+Контакт не может предоставить никакой информации вне своей компетенции. Используйте здравый смысл. Также мастер не должен позволять Контакту предоставить информацию, которая помешает приключению в целом или его части!
+Во время создания персонажа, игрок должен определить обычный способ связи с Контактом! Независимо от выбранной частоты, с Контактом нельзя связаться, если игровой персонаж явно не может с ним поговорить.
+Надежность информации
+Контакты не обязательно знают что-нибудь полезное и не обязательно будут честны. Используйте следующие модификаторы (они объединяются с модификаторами частоты).
+* Полностью надежный: Даже при критической неудаче самым худшим ответом будет «Я не знаю». При обычной неудаче он может получить информацию за 1d дней. Утроенная цена.
+* Достаточно надежный: При критической неудаче Контакт солжет; при любой другой неудаче он «сейчас не в курсе, так что приходи через 1d дней». Тогда сделайте бросок; неудача означает, что он ничего не нашел. Удвоенная цена.
+* Несколько надежный: При неудаче Контакт ничего не знает и не сможет узнать; при критической неудаче он солжет; при выпадении на кубиках 18 он даст знать противнику или властям (что подходит) о том, кто спрашивал. Указанная цена.
+* Ненадежный: Уменьшите эффективное умение на 2. При любой неудаче он солжет; при критической неудаче он оповестит противника. Цена меньше в два раза (округлять вверх; минимальная цена всегда 1).
+Предложение денег
+Взятка, будь то наличные или помощь, стимулирует Контакт и повышает уровень надежности. Когда надежность достигает уровня «достаточно надежный», в дальнейшем повышается эффективное умение; взятка не может сделать кого угодно полностью надежным!
+Взятка деньгами должна составлять примерно доход за один день, чтобы дать +1 бонус, доход за неделю для +2, доход за месяц для +3 и доход за год для +4. Помощь должна быть эквивалентной по стоимости. Помощь должна быть чем-то, что персонаж действительно делает в игре. Мастер должен поддерживать соответствующий отыгрыш – дипломат может быть оскорблен денежной взяткой, но будет рад, если его представят правильным людям. Преступник может попросить денег, но согласится принять помощь, которая создаст игровым персонажам проблемы. Следователь из полиции или богатый бизнесмен может просто сказать партии в будущем не забывать про «должок»... который может привести их к новому приключению когда-нибудь в дальнейшем.
+Контакты в игре
+Контакт не обязательно должен быть создан при начальной разработке игрового персонажа. Контакт может быть добавлен позднее. Если необходимо, мастер может превратить уже существующего неигрового персонажа в Контакт для одного или более игроков, возможно вместо очков персонажа за приключение, в котором появился и был встречен Контакт. Например, наградой за приключение, в котором партия помогла раскрыть ограбление банка, может стать осведомленный и надежный контакт в полиции, доступный всей партии. Он стоит 18 очков – больше чем любой из персонажей заработал за приключение, но это справедливая награда для всей группы.
+Тип информации
+Полный список всех возможных контактов и их навыков может занять всю книгу. Вот лишь некоторые:
+Уличные контакты: Это мелкие преступники, беспризорники, уличные головорезы, члены банды, скупщики краденого и другие NPC, обладающие знанием улиц, которые предоставляют информацию о незаконной деятельности, слухи о местных преступниках, о запланированных преступлениях и так далее. Базовая эффективный навык составляет 12 для Контактов «без связей» (не входящих в местную криминальную структуру) и 15 для Контактов «со связями». Навык 18 будет иметь главарь банды или другой подобный могущественный преступник. Если Контакт занимает важное место в преступной организации (дон, глава клана или «посвященный» член Семьи), то его эффективный навык будет равен 21.
+Деловые контакты: Администраторы, бизнесмены, секретари – даже мальчик на посылках – могут предоставить информацию о бизнесе и финансовых сделках. Базовая цена зависит от компетенции контакта: мальчик на побегушках или машинистка (эффективное умение 12), секретарь директора – эффективное умение 15, бухгалтер – навык 18, а директор компании или председатель правления - эффективное умение 21.
+Полицейские контакты: Они включают любого, кто связан с охраной правопорядка и расследованием преступлений: патрульный полицейский, корпоративный охранник, правительственный агент, судебный эксперт, коронер и т.д. Цена зависит от доступа к информации или услугам. Обычные навыки – Криминология, Право, Анализ разведданных, Судебная экспертиза, и т.д. Офицер патруля или обычный частный охранник имеет эффективное умение 12; детектив, федеральный агент или клерк из регистратуры – 15: руководитель (лейтенант, капитан, специальный агент на задании, глава службы безопасности и т.д.) - 18, а высокопоставленный офицер (шериф, начальник полиции, глава районной полиции, шеф безопасности и т.д.) – эффективное умение 21.
+
+Военные контакты: Начиная от простого пехотинца – до генерала! Такой контакт может предоставить информацию о передвижении частей, подробности о секретном оружии или засекреченных тактических приемах, или стратегии высшего уровня. Это может принимать форму Хороших манер (армия), Стратегии, Тактики и, возможно, технических навыков наподобие Инженерии. Солдат ранга 0 будет иметь навык 12, Ранга 1 – 15, офицер с рангом 3-5 обладает эффективным навыком 18, а старшие офицеры с рангом 6 и больше – навыком 21.
+Группа контактов (Contact Group): У вас есть сеть контактов в организации или слое общества. Вы должны указать определенную организацию одного определенного города (корпорацию, преступный синдикат, военную часть, полицейское управление, торговцы, высший свет и т.д.). Более широкая сеть контактов (выходящая за пределы города) недоступна.
+Работа с группой контактов почти не отличается от работы с одним. Отличие только в том, что эффективный навык группы отражает целую категорию навыков (бизнес-навыки, военные навыки и пр.) – в соответствии с организацией. Создается группа контактов точно так же, как и один контакт, и категория навыков определяется при создании.
+Бросок на успешность запроса отражает абстрактную помощь. Например, Группа Контактов в полиции может помочь с досье на преступников, баллистической экспертизой, юридической справкой, полицейскими картотеками, криминальной обстановкой и связями. Она не использует соответствующих навыков по-настоящему, но полученная от нее информация может подходить под любой из них.
+Для определения стоимости Группы контактов, она создается как обычный отдельный контакт, и стоимость умножается на 5.</description-loc>
+</advantage>
 </advantage_container>
 
 <advantage_container open="no" color="1"><name>Импланты</name><modifier>
@@ -133,7 +176,7 @@
 </modifier><advantage_container open="no" type="meta trait">
 	<name>Подкожная броня</name>
 	<notes>TL9. $2,000. LC2.</notes>
-	<reference>UT211</reference>	
+	<reference>UT211</reference>
 	<description-loc>Эта гибкая броня имплантируется под кожу. При TL9, кожа снимаетсякней добавляется броня, а "одивается" на место. На TL10 + это делается с помощью нанотехнологий, фактически выращивается броня под кожей.  Визуально обнаружить броню невозможно, только тщательное "общупывание", диагностическая кровать или медсканер может обнаружить ее. Так-же не видна на металлоискателях. Он обеспечивает DR 12 против cut и pi и DR 4 остального.
 
 Availability: Radical procedure (major at TL10-12)
@@ -296,7 +339,7 @@ Availability: Radical procedure (major at TL10-12)
 	<reference>B47</reference>
 	<description-loc>Ваше тело защищено от атак, имея свой собственный DR. Это значение вычитается из любого физического или энергетического вреда после вычета DR искусственной брони (если вы не возьмете особое ограничение, то вы можете одевать броню поверх своей природной), но до применения модификаторов вреда за тип повреждения. DR не защищает ваши глаза (или стекла, если вы машина), и не помогает от чисто ментальных атак.
 
-Обычные люди вообще не могут приобретать DR. Создания с природной броней обычно могут покупать до 5 уровней (тонкая шкура дает DR 1, свиная – 2, носорог – 3, слон или аллигатор  - 4, гигантская черепаха – 5). Роботы, супер-герои, сверхъестественные существа могут брать любое количество уровней DR. 
+Обычные люди вообще не могут приобретать DR. Создания с природной броней обычно могут покупать до 5 уровней (тонкая шкура дает DR 1, свиная – 2, носорог – 3, слон или аллигатор  - 4, гигантская черепаха – 5). Роботы, супер-герои, сверхъестественные существа могут брать любое количество уровней DR.
 Особые улучшения.
 
 Поглощение (Absorption): Вы можете поглощать вред и использовать его для увеличения ваших способностей. Каждое остановленное очко дает вам 1 временное очко персонажа. Вы можете накопить столько очков, сколько у вас всего уровней поглощающего DR, после чего поглощающая броня будет работать как обычная. Поглощенные очки теряются по 1 в секунду (сначала неиспользованные); усиленные способности теряются сразу, как испарятся поглощенные очки. Исключение: вы можете исцелять себя (2 очко за НР, 3 за FP), и это не потеряется (потеряются только НР и FP, поднятые выше максимума). +80%, если поглощенные очки могут использоваться только для одной черты или только лечения; +100%, если вы можете улучшаять любые черты.
@@ -312,7 +355,7 @@ Availability: Radical procedure (major at TL10-12)
 
 Невозможность одевать броню (Can’t Wear Armor): Ваше тело имеет такую форму, что вы не можете одевать одежду или броню. -40%.
 
-Определенное направление (Directional): DR защищает только от вреда с одного направления: -20% за фронт, -40% за все остальные направления (тыл, верх, них, слева, справа). Гуманоидам позволено выбирать только фронт и тыл. 
+Определенное направление (Directional): DR защищает только от вреда с одного направления: -20% за фронт, -40% за все остальные направления (тыл, верх, них, слева, справа). Гуманоидам позволено выбирать только фронт и тыл.
 
 Гибкая (Flexible): Ваша броня не жесткая, и это делает вас уязвимым к тупым травмам (с. B379). -20%.
 
@@ -486,7 +529,7 @@ Availability: Radical procedure (major at TL10-12)
 	<reference>B47</reference>
 	<description-loc>Ваше тело защищено от атак, имея свой собственный DR. Это значение вычитается из любого физического или энергетического вреда после вычета DR искусственной брони (если вы не возьмете особое ограничение, то вы можете одевать броню поверх своей природной), но до применения модификаторов вреда за тип повреждения. DR не защищает ваши глаза (или стекла, если вы машина), и не помогает от чисто ментальных атак.
 
-Обычные люди вообще не могут приобретать DR. Создания с природной броней обычно могут покупать до 5 уровней (тонкая шкура дает DR 1, свиная – 2, носорог – 3, слон или аллигатор  - 4, гигантская черепаха – 5). Роботы, супер-герои, сверхъестественные существа могут брать любое количество уровней DR. 
+Обычные люди вообще не могут приобретать DR. Создания с природной броней обычно могут покупать до 5 уровней (тонкая шкура дает DR 1, свиная – 2, носорог – 3, слон или аллигатор  - 4, гигантская черепаха – 5). Роботы, супер-герои, сверхъестественные существа могут брать любое количество уровней DR.
 Особые улучшения.
 
 Поглощение (Absorption): Вы можете поглощать вред и использовать его для увеличения ваших способностей. Каждое остановленное очко дает вам 1 временное очко персонажа. Вы можете накопить столько очков, сколько у вас всего уровней поглощающего DR, после чего поглощающая броня будет работать как обычная. Поглощенные очки теряются по 1 в секунду (сначала неиспользованные); усиленные способности теряются сразу, как испарятся поглощенные очки. Исключение: вы можете исцелять себя (2 очко за НР, 3 за FP), и это не потеряется (потеряются только НР и FP, поднятые выше максимума). +80%, если поглощенные очки могут использоваться только для одной черты или только лечения; +100%, если вы можете улучшаять любые черты.
@@ -502,7 +545,7 @@ Availability: Radical procedure (major at TL10-12)
 
 Невозможность одевать броню (Can’t Wear Armor): Ваше тело имеет такую форму, что вы не можете одевать одежду или броню. -40%.
 
-Определенное направление (Directional): DR защищает только от вреда с одного направления: -20% за фронт, -40% за все остальные направления (тыл, верх, них, слева, справа). Гуманоидам позволено выбирать только фронт и тыл. 
+Определенное направление (Directional): DR защищает только от вреда с одного направления: -20% за фронт, -40% за все остальные направления (тыл, верх, них, слева, справа). Гуманоидам позволено выбирать только фронт и тыл.
 
 Гибкая (Flexible): Ваша броня не жесткая, и это делает вас уязвимым к тупым травмам (с. B379). -20%.
 
@@ -528,333 +571,134 @@ Availability: Radical procedure (major at TL10-12)
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $22 000.</description-loc>
 	<advantage version="2">
-		<name>Arm ST</name>
-		<name-loc>Увеличенная Сила рук 2</name-loc>
-		<points_per_level>3</points_per_level>
-		<levels>2</levels>
+	<name>Arm ST</name>
+	<name-loc>Увеличенная Сила рук</name-loc>
+	<points_per_level>5</points_per_level>
+	<levels>2</levels>
+	<modifier version="1" enabled="no">
+		<name>Нет хороших манипуляторов (No fine manipulators)</name>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B145</reference>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Только одна рука</name>
+		<notes>@какая рука?@</notes>
+		<cost type="points">-2</cost>
+		<affects>levels only</affects>
 		<reference>B40</reference>
-		<type>Physical, Exotic</type>
-		<categories>
-			<category>Advantage</category>
-		</categories>
-		<notes>уровней 2 · вариант: одна рука</notes>
-		<modifier version="1" enabled="no">
-			<name>Нет хороших манипуляторов (No fine manipulators)</name>
-			<cost type="percentage">-40</cost>
-			<affects>total</affects>
-			<reference>B145</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Только одна рука</name>
-			<notes>@какая рука?@</notes>
-			<cost type="points">-2</cost>
-			<affects>levels only</affects>
-			<reference>B40</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Три руки</name>
-			<cost type="points">3</cost>
-			<affects>levels only</affects>
-			<reference>B40</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Размер</name>
-			<cost type="percentage">-10</cost>
-			<affects>total</affects>
-			<levels>1</levels>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Временный недостаток (Электрический)</name>
-			<cost type="percentage">-20</cost>
-			<affects>total</affects>
-			<reference>B115</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Требует обслуживания, 1 чел, еженедельно</name>
-			<cost type="percentage">-5</cost>
-			<affects>total</affects>
-			<reference>B115</reference>
-		</modifier>
-		<modifier version="1" enabled="yes">
-			<name>Временный недостаток (Электрический)</name>
-			<cost type="percentage">-20</cost>
-			<affects>total</affects>
-			<reference>B115</reference>
-		</modifier>
-		<modifier version="1" enabled="yes" radiogroup="1">
-			<name>Требует обслуживания, 1 чел, еженедельно</name>
-			<cost type="percentage">-5</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>2 человека, еженедельно</notes>
-			<cost type="percentage">-10</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>3-5 человек, еженедельно</notes>
-			<cost type="percentage">-15</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>6-10 человек, еженедельно</notes>
-			<cost type="percentage">-20</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>11-20 человек, еженедельно</notes>
-			<cost type="percentage">-25</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>21-50 человек, еженедельно</notes>
-			<cost type="percentage">-30</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>51-100 человек, еженедельно</notes>
-			<cost type="percentage">-35</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>101-200 человек, еженедельно</notes>
-			<cost type="percentage">-40</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>201-400 человек, еженедельно</notes>
-			<cost type="percentage">-45</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>401-800 человек, еженедельно</notes>
-			<cost type="percentage">-50</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>801-1600 человек, еженедельно</notes>
-			<cost type="percentage">-55</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Требует обслуживания</name>
-			<notes>1601-3200 человек, еженедельно</notes>
-			<cost type="percentage">-60</cost>
-			<affects>total</affects>
-			<reference>B143</reference>
-		</modifier>
-	</advantage>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Три руки</name>
+		<cost type="points">3</cost>
+		<affects>levels only</affects>
+		<reference>B40</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Размер</name>
+		<cost type="percentage">-10</cost>
+		<affects>total</affects>
+		<levels>1</levels>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Временный недостаток (Электрический)</name>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B115</reference>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Требует обслуживания, 1 чел, еженедельно</name>
+		<cost type="percentage">-5</cost>
+		<affects>total</affects>
+		<reference>B115</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B40</reference>
+	<description-loc>Некоторые из ваших рук сильнее, чем ваше тело. Эта сила применяется только для метания, поднятия и атаки этими руками. Она не воздействует на НР и общую грузоподъемность. Если задача требует нескольких рук с разной силой – используется средняя.
+Увеличение силы для одной руки стоит 3 очка за уровень; для двух – 5, для трех - 8. Если вы хотите увеличить силу четырех и более рук – увеличивайте общую. Если вы приобретаете это преимущество к силе с ограничением Нет тонких манипуляторов или Размер, то они модифицируют стоимость и данного преимущества тоже.</description-loc>
+</advantage>
 	<advantage version="2">
-		<name>Damage Resistance</name>
-		<name-loc>Сопротивление вреду 2</name-loc>
-		<points_per_level>5</points_per_level>
-		<levels>2</levels>
-		<reference>B46</reference>
-		<type>Physical, Exotic</type>
-		<categories>
-			<category>Advantage</category>
-		</categories>
-		<dr_bonus>
-			<location>arm @Какая рука?@</location>
-			<amount level_mod="yes">1</amount>
-		</dr_bonus>
-		<notes>уровней 2</notes>
-		<modifier version="1" enabled="no">
-			<name>Силовое поле (Force Field)</name>
-			<cost type="percentage">20</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Укрепленный (Hardened)</name>
-			<cost type="percentage">20</cost>
-			<affects>total</affects>
-			<levels>1</levels>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Поглощение (Absorption)</name>
-			<notes>Улучшает @черта@</notes>
-			<cost type="percentage">80</cost>
-			<affects>total</affects>
-			<reference>B46</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Поглощение (Absorption)</name>
-			<notes>Только лечение</notes>
-			<cost type="percentage">80</cost>
-			<affects>total</affects>
-			<reference>B46</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Поглощение (Absorption)</name>
-			<notes>Улучшить любую черту</notes>
-			<cost type="percentage">100</cost>
-			<affects>total</affects>
-			<reference>B46</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Отражение (Reflection)</name>
-			<cost type="percentage">100</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Bane</name>
-			<notes>@Rare@</notes>
-			<cost type="points">-1</cost>
-			<affects>total</affects>
-			<reference>H14</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Bane</name>
-			<notes>@Occasional@</notes>
-			<cost type="percentage">-5</cost>
-			<affects>total</affects>
-			<reference>H14</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Bane</name>
-			<notes>@Common@</notes>
-			<cost type="percentage">-10</cost>
-			<affects>total</affects>
-			<reference>H14</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Bane</name>
-			<notes>@Very Common@</notes>
-			<cost type="percentage">-15</cost>
-			<affects>total</affects>
-			<reference>H14</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Направленое (Directional)</name>
-			<notes>Спереди</notes>
-			<cost type="percentage">-20</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Направленое (Directional)</name>
-			<notes>@Направление: сзади, справа, слева, сверху или снизу@</notes>
-			<cost type="percentage">-40</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Гибкая (Flexible)</name>
-			<cost type="percentage">-20</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Полуразрушающаяся (SemiAblative)</name>
-			<cost type="percentage">-20</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Невозможность одевать броню (Can’t Wear Armor)</name>
-			<cost type="percentage">-40</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Прочная кожа (Tough Skin)</name>
-			<notes>Эффекты требующие контакта с кожей или царапины игнорируют этот DR</notes>
-			<cost type="percentage">-40</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no">
-			<name>Разрушающаяся (Ablative)</name>
-			<cost type="percentage">-80</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-		<modifier version="1" enabled="no" checkgroup="11">
-			<name>Ограниченная (Limited)</name>
-			<notes>@Повсеместный частый тип атаки@</notes>
-			<cost type="percentage">-20</cost>
-			<affects>total</affects>
-			<reference>B46</reference>
-		</modifier>
-		<modifier version="1" enabled="no" checkgroup="11">
-			<name>Ограниченная (Limited)</name>
-			<notes>@Распространенный тип атаки@</notes>
-			<cost type="percentage">-40</cost>
-			<affects>total</affects>
-			<reference>B46</reference>
-		</modifier>
-		<modifier version="1" enabled="no" checkgroup="11">
-			<name>Ограниченная (Limited)</name>
-			<notes>@Частый тип атаки@</notes>
-			<cost type="percentage">-60</cost>
-			<affects>total</affects>
-			<reference>B46</reference>
-		</modifier>
-		<modifier version="1" enabled="no" checkgroup="11">
-			<name>Ограниченная (Limited)</name>
-			<notes>@Редкий тип атаки@</notes>
-			<cost type="percentage">-80</cost>
-			<affects>total</affects>
-			<reference>B46</reference>
-		</modifier>
-		<modifier version="1" enabled="yes">
-			<name>Частичная защита: одна рука</name>
-			<cost type="percentage">-40</cost>
-			<affects>total</affects>
-			<reference>B47</reference>
-		</modifier>
-	</advantage>
+	<name>Damage Resistance</name>
+	<name-loc>Сопротивление вреду</name-loc>
+	<points_per_level>5</points_per_level>
+	<levels>2</levels>
+	<dr_bonus>
+		<location>left hand</location>
+		<amount level_mod="yes">1</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>left arm</location>
+		<amount level_mod="yes">1</amount>
+	</dr_bonus>
+	<modifier enabled="yes">
+		<name>одна рука</name>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B47</reference>
+	<description-loc>Ваше тело защищено от атак, имея свой собственный DR. Это значение вычитается из любого физического или энергетического вреда после вычета DR искусственной брони (если вы не возьмете особое ограничение, то вы можете одевать броню поверх своей природной), но до применения модификаторов вреда за тип повреждения. DR не защищает ваши глаза (или стекла, если вы машина), и не помогает от чисто ментальных атак.
+
+Обычные люди вообще не могут приобретать DR. Создания с природной броней обычно могут покупать до 5 уровней (тонкая шкура дает DR 1, свиная – 2, носорог – 3, слон или аллигатор  - 4, гигантская черепаха – 5). Роботы, супер-герои, сверхъестественные существа могут брать любое количество уровней DR.
+Особые улучшения.
+
+Поглощение (Absorption): Вы можете поглощать вред и использовать его для увеличения ваших способностей. Каждое остановленное очко дает вам 1 временное очко персонажа. Вы можете накопить столько очков, сколько у вас всего уровней поглощающего DR, после чего поглощающая броня будет работать как обычная. Поглощенные очки теряются по 1 в секунду (сначала неиспользованные); усиленные способности теряются сразу, как испарятся поглощенные очки. Исключение: вы можете исцелять себя (2 очко за НР, 3 за FP), и это не потеряется (потеряются только НР и FP, поднятые выше максимума). +80%, если поглощенные очки могут использоваться только для одной черты или только лечения; +100%, если вы можете улучшаять любые черты.
+
+Силовое поле (Force Field): Ваша защита – силовое поле вблизи тела. Она защищает все ваше тело, включая глаза и всю вашу ношу. DR силового поля применяется до учета носимой брони. Эффекты, основанные на касании воздействуют на вас только если нанесли достаточно вреда, чтобы пробить броню. +20%.
+
+Уплотненная (Hardened): Каждый уровень уплотнения уменьшает делитель брони атаки на один уровень (Игнорирование DR, 100, 10, 5, 3, 2, 1 (нет делителя). +20% за уровень.
+
+Отражение (Reflection): ваша броня отбрасывает остановленный ею вред назад. Первая отраженная атака не позволяет атакующему активной защиты. Влияет только на прямые удары! Не отражает взрывы, осколки, ядовитый газ и прочее – помогает только как обычный DR. Взаимоисключающий модификатор с Поглощением. +100%.
+Особые ограничения.
+
+Разрушающаяся (Ablative): Ваша защита останавливает удары только один раз, и затем разрушается. Каждое очко DR останавливает 1 очко вреда, и уничтожается. Потерянные очки DR восстанавливаются как и хиты (Регенерация (с. B80) помогает). Так можно представить сверхвыносливого супер-героя, которому не хватает массы тела, чтобы приобрести достаточное количество дополнительных НР. -80%.
+
+Невозможность одевать броню (Can’t Wear Armor): Ваше тело имеет такую форму, что вы не можете одевать одежду или броню. -40%.
+
+Определенное направление (Directional): DR защищает только от вреда с одного направления: -20% за фронт, -40% за все остальные направления (тыл, верх, них, слева, справа). Гуманоидам позволено выбирать только фронт и тыл.
+
+Гибкая (Flexible): Ваша броня не жесткая, и это делает вас уязвимым к тупым травмам (с. B379). -20%.
+
+Ограниченная (Limited): Ваша броня защищает только от одной формы атак (см. выделенный блок на с. B46).
+
+Частичная (Partial): Броня защищает только определенную часть тела. Цена -10% за каждый -1 штрафа к попаданию по этой части тела. «Торс» равен -10%, и защищает жизненные органы. Защита только одной руки удваивает ограничение цены (рука имеет -2 на попадание, одна рука -40%): В случае с варьирующимся штрафом на попадание, для расчета модификатора используется менее серьезный.
+
+Полуразрушающаяся (Semi-ablative): Когда атака попадает по такой броне, каждые 10 очков базового вреда разрушают одно очко DR, независимо от того, пробила атака броню или нет. Потерянные очки DR восстанавливаются так же, как и хиты (регенерация помогает). -20%.
+Прочная кожа (Tough Skin): Обычно DR означает жесткую броню (хитин, доспех). Это ограничение – просто толстая кожа. Любой эффект, требующий царапины (яды) или касания (электрический разряд или Смертельные удары) воздействует на вас, даже если вашей природной брони достигло значение 0 вреда. Ваша природная защита не помогает от такого вреда, будучи живой тканью вашего организма! Этот эффект включает эффект ограничения Гибкая (см.выше), и вы не можете взять их одновременно. Несовместимо с силовым полем. -40%.
+Послойная защита.
+Вы можете иметь несколько слоев брони, каждый со своей комбинацией модификаторов. Во время создания вы должны указать порядок расположения слоев брони, и не сможете изменить их в дальнейшем!</description-loc>
+</advantage>
 	<advantage version="2">
-		<name>One Arm</name>
-		<name-loc>Однорукий</name-loc>
-		<base_points>-20</base_points>
-		<reference>B147</reference>
-		<type>Physical, Exotic</type>
-		<categories>
-			<category>Disadvantage</category>
-		</categories>
-		<modifier version="1" enabled="no" radiogroup="1">
-			<name>Смягчение</name>
-			<notes>Заменена кибернетикой, не лечится</notes>
-			<cost type="percentage">-70</cost>
-			<affects>total</affects>
-			<reference>B112</reference>
-		</modifier>
-		<modifier version="1" enabled="yes" radiogroup="1">
-			<name>Смягчение</name>
-			<cost type="percentage">-70</cost>
-			<affects>total</affects>
-			<reference>B112</reference>
-		</modifier>
-	</advantage>
+	<name>One Arm</name>
+	<name-loc>Однорукий</name-loc>
+	<base_points>-20</base_points>
+	<modifier version="1" enabled="yes">
+		<name>Смягчение</name>
+		<notes>Заменена кибернетикой, не лечится</notes>
+		<cost type="percentage">-70</cost>
+		<affects>total</affects>
+		<reference>B112</reference>
+	</modifier>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B147</reference>
+	<description-loc>У вас только одна рука. Вы не можете использовать двуручное оружие, держать по оружию в каждой руке (или оружие и щит), или выполнять действия, требующие участия двух рук. Вы получаете -4 к задачам, которые выполнимы одной рукой, но обычно подразумевают две (например, большинство бросков на Лазание и Реслинг), но не получаете никаких пенальти, если рука нужна только одна. В любом случае окончательное решение за мастером. Если возникают сомнения, попробуйте по возможности повторить это в действительности!
+Если у вас было две руки, считайте, что потеряна левая, если вы правша, или наоборот.
+Если вы представитель нечеловеческой расы, у которой изначально только одна рука, это не обязательно именно "рука" - это может быть любая конечность, способная на точные движения. Например, попугай, использующий клюв и язык, получит черту Однорукий (вместо недостатка Нет хороших манипуляторов).
+Если у вас есть протез, который во время ношения отменяет недостаток Однорукий, возьмите модификатор Смягчитель (B112). Если вы когда-нибудь полностью устраните этот недостаток (путем операции или использования высокотехнологичного протеза), вы должны его выкупить.</description-loc>
+</advantage>
 </advantage_container><advantage_container open="no" type="meta trait">
 	<name>Оружие встроенное в био руку или кисть</name>
 	<notes>TL9. $100 за lb.  оружия. LC оружия.</notes>
-	<reference>UT212</reference>	
+	<reference>UT212</reference>
 	<description-loc>Это оружие встривается в уже модифицированную киберруку или кисть. (U209) МОжт быть встроено как выше так и ниже кисти или стрелять прямо из ладони. Вес не может превышать Basic Lift для руки или Basic LIft/2 для кисти.
 
 Оружие подключается к кибер телу.
@@ -884,7 +728,7 @@ Availability: Minor procedure.
 	<reference>B53</reference>
 	<description-loc>Рукой считается конечность, способная к манипулированию объектами, независимо от того, откуда она растет. Нормальная рука может бить, нанося Кол-1 тупого вреда, основанного на ST. Человеческая норма – две руки, и это стоит 0 очков. Каждая дополнительная рука требует оплаты.
 Координация.
-Вы можете свободно использовать дополнительные руки для выполнения небоевых задач. Так, тремя руками вы можете одновременно печатать и использовать мышь. Для задач, требующих постоянного внимания вам нужно Улучшенное Слежение (с. B53). 
+Вы можете свободно использовать дополнительные руки для выполнения небоевых задач. Так, тремя руками вы можете одновременно печатать и использовать мышь. Для задач, требующих постоянного внимания вам нужно Улучшенное Слежение (с. B53).
 В бою вы можете проводить простые боевые маневры (захват), используя все руки сразу. Если у вас есть три и больше рук, вы можете в одной руке держать щит, а в других двух – двуручный меч, также как обычный боец может одновременно использовать щит и одноручный меч.
 Однако, независимо от количества рук, вы не получаете ни одной дополнительной атаки – для этого приобретается преимущество Дополнительная атака.
 Ближний бой с дополнительными руками.
@@ -905,7 +749,7 @@ Availability: Minor procedure.
 
 Слабая (Weak): сила этой руки меньше, чем сила тела. За половину силы -25%, за четверть -50%.
 Оружейное крепление (Weapon Mount): это не рука, а просто крепление для оружия (не зависит от того, какое именно – механическое, биологическое или другое). Ни для чего другого использоваться не может. Несовместимо с Короткой, Неатакующей, Ногой-манипулятором, Слабой. -80%.
-Модификация двуруких существ. 
+Модификация двуруких существ.
 Очковая цена стоит 1/10 соответствующего процентного модификатора. Так, человек с одной короткой рукой (-50%) имеет недостаток в -5 очков. Человек, у которого обе руки коротки, получает недостаток на -10 очков.
 Однорукие существа могут применить эти модификаторы только к одной своей руке, но имеют недостаток Однорукий (с.147). Например, слон имеет хобот, который Сверхгибкий (+50%), Длинный (+100%), и Слабый (-50%): Итоговая стоимость этих модификаторов - +100%, что дает преимущество на 10 очков. Однако, -20 очков от недостатка Однорукий, приводят к итоговому изменению цены -10 очков.</description-loc>
 </advantage>
@@ -964,16 +808,14 @@ Availability: Minor procedure.
         </categories>
     </advantage>
 <advantage version="2">
-	<name>"You can just blow it up!"</name>
-	<name-loc>"Можно же просто взорвать!"</name-loc>
-	<base_points>-1</base_points>
-	<categories>
-		<category>Quirk</category>
-		<category>Methods and Philosopies</category>
-	</categories>
-	<reference></reference>
-	<description-loc></description-loc>
-</advantage>
+		<name>Risk-Taking Behavior</name>
+		<type>Mental</type>
+		<base_points>-1</base_points>
+		<reference>PU6:30</reference>
+		<categories>
+			<category>Quirk</category>
+		</categories>
+	<name-loc>"Можно же просто взорвать!"</name-loc><notes>Предлагает взрыв как первое решение, даже когда есть более спокойный путь.</notes></advantage>
 </advantage_container><advantage_container color="5" open="yes"><name>Преимущества</name><advantage version="2">
 		<name>Luck</name>
 		<name-loc>Удача</name-loc>
@@ -986,9 +828,9 @@ Availability: Minor procedure.
 Ваша удача влияет только на броски, когда ваш персонаж пытается что-то сделать, ИЛИ на внешние события, которые влияют на вас или на всю команду, ИЛИ когда вас атакуют ( в этом случае вы можете заставить атакующего три раза бросить кубик и выбрать худший результат).
 Удачу нельзя делить. Когда Сильный Сэм громит дверь, Счастливчик Лу не может стоять сзади и передавать тому удачу. Он должен выбивать дверь сам.
 
-После использования Удачи вы должны ждать час (при Экстраординарной удаче - 30 минут, или 10 – при Чудесной) перед тем, как снова использовать ее. Нельзя один раз использовать ее в 11:58, а другой в 12:01. И нельзя играть несколько часов подряд, не пользуясь Удачей, а потом спустить всю ее за раз. 
+После использования Удачи вы должны ждать час (при Экстраординарной удаче - 30 минут, или 10 – при Чудесной) перед тем, как снова использовать ее. Нельзя один раз использовать ее в 11:58, а другой в 12:01. И нельзя играть несколько часов подряд, не пользуясь Удачей, а потом спустить всю ее за раз.
 
-Сверх-удача (Super-Luck): Вы не просто удачливы – вы можете влиять на будущее. Раз в час игры, вы можете заказать нужный вам результат на кубиках, которые бросаете вы (или мастер бросает за вас) вместо броска. Абсолютно невозможные действия не пройдут (эффективный уровень должен быть по крайней мере 3), но вы можете выбрать результат любой, какой только может выпасть. 
+Сверх-удача (Super-Luck): Вы не просто удачливы – вы можете влиять на будущее. Раз в час игры, вы можете заказать нужный вам результат на кубиках, которые бросаете вы (или мастер бросает за вас) вместо броска. Абсолютно невозможные действия не пройдут (эффективный уровень должен быть по крайней мере 3), но вы можете выбрать результат любой, какой только может выпасть.
 Вы можете иметь любой уровень простой удачи и супер-удачу, но не можете взять супер-удачу несколько раз.
 
 
@@ -1156,7 +998,7 @@ Availability: Minor procedure.
 </advantage>
 <advantage version="2">
 	<name>Paranoia</name>
-	<name-loc>Паранойя 
+	<name-loc>Паранойя
 </name-loc>
 	<base_points>-10</base_points>
 	<attribute_bonus>
@@ -1186,7 +1028,7 @@ Availability: Minor procedure.
 	</advantage>
 <advantage version="2">
 		<name>Nightmares</name>
-		<name-loc>Ночные кошмары 
+		<name-loc>Ночные кошмары
 </name-loc>
 		<description-loc>Каждую ночь вас терзают ужасные кошмары. Иногда они настолько ужасны, что влияют на ваше утреннее состояние. Когда вы просыпаетесь, сделайте проверку самоконтроля. При провале вы страдаете от кошмаров и теряете единицу усталости, которую можно восстановить только во время сна. При 17-18 вы остаетесь под впечатлением от сна и получаете -1 ко всем умениям и проверкам Восприятия(Per) в течение дня.
 Кошмары могут быть настолько яркими, что их трудно отличить от действительности. Мастер может ввести их в игру, начав описывать как реальность, постепенно делая её все ужаснее, пока жертва не начнет подозревать, что видит сон. Такие сны могут оказать огромное влияние на спящего, который может временно получить Навязчивую идею, Фобию, и даже потерять хиты или уровни атрибутов.
@@ -1201,7 +1043,7 @@ Availability: Minor procedure.
 	</advantage>
 <advantage version="2">
 		<name>Pyromania</name>
-		<name-loc>Пиромания 
+		<name-loc>Пиромания
 </name-loc>
 		<description-loc>Вы обожаете огонь и любите его зажигать! Чтобы хорошо отыграть эту черту, вы не должны упускать случая что-нибудь поджечь или поддержать встреченный огонь. Каждый раз, когда есть возможность зажечь огонь, делайте проверку на самоконтроль.</description-loc>
 		<type>Mental</type>
@@ -1292,7 +1134,7 @@ Availability: Minor procedure.
 
 Фейерверки (Fireworks): навык создания пиротехнических устройств – дымовых и световых гранат, фейерверков и т.п. Большая часть этого снаряжения может использоваться любым человеком. По умолчанию: Химия-3.
 
-Разминирование ядерных устройств (Nuclear Ordnance Disposal, NOD): Разрядить большинство военного ядерного оружия несложно; гораздо сложнее будет разоружить бомбу, сделанную террористами. К ядерному взрыву приводят только два критических провала подряд. Просто провал приведёт максимум к детонации заряда, который должен сжать ядерные массы и заставить их детонировать… хотя это небольшое утешение для сапёра. При одном критическом провале без повторного, прилегающая зона (устанавливается Мастером) может быть отравлена радиоактивными веществами 
+Разминирование ядерных устройств (Nuclear Ordnance Disposal, NOD): Разрядить большинство военного ядерного оружия несложно; гораздо сложнее будет разоружить бомбу, сделанную террористами. К ядерному взрыву приводят только два критических провала подряд. Просто провал приведёт максимум к детонации заряда, который должен сжать ядерные массы и заставить их детонировать… хотя это небольшое утешение для сапёра. При одном критическом провале без повторного, прилегающая зона (устанавливается Мастером) может быть отравлена радиоактивными веществами
 Подводные взрывные работы (Underwater Demolition, UD): Требования: Акваланг или Плавание. Способность подготовить и установить взрывчатку под водой. В остальном аналогично специализации Взрывные работы.
 Специализации между собой относятся с -4, но Взрывные работы на суше и под водой между собой относятся с -2, и разминирование просто и разминирование ядреных устройств – тоже между собой -2.
 Модификаторы: -1..-5 за отвлекающие факторы (вражеский огонь или рой кусачих муравье), или физическое движение (на ходу в лодке или автобусе). Модификаторы за потраченное время и имеющееся снаряжение также применяются.</description-loc>
@@ -1366,7 +1208,7 @@ Availability: Minor procedure.
 
 Фейерверки (Fireworks): навык создания пиротехнических устройств – дымовых и световых гранат, фейерверков и т.п. Большая часть этого снаряжения может использоваться любым человеком. По умолчанию: Химия-3.
 
-Разминирование ядерных устройств (Nuclear Ordnance Disposal, NOD): Разрядить большинство военного ядерного оружия несложно; гораздо сложнее будет разоружить бомбу, сделанную террористами. К ядерному взрыву приводят только два критических провала подряд. Просто провал приведёт максимум к детонации заряда, который должен сжать ядерные массы и заставить их детонировать… хотя это небольшое утешение для сапёра. При одном критическом провале без повторного, прилегающая зона (устанавливается Мастером) может быть отравлена радиоактивными веществами 
+Разминирование ядерных устройств (Nuclear Ordnance Disposal, NOD): Разрядить большинство военного ядерного оружия несложно; гораздо сложнее будет разоружить бомбу, сделанную террористами. К ядерному взрыву приводят только два критических провала подряд. Просто провал приведёт максимум к детонации заряда, который должен сжать ядерные массы и заставить их детонировать… хотя это небольшое утешение для сапёра. При одном критическом провале без повторного, прилегающая зона (устанавливается Мастером) может быть отравлена радиоактивными веществами
 Подводные взрывные работы (Underwater Demolition, UD): Требования: Акваланг или Плавание. Способность подготовить и установить взрывчатку под водой. В остальном аналогично специализации Взрывные работы.
 Специализации между собой относятся с -4, но Взрывные работы на суше и под водой между собой относятся с -2, и разминирование просто и разминирование ядреных устройств – тоже между собой -2.
 Модификаторы: -1..-5 за отвлекающие факторы (вражеский огонь или рой кусачих муравье), или физическое движение (на ходу в лодке или автобусе). Модификаторы за потраченное время и имеющееся снаряжение также применяются.</description-loc>
@@ -1397,7 +1239,7 @@ Availability: Minor procedure.
 <skill version="2">
 		<name>Camouflage</name>
 		<name-loc>Маскировка</name-loc>
-		<description-loc>Это способность использовать натуральные вещества и/или краски для того, чтобы замаскировать себя, свою позицию, снаряжение и т.д. Чтобы определить, удачной ли оказалась маскировка, проводится Состязание умений (Зрение против Маскировки). В зависимости от обстоятельств, успешная маскировка может скрыть предмет полностью или сделать его очертания более размытыми, из-за чего по нему сложнее попасть (-1 к умению атакующего). Маскировка не улучшит ваше умение Скрытность, но если вы хорошо замаскировались, то противник может не заметить вас, даже если вы провалите проверку на Скрытность. Базовое умение позволяют замаскироваться самому: чем больший предмет вы пытаетесь закамуфлировать, тем больше пенальти к умению. 
+		<description-loc>Это способность использовать натуральные вещества и/или краски для того, чтобы замаскировать себя, свою позицию, снаряжение и т.д. Чтобы определить, удачной ли оказалась маскировка, проводится Состязание умений (Зрение против Маскировки). В зависимости от обстоятельств, успешная маскировка может скрыть предмет полностью или сделать его очертания более размытыми, из-за чего по нему сложнее попасть (-1 к умению атакующего). Маскировка не улучшит ваше умение Скрытность, но если вы хорошо замаскировались, то противник может не заметить вас, даже если вы провалите проверку на Скрытность. Базовое умение позволяют замаскироваться самому: чем больший предмет вы пытаетесь закамуфлировать, тем больше пенальти к умению.
 Модификаторы: Модификаторы за снаряжение. Штраф, равный SM крупного объекта. При поиске с большого расстояния наблюдатель получает штрафы за зрение (см. Зрение, с.358).</description-loc>
 		<difficulty>IQ/E</difficulty>
 		<points>2</points>
@@ -1420,7 +1262,7 @@ Availability: Minor procedure.
 		<name>Savoir-Faire</name>
 		<name-loc>Хорошие манеры (Мафия)</name-loc>
 		<description-loc>Это знание хороших манер поведения в данной культуре или обществе. Успешная проверка на Хорошие манеры требуется, чтобы уживаться в «высшем обществе» и при этом не ставить себя в неловкое положение – сделайте одну проверку на каждом приеме или встрече. Успешная проверка также позволит определить, кто притворяется, будто принадлежит к этому обществу.
-В любой ситуации, где вам требуется сделать бросок на реакцию со стороны общества, вы можете заменить его проверкой на умение Хорошие манеры; к этой проверке добавляются все обычные модификаторы на реакцию. 
+В любой ситуации, где вам требуется сделать бросок на реакцию со стороны общества, вы можете заменить его проверкой на умение Хорошие манеры; к этой проверке добавляются все обычные модификаторы на реакцию.
 
 Специализация необходима. Обычные специализации включают в себя:
 
@@ -1457,7 +1299,7 @@ Availability: Minor procedure.
 <skill version="2">
 		<name>Scrounging</name>
 		<name-loc>Собирание</name-loc>
-		<description-loc>Это способность находить, собирать или импровизированно создавать нужные вещи, которые другие заметить не могут. Каждая попытка занимает час. Такой человек не обязательно крадет всяческое добро; он просто как-либо находит его, а потом пытается заполучить необходимым образом. Обратите внимание, что если собирающий находит что-то, что плохо лежит, то он должен решить, каким образом это заполучить, а затем провести проверку другого необходимого умения. 
+		<description-loc>Это способность находить, собирать или импровизированно создавать нужные вещи, которые другие заметить не могут. Каждая попытка занимает час. Такой человек не обязательно крадет всяческое добро; он просто как-либо находит его, а потом пытается заполучить необходимым образом. Обратите внимание, что если собирающий находит что-то, что плохо лежит, то он должен решить, каким образом это заполучить, а затем провести проверку другого необходимого умения.
 Модификаторы: Назначает Мастер за редкость предмета, который ищется.</description-loc>
 		<difficulty>Per/E</difficulty>
 		<points>2</points>
@@ -1473,7 +1315,7 @@ Availability: Minor procedure.
 <skill version="2">
 		<name>Traps</name>
 		<name-loc>Ловушки/ТУ</name-loc>
-		<description-loc>Это навык установки, обнаружения, а также обезвреживания ловушек. Успешная проверка умения Ловушки помимо прочего позволит обнаружить ловушку, если вы ее ищете; отключить обнаруженную ловушку; вновь поставить ловушку после того, как вы ее миновали. Обратите внимание, что «ловушка» может быть чем угодно, начиная от ямы с кольями и заканчивая тщательно спланированной системой безопасности! Время: Так же, как и для Взлома (B206). 
+		<description-loc>Это навык установки, обнаружения, а также обезвреживания ловушек. Успешная проверка умения Ловушки помимо прочего позволит обнаружить ловушку, если вы ее ищете; отключить обнаруженную ловушку; вновь поставить ловушку после того, как вы ее миновали. Обратите внимание, что «ловушка» может быть чем угодно, начиная от ямы с кольями и заканчивая тщательно спланированной системой безопасности! Время: Так же, как и для Взлома (B206).
 Также помните, что если вы не обладаете этим умением, то уровень по умолчанию от DX (DX-5) используется лишь для обезвреживания или возвращения ловушки в исходное состояние, но НЕ для ее нахождения или создания новой западни!
 Обратите внимание, что при TL7 и выше умение Ловушки – это практически то же самое, что и Электроника (Системы безопасности). Также, системы обнаружения и наблюдения также попадают под этот навык.
 Модификаторы: Сильно различаются. Чем запутаннее ловушка, тем труднее ее будет обнаружить и обезвредить/вернуть в исходное положение. Обратите внимание, что ловушку, например, может быть легко обнаружить, но сложно обезвредить! Все это остается на усмотрение Мастера или автора приключения. Модификаторы за зрение помогут вам найти ловушку, но не обезвредить или установить ее, а за Ловкость рук - наоборот.</description-loc>
@@ -1560,7 +1402,7 @@ Availability: Minor procedure.
 <skill version="2">
 		<name>Armoury</name>
 		<name-loc>Оружейник/ТУ (Легкое огнестрельное оружие)</name-loc>
-		<description-loc>Это способность делать и ремонтировать оружие и броню соответствующего технического уровня. Навык не предполагает умения проектировать новые виды снаряжения – этим занимаются Инженеры (c.B190). Успешная проверка требуется, чтобы найти поломку оружия (если она не очевидна). Вторая проверка позволяет вам отремонтировать его. Мастер должен определить разумное время для каждой попытки ремонта. 
+		<description-loc>Это способность делать и ремонтировать оружие и броню соответствующего технического уровня. Навык не предполагает умения проектировать новые виды снаряжения – этим занимаются Инженеры (c.B190). Успешная проверка требуется, чтобы найти поломку оружия (если она не очевидна). Вторая проверка позволяет вам отремонтировать его. Мастер должен определить разумное время для каждой попытки ремонта.
 
 Необходима специализация по одной из нижеследующих областей:
 
@@ -1711,7 +1553,7 @@ Availability: Minor procedure.
 <skill version="2">
 		<name>Architecture</name>
 		<name-loc>Архитектура/ТУ</name-loc>
-		<description-loc>Это способность проектировать здания и вычислять проекты зданий, зная об их функциях, и наоборот. Успешная проверка Архитектуры позволит вам узнать что-либо о странном здании, найти секретную комнату или дверь и т.д. 
+		<description-loc>Это способность проектировать здания и вычислять проекты зданий, зная об их функциях, и наоборот. Успешная проверка Архитектуры позволит вам узнать что-либо о странном здании, найти секретную комнату или дверь и т.д.
 Модификаторы: -2 для здания странного типа; -5 для инопланетных зданий.</description-loc>
 		<tech_level></tech_level>
 		<difficulty>IQ/A</difficulty>
@@ -1781,7 +1623,7 @@ Availability: Minor procedure.
 		<name>Streetwise</name>
 		<name-loc>Знание улиц</name-loc>
 		<description-loc>Это способность уживаться в грубой компании. Успешная проверка Знания улиц помимо прочего позволит вам выяснить, где происходят нелегальные дела того или иного рода; какого местного копа или чиновника и за сколько можно подкупить; как связаться с преступным миром и т.д. Обратите внимание, что если вы принадлежите к организации с хорошими связями (Гильдия убийц, Братство, полиция, Иллюминати и т.д.), то можете получить информацию, опросив своих знакомых. «Знание улиц» показывает вашу способность заводить в случае необходимости собственные контакты.
-Каждый раз, когда требуется бросок на реакцию со стороны преступного мира или «неприятных соседей», вы можете заменить его проверкой на Знание улиц; к этой проверке применяются все обычные модификаторы к реакции. Успешная проверка приведет к «Хорошей» реакции. Проваленная проверка вызовет «Плохую» реакцию. 
+Каждый раз, когда требуется бросок на реакцию со стороны преступного мира или «неприятных соседей», вы можете заменить его проверкой на Знание улиц; к этой проверке применяются все обычные модификаторы к реакции. Успешная проверка приведет к «Хорошей» реакции. Проваленная проверка вызовет «Плохую» реакцию.
 Модификаторы, применяемы только к этой проверке на Влияние: +3, если у вас крепкая репутация (как «хорошая», так и «плохая») в этом районе; -3, если видно, что вы здесь чужак.</description-loc>
 		<difficulty>IQ/A</difficulty>
 		<points>2</points>
@@ -1843,7 +1685,7 @@ Availability: Minor procedure.
 
 Гиро (Gyroc): любой тип небольшого оружия, стреляющего маленькими ракетами.
 
-Легкое бронебойное оружие (LAW): все виды ракетных пусковых установок и безоткатных винтовок. 
+Легкое бронебойное оружие (LAW): все виды ракетных пусковых установок и безоткатных винтовок.
 
 Легкие пулеметы (Light Machine Gun): Любые пулеметы, стрельба из которых ведется от бедра или с сошки.
 
@@ -1937,7 +1779,7 @@ Availability: Minor procedure.
 
 Гиро (Gyroc): любой тип небольшого оружия, стреляющего маленькими ракетами.
 
-Легкое бронебойное оружие (LAW): все виды ракетных пусковых установок и безоткатных винтовок. 
+Легкое бронебойное оружие (LAW): все виды ракетных пусковых установок и безоткатных винтовок.
 
 Легкие пулеметы (Light Machine Gun): Любые пулеметы, стрельба из которых ведется от бедра или с сошки.
 
@@ -2025,7 +1867,7 @@ Availability: Minor procedure.
 
 Гиро (Gyroc): любой тип небольшого оружия, стреляющего маленькими ракетами.
 
-Легкое бронебойное оружие (LAW): все виды ракетных пусковых установок и безоткатных винтовок. 
+Легкое бронебойное оружие (LAW): все виды ракетных пусковых установок и безоткатных винтовок.
 
 Легкие пулеметы (Light Machine Gun): Любые пулеметы, стрельба из которых ведется от бедра или с сошки.
 
@@ -2063,7 +1905,7 @@ Availability: Minor procedure.
 		<name>Stealth</name>
 		<name-loc>Скрытность</name-loc>
 		<description-loc>Это умение прятаться и бесшумно передвигаться. Успешная проверка позволит вам спрятаться где угодно, кроме абсолютно пустой комнаты, двигаться столь тихо, что вас никто не услышит или незаметно проследовать за кем-то. (Чтобы преследовать кого-либо в толпе, используйте умение Слежка).
-Если вы бесшумно передвигаетесь, а кто-то специально прислушивается в поисках незваных гостей, то Мастер проводит Состязание умений между вашей Скрытностью и Слухом противника. 
+Если вы бесшумно передвигаетесь, а кто-то специально прислушивается в поисках незваных гостей, то Мастер проводит Состязание умений между вашей Скрытностью и Слухом противника.
 Данное умение используется и чтобы подкрасться к животному, как только вы его заметили. Успешная проверка (и примерно 30 минут) позволит вам подобраться к большинству животных на 30 ярдов. Еще одна проверка, с -5, позволит вам подобраться на 15 ярдов. После этого вам придется использовать оружейное умение, чтобы попасть по животному.
 Модификаторы: минус уровень нагрузки; -5, чтобы спрятаться в местности без «естественных» укрытий; +3 или больше, если укрытий много; -5, чтобы бесшумно бежать, а не идти (бесшумная ходьба проходит со скоростью 1 ярд в секунду); -5, чтобы обмануть обладающих Необычайным обонянием.</description-loc>
 		<encumbrance_penalty_multiplier>1</encumbrance_penalty_multiplier>
@@ -2135,7 +1977,7 @@ Availability: Minor procedure.
 Меха (Mecha). Транспорт, использующий ноги, либо катящийся, скользящий или даже прыгающий. По умолчанию: Боевой скафандр -3, Другой вид вождения-5.
 Мотоциклы (Motorcycle). Любое одно- или двухколесное транспортное средство с двигателем, включая имеющие коляски. Крупные мотоциклы часто имеют требования к ST, как оружие. По умолчанию: Велосипед -4.
 Гусеничная техника (Tracked). Любой транспорт, передвигающийся с помощью гусениц. По умолчанию: Полугусеничные-2, другой вид Вождения-4.
-Управление упряжкой животных относится к навыку Кучер (с. B225). 
+Управление упряжкой животных относится к навыку Кучер (с. B225).
 Модификаторы: -2 за незнакомый транспорт известного вида (например, машина с ручной коробкой передач, когда вы привыкли к автоматической); -2 или больше за транспортное средство в плохом состоянии; -2 или больше при плохих условиях вождения; -4 или больше за транспорт незнакомого вида (например, Форд модели T, в то время как вы привыкли к транспортным средствам TL7, или гоночный автомобиль, в то время как вы привыкли к грузовикам).</description-loc>
 		<specialization>Motorcycle</specialization>
 		<tech_level></tech_level>
@@ -2203,7 +2045,7 @@ Availability: Minor procedure.
 <skill version="2">
 		<name>Carousing</name>
 		<name-loc>Пирушки</name-loc>
-		<description-loc>Это умение общаться, участвовать в вечеринках и т.д. Успешная проверка умения, сделанная в подходящих обстоятельствах, даст вам бонус +2 при попытке добиться помощи или информации либо просто к общей реакции. Проваленная проверка означает, что вы каким-либо образом опростоволосились; вы получаете пенальти –2 от любого, с кем вы выпивали. Если вы пытаетесь применить данное умение в неподходящем месте, то проваленная проверка может привести и к другим опасностям! 
+		<description-loc>Это умение общаться, участвовать в вечеринках и т.д. Успешная проверка умения, сделанная в подходящих обстоятельствах, даст вам бонус +2 при попытке добиться помощи или информации либо просто к общей реакции. Проваленная проверка означает, что вы каким-либо образом опростоволосились; вы получаете пенальти –2 от любого, с кем вы выпивали. Если вы пытаетесь применить данное умение в неподходящем месте, то проваленная проверка может привести и к другим опасностям!
 Модификаторы: по решению Мастера, до +3 за оплату выпивки или иных развлечений для своего товарища по пирушке. -3 за Безрадостность, -1..-4 за Застенчивость и т.д.</description-loc>
 		<difficulty>HT/E</difficulty>
 		<points>1</points>
@@ -2242,7 +2084,7 @@ Availability: Minor procedure.
 <skill version="2">
 		<name>Climbing</name>
 		<name-loc>Лазание</name-loc>
-		<description-loc>Это умение лазать по горам, каменным стенам, деревьям, зданиям и т.д. 
+		<description-loc>Это умение лазать по горам, каменным стенам, деревьям, зданиям и т.д.
 Модификаторы: +3/+5, если у вас есть преимущество Гибкость; вычтите из умения уровень нагрузки. +2 за Цепкость (c.B41), +1 за Совершенное равновесие (c.B74).</description-loc>
 		<encumbrance_penalty_multiplier>1</encumbrance_penalty_multiplier>
 		<difficulty>DX/A</difficulty>
@@ -2271,7 +2113,7 @@ Availability: Minor procedure.
 Меха (Mecha). Транспорт, использующий ноги, либо катящийся, скользящий или даже прыгающий. По умолчанию: Боевой скафандр -3, Другой вид вождения-5.
 Мотоциклы (Motorcycle). Любое одно- или двухколесное транспортное средство с двигателем, включая имеющие коляски. Крупные мотоциклы часто имеют требования к ST, как оружие. По умолчанию: Велосипед -4.
 Гусеничная техника (Tracked). Любой транспорт, передвигающийся с помощью гусениц. По умолчанию: Полугусеничные-2, другой вид Вождения-4.
-Управление упряжкой животных относится к навыку Кучер (с. B225). 
+Управление упряжкой животных относится к навыку Кучер (с. B225).
 Модификаторы: -2 за незнакомый транспорт известного вида (например, машина с ручной коробкой передач, когда вы привыкли к автоматической); -2 или больше за транспортное средство в плохом состоянии; -2 или больше при плохих условиях вождения; -4 или больше за транспорт незнакомого вида (например, Форд модели T, в то время как вы привыкли к транспортным средствам TL7, или гоночный автомобиль, в то время как вы привыкли к грузовикам).</description-loc>
 		<specialization>Automobile</specialization>
 		<tech_level></tech_level>

@@ -11,7 +11,7 @@ DAO-TECH. Скрипт ничего не сочиняет и текст не р�
 перезаписывается при каждом запуске, править его бессмысленно.
 
 Запуск:  python скрипты/render_chvk_kitay.py
-Выход:   ЧВК-Китай.docx в корне проекта
+Выход:   издания/ЧВК-Китай.docx
 """
 
 import sys
@@ -26,7 +26,7 @@ from pyramid_layout import GREY, doc, finish, para  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "лор" / "07-chvk.md"
-OUT = ROOT / "ЧВК-Китай.docx"
+OUT = ROOT / "издания" / "ЧВК-Китай.docx"
 
 START = "## XDEFENCE"
 STOP = "**ZAPMAN GROUP"

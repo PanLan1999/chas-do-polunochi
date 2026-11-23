@@ -7,8 +7,8 @@
 </profile>
 
 	<spend_points>0</spend_points>
-	<created_date>18.09.2026 12:49</created_date>
-	<modified_date>18.09.2026 12:49</modified_date>
+	<created_date>23.11.2026 20:36</created_date>
+	<modified_date>23.11.2026 20:36</modified_date>
 	<advantage_list>
 <advantage_container open="no" color="9">
 	<name>Руки</name>
@@ -427,6 +427,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>hand @Какая рука?@</location>
+			<amount level_mod="yes">1</amount>
+		</dr_bonus>
 		<dr_bonus>
 			<location>arm @Какая рука?@</location>
 			<amount level_mod="yes">1</amount>
@@ -892,6 +896,10 @@
 			<location>arms</location>
 			<amount level_mod="yes">1</amount>
 		</dr_bonus>
+		<dr_bonus>
+			<location>hands</location>
+			<amount level_mod="yes">1</amount>
+		</dr_bonus>
 		<notes>уровней 2</notes>
 		<modifier version="1" enabled="no">
 			<name>Силовое поле (Force Field)</name>
@@ -1089,6 +1097,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<notes>+1 к точным действиям на основе DX (B59)</notes>
 		<modifier version="1" enabled="yes">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -1514,6 +1523,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<notes>+1 к точным действиям на основе DX (B59)</notes>
 		<modifier version="1" enabled="yes">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -1765,6 +1775,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>hand @Какая рука?@</location>
+			<amount level_mod="yes">1</amount>
+		</dr_bonus>
 		<dr_bonus>
 			<location>arm @Какая рука?@</location>
 			<amount level_mod="yes">1</amount>
@@ -2537,7 +2551,7 @@
 			<reference>B47</reference>
 		</modifier>
 	</advantage>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Flexibility (Double-Jointed)</name>
 		<name-loc>Гибкость (Феноменальная)</name-loc>
 		<base_points>15</base_points>
@@ -3072,6 +3086,21 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<skill_bonus>
+			<name compare="is">climbing</name>
+			<specialization compare="is anything"></specialization>
+			<amount>3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">escape</name>
+			<specialization compare="is anything"></specialization>
+			<amount>3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">erotic art</name>
+			<specialization compare="is anything"></specialization>
+			<amount>3</amount>
+		</skill_bonus>
 		<modifier version="1" enabled="yes">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -3172,6 +3201,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+			<attribute>ground move</attribute>
+			<amount per_level="yes">1</amount>
+		</attribute_bonus>
 		<notes>уровней 2</notes>
 		<modifier version="1" enabled="no">
 			<name>Пол уровня (Half level)</name>
@@ -5212,7 +5245,7 @@
 			<reference>B47</reference>
 		</modifier>
 	</advantage>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Flexibility (Double-Jointed)</name>
 		<name-loc>Гибкость (Феноменальная)</name-loc>
 		<base_points>15</base_points>
@@ -5407,6 +5440,10 @@
 			<default>
 				<type>Skill</type>
 				<name>Brawling</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>DX</type>
 				<modifier>-2</modifier>
 			</default>
 			<default>
@@ -5888,6 +5925,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+			<attribute>ground move</attribute>
+			<amount per_level="yes">1</amount>
+		</attribute_bonus>
 		<notes>уровней 2</notes>
 		<modifier version="1" enabled="no">
 			<name>Пол уровня (Half level)</name>
@@ -6453,6 +6494,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+			<attribute>water move</attribute>
+			<amount per_level="yes">1</amount>
+		</attribute_bonus>
 		<modifier version="1" enabled="no">
 			<name>Пол уровня (Half level)</name>
 			<cost type="points">10</cost>
@@ -7225,7 +7270,7 @@
 			<reference>B143</reference>
 		</modifier>
 	</advantage>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Super Climbing</name>
 		<name-loc>Супер-лазание</name-loc>
 		<points_per_level>3</points_per_level>
@@ -8315,7 +8360,7 @@
 Виброчувствительный датчик. Читает колебания пола, воды и воздуха — работает и в полной темноте.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $18 000.</description-loc>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Vibration Sense</name>
 		<name-loc>Восприятие вибрации</name-loc>
 		<base_points>10</base_points>
@@ -8465,6 +8510,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+		<location>Eye @Какой глаз?@</location>
+		<amount level_mod="yes">1</amount>
+	</dr_bonus>
 		<notes>уровней 2</notes>
 		<modifier version="1" enabled="no">
 			<name>Один глаз</name>
@@ -8599,6 +8648,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+		<location>eyes</location>
+		<amount level_mod="yes">1</amount>
+	</dr_bonus>
 		<notes>уровней 2</notes>
 		<modifier version="1" enabled="no">
 			<name>Один глаз</name>
@@ -8766,6 +8819,17 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+		<location>eyes</location>
+		<amount level_mod="yes">1</amount>
+		<damage-type>cr</damage-type>
+		<damage-type>cut</damage-type>
+		<damage-type>imp</damage-type>
+		<damage-type>pi</damage-type>
+		<damage-type>burn</damage-type>
+		<damage-type>cor</damage-type>
+		<damage-type>spec</damage-type>
+	</dr_bonus>
 		<notes>уровней 3</notes>
 		<modifier version="1" enabled="no">
 			<name>Один глаз</name>
@@ -8886,6 +8950,17 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+		<location>eyes</location>
+		<amount level_mod="yes">1</amount>
+		<damage-type>cr</damage-type>
+		<damage-type>cut</damage-type>
+		<damage-type>imp</damage-type>
+		<damage-type>pi</damage-type>
+		<damage-type>burn</damage-type>
+		<damage-type>cor</damage-type>
+		<damage-type>spec</damage-type>
+	</dr_bonus>
 		<notes>уровней 2</notes>
 		<modifier version="1" enabled="no">
 			<name>Один глаз</name>
@@ -9011,6 +9086,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+			<attribute>hearing</attribute>
+			<amount per_level="yes">1</amount>
+		</attribute_bonus>
 		<notes>уровней 3</notes>
 		<modifier version="1" enabled="yes">
 			<name>Временный недостаток (Электрический)</name>
@@ -9074,6 +9153,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>eyes</location>
+			<amount level_mod="yes">1</amount>
+		</dr_bonus>
 		<notes>уровней 2</notes>
 		<modifier version="1" enabled="no">
 			<name>Один глаз</name>
@@ -9317,6 +9400,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<dr_bonus>
+			<location>eyes</location>
+			<amount level_mod="yes">1</amount>
+		</dr_bonus>
 		<notes>уровней 2</notes>
 		<modifier version="1" enabled="no">
 			<name>Один глаз</name>
@@ -9422,7 +9509,7 @@
 Сенсоры запаха в носовой полости. Обоняние обостряется вчетверо.
 
 Доступность: малая операция, счёт клиники $1 000, итого $5 000.</description-loc>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Acute Taste &amp; Smell</name>
 		<name-loc>Обостренный вкус / обоняние 4</name-loc>
 		<points_per_level>2</points_per_level>
@@ -9432,6 +9519,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+			<attribute>taste smell</attribute>
+			<amount per_level="yes">1</amount>
+		</attribute_bonus>
 		<notes>уровней 4</notes>
 		<modifier version="1" enabled="yes">
 			<name>Временный недостаток (Электрический)</name>
@@ -10294,7 +10385,7 @@
 		</categories>
 		<attribute_bonus>
 			<attribute>speed</attribute>
-			<amount per_level="yes">1</amount>
+			<amount per_level="yes">0.25</amount>
 		</attribute_bonus>
 		<notes>уровней 4</notes>
 		<modifier version="1" enabled="no" radiogroup="1">
@@ -11689,6 +11780,50 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute>reaction</attribute>
+		<amount>2</amount>
+	</attribute_bonus>
+		<skill_bonus>
+		<name compare="is">diplomacy</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">fast-talk</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="starts with">mimicry</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">performance</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">politics</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">public speaking</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">sex appeal</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">singing</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
 		<modifier version="1" enabled="no">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -11780,6 +11915,50 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute>reaction</attribute>
+		<amount>2</amount>
+	</attribute_bonus>
+		<skill_bonus>
+		<name compare="is">diplomacy</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">fast-talk</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="starts with">mimicry</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">performance</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">politics</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">public speaking</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">sex appeal</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">singing</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
 		<modifier version="1" enabled="no">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -11872,6 +12051,50 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute>reaction</attribute>
+		<amount>2</amount>
+	</attribute_bonus>
+		<skill_bonus>
+		<name compare="is">diplomacy</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">fast-talk</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="starts with">mimicry</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">performance</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">politics</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">public speaking</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">sex appeal</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">singing</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
 		<modifier version="1" enabled="no">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -12005,6 +12228,50 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute>reaction</attribute>
+		<amount>2</amount>
+	</attribute_bonus>
+		<skill_bonus>
+		<name compare="is">diplomacy</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">fast-talk</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="starts with">mimicry</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">performance</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">politics</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">public speaking</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">sex appeal</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">singing</name>
+		<specialization compare="is anything"></specialization>
+		<amount>2</amount>
+	</skill_bonus>
 		<modifier version="1" enabled="no">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -13342,7 +13609,7 @@
 Запоминающая плоть: имплантаты из синтетической плоти. Кожа держит второй, записанный при установке облик и возвращается к нему по команде.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $30 000.</description-loc>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Alternate Form</name>
 		<name-loc>Альтернативная форма</name-loc>
 		<base_points>17</base_points>
@@ -13385,6 +13652,17 @@
 		<categories>
 			<category>Perk</category>
 		</categories>
+		<melee_weapon>
+			<damage>1d-2 imp</damage>
+			<usage>Stab</usage>
+			<reach>C</reach>
+			<parry>No</parry>
+			<block>No</block>
+			<default>
+				<type>DX</type>
+				<modifier>-4</modifier>
+			</default>
+		</melee_weapon>
 	</advantage>
 </advantage_container>
 <advantage_container open="no" color="2" type="meta trait">
@@ -14474,6 +14752,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<skill_bonus>
+			<name compare="is">disguise</name>
+			<specialization compare="is anything"></specialization>
+			<amount>4</amount>
+		</skill_bonus>
 		<modifier version="1" enabled="no">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -14514,6 +14797,11 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<skill_bonus>
+			<name compare="is">escape</name>
+			<specialization compare="is anything"></specialization>
+			<amount per_level="yes">1</amount>
+		</skill_bonus>
 		<notes>уровней 3</notes>
 	</advantage>
 </advantage_container>
@@ -14736,7 +15024,7 @@
 		<melee_weapon>
 			<damage>thr:+1 cut(10)</damage>
 			<reach>C,1,2</reach>
-			<parry>0</parry>
+			<parry>+1</parry>
 			<block>No</block>
 			<default>
 				<type>Skill</type>
@@ -14745,10 +15033,54 @@
 			</default>
 			<default>
 				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Rapier</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Saber</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
 				<name>Shortsword</name>
 				<modifier>0</modifier>
 			</default>
-			<usage>Рубящий</usage>
+			<default>
+				<type>Skill</type>
+				<name>Two-Handed Sword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Jitte/Sai</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Smallsword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Tonfa</name>
+				<modifier>-3</modifier>
+			</default>
+			<usage>Рубящий · делитель брони (10) вручную</usage>
 		</melee_weapon>
 		<modifier version="1" enabled="no">
 			<name>Long (длинный)</name>
@@ -15045,7 +15377,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 4</notes>
+		<notes>уровней 4 · При расчёте урона этого импланта использовать ударную ST носителя +4</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
 			<cost type="points">-4</cost>
@@ -15382,6 +15714,10 @@
 				<modifier>0</modifier>
 			</default>
 			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+			<default>
 				<type>Skill</type>
 				<name>Karate</name>
 				<modifier>0</modifier>
@@ -15399,11 +15735,15 @@
 				<modifier>0</modifier>
 			</default>
 			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+			<default>
 				<type>Skill</type>
 				<name>Karate</name>
 				<modifier>0</modifier>
 			</default>
-			<usage>Колющий</usage>
+			<usage>Колющий · делитель брони (5) вручную</usage>
 		</melee_weapon>
 		<modifier version="1" enabled="no">
 			<name>Long (длинный)</name>
@@ -16012,6 +16352,31 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+<melee_weapon>
+		<damage>sw+1d-2(10) cut</damage>
+		<reach>1-7*</reach>
+		<parry>-2U</parry>
+		<strength>5</strength>
+			<default>
+				<type>Skill</type>
+				<name>Monowire Whip</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-6</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Kusari</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Whip</name>
+				<modifier>-3</modifier>
+			</default>
+	</melee_weapon>
 		<modifier version="1" enabled="no">
 			<name>Очень гибкий (Extra-Flexible)</name>
 			<cost type="percentage">50</cost>
@@ -16212,9 +16577,28 @@
 				<modifier>0</modifier>
 			</default>
 			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+			<default>
 				<type>Skill</type>
 				<name>Whip</name>
 				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Force Whip</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Kusari</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Monowire Whip</name>
+				<modifier>-3</modifier>
 			</default>
 			<usage>Дробящий</usage>
 		</melee_weapon>
@@ -16518,7 +16902,7 @@
 			<reference>B110</reference>
 		</modifier>
 	</advantage>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Flexibility (Double-Jointed)</name>
 		<name-loc>Гибкость (Феноменальная)</name-loc>
 		<base_points>15</base_points>
@@ -16889,7 +17273,7 @@
 Дымовая система в грудной клетке. Выбрасывает облако, которое и слепит, и душит кашлем.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $30 000.</description-loc>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Affliction</name>
 		<name-loc>Воздействие</name-loc>
 		<points_per_level>10</points_per_level>
@@ -17202,7 +17586,7 @@
 			<reference>B143</reference>
 		</modifier>
 	</advantage>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Obscure</name>
 		<name-loc>Глушение (@Чувство@) 5</name-loc>
 		<points_per_level>2</points_per_level>
@@ -18643,6 +19027,10 @@
 				<name>Brawling</name>
 				<modifier>0</modifier>
 			</default>
+			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
 			<usage>Рубящий</usage>
 		</melee_weapon>
 		<modifier version="1" enabled="no">
@@ -18693,10 +19081,49 @@
 			</default>
 			<default>
 				<type>Skill</type>
+				<name>Broadsword</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Jitte/Sai</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
 				<name>Knife</name>
 				<modifier>0</modifier>
 			</default>
-			<usage>Рубящий</usage>
+			<default>
+				<type>Skill</type>
+				<name>Saber</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Smallsword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Tonfa</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Main-Gauche</name>
+				<modifier>-3</modifier>
+			</default>
+			<usage>Рубящий · делитель брони (3) вручную</usage>
 		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long (длинный)</name>
@@ -18912,10 +19339,49 @@
 			</default>
 			<default>
 				<type>Skill</type>
+				<name>Broadsword</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Jitte/Sai</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
 				<name>Knife</name>
 				<modifier>0</modifier>
 			</default>
-			<usage>Рубящий</usage>
+			<default>
+				<type>Skill</type>
+				<name>Saber</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Smallsword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Tonfa</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Main-Gauche</name>
+				<modifier>-3</modifier>
+			</default>
+			<usage>Рубящий · делитель брони (10) вручную</usage>
 		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long (длинный)</name>
@@ -19105,7 +19571,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 4</notes>
+		<notes>уровней 4 · При расчёте урона этого импланта использовать ударную ST носителя +4</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
 			<cost type="points">-4</cost>
@@ -19301,11 +19767,30 @@
 				<modifier>0</modifier>
 			</default>
 			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+			<default>
 				<type>Skill</type>
 				<name>Knife</name>
 				<modifier>0</modifier>
 			</default>
-			<usage>Колющий</usage>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Main-Gauche</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>-3</modifier>
+			</default>
+			<usage>Колющий · делитель брони (3) вручную</usage>
 		</melee_weapon>
 		<modifier version="1" enabled="no">
 			<name>Не может парировать</name>
@@ -19532,9 +20017,23 @@
 				<modifier>0</modifier>
 			</default>
 			<default>
+				<type>DX</type>
+				<modifier>-5</modifier>
+			</default>
+			<default>
 				<type>Skill</type>
 				<name>Axe/Mace</name>
 				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Two-Handed Flail</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Two-Handed Axe/Mace</name>
+				<modifier>-3</modifier>
 			</default>
 			<usage>Дробящий</usage>
 		</melee_weapon>
@@ -19684,6 +20183,28 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<ranged_weapon>
+		<damage level_mod="yes">1d(5) cut</damage>
+		<accuracy>6</accuracy>
+		<range>10/100</range>
+		<rate_of_fire>1</rate_of_fire>
+		<recoil>1</recoil>
+		<default>
+			<type>Skill</type>
+			<name>Innate Attack</name>
+			<specialization>Projectile</specialization>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Innate Attack</name>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-4</modifier>
+		</default>
+	<shots>1</shots></ranged_weapon>
 		<modifier version="1" enabled="no">
 			<name>-2 к кубам повреждений</name>
 			<cost type="points">-3</cost>
@@ -19888,6 +20409,28 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<ranged_weapon>
+		<damage level_mod="yes">1d(0.2) pi-</damage>
+		<accuracy>4</accuracy>
+		<range>50/100</range>
+		<rate_of_fire>1</rate_of_fire>
+		<recoil>1</recoil>
+		<default>
+			<type>Skill</type>
+			<name>Innate Attack</name>
+			<specialization>Projectile</specialization>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Innate Attack</name>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-4</modifier>
+		</default>
+	</ranged_weapon>
 		<modifier version="1" enabled="no">
 			<name>-2 к кубам повреждений</name>
 			<cost type="points">-3</cost>
@@ -21215,6 +21758,10 @@
 				<modifier>0</modifier>
 			</default>
 			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+			<default>
 				<type>Skill</type>
 				<name>Karate</name>
 				<modifier>0</modifier>
@@ -21527,6 +22074,10 @@
 			<default>
 				<type>Skill</type>
 				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
 				<modifier>0</modifier>
 			</default>
 			<default>
@@ -21871,10 +22422,49 @@
 			</default>
 			<default>
 				<type>Skill</type>
+				<name>Broadsword</name>
+				<modifier>-2</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Jitte/Sai</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Saber</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Smallsword</name>
+				<modifier>-4</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Tonfa</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
 				<name>Brawling</name>
 				<modifier>0</modifier>
 			</default>
-			<usage>Рубящий</usage>
+			<usage>Рубящий · делитель брони (3) вручную</usage>
 		</melee_weapon>
 		<modifier version="1" enabled="yes">
 			<name>Long (длинный)</name>
@@ -22090,11 +22680,30 @@
 				<modifier>0</modifier>
 			</default>
 			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+			<default>
 				<type>Skill</type>
 				<name>Knife</name>
 				<modifier>0</modifier>
 			</default>
-			<usage>Колющий</usage>
+			<default>
+				<type>Skill</type>
+				<name>Force Sword</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Main-Gauche</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>-3</modifier>
+			</default>
+			<usage>Колющий · делитель брони (5) вручную</usage>
 		</melee_weapon>
 		<modifier version="1" enabled="no">
 			<name>Не может парировать</name>
@@ -22584,7 +23193,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 4</notes>
+		<notes>уровней 4 · При расчёте урона этого импланта использовать ударную ST носителя +4</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
 			<cost type="points">-4</cost>
@@ -22770,6 +23379,27 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<skill_bonus>
+			<name compare="contains">fast-draw</name>
+			<specialization compare="is anything"></specialization>
+			<amount>1</amount>
+		</skill_bonus>
+		<attribute_bonus>
+			<attribute>dodge</attribute>
+			<amount>1</amount>
+		</attribute_bonus>
+		<attribute_bonus>
+			<attribute>parry</attribute>
+			<amount>1</amount>
+		</attribute_bonus>
+		<attribute_bonus>
+			<attribute>block</attribute>
+			<amount>1</amount>
+		</attribute_bonus>
+		<attribute_bonus>
+			<attribute>fright check</attribute>
+			<amount>2</amount>
+		</attribute_bonus>
 		<modifier version="1" enabled="yes">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -22984,7 +23614,7 @@
 Гироскопический вестибулярный блок. Идеальное равновесие: карниз, трос и палуба в шторм перестают быть проблемой.
 
 Доступность: малая операция, счёт клиники $1 000, итого $8 000.</description-loc>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Klutz</name>
 		<name-loc>Неуклюжий</name-loc>
 		<base_points>-5</base_points>
@@ -23022,6 +23652,21 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<skill_bonus>
+		<name compare="starts with">piloting</name>
+		<specialization compare="is anything"></specialization>
+		<amount>1</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">acrobatics</name>
+		<specialization compare="is anything"></specialization>
+		<amount>1</amount>
+	</skill_bonus>
+		<skill_bonus>
+		<name compare="is">climbing</name>
+		<specialization compare="is anything"></specialization>
+		<amount>1</amount>
+	</skill_bonus>
 		<modifier version="1" enabled="no">
 			<name>Временный недостаток (Электрический)</name>
 			<cost type="percentage">-20</cost>
@@ -23616,7 +24261,7 @@
 			<reference>B111</reference>
 		</modifier>
 	</advantage>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Draining</name>
 		<name-loc>Истощение (@Вещество@)</name-loc>
 		<base_points>-15</base_points>
@@ -23765,7 +24410,7 @@
 		</categories>
 		<attribute_bonus>
 			<attribute>speed</attribute>
-			<amount per_level="yes">1</amount>
+			<amount per_level="yes">0.25</amount>
 		</attribute_bonus>
 		<notes>уровней 4</notes>
 		<modifier version="1" enabled="no" radiogroup="1">
@@ -24552,6 +25197,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute limitation="lifting only">st</attribute>
+		<amount per_level="yes">1</amount>
+	</attribute_bonus>
 		<notes>уровней 3</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
@@ -24667,7 +25316,7 @@
 			<reference>B143</reference>
 		</modifier>
 	</advantage>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Striking ST</name>
 		<name-loc>Ударная сила 3</name-loc>
 		<points_per_level>5</points_per_level>
@@ -24677,6 +25326,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute limitation="striking only">st</attribute>
+		<amount per_level="yes">1</amount>
+	</attribute_bonus>
 		<notes>уровней 3</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
@@ -26000,6 +26653,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute limitation="lifting only">st</attribute>
+		<amount per_level="yes">1</amount>
+	</attribute_bonus>
 		<notes>уровней 3</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
@@ -26135,6 +26792,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute limitation="lifting only">st</attribute>
+		<amount per_level="yes">1</amount>
+	</attribute_bonus>
 		<notes>уровней 25</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
@@ -26272,6 +26933,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute limitation="striking only">st</attribute>
+		<amount per_level="yes">1</amount>
+	</attribute_bonus>
 		<notes>уровней 25</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
@@ -26414,7 +27079,7 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
-		<notes>уровней 70</notes>
+		<notes>уровней 70 · Защита действует со спины. Примените вручную при совпадении зоны и типа урона.</notes>
 		<modifier version="1" enabled="no">
 			<name>Силовое поле (Force Field)</name>
 			<cost type="percentage">20</cost>
@@ -26583,6 +27248,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute limitation="lifting only">st</attribute>
+		<amount per_level="yes">1</amount>
+	</attribute_bonus>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
 			<cost type="points">4</cost>
@@ -26707,6 +27376,10 @@
 		<categories>
 			<category>Advantage</category>
 		</categories>
+		<attribute_bonus>
+		<attribute limitation="striking only">st</attribute>
+		<amount per_level="yes">1</amount>
+	</attribute_bonus>
 		<notes>уровней 3</notes>
 		<modifier version="1" enabled="no">
 			<name>Используете правило KYOS</name>
@@ -27550,7 +28223,7 @@
 Серийный биопластовый половой протез. Сверх прямого назначения даёт феноменальную гибкость и способность растягиваться — узел собран из тех же полимеров, что и полискин.
 
 Доступность: серьёзная операция, счёт клиники $10 000, итого $15 000.</description-loc>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Flexibility (Double-Jointed)</name>
 		<name-loc>Гибкость (Феноменальная)</name-loc>
 		<base_points>15</base_points>
@@ -27690,7 +28363,7 @@
 			<reference>B143</reference>
 		</modifier>
 	</advantage>
-	<advantage version="2">
+	<advantage version="2" round_down="yes">
 		<name>Stretching</name>
 		<name-loc>Растягивание</name-loc>
 		<points_per_level>6</points_per_level>

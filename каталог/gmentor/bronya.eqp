@@ -2,7 +2,7 @@
 <name>Час до Полуночи: броня</name>
 <notes>Броня кампании из данные/armor.yaml. 141 шт.</notes>
 <equipment_list>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>ballistic</description>
 	<notes>18 шт.</notes>
 <equipment version="3" state="not carried">
@@ -10,14 +10,26 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 8</notes>
+	<notes>гибкая · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -33,18 +45,46 @@
 	<value>900</value>
 	<weight>6</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 8</notes>
+	<notes>гибкая · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -60,10 +100,16 @@
 	<value>30</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -79,14 +125,26 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 8</notes>
+	<notes>гибкая · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -102,10 +160,16 @@
 	<value>300</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 8</notes>
+	<notes>гибкая · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -121,10 +185,16 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 8</notes>
+	<notes>гибкая · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>24</v></amount>
+		<location>full body except eyes</location>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body except eyes</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -140,14 +210,26 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 6</notes>
+	<notes>гибкая · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -163,18 +245,46 @@
 	<value>900</value>
 	<weight>6</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 6</notes>
+	<notes>гибкая · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -190,10 +300,16 @@
 	<value>30</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 3</notes>
+	<notes>гибкая · DR 9 — колющий и режущий, DR 3 — всё остальное</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>9</v></amount>
+		<amount>3</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>6</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -209,14 +325,26 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 6</notes>
+	<notes>гибкая · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -232,10 +360,16 @@
 	<value>300</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 6</notes>
+	<notes>гибкая · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -251,10 +385,16 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 6</notes>
+	<notes>гибкая · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>18</v></amount>
+		<location>full body except eyes</location>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body except eyes</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -270,14 +410,26 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -293,18 +445,46 @@
 	<value>900</value>
 	<weight>6</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -320,10 +500,16 @@
 	<value>30</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 2</notes>
+	<notes>гибкая · DR 6 — колющий и режущий, DR 2 — всё остальное</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>6</v></amount>
+		<amount>2</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>4</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -339,14 +525,26 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -362,10 +560,16 @@
 	<value>300</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -381,10 +585,16 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>12</v></amount>
+		<location>full body except eyes</location>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body except eyes</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -396,7 +606,7 @@
 	<description-loc>Reflex Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>tactical_vest</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -407,7 +617,7 @@
 	<notes>надевается на Рефлексный тактический жилет</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>34</v></amount>
+		<amount>34</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -426,7 +636,7 @@
 	<notes>надевается на Нановолоконный тактический жилет</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>46</v></amount>
+		<amount>46</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -445,7 +655,7 @@
 	<notes>надевается на Монокризовый тактический жилет</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>69</v></amount>
+		<amount>69</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -461,14 +671,26 @@
 	<value>900</value>
 	<weight>9</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 15</notes>
+	<notes>гибкая · DR 36 — колющий и режущий, DR 15 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>36</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>21</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>36</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>21</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -484,14 +706,26 @@
 	<value>900</value>
 	<weight>9</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 10</notes>
+	<notes>гибкая · DR 24 — колющий и режущий, DR 10 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>14</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>24</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>14</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -507,14 +741,26 @@
 	<value>900</value>
 	<weight>9</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 7</notes>
+	<notes>гибкая · DR 18 — колющий и режущий, DR 7 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>18</v></amount>
+		<amount>7</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>11</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>18</v></amount>
+		<amount>7</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>11</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -526,7 +772,7 @@
 	<description-loc>Reflex Tactical Vest</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>boots</description>
 	<notes>4 шт.</notes>
 <equipment version="3" state="not carried">
@@ -534,10 +780,10 @@
 	<value>150</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 6</notes>
+	<notes>DR 12 — удар в подошву (кол, мина нажимного действия), DR 6 — любой другой угол — половина DR</notes>
 	<dr_bonus>
 		<location>feet</location>
-		<amount><v>12</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -553,10 +799,10 @@
 	<value>150</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 9</notes>
+	<notes>DR 18 — удар в подошву (кол, мина нажимного действия), DR 9 — любой другой угол — половина DR</notes>
 	<dr_bonus>
 		<location>feet</location>
-		<amount><v>18</v></amount>
+		<amount>9</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -572,10 +818,10 @@
 	<value>150</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 15</notes>
+	<notes>DR 30 — удар в подошву (кол, мина нажимного действия), DR 15 — любой другой угол — половина DR</notes>
 	<dr_bonus>
 		<location>feet</location>
-		<amount><v>30</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -593,7 +839,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>feet</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -605,7 +851,7 @@
 	<description-loc>Assault Boots</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>laser_resistant</description>
 	<notes>12 шт.</notes>
 <equipment version="3" state="not carried">
@@ -613,14 +859,14 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 24 — жгучий и ударный урон лазера любого типа, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -636,14 +882,14 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 24 — жгучий и ударный урон лазера любого типа, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -659,10 +905,10 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 4</notes>
+	<notes>гибкая · DR 24 — жгучий и ударный урон лазера любого типа, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -678,10 +924,10 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 6</notes>
+	<notes>гибкая · DR 36 — жгучий и ударный урон лазера любого типа, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -697,14 +943,14 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 6</notes>
+	<notes>гибкая · DR 36 — жгучий и ударный урон лазера любого типа, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -720,14 +966,14 @@
 	<value>1500</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 0 · суперсайенс — в кампании нет</notes>
+	<notes>гибкая · DR 40 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное · суперсайенс — в кампании нет</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>40</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>40</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -743,10 +989,10 @@
 	<value>3000</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 0 · суперсайенс — в кампании нет</notes>
+	<notes>гибкая · DR 40 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное · суперсайенс — в кампании нет</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>40</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -762,10 +1008,18 @@
 	<value>250</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 0 · суперсайенс — в кампании нет</notes>
+	<notes>гибкая · DR 40 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное · суперсайенс — в кампании нет</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>40</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -781,10 +1035,10 @@
 	<value>300</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 0</notes>
+	<notes>гибкая · DR 20 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -800,14 +1054,14 @@
 	<value>150</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 0</notes>
+	<notes>гибкая · DR 20 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -823,10 +1077,18 @@
 	<value>25</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 0</notes>
+	<notes>гибкая · DR 20 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -842,14 +1104,14 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 6</notes>
+	<notes>гибкая · DR 36 — жгучий и ударный урон лазера любого типа, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -861,7 +1123,7 @@
 	<description-loc>Ablative Nanoplas Trousers</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>bioplas</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
@@ -869,18 +1131,46 @@
 	<value>1800</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 5</notes>
+	<notes>гибкая · DR 15 — жгучий и колющий, DR 5 — треть DR против прочих типов</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -896,10 +1186,16 @@
 	<value>60</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 5</notes>
+	<notes>гибкая · DR 15 — жгучий и колющий, DR 5 — треть DR против прочих типов</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -915,10 +1211,16 @@
 	<value>2400</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 5</notes>
+	<notes>гибкая · DR 15 — жгучий и колющий, DR 5 — треть DR против прочих типов</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -930,7 +1232,7 @@
 	<description-loc>Bioplas Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>energy_cloth</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -941,11 +1243,11 @@
 	<notes>гибкая</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -964,15 +1266,19 @@
 	<notes>гибкая</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -991,7 +1297,7 @@
 	<notes>гибкая</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1010,11 +1316,11 @@
 	<notes>гибкая</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1033,7 +1339,7 @@
 	<notes>гибкая</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1052,7 +1358,7 @@
 	<notes>гибкая</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1064,7 +1370,7 @@
 	<description-loc>Energy Cloth Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>rigid</description>
 	<notes>12 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1074,7 +1380,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -1092,7 +1398,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -1110,7 +1416,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -1128,7 +1434,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1147,11 +1453,11 @@
 	<notes>надевается на Лёгкий пехотный шлем</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -1170,11 +1476,11 @@
 	<notes>надевается на Лёгкий пехотный шлем</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -1193,11 +1499,11 @@
 	<notes>надевается на Лёгкий пехотный шлем</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -1216,11 +1522,11 @@
 	<notes>надевается на Лёгкий пехотный шлем</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>40</v></amount>
+		<amount>40</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>40</v></amount>
+		<amount>40</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1238,7 +1544,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>18</v></amount>
+		<amount>18</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -1256,7 +1562,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>24</v></amount>
+		<amount>24</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -1274,7 +1580,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>36</v></amount>
+		<amount>36</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -1292,7 +1598,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>48</v></amount>
+		<amount>48</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1304,7 +1610,7 @@
 	<description-loc>Light Infantry Helmet</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>clamshell</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1314,7 +1620,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1332,7 +1638,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>45</v></amount>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1350,7 +1656,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>60</v></amount>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1368,7 +1674,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>45</v></amount>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1386,7 +1692,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>60</v></amount>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1404,7 +1710,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>90</v></amount>
+		<amount>90</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1416,7 +1722,7 @@
 	<description-loc>Heavy Clamshell</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>tacsuit</description>
 	<notes>4 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1424,10 +1730,16 @@
 	<value>3000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 20 · питание C/24 hr.</notes>
+	<notes>гибкая · DR 40 — колющий и режущий, DR 20 — половина DR против прочего · питание C/24 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>40</v></amount>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>20</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1443,10 +1755,16 @@
 	<value>3000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 15 · питание C/18 hr.</notes>
+	<notes>гибкая · DR 30 — колющий и режущий, DR 15 — половина DR против прочего · питание C/18 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>30</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>15</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1462,10 +1780,16 @@
 	<value>3000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 10 · питание C/12 hr.</notes>
+	<notes>гибкая · DR 20 — колющий и режущий, DR 10 — половина DR против прочего · питание C/12 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>20</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>10</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1484,7 +1808,7 @@
 	<notes>гибкая · питание C/36 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -1496,7 +1820,7 @@
 	<description-loc>Energy Tacsuit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>sealed_combat</description>
 	<notes>8 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1504,10 +1828,34 @@
 	<value>10000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 30</notes>
+	<notes>DR 50 — попадания в торс, DR 30 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>50</v></amount>
+		<location>neck</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1523,10 +1871,34 @@
 	<value>10000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 45</notes>
+	<notes>DR 75 — попадания в торс, DR 45 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>75</v></amount>
+		<location>neck</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1542,10 +1914,34 @@
 	<value>10000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 60</notes>
+	<notes>DR 100 — попадания в торс, DR 60 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>100</v></amount>
+		<location>neck</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1561,10 +1957,34 @@
 	<value>10000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 90</notes>
+	<notes>DR 150 — попадания в торс, DR 90 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>150</v></amount>
+		<location>neck</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>90</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -1580,10 +2000,34 @@
 	<value>20000</value>
 	<weight>45</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 30</notes>
+	<notes>DR 50 — попадания в торс, DR 30 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>50</v></amount>
+		<location>neck</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1599,10 +2043,34 @@
 	<value>20000</value>
 	<weight>45</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 45</notes>
+	<notes>DR 75 — попадания в торс, DR 45 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>75</v></amount>
+		<location>neck</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1618,10 +2086,34 @@
 	<value>20000</value>
 	<weight>45</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 60</notes>
+	<notes>DR 100 — попадания в торс, DR 60 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>100</v></amount>
+		<location>neck</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1637,10 +2129,34 @@
 	<value>20000</value>
 	<weight>45</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 90</notes>
+	<notes>DR 150 — попадания в торс, DR 90 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>150</v></amount>
+		<location>neck</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>90</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -1652,7 +2168,7 @@
 	<description-loc>Space Armor</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>helmets</description>
 	<notes>19 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1663,7 +2179,15 @@
 	<notes>гибкая · питание -</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>5</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>5</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -1682,7 +2206,15 @@
 	<notes>гибкая · питание -</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>8</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>8</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -1701,7 +2233,15 @@
 	<notes>гибкая · питание -</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1717,10 +2257,18 @@
 	<value>3000</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 30</notes>
+	<notes>DR 40 — попадания в череп, DR 30 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>40</v></amount>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1736,10 +2284,18 @@
 	<value>3000</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 45 · питание -</notes>
+	<notes>DR 60 — попадания в череп, DR 45 — лицо и глаза · питание -</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>60</v></amount>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1755,10 +2311,18 @@
 	<value>3000</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 60 · питание -</notes>
+	<notes>DR 80 — попадания в череп, DR 60 — лицо и глаза · питание -</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>80</v></amount>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1774,10 +2338,18 @@
 	<value>3000</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 60 · питание -</notes>
+	<notes>DR 100 — попадания в череп, DR 60 — лицо и глаза · питание -</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>100</v></amount>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -1793,10 +2365,18 @@
 	<value>2000</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 15 · питание B/24 hr.</notes>
+	<notes>DR 20 — попадания в череп, DR 15 — лицо и глаза · питание B/24 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -1812,10 +2392,18 @@
 	<value>2000</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 22 · питание B/36 hr.</notes>
+	<notes>DR 30 — попадания в череп, DR 22 — лицо и глаза · питание B/36 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>22</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>22</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -1831,10 +2419,18 @@
 	<value>2000</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 30 · питание B/48 hr.</notes>
+	<notes>DR 40 — попадания в череп, DR 30 — лицо и глаза · питание B/48 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>40</v></amount>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -1850,10 +2446,18 @@
 	<value>2000</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 45 · питание B/48 hr.</notes>
+	<notes>DR 60 — попадания в череп, DR 45 — лицо и глаза · питание B/48 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>60</v></amount>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1872,7 +2476,15 @@
 	<notes>питание B/24 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>6</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -1891,7 +2503,15 @@
 	<notes>питание B/36 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>9</v></amount>
+		<amount>9</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>9</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>9</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -1910,7 +2530,15 @@
 	<notes>питание B/36 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>20</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -1929,7 +2557,15 @@
 	<notes>питание B/36 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1945,10 +2581,18 @@
 	<value>2000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 12 · питание B/12 hr.</notes>
+	<notes>DR 18 — попадания в череп, DR 12 — лицо и глаза · питание B/12 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>18</v></amount>
+		<amount>18</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>12</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>12</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1964,10 +2608,18 @@
 	<value>2000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 18 · питание B/18 hr.</notes>
+	<notes>DR 27 — попадания в череп, DR 18 — лицо и глаза · питание B/18 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>27</v></amount>
+		<amount>27</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>18</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>18</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1983,10 +2635,18 @@
 	<value>2000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 24 · питание B/24 hr.</notes>
+	<notes>DR 36 — попадания в череп, DR 24 — лицо и глаза · питание B/24 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>36</v></amount>
+		<amount>36</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>24</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>24</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -2002,10 +2662,18 @@
 	<value>2000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 36 · питание B/36 hr.</notes>
+	<notes>DR 54 — попадания в череп, DR 36 — лицо и глаза · питание B/36 hr.</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>54</v></amount>
+		<amount>54</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>36</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>36</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -2017,7 +2685,7 @@
 	<description-loc>Combat Infantry Helmet</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>exoskeleton</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2025,18 +2693,22 @@
 	<value>25000</value>
 	<weight>50</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 0 · питание D/12 hr.</notes>
+	<notes>DR 10 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное · питание D/12 hr.</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>10</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>10</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>10</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -2055,15 +2727,19 @@
 	<notes>питание C/1 hr. · суперсайенс — в кампании нет</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>50</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -2079,18 +2755,22 @@
 	<value>10000</value>
 	<weight>10</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 0 · питание 2C/8 hr.</notes>
+	<notes>DR 12 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное · питание 2C/8 hr.</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>12</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>12</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>12</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2106,10 +2786,10 @@
 	<value>50000</value>
 	<weight>200</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 0 · питание E/24 hr.</notes>
+	<notes>DR 20 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное · питание E/24 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -2125,14 +2805,14 @@
 	<value>12000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 0 · питание 2D/24 hr.</notes>
+	<notes>DR 8 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное · питание 2D/24 hr.</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>8</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>8</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2148,18 +2828,22 @@
 	<value>50000</value>
 	<weight>50</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 0 · питание D/12 hr.</notes>
+	<notes>DR 20 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное · питание D/12 hr.</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -2171,7 +2855,7 @@
 	<description-loc>Ranger Exoskeleton</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>battlesuit</description>
 	<notes>17 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2179,10 +2863,34 @@
 	<value>200000</value>
 	<weight>500</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 150 · питание 10 yr.</notes>
+	<notes>DR 200 — торс (и череп у доспехов, кроющих всё), DR 150 — прочие места · питание 10 yr.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>200</v></amount>
+		<location>neck</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>200</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>150</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>1</legality_class>
@@ -2198,10 +2906,18 @@
 	<value>300000</value>
 	<weight>800</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 120 · питание E/24 hr.</notes>
+	<notes>DR 200 — торс (и череп у доспехов, кроющих всё), DR 120 — прочие места · питание E/24 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>200</v></amount>
+		<amount>120</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>skull</location>
+		<amount>80</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2219,8 +2935,32 @@
 	<quantity>1</quantity>
 	<notes>питание 5 yr.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>300</v></amount>
+		<location>neck</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>300</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>1</legality_class>
@@ -2238,8 +2978,32 @@
 	<quantity>1</quantity>
 	<notes>гибкая · питание 10 yr.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>80</v></amount>
+		<location>neck</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>80</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -2257,8 +3021,32 @@
 	<quantity>1</quantity>
 	<notes>гибкая · питание D/1 wk.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>40</v></amount>
+		<location>neck</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>40</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -2274,10 +3062,18 @@
 	<value>330000</value>
 	<weight>950</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 120 · питание 2E/48 hr.</notes>
+	<notes>DR 200 — торс (и череп у доспехов, кроющих всё), DR 120 — прочие места · питание 2E/48 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>200</v></amount>
+		<amount>120</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>skull</location>
+		<amount>80</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2295,8 +3091,32 @@
 	<quantity>1</quantity>
 	<notes>питание 2E/1 wk.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>140</v></amount>
+		<location>neck</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>140</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -2312,10 +3132,18 @@
 	<value>320000</value>
 	<weight>900</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 120 · питание E/24 hr.</notes>
+	<notes>DR 200 — торс (и череп у доспехов, кроющих всё), DR 120 — прочие места · питание E/24 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>200</v></amount>
+		<amount>120</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>skull</location>
+		<amount>80</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2333,8 +3161,32 @@
 	<quantity>1</quantity>
 	<notes>гибкая · питание D/4 wk.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>100</v></amount>
+		<location>neck</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>100</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -2352,8 +3204,32 @@
 	<quantity>1</quantity>
 	<notes>питание E/48 hr.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>40</v></amount>
+		<location>neck</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>40</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -2369,10 +3245,34 @@
 	<value>80000</value>
 	<weight>150</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 50 · питание E/18 hr.</notes>
+	<notes>DR 70 — торс (и череп у доспехов, кроющих всё), DR 50 — прочие места · питание E/18 hr.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>70</v></amount>
+		<location>neck</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>70</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2388,10 +3288,34 @@
 	<value>200000</value>
 	<weight>480</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 100 · питание 10 yr.</notes>
+	<notes>DR 150 — торс (и череп у доспехов, кроющих всё), DR 100 — прочие места · питание 10 yr.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>150</v></amount>
+		<location>neck</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>100</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -2407,10 +3331,18 @@
 	<value>10000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 50 · питание C/18 hr. · надевается на Силовая боевая броня</notes>
+	<notes>DR 70 — торс (и череп у доспехов, кроющих всё), DR 50 — прочие места · питание C/18 hr. · надевается на Силовая боевая броня</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>70</v></amount>
+		<amount>70</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2426,10 +3358,18 @@
 	<value>10000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 75 · питание C/24 hr. · надевается на Штурмовой боевой доспех</notes>
+	<notes>DR 105 — торс (и череп у доспехов, кроющих всё), DR 75 — прочие места · питание C/24 hr. · надевается на Штурмовой боевой доспех</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>105</v></amount>
+		<amount>105</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>75</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -2445,10 +3385,18 @@
 	<value>10000</value>
 	<weight>20</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 100 · питание 10 yr. · надевается на Тяжёлый боевой доспех</notes>
+	<notes>DR 150 — торс (и череп у доспехов, кроющих всё), DR 100 — прочие места · питание 10 yr. · надевается на Тяжёлый боевой доспех</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>150</v></amount>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>100</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -2464,10 +3412,18 @@
 	<value>10000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 150 · питание 10 yr. · надевается на Боевой доспех «Дредноут»</notes>
+	<notes>DR 200 — торс (и череп у доспехов, кроющих всё), DR 150 — прочие места · питание 10 yr. · надевается на Боевой доспех «Дредноут»</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>200</v></amount>
+		<amount>200</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>150</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>1</legality_class>
@@ -2483,10 +3439,34 @@
 	<value>80000</value>
 	<weight>150</weight>
 	<quantity>1</quantity>
-	<notes>DR против дробящего 75 · питание E/24 hr.</notes>
+	<notes>DR 105 — торс (и череп у доспехов, кроющих всё), DR 75 — прочие места · питание E/24 hr.</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>105</v></amount>
+		<location>neck</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>105</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>75</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -2498,7 +3478,7 @@
 	<description-loc>Commando Battlesuit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>vacc</description>
 	<notes>8 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2509,7 +3489,7 @@
 	<notes>гибкая · питание 2C/24 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>6</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2525,10 +3505,17 @@
 	<value>10000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 3 · питание 2C/6 wk.</notes>
+	<notes>гибкая · DR 3 против cor, cr и tox, DR 15 против остальных типов · питание 2C/6 wk.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>-12</amount>
+		<damage-type>cor</damage-type>
+		<damage-type>cr</damage-type>
+		<damage-type>tox</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -2544,10 +3531,16 @@
 	<value>12000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 20 · питание 2C/48 hr.</notes>
+	<notes>гибкая · DR 40 — колющий и режущий, DR 20 — всё остальное · питание 2C/48 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>40</v></amount>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>20</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -2563,10 +3556,16 @@
 	<value>12000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 15 · питание 2C/36 hr.</notes>
+	<notes>гибкая · DR 30 — колющий и режущий, DR 15 — всё остальное · питание 2C/36 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>30</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>15</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -2582,10 +3581,16 @@
 	<value>12000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>гибкая · DR против дробящего 10 · питание 2C/24 hr.</notes>
+	<notes>гибкая · DR 20 — колющий и режущий, DR 10 — всё остальное · питание 2C/24 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>20</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>10</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -2604,7 +3609,7 @@
 	<notes>гибкая · питание -</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -2623,7 +3628,7 @@
 	<notes>гибкая · питание 2C/36 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>6</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2642,7 +3647,7 @@
 	<notes>гибкая · питание 2C/72 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -2654,7 +3659,7 @@
 	<description-loc>Energy Vacc Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>survival</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2665,7 +3670,7 @@
 	<notes>гибкая · питание -</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2684,7 +3689,7 @@
 	<notes>гибкая · питание D/24 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>5</v></amount>
+		<amount>5</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2703,7 +3708,7 @@
 	<notes>гибкая · питание -</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2722,7 +3727,7 @@
 	<notes>гибкая · питание C/1 wk.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2741,7 +3746,7 @@
 	<notes>гибкая · питание C/24 hr.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2760,7 +3765,7 @@
 	<notes>гибкая · питание 2C/1 wk.</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>5</v></amount>
+		<amount>5</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2772,7 +3777,7 @@
 	<description-loc>Expedition Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>environmental</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2782,11 +3787,11 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2804,11 +3809,11 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2826,11 +3831,11 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2848,11 +3853,11 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2870,7 +3875,7 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>0</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -2888,11 +3893,11 @@
 	<quantity>1</quantity>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>

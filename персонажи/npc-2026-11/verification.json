@@ -1,0 +1,1491 @@
+{
+  "method": "Изолированный Chromium, публичный JS GMentor; /chars/ подменён локальными XML, сетевые записи блокированы",
+  "date": "2026-11-23",
+  "results": [
+    {
+      "name": "ACADEMI BlackRich — оператор «Бастион»",
+      "total": "300",
+      "left": [
+        "0"
+      ],
+      "skills": [
+        {
+          "name": "Guns",
+          "spec": "Rifle",
+          "level": "18",
+          "point": "16"
+        },
+        {
+          "name": "Guns",
+          "spec": "Pistol",
+          "level": "18",
+          "point": "8"
+        },
+        {
+          "name": "Fast-Draw",
+          "spec": "Long Arm",
+          "level": "15",
+          "point": "2"
+        },
+        {
+          "name": "Fast-Draw",
+          "spec": "Pistol",
+          "level": "15",
+          "point": "2"
+        },
+        {
+          "name": "Fast-Draw",
+          "spec": "Ammo",
+          "level": "15",
+          "point": "2"
+        },
+        {
+          "name": "Tactics",
+          "spec": null,
+          "level": "13",
+          "point": "8"
+        },
+        {
+          "name": "Soldier",
+          "spec": null,
+          "level": "13",
+          "point": "4"
+        },
+        {
+          "name": "Observation",
+          "spec": null,
+          "level": "15",
+          "point": "4"
+        },
+        {
+          "name": "Stealth",
+          "spec": null,
+          "level": "14",
+          "point": "8"
+        },
+        {
+          "name": "Camouflage",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Judo",
+          "spec": null,
+          "level": "12",
+          "point": "4"
+        },
+        {
+          "name": "Brawling",
+          "spec": null,
+          "level": "15",
+          "point": "4"
+        },
+        {
+          "name": "First Aid",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Driving",
+          "spec": "Automobile",
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Navigation",
+          "spec": "Land",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Climbing",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Swimming",
+          "spec": null,
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Running",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Hiking",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Explosives",
+          "spec": "Demolition",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Armoury",
+          "spec": "Small Arms",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Search",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Electronics Operation",
+          "spec": "Communications",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Computer Operation",
+          "spec": null,
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Survival",
+          "spec": "Desert",
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Leadership",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Savoir-Faire",
+          "spec": "Military",
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Throwing",
+          "spec": null,
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "Forced Entry",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Intimidation",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Tracking",
+          "spec": null,
+          "level": "13",
+          "point": "1"
+        }
+      ],
+      "dodge": "9",
+      "quirks": "-5",
+      "disads": "-50",
+      "weapons": [
+        {
+          "name": "Armaham STORM",
+          "level": "20",
+          "damage": "6d+2(3) pi-"
+        },
+        {
+          "name": "Armaham Defender",
+          "level": "18",
+          "damage": "3d(3) pi-"
+        }
+      ],
+      "attributes": [
+        [
+          "st_result",
+          "13"
+        ],
+        [
+          "dx_result",
+          "13"
+        ],
+        [
+          "iq_result",
+          "12"
+        ],
+        [
+          "ht_result",
+          "13"
+        ],
+        [
+          "will_result",
+          "14"
+        ],
+        [
+          "perception_result",
+          "14"
+        ],
+        [
+          "speed_result",
+          "6.75"
+        ],
+        [
+          "move_result",
+          "6"
+        ]
+      ],
+      "boosted_speed": null,
+      "sha256": "3516d2b08bb1c3caca6e5a2fbfaad78be2201c460250e586de6842d3f33301c4",
+      "file": "academi-blackrich.gmentor.xml",
+      "errors": []
+    },
+    {
+      "name": "Мако — киберпсих «Молот-прилив»",
+      "total": "250",
+      "left": [
+        "0"
+      ],
+      "skills": [
+        {
+          "name": "Brawling",
+          "spec": null,
+          "level": "19",
+          "point": "20"
+        },
+        {
+          "name": "Shortsword",
+          "spec": null,
+          "level": "17",
+          "point": "16"
+        },
+        {
+          "name": "Wrestling",
+          "spec": null,
+          "level": "15",
+          "point": "8"
+        },
+        {
+          "name": "Guns",
+          "spec": "Shotgun",
+          "level": "15",
+          "point": "4"
+        },
+        {
+          "name": "Intimidation",
+          "spec": null,
+          "level": "12",
+          "point": "4"
+        },
+        {
+          "name": "Streetwise",
+          "spec": null,
+          "level": "7",
+          "point": "4"
+        },
+        {
+          "name": "Running",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Swimming",
+          "spec": null,
+          "level": "15",
+          "point": "2"
+        },
+        {
+          "name": "Boating",
+          "spec": "Motorboat",
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Climbing",
+          "spec": null,
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Jumping",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Throwing",
+          "spec": null,
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Observation",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Area Knowledge",
+          "spec": "New Venice",
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Scrounging",
+          "spec": null,
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Urban Survival",
+          "spec": null,
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Driving",
+          "spec": "Automobile",
+          "level": "12",
+          "point": "1"
+        }
+      ],
+      "dodge": "11",
+      "quirks": "-5",
+      "disads": "-40",
+      "weapons": [
+        {
+          "name": "Striker, Cutting (Forearm)",
+          "level": "17",
+          "damage": "thr:+2 cut(10)"
+        },
+        {
+          "name": "Teeth, Sharp",
+          "level": "19",
+          "damage": "thr-1:+1 cut"
+        },
+        {
+          "name": "Armaham M7 Super 12mm",
+          "level": "15",
+          "damage": "8d-1 pi++"
+        }
+      ],
+      "attributes": [
+        [
+          "st_result",
+          "15"
+        ],
+        [
+          "dx_result",
+          "13"
+        ],
+        [
+          "iq_result",
+          "10"
+        ],
+        [
+          "ht_result",
+          "14"
+        ],
+        [
+          "will_result",
+          "12"
+        ],
+        [
+          "perception_result",
+          "12"
+        ],
+        [
+          "speed_result",
+          "7"
+        ],
+        [
+          "move_result",
+          "7"
+        ]
+      ],
+      "boosted_speed": "8",
+      "sha256": "d5094f080c0618cf14be74ce58758088407e41be8a4356d8225766b927c8f23c",
+      "file": "mako-psih.gmentor.xml",
+      "errors": []
+    },
+    {
+      "name": "Мако — Шов",
+      "total": "175",
+      "left": [
+        "0"
+      ],
+      "skills": [
+        {
+          "name": "Surgery",
+          "spec": null,
+          "level": "16",
+          "point": "16"
+        },
+        {
+          "name": "Physician",
+          "spec": null,
+          "level": "16",
+          "point": "12"
+        },
+        {
+          "name": "Diagnosis",
+          "spec": null,
+          "level": "15",
+          "point": "8"
+        },
+        {
+          "name": "Pharmacy",
+          "spec": "Synthetic",
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "First Aid",
+          "spec": null,
+          "level": "17",
+          "point": "4"
+        },
+        {
+          "name": "Psychology",
+          "spec": null,
+          "level": "10",
+          "point": "2"
+        },
+        {
+          "name": "Electronics Operation",
+          "spec": "Medical",
+          "level": "15",
+          "point": "4"
+        },
+        {
+          "name": "Electronics Repair",
+          "spec": "Medical",
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Mechanic",
+          "spec": "Robotics",
+          "level": "15",
+          "point": "4"
+        },
+        {
+          "name": "Computer Operation",
+          "spec": null,
+          "level": "14",
+          "point": "1"
+        },
+        {
+          "name": "Research",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Streetwise",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Merchant",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Hazardous Materials",
+          "spec": "Biological",
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Fast-Draw",
+          "spec": "Medical Gear",
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Guns",
+          "spec": "Pistol",
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Knife",
+          "spec": null,
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Wrestling",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Driving",
+          "spec": "Automobile",
+          "level": "10",
+          "point": "1"
+        },
+        {
+          "name": "Scrounging",
+          "spec": null,
+          "level": "15",
+          "point": "2"
+        },
+        {
+          "name": "Smuggling",
+          "spec": null,
+          "level": "13",
+          "point": "1"
+        },
+        {
+          "name": "Administration",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Area Knowledge",
+          "spec": "New Venice",
+          "level": "14",
+          "point": "1"
+        },
+        {
+          "name": "Swimming",
+          "spec": null,
+          "level": "9",
+          "point": "1"
+        },
+        {
+          "name": "Observation",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        }
+      ],
+      "dodge": "7",
+      "quirks": "-5",
+      "disads": "-40",
+      "weapons": [
+        {
+          "name": "VOLIA MAYAK 9mm",
+          "level": "11",
+          "damage": "3d pi"
+        }
+      ],
+      "attributes": [
+        [
+          "st_result",
+          "10"
+        ],
+        [
+          "dx_result",
+          "11"
+        ],
+        [
+          "iq_result",
+          "14"
+        ],
+        [
+          "ht_result",
+          "11"
+        ],
+        [
+          "will_result",
+          "14"
+        ],
+        [
+          "perception_result",
+          "14"
+        ],
+        [
+          "speed_result",
+          "5.5"
+        ],
+        [
+          "move_result",
+          "5"
+        ]
+      ],
+      "boosted_speed": null,
+      "sha256": "36896fa3cd063dbe6775b80b6476ebca3d478aad900897f6cc711157c2828e4d",
+      "file": "mako-ripperdoc.gmentor.xml",
+      "errors": []
+    },
+    {
+      "name": "Мако — рядовой «Буй»",
+      "total": "100",
+      "left": [
+        "0"
+      ],
+      "skills": [
+        {
+          "name": "Guns",
+          "spec": "Shotgun",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Brawling",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Knife",
+          "spec": null,
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Intimidation",
+          "spec": null,
+          "level": "13",
+          "point": "8"
+        },
+        {
+          "name": "Streetwise",
+          "spec": null,
+          "level": "12",
+          "point": "8"
+        },
+        {
+          "name": "Area Knowledge",
+          "spec": "New Venice",
+          "level": "12",
+          "point": "4"
+        },
+        {
+          "name": "Boating",
+          "spec": "Motorboat",
+          "level": "12",
+          "point": "4"
+        },
+        {
+          "name": "Driving",
+          "spec": "Automobile",
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Swimming",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Fast-Talk",
+          "spec": null,
+          "level": "11",
+          "point": "4"
+        },
+        {
+          "name": "Filch",
+          "spec": null,
+          "level": "10",
+          "point": "1"
+        },
+        {
+          "name": "Carousing",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Scrounging",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Observation",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Running",
+          "spec": null,
+          "level": "10",
+          "point": "1"
+        },
+        {
+          "name": "Stealth",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Urban Survival",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Climbing",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "First Aid",
+          "spec": null,
+          "level": "10",
+          "point": "1"
+        },
+        {
+          "name": "Smuggling",
+          "spec": null,
+          "level": "10",
+          "point": "2"
+        },
+        {
+          "name": "Seamanship",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Freight Handling",
+          "spec": null,
+          "level": "10",
+          "point": "2"
+        }
+      ],
+      "dodge": "8",
+      "quirks": "-5",
+      "disads": "-30",
+      "weapons": [
+        {
+          "name": "Teeth, Sharp",
+          "level": "12",
+          "damage": "thr-1 cut"
+        },
+        {
+          "name": "Armaham Peacemaker 12mm",
+          "level": "12",
+          "damage": "8d-1 pi++"
+        }
+      ],
+      "attributes": [
+        [
+          "st_result",
+          "12"
+        ],
+        [
+          "dx_result",
+          "11"
+        ],
+        [
+          "iq_result",
+          "10"
+        ],
+        [
+          "ht_result",
+          "11"
+        ],
+        [
+          "will_result",
+          "11"
+        ],
+        [
+          "perception_result",
+          "11"
+        ],
+        [
+          "speed_result",
+          "5.5"
+        ],
+        [
+          "move_result",
+          "5"
+        ]
+      ],
+      "boosted_speed": null,
+      "sha256": "39fcce7ff31126e8824779cf759cf44f56aa05b6991a4df02d7dd2e3d5cd6205",
+      "file": "mako-ryadovoy.gmentor.xml",
+      "errors": []
+    },
+    {
+      "name": "Мако — Пайка",
+      "total": "150",
+      "left": [
+        "0"
+      ],
+      "skills": [
+        {
+          "name": "Electronics Repair",
+          "spec": "Computer",
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "Electronics Repair",
+          "spec": "Security",
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "Electronics Repair",
+          "spec": "Communications",
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Electronics Operation",
+          "spec": "Security",
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "Electronics Operation",
+          "spec": "Communications",
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Electronics Operation",
+          "spec": "Surveillance",
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Electrician",
+          "spec": null,
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "Computer Operation",
+          "spec": null,
+          "level": "15",
+          "point": "4"
+        },
+        {
+          "name": "Computer Programming",
+          "spec": null,
+          "level": "13",
+          "point": "4"
+        },
+        {
+          "name": "Computer Hacking",
+          "spec": null,
+          "level": "14",
+          "point": "12"
+        },
+        {
+          "name": "Expert Skill",
+          "spec": "Computer Security",
+          "level": "13",
+          "point": "4"
+        },
+        {
+          "name": "Cryptography",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Mechanic",
+          "spec": "Heavy Wheeled",
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Armoury",
+          "spec": "Small Arms",
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Machinist",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Lockpicking",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Traps",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Streetwise",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Merchant",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Scrounging",
+          "spec": null,
+          "level": "15",
+          "point": "2"
+        },
+        {
+          "name": "Guns",
+          "spec": "Pistol",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Brawling",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Wrestling",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Stealth",
+          "spec": null,
+          "level": "10",
+          "point": "2"
+        },
+        {
+          "name": "Driving",
+          "spec": "Heavy Wheeled",
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Swimming",
+          "spec": null,
+          "level": "9",
+          "point": "1"
+        },
+        {
+          "name": "Area Knowledge",
+          "spec": "New Venice",
+          "level": "13",
+          "point": "1"
+        },
+        {
+          "name": "First Aid",
+          "spec": null,
+          "level": "13",
+          "point": "1"
+        },
+        {
+          "name": "Observation",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Boating",
+          "spec": "Motorboat",
+          "level": "10",
+          "point": "1"
+        }
+      ],
+      "dodge": "7",
+      "quirks": "-5",
+      "disads": "-40",
+      "weapons": [
+        {
+          "name": "VOLIA MAYAK 9mm",
+          "level": "12",
+          "damage": "3d pi"
+        }
+      ],
+      "attributes": [
+        [
+          "st_result",
+          "10"
+        ],
+        [
+          "dx_result",
+          "11"
+        ],
+        [
+          "iq_result",
+          "13"
+        ],
+        [
+          "ht_result",
+          "11"
+        ],
+        [
+          "will_result",
+          "13"
+        ],
+        [
+          "perception_result",
+          "14"
+        ],
+        [
+          "speed_result",
+          "5.5"
+        ],
+        [
+          "move_result",
+          "5"
+        ]
+      ],
+      "boosted_speed": null,
+      "sha256": "f18f2dde8c1a9c15f8470a626306b0fac2e471cc3f1147ddb21216565fea098f",
+      "file": "mako-technician.gmentor.xml",
+      "errors": []
+    },
+    {
+      "name": "Мако — выбивала «Багор»",
+      "total": "175",
+      "left": [
+        "0"
+      ],
+      "skills": [
+        {
+          "name": "Guns",
+          "spec": "Submachine Gun",
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "Brawling",
+          "spec": null,
+          "level": "16",
+          "point": "12"
+        },
+        {
+          "name": "Wrestling",
+          "spec": null,
+          "level": "14",
+          "point": "8"
+        },
+        {
+          "name": "Knife",
+          "spec": null,
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "Intimidation",
+          "spec": null,
+          "level": "13",
+          "point": "8"
+        },
+        {
+          "name": "Streetwise",
+          "spec": null,
+          "level": "12",
+          "point": "8"
+        },
+        {
+          "name": "Boating",
+          "spec": "Motorboat",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Swimming",
+          "spec": null,
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Driving",
+          "spec": "Automobile",
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "First Aid",
+          "spec": null,
+          "level": "10",
+          "point": "1"
+        },
+        {
+          "name": "Fast-Draw",
+          "spec": "Knife",
+          "level": "13",
+          "point": "1"
+        },
+        {
+          "name": "Observation",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Stealth",
+          "spec": null,
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Running",
+          "spec": null,
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Throwing",
+          "spec": null,
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Urban Survival",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Area Knowledge",
+          "spec": "New Venice",
+          "level": "10",
+          "point": "1"
+        },
+        {
+          "name": "Carousing",
+          "spec": null,
+          "level": "13",
+          "point": "1"
+        },
+        {
+          "name": "Scrounging",
+          "spec": null,
+          "level": "11",
+          "point": "1"
+        },
+        {
+          "name": "Smuggling",
+          "spec": null,
+          "level": "9",
+          "point": "1"
+        }
+      ],
+      "dodge": "10",
+      "quirks": "-5",
+      "disads": "-30",
+      "weapons": [
+        {
+          "name": "Teeth, Sharp",
+          "level": "16",
+          "damage": "thr-1:+1 cut"
+        },
+        {
+          "name": "Armaham Cyclone SMG",
+          "level": "14",
+          "damage": "4d+2 pi+"
+        }
+      ],
+      "attributes": [
+        [
+          "st_result",
+          "14"
+        ],
+        [
+          "dx_result",
+          "12"
+        ],
+        [
+          "iq_result",
+          "10"
+        ],
+        [
+          "ht_result",
+          "13"
+        ],
+        [
+          "will_result",
+          "11"
+        ],
+        [
+          "perception_result",
+          "11"
+        ],
+        [
+          "speed_result",
+          "6.25"
+        ],
+        [
+          "move_result",
+          "6"
+        ]
+      ],
+      "boosted_speed": "7.25",
+      "sha256": "37984ff8d73ce184b0b5f5ca2b100560ece3961a462d9b7020837b3ab3fd37fa",
+      "file": "mako-zloy.gmentor.xml",
+      "errors": []
+    },
+    {
+      "name": "Спецназ — оператор «Створ»",
+      "total": "250",
+      "left": [
+        "0"
+      ],
+      "skills": [
+        {
+          "name": "Guns",
+          "spec": "Rifle",
+          "level": "17",
+          "point": "16"
+        },
+        {
+          "name": "Guns",
+          "spec": "Pistol",
+          "level": "17",
+          "point": "8"
+        },
+        {
+          "name": "Fast-Draw",
+          "spec": "Long Arm",
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Fast-Draw",
+          "spec": "Pistol",
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Fast-Draw",
+          "spec": "Ammo",
+          "level": "14",
+          "point": "2"
+        },
+        {
+          "name": "Tactics",
+          "spec": null,
+          "level": "13",
+          "point": "8"
+        },
+        {
+          "name": "Soldier",
+          "spec": null,
+          "level": "13",
+          "point": "4"
+        },
+        {
+          "name": "Observation",
+          "spec": null,
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "Stealth",
+          "spec": null,
+          "level": "13",
+          "point": "8"
+        },
+        {
+          "name": "Camouflage",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Judo",
+          "spec": null,
+          "level": "11",
+          "point": "4"
+        },
+        {
+          "name": "Brawling",
+          "spec": null,
+          "level": "14",
+          "point": "4"
+        },
+        {
+          "name": "First Aid",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Driving",
+          "spec": "Automobile",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Navigation",
+          "spec": "Land",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Climbing",
+          "spec": null,
+          "level": "11",
+          "point": "2"
+        },
+        {
+          "name": "Swimming",
+          "spec": null,
+          "level": "10",
+          "point": "1"
+        },
+        {
+          "name": "Running",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Hiking",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Explosives",
+          "spec": "Demolition",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Armoury",
+          "spec": "Small Arms",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Search",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Electronics Operation",
+          "spec": "Communications",
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Computer Operation",
+          "spec": null,
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Survival",
+          "spec": "Desert",
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Leadership",
+          "spec": null,
+          "level": "12",
+          "point": "2"
+        },
+        {
+          "name": "Savoir-Faire",
+          "spec": "Military",
+          "level": "12",
+          "point": "1"
+        },
+        {
+          "name": "Throwing",
+          "spec": null,
+          "level": "13",
+          "point": "4"
+        },
+        {
+          "name": "Forced Entry",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Intimidation",
+          "spec": null,
+          "level": "13",
+          "point": "2"
+        },
+        {
+          "name": "Tracking",
+          "spec": null,
+          "level": "12",
+          "point": "1"
+        }
+      ],
+      "dodge": "9",
+      "quirks": "-3",
+      "disads": "-40",
+      "weapons": [
+        {
+          "name": "Armaham STORM",
+          "level": "18",
+          "damage": "6d+2(3) pi-"
+        },
+        {
+          "name": "Armaham Defender",
+          "level": "17",
+          "damage": "3d(3) pi-"
+        }
+      ],
+      "attributes": [
+        [
+          "st_result",
+          "12"
+        ],
+        [
+          "dx_result",
+          "12"
+        ],
+        [
+          "iq_result",
+          "12"
+        ],
+        [
+          "ht_result",
+          "12"
+        ],
+        [
+          "will_result",
+          "13"
+        ],
+        [
+          "perception_result",
+          "13"
+        ],
+        [
+          "speed_result",
+          "6.25"
+        ],
+        [
+          "move_result",
+          "6"
+        ]
+      ],
+      "boosted_speed": null,
+      "sha256": "ebe6ba9dca8a78551bd7b38c8f33686c2005194c43c8d761f79e593d7b8239a7",
+      "file": "specops-operator.gmentor.xml",
+      "errors": []
+    }
+  ]
+}

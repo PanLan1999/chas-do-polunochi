@@ -6,13 +6,13 @@
 </profile>
 
 	<spend_points>0</spend_points>
-	<created_date>18.09.2026 12:50</created_date>
-	<modified_date>18.09.2026 12:50</modified_date>
+	<created_date>23.11.2026 15:32</created_date>
+	<modified_date>23.11.2026 15:32</modified_date>
 	<advantage_list></advantage_list>
 	<skill_list></skill_list>
 	<spell_list></spell_list>
 	<equipment_list>
-<equipment_container open="no" color="1">
+<equipment_container version="3" open="no" color="1">
 	<description>Компьютеры-импланты</description>
 	<notes>7 шт.</notes>
 <equipment version="3" state="not carried">
@@ -207,7 +207,7 @@ Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI
 Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 216.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="1">
+<equipment_container version="3" open="no" color="1">
 	<description>Кибердеки-импланты</description>
 	<notes>4 шт.</notes>
 <equipment version="3" state="not carried">
@@ -323,7 +323,7 @@ Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI
 Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Кибердеки носимые</description>
 	<notes>10 шт.</notes>
 <equipment version="3" state="not carried">

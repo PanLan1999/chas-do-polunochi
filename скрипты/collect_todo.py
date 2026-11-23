@@ -17,9 +17,19 @@ rows = []
 for f in sorted(ROOT.rglob("*.md")):
     if any(p in f.parts for p in ("build", "аудит", ".git")):
         continue
-    for i, line in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
+    fence = None
+    for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        stripped = line.strip()
+        marker = re.match(r"^(`{3,}|~{3,})", stripped)
+        if fence:
+            if stripped.startswith(fence) and not stripped.strip(fence[0]):
+                fence = None
+            continue
+        if marker:
+            fence = marker.group(1)
+            continue
         for kind, body in PAT.findall(line):
-            rows.append((kind.upper(), f.relative_to(ROOT), i, body))
+            rows.append((kind.upper(), f.relative_to(ROOT).as_posix(), i, body))
 
 out = ROOT / "аудит" / "todo.md"
 out.parent.mkdir(exist_ok=True)

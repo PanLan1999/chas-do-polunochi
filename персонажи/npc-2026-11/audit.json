@@ -1,0 +1,134 @@
+[
+  {
+    "id": "mako-ryadovoy",
+    "name": "Мако — рядовой «Буй»",
+    "points": {
+      "primary": 50,
+      "secondary": 12.0,
+      "advantages": 15,
+      "disadvantages": -30,
+      "quirks": -5,
+      "skills": 58,
+      "total": 100.0
+    },
+    "implant_cost": 5200,
+    "unknown_implant_prices": [
+      "Акульи зубы — ксенотрансплантат"
+    ],
+    "gear_cost": 1346.0,
+    "carried_weight": 15.44,
+    "sha256": "39fcce7ff31126e8824779cf759cf44f56aa05b6991a4df02d7dd2e3d5cd6205"
+  },
+  {
+    "id": "mako-zloy",
+    "name": "Мако — выбивала «Багор»",
+    "points": {
+      "primary": 110,
+      "secondary": 14.0,
+      "advantages": 24,
+      "disadvantages": -30,
+      "quirks": -5,
+      "skills": 62,
+      "total": 175.0
+    },
+    "implant_cost": 33200,
+    "unknown_implant_prices": [
+      "Акульи зубы — ксенотрансплантат"
+    ],
+    "gear_cost": 2896.8,
+    "carried_weight": 12.64,
+    "sha256": "37984ff8d73ce184b0b5f5ca2b100560ece3961a462d9b7020837b3ab3fd37fa"
+  },
+  {
+    "id": "mako-psih",
+    "name": "Мако — киберпсих «Молот-прилив»",
+    "points": {
+      "primary": 150,
+      "secondary": 31.0,
+      "advantages": 42,
+      "disadvantages": -40,
+      "quirks": -5,
+      "skills": 72,
+      "total": 250.0
+    },
+    "implant_cost": 313100,
+    "unknown_implant_prices": [
+      "Акульи зубы — ксенотрансплантат"
+    ],
+    "gear_cost": 3772.0,
+    "carried_weight": 16.88,
+    "sha256": "d5094f080c0618cf14be74ce58758088407e41be8a4356d8225766b927c8f23c"
+  },
+  {
+    "id": "mako-technician",
+    "name": "Мако — Пайка",
+    "points": {
+      "primary": 90,
+      "secondary": 5.0,
+      "advantages": 20,
+      "disadvantages": -40,
+      "quirks": -5,
+      "skills": 80,
+      "total": 150.0
+    },
+    "implant_cost": 9200,
+    "unknown_implant_prices": [],
+    "gear_cost": 4713.0,
+    "carried_weight": 26.4,
+    "sha256": "f18f2dde8c1a9c15f8470a626306b0fac2e471cc3f1147ddb21216565fea098f"
+  },
+  {
+    "id": "mako-ripperdoc",
+    "name": "Мако — Шов",
+    "points": {
+      "primary": 110,
+      "secondary": 0.0,
+      "advantages": 30,
+      "disadvantages": -40,
+      "quirks": -5,
+      "skills": 80,
+      "total": 175.0
+    },
+    "implant_cost": 35700,
+    "unknown_implant_prices": [],
+    "gear_cost": 229398.0,
+    "carried_weight": 34.8,
+    "sha256": "36896fa3cd063dbe6775b80b6476ebca3d478aad900897f6cc711157c2828e4d"
+  },
+  {
+    "id": "specops-operator",
+    "name": "Спецназ — оператор «Створ»",
+    "points": {
+      "primary": 140,
+      "secondary": 10.0,
+      "advantages": 43,
+      "disadvantages": -40,
+      "quirks": -3,
+      "skills": 100,
+      "total": 250.0
+    },
+    "implant_cost": 27800,
+    "unknown_implant_prices": [],
+    "gear_cost": 13856.0,
+    "carried_weight": 50.3,
+    "sha256": "ebe6ba9dca8a78551bd7b38c8f33686c2005194c43c8d761f79e593d7b8239a7"
+  },
+  {
+    "id": "academi-blackrich",
+    "name": "ACADEMI BlackRich — оператор «Бастион»",
+    "points": {
+      "primary": 180,
+      "secondary": 22.0,
+      "advantages": 53,
+      "disadvantages": -50,
+      "quirks": -5,
+      "skills": 100,
+      "total": 300.0
+    },
+    "implant_cost": 475100,
+    "unknown_implant_prices": [],
+    "gear_cost": 22462.0,
+    "carried_weight": 52.0,
+    "sha256": "3516d2b08bb1c3caca6e5a2fbfaad78be2201c460250e586de6842d3f33301c4"
+  }
+]

@@ -1,0 +1,155 @@
+# ЧЕРНОВИК: сгенерировано, требует ручной правки голоса.
+# Бюджеты НПС по разрешению ГМ; значения secondary — до хрома, брони и нагрузки.
+characters:
+  - id: specops-operator
+    name: "Спецназ — оператор «Створ»"
+    role: "Профессиональный штурмовик; противник Мако"
+    points_total: 250
+    tech_level: 10
+    attributes: {st: 12, dx: 13, iq: 12, ht: 12}
+    secondary: {hp: 12, fp: 12, will: 13, per: 13, basic_speed: 6.25, basic_move: 6}
+    armor_dx_penalty: -1
+    advantages:
+      - {name: Combat Reflexes, name_ru: Боевые рефлексы, points: 15, reference: B43}
+      - {name: Luck, name_ru: Удача, points: 15, reference: B66, notes: "Раз в час реального времени; кинематографический элемент Action."}
+      - {name: Fit, name_ru: Здоровяк, points: 5, reference: B55}
+      - {name: Fearlessness, name_ru: Бесстрашие 2, points: 4, levels: 2, reference: B55}
+      - {name: Style Familiarity, name_ru: Знакомство со стилем — Assaulter, points: 1, reference: TS37, notes: "Assaulter, Tactical Shooting 47–48. Школа своего подразделения."}
+      - {name: Battle Drills, name_ru: Боевые построения, points: 1, reference: TS37, notes: "После команды и Ready для построения; действует с обученными членами команды, не автоматически."}
+      - {name: Green Eyes, name_ru: Привычка к ночной оптике, points: 1, reference: TS39}
+      - {name: Cross-Trained, name_ru: Знакомство с разным оружием — винтовки, points: 1, reference: TS38, notes: "Специализация Rifle; реалистическая версия перка."}
+    disadvantages:
+      - {name: Duty, name_ru: Служба — 15 или меньше, points: -20, reference: B133, notes: "Extremely Hazardous; долг перед подразделением, 15 или меньше."}
+      - {name: Code of Honor, name_ru: Солдатский кодекс чести, points: -10, reference: B127, notes: "Soldier's; защищает своих и некомбатантов, исполняет законные приказы."}
+      - {name: Sense of Duty, name_ru: Чувство долга перед группой, points: -5, reference: B153, notes: "Small Group — свой отряд."}
+      - {name: Overconfidence, name_ru: Самоуверенность, points: -5, reference: B148, self_control: 12}
+    quirks:
+      - "Перед входом всегда проверяет сектор за спиной напарника."
+      - "С презрением относится к незастёгнутым шлемам."
+      - "Вне службы говорит слишком тихо — привык к гарнитуре."
+    skills: &operator_skills
+      - {name: Guns, specialization: Rifle, name_ru: Винтовка, attr: dx, difficulty: E, points: 16, reference: B198}
+      - {name: Guns, specialization: Pistol, name_ru: Пистолет, attr: dx, difficulty: E, points: 8, reference: B198}
+      - {name: Fast-Draw, specialization: Long Arm, name_ru: Быстрое выхватывание — длинное оружие, attr: dx, difficulty: E, points: 2, reference: B194}
+      - {name: Fast-Draw, specialization: Pistol, name_ru: Быстрое выхватывание — пистолет, attr: dx, difficulty: E, points: 2, reference: B194}
+      - {name: Fast-Draw, specialization: Ammo, name_ru: Быстрое выхватывание — боеприпасы, attr: dx, difficulty: E, points: 2, reference: B194}
+      - {name: Tactics, specialization: '', name_ru: Тактика, attr: iq, difficulty: H, points: 8, reference: B224}
+      - {name: Soldier, specialization: '', name_ru: Солдат, attr: iq, difficulty: A, points: 4, reference: B221}
+      - {name: Observation, specialization: '', name_ru: Наблюдение, attr: per, difficulty: A, points: 4, reference: B211}
+      - {name: Stealth, specialization: '', name_ru: Скрытность, attr: dx, difficulty: A, points: 8, reference: B222}
+      - {name: Camouflage, specialization: '', name_ru: Маскировка, attr: iq, difficulty: E, points: 2, reference: B183}
+      - {name: Judo, specialization: '', name_ru: Дзюдо, attr: dx, difficulty: H, points: 4, reference: B203}
+      - {name: Brawling, specialization: '', name_ru: Драка, attr: dx, difficulty: E, points: 4, reference: B182}
+      - {name: First Aid, specialization: '', name_ru: Первая помощь, attr: iq, difficulty: E, points: 2, reference: B195}
+      - {name: Driving, specialization: Automobile, name_ru: Вождение — автомобиль, attr: dx, difficulty: A, points: 2, reference: B188}
+      - {name: Navigation, specialization: Land, name_ru: Наземная навигация, attr: iq, difficulty: A, points: 2, reference: B211}
+      - {name: Climbing, specialization: '', name_ru: Лазание, attr: dx, difficulty: A, points: 2, reference: B183}
+      - {name: Swimming, specialization: '', name_ru: Плавание, attr: ht, difficulty: E, points: 1, reference: B224}
+      - {name: Running, specialization: '', name_ru: Бег, attr: ht, difficulty: A, points: 2, reference: B218}
+      - {name: Hiking, specialization: '', name_ru: Ходьба, attr: ht, difficulty: A, points: 2, reference: B200}
+      - {name: Explosives, specialization: Demolition, name_ru: Подрывное дело, attr: iq, difficulty: A, points: 2, reference: B194}
+      - {name: Armoury, specialization: Small Arms, name_ru: Оружейник — стрелковое оружие, attr: iq, difficulty: A, points: 2, reference: B178}
+      - {name: Search, specialization: '', name_ru: Обыск, attr: per, difficulty: A, points: 2, reference: B219}
+      - {name: Electronics Operation, specialization: Communications, name_ru: Электроника — связь, attr: iq, difficulty: A, points: 2, reference: B189}
+      - {name: Computer Operation, specialization: '', name_ru: Использование компьютера, attr: iq, difficulty: E, points: 1, reference: B184}
+      - {name: Survival, specialization: Desert, name_ru: Выживание — пустыня, attr: per, difficulty: A, points: 2, reference: B223}
+      - {name: Leadership, specialization: '', name_ru: Лидерство, attr: iq, difficulty: A, points: 2, reference: B204}
+      - {name: Savoir-Faire, specialization: Military, name_ru: Армейский этикет, attr: iq, difficulty: E, points: 1, reference: B218}
+      - {name: Throwing, specialization: '', name_ru: Метание, attr: dx, difficulty: A, points: 4, reference: B226}
+      - {name: Forced Entry, specialization: '', name_ru: Выбивание дверей, attr: dx, difficulty: E, points: 2, reference: B196}
+      - {name: Intimidation, specialization: '', name_ru: Запугивание, attr: will, difficulty: A, points: 2, reference: B202}
+      - {name: Tracking, specialization: '', name_ru: Следопыт, attr: per, difficulty: A, points: 1, reference: B226}
+    implants:
+      - {id: podkozhnaya-bronya, class: стандартный, switchable: false}
+      - {id: advanced-bionic-ears, class: стандартный, switchable: false, notes: "Бионическая замена слуха."}
+      - {id: implant-video-comm, class: стандартный, switchable: false}
+      - {id: neyrodzhek, class: стандартный, switchable: false}
+      - {id: filter-implant, class: стандартный, switchable: false}
+    equipment:
+      - {source: armor, id: nanoweave-suit-tl10, quantity: 1, state: equipped}
+      - {source: armor, id: nanoweave-tactical-vest-tl10, quantity: 1, state: equipped}
+      - {source: armor, id: nanoweave-tactical-vest--trauma-plates-tl10, quantity: 1, state: equipped, notes: "Одна каталожная позиция — комплект передней и задней плит, не одна плита."}
+      - {source: armor, id: combat-infantry-helmet-tl10, quantity: 1, state: equipped}
+      - {source: weapons, id: armaham-storm-4mm, quantity: 1, state: equipped}
+      - {source: weapons, id: armaham-defender-4mm, quantity: 1, state: carried}
+      - {source: attachments, id: targeting_c3, quantity: 1, state: equipped, notes: "Для Guns (Rifle), +1; включена связь с HUD. Оптика +2 уже входит в Acc винтовки."}
+      - {source: medicine, id: first-aid-kit, quantity: 1, state: carried}
+      - {source: medicine, id: bandage-spray-single, quantity: 2, state: carried}
+      - {source: medicine, id: implantinex, quantity: 1, state: carried, notes: "Недельный курс; последняя доза принята."}
+    equipment_custom: &specops_magazines
+      - {name: "Снаряжённый магазин STORM, 60 выстрелов", quantity: 4, state: carried, cost: null, weight: 1.4, reference: "данные/weapons.yaml: armaham-storm-4mm, weight[1]/shots; B270", notes: "Штатные 4мм снаряды. Вес полного магазина дан каталогом. Цена магазина [НЕ НАЙДЕНО], не включена в стоимостной итог."
+        }
+      - {name: "Снаряжённый магазин Defender, 40 выстрелов", quantity: 2, state: carried, cost: null, weight: 0.5, reference: "данные/weapons.yaml: armaham-defender-4mm, weight[1]/shots; B270", notes: "Штатные 4мм снаряды. Вес полного магазина дан каталогом. Цена магазина [НЕ НАЙДЕНО], не включена в стоимостной итог."
+        }
+    source_templates:
+      - "Tactical Shooting 47–48: Assaulter, полный минимум стиля (5 основных навыков + Style Familiarity)."
+      - "Pyramid #3/85 Cutting Edge, 4–5, 7: Training for the Tech; 30 очков основных навыков стиля, Combat Reflexes, перенос Assaulter на ТУ10."
+      - "Action 1: Heroes 14, Shooter — роль и кинематографическая Luck; сборка индивидуальная, не дословная копия шаблона Shooter."
+    notes:
+      - "Лист подготовлен для начала сцены: снаряжение казённое, а не купленное на личное стартовое богатство. Число очков не включает хром по правилам кампании."
+      - "Скрываемый Nanoweave Suit + Tactical Vest с комплектом плит — выбор ГМ; это не нескрываемый Tacsuit. Дополнительный слой даёт −1 DX и DX-навыкам (B286), но не снижает купленный DX или его цену."
+      - "Оружие заряжено: STORM 60, Defender 40; ещё четыре винтовочных и два пистолетных снаряжённых магазина — 320 запасных снарядов. Полный вес магазинов учтён; их цена [НЕ НАЙДЕНО], денежный итог неполон."
+      - "Работает с напарником, пользуется укрытием, отмечает цели и вызывает помощь. Не бросает позицию ради личного поединка с киберпсихом."
+  - id: academi-blackrich
+    name: "ACADEMI BlackRich — оператор «Бастион»"
+    role: "Элитный контрактник ACADEMI с военным хромом"
+    points_total: 300
+    tech_level: 10
+    attributes: {st: 13, dx: 14, iq: 12, ht: 13}
+    secondary: {hp: 14, fp: 13, will: 14, per: 14, basic_speed: 6.75, basic_move: 6}
+    armor_dx_penalty: -1
+    advantages:
+      - {name: Combat Reflexes, name_ru: Боевые рефлексы, points: 15, reference: B43}
+      - {name: Luck, name_ru: Удача, points: 15, reference: B66}
+      - {name: 'Fit, Very', name_ru: Очень здоровый, points: 15, reference: B55}
+      - {name: Fearlessness, name_ru: Бесстрашие 2, points: 4, levels: 2, reference: B55}
+      - {name: Style Familiarity, name_ru: Знакомство со стилем — Assaulter ACADEMI, points: 1, reference: TS37, notes: "Только совместимость со своей школой; стрелковый стиль не является всем курсом спецоператора."}
+      - {name: Battle Drills, name_ru: Боевые построения, points: 1, reference: TS37}
+      - {name: Green Eyes, name_ru: Привычка к ночной оптике, points: 1, reference: TS39}
+      - {name: Cross-Trained, name_ru: Знакомство с разным оружием — винтовки, points: 1, reference: TS38, notes: "Rifle; реалистическая версия."}
+    disadvantages:
+      - {name: Duty, name_ru: Контракт ACADEMI — 15 или меньше, points: -20, reference: B133, notes: "Extremely Hazardous; достаточное основание для законного снабжения военными иммиками по правилам мира."}
+      - {name: Code of Honor, name_ru: Кодекс — не менять нанимателя посреди контракта, points: -5, reference: A1:7, notes: "Stay bought — вариант кодекса из Action."}
+      - {name: Sense of Duty, name_ru: Чувство долга перед группой, points: -5, reference: B153}
+      - {name: Callous, name_ru: Чёрствость, points: -5, reference: B125}
+      - {name: Bloodlust, name_ru: Кровожадность, points: -10, reference: B125, self_control: 12}
+      - {name: Overconfidence, name_ru: Самоуверенность, points: -5, reference: B148, self_control: 12}
+    quirks:
+      - "Снимает жетон с каждого уничтоженного корпоративного дрона."
+      - "Называет гражданскую технику одноразовой."
+      - "Следит за сроком иммиков раньше, чем за сроком контракта."
+      - "Обращается к бойцам по номерам, пока не доверится."
+      - "Бережёт одного старого сослуживца, остальных держит на расстоянии."
+    skills: *operator_skills
+    implants:
+      - {id: nanovoloknistaya-podkozhnaya-bronya, class: персональный, switchable: false}
+      - {id: accelerated-reflexes, class: персональный, switchable: false, notes: "Extra Attack 1 без Multi-Strike: нельзя просто выпустить вторую очередь из той же винтовки. Отдельная атака другой конечностью допустима по B53."}
+      - {id: advanced-bionic-ears, class: персональный, switchable: false, notes: "Бионическая замена слуха."}
+      - {id: tactical-network-controller, class: персональный, switchable: false}
+      - {id: neyrodzhek, class: персональный, switchable: false}
+      - {id: filter-implant, class: персональный, switchable: false}
+      - {id: painwall, class: персональный, switchable: false}
+    equipment:
+      - {source: armor, id: nanoweave-suit-tl10, quantity: 1, state: equipped}
+      - {source: armor, id: nanoweave-tactical-vest-tl10, quantity: 1, state: equipped}
+      - {source: armor, id: nanoweave-tactical-vest--trauma-plates-tl10, quantity: 1, state: equipped, notes: "Одна каталожная позиция — комплект из двух плит."}
+      - {source: armor, id: combat-infantry-helmet-tl10, quantity: 1, state: equipped}
+      - {source: weapons, id: armaham-storm-4mm, quantity: 1, state: equipped}
+      - {source: weapons, id: armaham-defender-4mm, quantity: 1, state: carried}
+      - {source: attachments, id: targeting_c4, quantity: 1, state: equipped, notes: "Для Guns (Rifle), +2. Каталожная позиция уже включает малый компьютер C4 (0,5 фунта); не дублировать. Оптика +2 уже входит в Acc оружия."}
+      - {source: attachments, id: smartgrip, quantity: 1, state: equipped, notes: "На винтовке; требование ST−1, не бонус к навыку."}
+      - {source: attachments, id: sensor_thz, quantity: 1, state: equipped, notes: "Активный сенсор, не постоянная прибавка к Guns. Нужен бросок Electronics Operation (Sensors) по умолчанию −4 от специализации Communications."}
+      - {source: medicine, id: first-aid-kit, quantity: 1, state: carried}
+      - {source: medicine, id: bandage-spray-single, quantity: 4, state: carried}
+      - {source: medicine, id: cybermite, quantity: 1, state: carried, notes: "Месячный комплект: две дозы по15 дней; текущая доза принята. КлассIII, $6250/месяц."}
+    equipment_custom: *specops_magazines
+    source_templates:
+      - "Tactical Shooting 47–48: Assaulter; полный минимум 5 навыков и Style Familiarity, расширенная профессиональная подготовка."
+      - "Pyramid #3/85 Cutting Edge 4–5,7: Training for the Tech; виртуальная подготовка, 30 CP в основных навыках стиля, Combat Reflexes."
+      - "Action 1: Heroes 14 Shooter и Action 7: Mercenaries 4 — роль наёмного стрелка; это индивидуальная 300-очковая адаптация, не новый книжный шаблон."
+    notes:
+      - "ACADEMI в лоре — ЧВК ARMAHAM с армейскими связями, интенсивной подготовкой и киберулучшениями. BlackRich сохранено из запроса ГМ как обозначение этого варианта; отдельная организация BlackRich в локальном лоре не обнаружена."
+      - "Военные импланты и комплект выданы работодателем."
+      - "Болевой барьер даёт High Pain Threshold; боевые рефлексы естественные. Extra Attack1 не даёт дополнительный манёвр, дополнительное Aim или вторую очередь той же винтовкой."
+      - "Скрываемый нанокостюм с жилетом/плитами: −1 DX и DX-навыкам, слои DR складываются. У Tactical Vest24/10 с плитами46 получается70/56; с костюмом18/6 —88/62 до подкожной брони."
+      - "Работает через разведку и связь, избегает рукопашной без нужды, подавляет отход и удерживает дистанцию. Кровожадность проявляется при необходимости оставить живого противника, а не заменяет тактику."

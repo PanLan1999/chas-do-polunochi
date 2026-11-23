@@ -118,7 +118,7 @@ def run(script, extra):
     if res.returncode != 0:
         err = res.stderr.decode("utf-8", "replace").strip()
         sys.exit(f"{script} упал (код {res.returncode}):\n{err}")
-    return res.stdout.decode("utf-8")
+    return res.stdout.decode("utf-8").replace("\r\n", "\n")
 
 
 def section(text, tag, who):
@@ -253,7 +253,7 @@ if args.stdout:
 else:
     target = Path(args.out) if args.out else OUT_DEFAULT
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    target.write_text(text, encoding="utf-8", newline="\n")
     try:
         shown = target.relative_to(ROOT)
     except ValueError:

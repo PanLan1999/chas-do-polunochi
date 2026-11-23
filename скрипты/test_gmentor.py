@@ -457,9 +457,6 @@ if not path.exists():
 else:
     raw = path.read_text(encoding="utf-8")
 
-    if 'custom-char="extend-mentor"' not in raw:
-        fail("шаблон: нет custom-char=\"extend-mentor\" — Custom JS не будет выполняться")
-
     for tag, want in (("total_points", "250"),
                       ("disadvantages_threshold", "-50"),
                       ("quirks_threshold", "-5")):
@@ -467,37 +464,10 @@ else:
         if not found:
             fail(f"шаблон: нет <{tag}> — лимит кампании не выставлен")
         elif found.group(1) != want:
-            fail(f"шаблон: <{tag}> = {found.group(1)}, а по CLAUDE.md должно быть {want}")
+            fail(f"шаблон: <{tag}> = {found.group(1)}, а по лимитам кампании должно быть {want}")
 
-    blocks = re.findall(r"<gc-script>(.*?)</gc-script>", raw, re.DOTALL)
-    if len(blocks) != 1:
-        fail(f"шаблон: блоков gc-script {len(blocks)}, должен быть ровно один")
-    else:
-        try:
-            code = base64.b64decode(blocks[0]).decode("utf-8")
-        except Exception as e:
-            fail(f"шаблон: gc-script не декодируется — {e}")
-            code = ""
-        if code:
-            # Подключение библиотек из шаблона убрано намеренно: сводная
-            # библиотека заливается отдельным листом-складом и цепляется
-            # строкой setCustomLib на боевом листе. Адрес гиста и код склада
-            # живут дольше шаблона, и вшитыми в base64 они неправимы.
-            # Шаблон отвечает ровно за одно — чтобы лист считал Хром 2.0.
-            if "gist.githubusercontent.com" in code or "libLoaded" in code:
-                fail("шаблон: в gc-script вернулось подключение библиотек — "
-                     "оно должно жить отдельно, см. render_gmentor_template.py")
-            if "will_result" not in code:
-                fail("шаблон: в gc-script нет счётчика Хрома 2.0")
-            # Обе шкалы решения 0037: без них счётчик старый.
-            for mark, what in (("CLASS_LOAD", "множителей класса хрома"),
-                               ("MIND_WEIGHT", "весов категорий"),
-                               ("IMMIK_BONUS", "бонуса иммика к порогу")):
-                if mark not in code:
-                    fail(f"шаблон: в счётчике нет {what} ({mark}) — "
-                         f"вшита версия до решения 0037")
-            if "Нагрузка" not in code:
-                fail("шаблон: кириллица в gc-script побилась при кодировании")
+    if re.search(r'<gc-script\b|custom-char=|hrom-2\.0|хром\s*2[.,]0',raw,re.I):
+        fail("шаблон: в стандартный лист попало расширение")
 
     # Модификатор −100% — то, чем импланты перестают тратить очки персонажа.
     if "-100" not in raw:
@@ -609,16 +579,9 @@ for family, ladder in common.items():
 
 # --------------------------- где badge Ментора разойдётся с книгой (0079)
 
-# Ментор считает стоимость черты сам и округляет по-своему; переопределить
-# итог в формате GCS нечем. Basic Set стр. 9 велит округлять ВВЕРХ, и при
-# этом округлении почти вся библиотека показывает ровно книжное число.
-# Остаток — записи, где Ultra-Tech в своём статблоке округлил ВНИЗ.
-#
-# Это не провал сборки: играем по цифре в заметке, она книжная. Но список
-# должен быть на виду — если он вдруг вырастет, значит поехали данные черт.
-
+# У компонентов с книжным округлением вниз используется штатный round_down.
 def _own_cost(adv):
-    """Стоимость черты по обычной формуле GURPS, округление вверх (B9)."""
+    """Стоимость компонента с его способом округления в GMentor."""
     def num(tag):
         node = adv.find(tag)
         try:
@@ -647,7 +610,8 @@ def _own_cost(adv):
             multiplier *= value
     # round(..., 9) сбивает мусор двоичной дроби: 1 + (-80/100) даёт
     # 0.19999999999999996, и math.ceil от 10 x этого вернул бы 2 вместо 2.
-    return math.ceil(round((total + points) * (1 + percent / 100) * multiplier, 9))
+    round_cost = math.floor if adv.get("round_down") == "yes" else math.ceil
+    return round_cost(round((total + points) * (1 + percent / 100) * multiplier, 9))
 
 
 path = LIBDIR / "hrom-2.0.adq"
@@ -665,16 +629,8 @@ if path.exists():
         got = sum(_own_cost(a) for a in card.findall("advantage"))
         if got != want:
             drift.append((label, want, got))
-    # Список закрыт решением 0079. Вырос — значит поехали данные черт.
-    if len(drift) > 12:
-        fail(f"hrom-2.0.adq: записей, где Ментор разойдётся с книгой, "
-             f"стало {len(drift)}, а решение 0079 закрыло список на 12")
-    if drift:
-        print(f"[инфо] Ментор при округлении вверх (B9) разойдётся с книжной "
-              f"скобкой у {len(drift)} записей из {len(points_by_name)} — "
-              f"Ultra-Tech там округлил вниз, см. решение 0079:")
-        for label, want, got in sorted(drift):
-            print(f"    {label}: книга {want}, покажет {got} ({got - want:+d})")
+    for label, want, got in drift:
+        fail(f"{label}: каталог {want}, расчёт Ментора {got}")
 
 
 # ------------------------------------------------------------------ итог

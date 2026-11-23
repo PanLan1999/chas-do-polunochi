@@ -1,0 +1,220 @@
+# ЧЕРНОВИК: сгенерировано, требует ручной правки голоса.
+# Бюджеты НПС по ролям разрешены ГМ в текущем разговоре.
+# Цифры имплантов и снаряжения берутся по id из данных/*.yaml.
+characters:
+  - id: mako-ryadovoy
+    name: 'Мако — рядовой «Буй»'
+    role: 'Рядовой вымогатель и портовый сторож'
+    points_total: 100
+    attributes: {st: 12, dx: 11, iq: 10, ht: 11}
+    secondary: {hp: 13, fp: 11, will: 11, per: 11, basic_speed: 5.5, basic_move: 5}
+    advantages:
+      - {name: High Pain Threshold, name_ru: Высокий болевой порог, points: 10, reference: B59}
+      - {name: Fit, name_ru: Хорошая форма, points: 5, reference: B55}
+    disadvantages:
+      - {name: Bad Temper, name_ru: Вспыльчивость, points: -10, reference: B124, notes: 'CR12', self_control: 12}
+      - {name: Greed, name_ru: Жадность, points: -15, reference: B137, notes: 'CR12', self_control: 12}
+      - {name: Overconfidence, name_ru: Самоуверенность, points: -5, reference: B148, notes: 'CR12', self_control: 12}
+    quirks:
+      - 'Щёлкает зубами перед дракой.'
+      - 'Называет сухопутных людей пассажирами.'
+      - 'Отказывается стричь выцветший рыбацкий дождевик.'
+      - 'Коллекционирует жетоны старых портовых смен.'
+      - 'Торг начинается только после совместной еды.'
+    skills:
+      - {name: Guns, specialization: Shotgun, name_ru: Дробовик, attr: dx, difficulty: E, points: 2, reference: B198}
+      - {name: Brawling, name_ru: Драка, attr: dx, difficulty: E, points: 2, reference: B182}
+      - {name: Knife, name_ru: Нож, attr: dx, difficulty: E, points: 1, reference: B208}
+      - {name: Intimidation, name_ru: Запугивание, attr: will, difficulty: A, points: 8, reference: B202}
+      - {name: Streetwise, name_ru: Знание улиц, attr: iq, difficulty: A, points: 8, reference: B223}
+      - {name: Area Knowledge, specialization: New Venice, name_ru: Знание Нью-Венис, attr: iq, difficulty: E, points: 4, reference: B176}
+      - {name: Boating, specialization: Motorboat, name_ru: Управление моторной лодкой, attr: dx, difficulty: A, points: 4, reference: B180}
+      - {name: Driving, specialization: Automobile, name_ru: Вождение автомобиля, attr: dx, difficulty: A, points: 2, reference: B188}
+      - {name: Swimming, name_ru: Плавание, attr: ht, difficulty: E, points: 2, reference: B224}
+      - {name: Fast-Talk, name_ru: Забалтывание, attr: iq, difficulty: A, points: 4, reference: B195}
+      - {name: Filch, name_ru: Кража, attr: dx, difficulty: A, points: 1, reference: B195}
+      - {name: Carousing, name_ru: Кутёж, attr: ht, difficulty: E, points: 2, reference: B183}
+      - {name: Scrounging, name_ru: Барахольщик, attr: per, difficulty: E, points: 2, reference: B218}
+      - {name: Observation, name_ru: Наблюдение, attr: per, difficulty: A, points: 2, reference: B211}
+      - {name: Running, name_ru: Бег, attr: ht, difficulty: A, points: 1, reference: B218}
+      - {name: Stealth, name_ru: Скрытность, attr: dx, difficulty: A, points: 2, reference: B222}
+      - {name: Urban Survival, name_ru: Выживание в городе, attr: per, difficulty: A, points: 2, reference: B228}
+      - {name: Climbing, name_ru: Лазание, attr: dx, difficulty: A, points: 2, reference: B183}
+      - {name: First Aid, name_ru: Первая помощь, attr: iq, difficulty: E, points: 1, reference: B195}
+      - {name: Smuggling, name_ru: Контрабанда, attr: iq, difficulty: A, points: 2, reference: B221}
+      - {name: Seamanship, name_ru: Морское дело, attr: iq, difficulty: E, points: 2, reference: B185}
+      - {name: Freight Handling, name_ru: Погрузочные работы, attr: iq, difficulty: A, points: 2, reference: B197}
+    implants:
+      - {id: implant-radio, class: стандартный, switchable: false}
+    implants_custom:
+      - &shark_teeth
+        id: shark-teeth-graft
+        name: 'Акульи зубы — ксенотрансплантат'
+        points: 1
+        category: боевой
+        switchable: false
+        tl: 9
+        cost: null
+        install: 5000
+        reference: 'BT46, BT178; B91'
+        notes: 'Sharp Teeth [1]. Это биомод, а не механическая челюсть. Цена операции $5000; цена зачатков зубов [НЕ НАЙДЕНО]. Укус thr-1 cut, Reach C; DX или Brawling, без парирования.'
+        traits:
+          - {name: 'Teeth, Sharp', name_ru: 'Зубы, острые', points: 1, reference: B91}
+    equipment:
+      - {source: weapons, id: armaham-peacemaker-12mm, quantity: 1, state: equipped}
+      - {source: ammunition, id: 18-5mmpc-solid, quantity: 1, state: carried}
+      - {source: armor, id: reflex-jacket-tl9, quantity: 1, state: equipped}
+      - {source: armor, id: assault-boots-tl9, quantity: 1, state: equipped}
+      - {source: medicine, id: neirokovordiz, quantity: 1, state: carried}
+    source_templates:
+      - 'Pyramid #3/23: Action Adventures, p.11, Mooks; адаптация до 100 очков.'
+    notes:
+      - 'Атрибуты и вторичные 62 + преимущества 15 − недостатки 30 − причуды 5 + навыки 58 = 100. Хром куплен за деньги и не расходует CP.'
+      - 'Рядовой держит сходни, собирает плату и зовёт своих по встроенной рации. Стреляет с укрытия; в тесноте хватает и кусает. При серьёзном сопротивлении отходит к лодке.'
+      - 'В лоре челюсти отличают наиболее отбитых Мако; у рядового они поставлены по прямому запросу ГМ. Имя и манеры — новая игровая заготовка, не установленный канон.'
+      - 'Нет штрафа за многослойную броню: куртка и боты не перекрываются. Руки и торс DR12 против cut/pi, DR4 против прочего. Боты DR6, подошва DR12; остальные зоны не закрыты.'
+
+  - id: mako-zloy
+    name: 'Мако — выбивала «Багор»'
+    role: 'Опытный силовик, хватает людей живыми и ломает показательно'
+    points_total: 175
+    attributes: {st: 14, dx: 12, iq: 10, ht: 13}
+    secondary: {hp: 16, fp: 13, will: 11, per: 11, basic_speed: 6.25, basic_move: 6}
+    advantages:
+      - {name: Combat Reflexes, name_ru: Боевые рефлексы, points: 15, reference: B43}
+      - {name: Fit, name_ru: Хорошая форма, points: 5, reference: B55}
+      - {name: Hard to Kill, name_ru: Трудно убить, points: 4, levels: 2, reference: B58}
+    disadvantages:
+      - {name: Bad Temper, name_ru: Вспыльчивость, points: -10, reference: B124, notes: 'CR12', self_control: 12}
+      - {name: Bloodlust, name_ru: Кровожадность, points: -10, reference: B125, notes: 'CR12', self_control: 12}
+      - {name: Overconfidence, name_ru: Самоуверенность, points: -5, reference: B148, notes: 'CR12', self_control: 12}
+      - {name: Callous, name_ru: Бессердечие, points: -5, reference: B125}
+    quirks:
+      - 'Перед взысканием долга снимает перчатки.'
+      - 'Чистит зубы после каждого разговора с чужаком.'
+      - 'Любит старые буксиры больше новых автомобилей.'
+      - 'Никогда не садится спиной к воде.'
+      - 'Заказывает только горячую еду.'
+    skills:
+      - {name: Guns, specialization: Submachine Gun, name_ru: Пистолет-пулемёт, attr: dx, difficulty: E, points: 4, reference: B198}
+      - {name: Brawling, name_ru: Драка, attr: dx, difficulty: E, points: 12, reference: B182}
+      - {name: Wrestling, name_ru: Борьба, attr: dx, difficulty: A, points: 8, reference: B228}
+      - {name: Knife, name_ru: Нож, attr: dx, difficulty: E, points: 4, reference: B208}
+      - {name: Intimidation, name_ru: Запугивание, attr: will, difficulty: A, points: 8, reference: B202}
+      - {name: Streetwise, name_ru: Знание улиц, attr: iq, difficulty: A, points: 8, reference: B223}
+      - {name: Boating, specialization: Motorboat, name_ru: Управление моторной лодкой, attr: dx, difficulty: A, points: 2, reference: B180}
+      - {name: Swimming, name_ru: Плавание, attr: ht, difficulty: E, points: 2, reference: B224}
+      - {name: Driving, specialization: Automobile, name_ru: Вождение автомобиля, attr: dx, difficulty: A, points: 1, reference: B188}
+      - {name: First Aid, name_ru: Первая помощь, attr: iq, difficulty: E, points: 1, reference: B195}
+      - {name: Fast-Draw, specialization: Knife, name_ru: Быстрое выхватывание ножа, attr: dx, difficulty: E, points: 1, reference: B194}
+      - {name: Observation, name_ru: Наблюдение, attr: per, difficulty: A, points: 2, reference: B211}
+      - {name: Stealth, name_ru: Скрытность, attr: dx, difficulty: A, points: 1, reference: B222}
+      - {name: Running, name_ru: Бег, attr: ht, difficulty: A, points: 1, reference: B218}
+      - {name: Throwing, name_ru: Метание, attr: dx, difficulty: A, points: 1, reference: B226}
+      - {name: Urban Survival, name_ru: Выживание в городе, attr: per, difficulty: A, points: 2, reference: B228}
+      - {name: Area Knowledge, specialization: New Venice, name_ru: Знание Нью-Венис, attr: iq, difficulty: E, points: 1, reference: B176}
+      - {name: Carousing, name_ru: Кутёж, attr: ht, difficulty: E, points: 1, reference: B183}
+      - {name: Scrounging, name_ru: Барахольщик, attr: per, difficulty: E, points: 1, reference: B218}
+      - {name: Smuggling, name_ru: Контрабанда, attr: iq, difficulty: A, points: 1, reference: B221}
+    implants:
+      - {id: implant-radio, class: стандартный, switchable: false}
+      - {id: painwall, class: стандартный, switchable: false}
+      - {id: podkozhnaya-bronya, class: стандартный, switchable: false}
+      - {id: boosted-reflexes, class: стандартный, switchable: true}
+    implants_custom: [*shark_teeth]
+    equipment:
+      - {source: weapons, id: armaham-cyclone-smg-10mm, quantity: 1, state: equipped}
+      - {source: ammunition, id: 10mmclp-solid, quantity: 3, state: carried}
+      - {source: armor, id: nanoweave-jacket-tl10, quantity: 1, state: equipped}
+      - {source: armor, id: nanoweave-trousers-tl10, quantity: 1, state: equipped}
+      - {source: armor, id: assault-boots-tl10, quantity: 1, state: equipped}
+      - {source: medicine, id: implantinex, quantity: 2, state: carried}
+    source_templates:
+      - 'Pyramid #3/23: Action Adventures, p.11, Slugger [153]; адаптация на 175 очков.'
+    notes:
+      - 'Атрибуты и вторичные 124 + преимущества 24 − недостатки 30 − причуды 5 + навыки 62 = 175. HPT перенесён с врождённой черты прототипа в Painwall, а Boxing заменён на Brawling/Wrestling.'
+      - 'Включает ускорение перед сближением, стреляет короткими очередями, затем захват и укус. Базовый Brawling16, Wrestling14, SMG14; бонус укуса от Brawling DX+2 уже применим.'
+      - 'Boosted Reflexes посчитан по каталоговым traits как Basic Speed+1 [18] с 2 FP, несмотря на опечатку +2 в stats_raw; включаемая надбавка не входит в базовые secondary.'
+      - 'Торс/руки/пах/ноги: внешние18/6 + подкожные12/4 = DR30 против cut/pi и 10 против остальных; глаза исключены. Лицо без внешней брони. Боты добавляют DR9 со всех сторон, DR18 только снизу подошвы.'
+
+  - id: mako-psih
+    name: 'Мако — киберпсих «Молот-прилив»'
+    role: 'Тяжёлый противник одной сцены, сорвавшийся ветеран банды'
+    points_total: 250
+    attributes: {st: 15, dx: 13, iq: 10, ht: 14}
+    secondary: {hp: 18, fp: 14, will: 12, per: 12, basic_speed: 7.0, basic_move: 7}
+    advantages:
+      - {name: Luck, name_ru: Удача, points: 15, reference: B66}
+      - {name: 'Fit, Very', name_ru: Отличная форма, points: 15, reference: B55}
+      - {name: Hard to Kill, name_ru: Трудно убить, points: 6, levels: 3, reference: B58}
+      - {name: Hard to Subdue, name_ru: Трудно отключить, points: 6, levels: 3, reference: B59}
+    disadvantages:
+      - {name: Impulsiveness, name_ru: Импульсивность, points: -10, reference: B139, notes: 'CR12', self_control: 12}
+      - {name: Overconfidence, name_ru: Самоуверенность, points: -5, reference: B148, notes: 'CR12', self_control: 12}
+      - {name: Greed, name_ru: Жадность, points: -15, reference: B137, notes: 'CR12', self_control: 12}
+      - {name: Odious Personal Habit, name_ru: Отвратительная привычка, points: -5, reference: B22, notes: 'Зловонные окровавленные повязки и грязь; реакция −1.'}
+      - {name: Stubbornness, name_ru: Упрямство, points: -5, reference: B157}
+    quirks:
+      - 'Считает каждый металлический шов личным достижением.'
+      - 'Просит называть его новым именем после каждой операции.'
+      - 'Спит при звуке работающего насоса.'
+      - 'Красит ногти цветом аварийных огней.'
+      - 'Носит старый спасательный свисток как талисман.'
+    skills:
+      - {name: Brawling, name_ru: Драка, attr: dx, difficulty: E, points: 20, reference: B182}
+      - {name: Shortsword, name_ru: Короткий меч, attr: dx, difficulty: A, points: 16, reference: B209}
+      - {name: Wrestling, name_ru: Борьба, attr: dx, difficulty: A, points: 8, reference: B228}
+      - {name: Guns, specialization: Shotgun, name_ru: Дробовик, attr: dx, difficulty: E, points: 4, reference: B198}
+      - {name: Intimidation, name_ru: Запугивание, attr: will, difficulty: A, points: 4, reference: B202}
+      - {name: Streetwise, name_ru: Знание улиц, attr: iq, difficulty: A, points: 4, reference: B223}
+      - {name: Running, name_ru: Бег, attr: ht, difficulty: A, points: 2, reference: B218}
+      - {name: Swimming, name_ru: Плавание, attr: ht, difficulty: E, points: 2, reference: B224}
+      - {name: Boating, specialization: Motorboat, name_ru: Управление моторной лодкой, attr: dx, difficulty: A, points: 1, reference: B180}
+      - {name: Climbing, name_ru: Лазание, attr: dx, difficulty: A, points: 1, reference: B183}
+      - {name: Jumping, name_ru: Прыжки, attr: dx, difficulty: E, points: 2, reference: B203}
+      - {name: Throwing, name_ru: Метание, attr: dx, difficulty: A, points: 1, reference: B226}
+      - {name: Observation, name_ru: Наблюдение, attr: per, difficulty: A, points: 2, reference: B211}
+      - {name: Area Knowledge, specialization: New Venice, name_ru: Знание Нью-Венис, attr: iq, difficulty: E, points: 2, reference: B176}
+      - {name: Scrounging, name_ru: Барахольщик, attr: per, difficulty: E, points: 1, reference: B218}
+      - {name: Urban Survival, name_ru: Выживание в городе, attr: per, difficulty: A, points: 1, reference: B228}
+      - {name: Driving, specialization: Automobile, name_ru: Вождение автомобиля, attr: dx, difficulty: A, points: 1, reference: B188}
+    implants:
+      - {id: implant-radio, class: стандартный, switchable: false}
+      - {id: boosted-reflexes, class: стандартный, switchable: true}
+      - {id: sandy, class: стандартный, switchable: true}
+      - {id: combine-battlefield-controller, class: стандартный, switchable: false}
+      - {id: advanced-mantis-blades, class: стандартный, switchable: true}
+      - {id: podkozhnaya-bronya, class: стандартный, switchable: false}
+      - {id: painwall, class: стандартный, switchable: false}
+      - {id: gill-implant, class: стандартный, switchable: false}
+      - {id: kidney-blood-cleaner, class: стандартный, switchable: false}
+      - {id: hyperspectral-eyes, class: стандартный, switchable: false}
+      - {id: advanced-bionic-ears, class: стандартный, switchable: false}
+      - {id: hawon-ultrasenses-module, class: стандартный, switchable: false}
+    implants_custom: [*shark_teeth]
+    scene_traits:
+      - {name: Callous, name_ru: Бессердечие, points: 0, reference: 'B125'}
+      - {name: Bad Temper, name_ru: Вспыльчивость, points: 0, self_control: 6, reference: 'B124'}
+      - {name: Bloodlust, name_ru: Кровожадность, points: 0, self_control: 6, reference: 'B125'}
+      - {name: Low Empathy, name_ru: Низкая эмпатия, points: 0, reference: 'B142'}
+      - {name: On the Edge, name_ru: На грани, points: 0, self_control: 6, reference: 'B146'}
+      - {name: Berserk, name_ru: Берсерк, points: 0, self_control: 6, reference: 'B124', notes: 'При срыве All-Out Attack и без активных защит.'}
+      - {name: Oblivious, name_ru: Невнимание к социальным сигналам, points: 0, reference: 'B146'}
+      - {name: Phantom Voices, name_ru: Голоса, points: 0, reference: 'B148', notes: 'Тревожащие голоса (Disturbing).'}
+      - {name: Addiction, name_ru: Зависимость от боя, points: 0, reference: 'по B122', notes: 'Зависимость от боя — авторская особенность этого НПС.'}
+    equipment:
+      - {source: weapons, id: armaham-m7-super-12mm, quantity: 1, state: equipped}
+      - {source: ammunition, id: 18-5mmpc-solid, quantity: 2, state: carried}
+      - {source: armor, id: nanoweave-vest-tl10, quantity: 1, state: equipped}
+      - {source: armor, id: assault-boots-tl10, quantity: 1, state: equipped}
+      - {source: medicine, id: neurosyncrozin, quantity: 1, state: carried}
+    source_templates:
+      - 'GURPS Action 3: Furious Fists, pp.5–6, Big Guy [250]; переработка в кибернетического противника.'
+      - 'Pyramid #3/23: Action Adventures, p.11, Slugger: линия тяжёлого уличного противника.'
+    notes:
+      - 'Атрибуты и вторичные 181 + преимущества 42 − недостатки 40 − причуды 5 + навыки 72 = 250. Импланты куплены за деньги.'
+      - 'От Big Guy сохранены ST15 DX13 IQ10 HT14 и скорость7. Trained by a Master и кинонавыки не куплены; их роль выполняют импланты. Это адаптация, не дословный шаблон.'
+      - '13 модификаций с зубами. Combat Reflexes включены в Enhanced Time Sense контроллера; отдельно за них CP не заплачены. HPT даёт Painwall, а не врождённое преимущество.'
+      - 'В начале встречи Sandy и Boosted Reflexes выключены, клинки убраны.'
+      - 'Boosted Reflexes даёт Basic Speed+1 по traits каталога; Sandy — одно дополнительное действие, 1FP/сек и ограниченное число включений. Эти эффекты не входят в базовые secondary.'
+      - 'Может уйти в воду благодаря жабрам. Подкожная броня12/4, торс с жилетом30/10; лицо без внешней брони. Это бой с уязвимыми местами, а не неуязвимая мишень.'

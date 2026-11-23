@@ -10,7 +10,7 @@
 при каждом запуске, править его бессмысленно.
 
 Запуск:  python скрипты/render_pogoni_guide.py
-Выход:   Погони-руководство.docx в корне проекта
+Выход:   издания/Погони-руководство.docx
 """
 
 import sys
@@ -25,7 +25,7 @@ from pyramid_layout import GREY, doc, finish, para  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "правила" / "08-pogoni.md"
-OUT = ROOT / "Погони-руководство.docx"
+OUT = ROOT / "издания" / "Погони-руководство.docx"
 
 R.KICKER = "ПРАВИЛА  ·  GURPS 4e  ·  ACTION 2 / ACTION 6 / ACTION 9 / PYRAMID 3-23, 3-53, 3-112"
 R.BACK_TO_COLS = True

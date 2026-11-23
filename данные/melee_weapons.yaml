@@ -49,6 +49,7 @@ melee:
       навыком DX−6: половина владельцев в первый год режет себя.
 
   - id: monowire-switchblade
+    usage: "Ток включён — клинок"
     name: "Monowire Switchblade"
     name_ru: "Монострунный выкидной"
     tl: 10
@@ -73,6 +74,7 @@ melee:
       reach: "1-7*"
       parry: "-2U"
       skill: "Monowire Whip"
+      skill_defaults: [["DX", -6], ["Kusari", -3], ["Whip", -3]]
     lc: 3
     source: {book: ultra-tech, page: 163}
     desc_ru: >
@@ -81,6 +83,7 @@ melee:
       переключение — действие Готовности.
 
   - id: zap-glove
+    usage: "Оглушение"
     name: "Zap Glove"
     name_ru: "Зап-перчатка"
     tl: 9
@@ -104,6 +107,7 @@ melee:
       второе положение переключателя, и оно уже не про «валит».
 
   - id: electric-stun-wand
+    usage: "Замахом"
     name: "Electric Stun Wand"
     name_ru: "Электрошоковая дубинка"
     tl: 9
@@ -149,6 +153,7 @@ melee:
       меньше.
 
   - id: neurolash-baton
+    usage: "Замахом"
     name: "Neurolash Baton"
     name_ru: "Нейродубинка"
     tl: 10

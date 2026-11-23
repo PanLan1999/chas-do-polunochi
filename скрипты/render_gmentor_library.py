@@ -402,9 +402,10 @@ def build_gear_library():
             extra = []
             if dr is not None:
                 extra.append(f"DR {dr}" + (f"/{a['dr_reduced']}"
-                                           if a.get("dr_reduced") else ""))
-            if a.get("full_dr_against"):
-                extra.append(f"полный DR: {a['full_dr_against']}")
+                                           if a.get("dr_reduced") is not None else ""))
+            condition = GEAR.armor_effects(a)[1]
+            if condition:
+                extra.append(condition)
             xml = set_notes(xml, notes_line(a.get("tl"), a.get("cost"),
                                             a.get("weight"), a.get("lc"), extra))
             if seen.get(a.get("name"), 0) > 1 and a.get("tl"):

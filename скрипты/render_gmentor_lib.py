@@ -98,6 +98,8 @@ body part».
 единственный источник истины; скрипт только раскладывает их по тегам.
 """
 import sys, argparse, html, yaml, re, collections
+from copy import deepcopy
+from lxml import etree, html as mentor_html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -166,7 +168,7 @@ ap.add_argument("--art-quality", type=int, default=ART.QUALITY, help="качес
 ap.add_argument("--part", default="", help="только одна часть тела")
 ap.add_argument("--out", default="", help="куда писать")
 ap.add_argument("--stdout", action="store_true", help="напечатать, не записывая")
-a = ap.parse_args()
+a = ap.parse_args() if __name__ == "__main__" else ap.parse_args([])
 
 
 def esc(text):
@@ -828,25 +830,95 @@ ATTR_OF = {
 # Модификатор охвата -> локация брони словарём Ментора (справка/gmentor).
 DR_LOCATION = {
     "dr_arms": "arms", "dr_legs": "legs", "dr_partial_skull": "skull",
-    "dr_partial_torso": "torso", "dr_partial_limbs": "arms",
+    "dr_partial_torso": "torso",
     "dr_one_arm": "arm @Какая рука?@", "dr_one_hand": "hand @Какая рука?@",
     "dr_one_leg": "leg @Какая нога?@",
 }
 
 
-def render_bonus(entry, trait_id, levels, points):
+# Из штатных мета-черт Ultra-Tech (UT209). В шаблоне выбор стороны остаётся редактируемым.
+from xml.etree import ElementTree as XML
+
+
+def bionic_dr_locations():
+    examples = XML.parse(ROOT / 'справка/gmentor/obrazcy/mentor-transport-konechnosti.xml')
+    return {key: [b.findtext('location') for b in item.findall('dr_bonus')]
+            for item in examples.findall('implant') for key in item.get('ids').split()}
+
+
+BIONIC_DR_LOCATIONS = bionic_dr_locations()
+
+
+def reference_entries(filename, tag):
+    source = ROOT / "справка/gmentor/obrazcy" / filename
+    root = mentor_html.fragment_fromstring(source.read_text("utf-8"), create_parent=True)
+    return {item.findtext("name"): item for item in root.iter(tag)}
+
+
+MENTOR_TRAITS = reference_entries("mentor-preimushchestva.xml", "advantage")
+MENTOR_SKILLS = reference_entries("mentor-umeniya.xml", "skill")
+CYBERNETICS = reference_entries("biblioteka-cybernetics-69.xml", "advantage_container")
+NATIVE_EYES = {
+    "one-bionic-eye": "Глаз (один) бионический",
+    "two-bionic-eyes": "Глаза бионические",
+    "thermal-imaging-eyes": "Глаза тепловизоры",
+    "hyperspectral-eyes": "Глаза, многодиапазонные",
+}
+PASSIVE_TRAITS = {
+    "acute_hearing", "acute_taste_smell", "elastic_skin", "enhanced_time_sense",
+    "enhanced_move_ground", "enhanced_move_water", "flexibility", "lifting_st",
+    "nictitating_membrane", "perfect_balance", "slippery", "striking_st", "voice",
+}
+
+
+def reference_effects(entry, implant):
+    trait_id = entry["trait"]
+    mods = set(entry.get("mods", []))
+    template = MENTOR_TRAITS.get(TRAITS[trait_id]["name"])
+    eye = NATIVE_EYES.get((implant or {}).get("id"))
+    if trait_id == "nictitating_membrane" and eye:
+        template = next(adv for adv in CYBERNETICS[eye].findall("advantage")
+                        if adv.findtext("name") == "Nictitating Membrane")
+    nodes = []
+    if trait_id in PASSIVE_TRAITS and not any(
+        mod.startswith(("access_", "only_")) for mod in mods
+    ):
+        nodes = [deepcopy(n) for n in template if n.tag in ("attribute_bonus", "skill_bonus", "dr_bonus")]
+        if "nictitating_one_eye" in mods and not eye:
+            nodes[0].find("location").text = "Eye @Какой глаз?@"
+    elif trait_id == "spines":
+        nodes = [deepcopy(template.find("melee_weapon"))]
+    ranged = (implant or {}).get("ranged", {})
+    if ranged.get("trait") == trait_id:
+        weapon = deepcopy(template.find("ranged_weapon"))
+        for field in ("damage", "accuracy", "range", "shots"):
+            if field in ranged:
+                node = weapon.find(field)
+                if node is None:
+                    node = etree.SubElement(weapon, field)
+                node.text = str(ranged[field])
+        weapon.find("default/specialization").text = ranged["specialization"]
+        nodes.append(weapon)
+    # Незакрытый или самозакрывающийся пользовательский тег меняет дерево
+    # при HTML-импорте. Штатный формат оставляет обе границы даже у пустых полей.
+    return [TAB * 2 + etree.tostring(n, encoding="unicode", method="html", with_tail=False)
+            for n in nodes]
+
+
+def render_bonus(entry, trait_id, levels, points, implant=None):
     """Действующий бонус черты: то, что Ментор реально применит к листу."""
     out = []
     attr = ATTR_OF.get(trait_id)
     if attr:
         out.append(TAB * 2 + "<attribute_bonus>")
         out.append(TAB * 3 + f"<attribute>{attr}</attribute>")
-        out.append(TAB * 3 + '<amount per_level="yes">1</amount>')
+        step = '0.25' if trait_id == 'basic_speed' else '1'
+        out.append(TAB * 3 + f'<amount per_level="yes">{step}</amount>')
         out.append(TAB * 2 + "</attribute_bonus>")
         return out
 
     if trait_id != "dr" or not levels:
-        return out
+        return reference_effects(entry, implant)
 
     mods = entry.get("mods") or []
     limited = [m for m in mods if m.startswith("dr_limited")]
@@ -861,7 +933,7 @@ def render_bonus(entry, trait_id, levels, points):
     # модификатор в каталоге означает то «колющий и режущий», то
     # «горящий и колющий» — вывести их из ключа нельзя.
     types = entry.get("dr_types") or []
-    if limited and not types:
+    if (limited and not types) or "dr_directional_back" in mods:
         # Ограничение есть, а тип не назван — молчим. Броня против всего
         # была бы подарком игроку, а угаданный тип — выдумкой.
         return out
@@ -871,12 +943,14 @@ def render_bonus(entry, trait_id, levels, points):
         if m in DR_LOCATION:
             location = DR_LOCATION[m]
             break
-    out.append(TAB * 2 + "<dr_bonus>")
-    out.append(TAB * 3 + f"<location>{esc(location)}</location>")
-    out.append(TAB * 3 + '<amount level_mod="yes">1</amount>')
-    for t in types:
-        out.append(TAB * 3 + f"<damage-type>{esc(t)}</damage-type>")
-    out.append(TAB * 2 + "</dr_bonus>")
+    locations = ["arms", "legs"] if "dr_partial_limbs" in mods else [location]
+    for zone in BIONIC_DR_LOCATIONS.get((implant or {}).get('id'), locations):
+        out.append(TAB * 2 + "<dr_bonus>")
+        out.append(TAB * 3 + f"<location>{esc(zone)}</location>")
+        out.append(TAB * 3 + '<amount level_mod="yes">1</amount>')
+        for t in types:
+            out.append(TAB * 3 + f"<damage-type>{esc(t)}</damage-type>")
+        out.append(TAB * 2 + "</dr_bonus>")
     return out
 
 
@@ -905,7 +979,8 @@ def render_trait(entry, imp=None):
     name = trait.get("name") or trait_id
     points = trait_points(entry)
 
-    out = ['\t<advantage version="2">']
+    rounding = ' round_down="yes"' if entry.get("round_down") else ""
+    out = [f'\t<advantage version="2"{rounding}>']
     out.append(f"\t\t<name>{esc(name)}</name>")
 
     per = per_level_cost(trait, entry)
@@ -949,14 +1024,21 @@ def render_trait(entry, imp=None):
     out.append(f"\t\t\t<category>{trait_category(trait, points)}</category>")
     out.append("\t\t</categories>")
 
-    out += render_bonus(entry, trait_id, levels, points)
+    out += render_bonus(entry, trait_id, levels, points, imp)
 
     # Решение 0061. Оружейный блок лежит ВНУТРИ черты, которая и есть
     # оружие, — так у эталона: <melee_weapon> стоит внутри <advantage>
     # «Claws, Long Talons». Мы клали его прямо в контейнер импланта,
     # и лист печатал его отдельной строкой посреди категорий:
     # «Категории … thr:+1 cut(10) C,1,2 0 No», а навыки — столбиком.
-    if imp is not None and trait_id == weapon_trait_id(imp):
+    if imp is not None and trait_id == "extra_arm" and "weapon_mount" in entry.get("mods", []):
+        mounted = imp.get("melee", {}).get("source_weapon")
+        if mounted:
+            from render_gmentor_gear import load, render_melee_weapon as gear_melee
+            item = next(w for w in load("melee_weapons")["melee"] if w["name"] == mounted["name"])
+            for mode in XML.fromstring(gear_melee(item)).findall("melee_weapon"):
+                out.append(XML.tostring(mode, encoding="unicode", short_empty_elements=False).strip())
+    elif imp is not None and trait_id == weapon_trait_id(imp):
         out += render_melee_weapon(imp)
 
     notes = []
@@ -964,6 +1046,12 @@ def render_trait(entry, imp=None):
         notes.append(f"уровней {levels}")
     if entry.get("variant"):
         notes.append("вариант: " + VARIANT_RU.get(entry["variant"], entry["variant"]))
+    if trait_id == "high_manual_dexterity":
+        notes.append(f"+{levels} к точным действиям на основе DX (B59)")
+    if trait_id == "striking_st" and "access_only_implant" in entry.get("mods", []):
+        notes.append(f"При расчёте урона этого импланта использовать ударную ST носителя +{levels}")
+    if trait_id == "dr" and "dr_directional_back" in entry.get("mods", []):
+        notes.append("Защита действует со спины. Примените вручную при совпадении зоны и типа урона.")
     if notes:
         out.append(f"\t\t<notes>{esc(' · '.join(notes))}</notes>")
 
@@ -1005,7 +1093,7 @@ def _skill_default(text):
 
 
 def _gcs_damage(mode):
-    """Режим урона -> строка GCS: «thr:+1 cut», «thr-1 cut(2)».
+    """Формула урона от силы, которую лист пересчитает при смене ST.
 
     Формат подсмотрен на живом листе: <damage>thr-1:+1 cut</damage>.
     До решения 0058 мы клали сюда русскую фразу в обёртке <v>, которую
@@ -1017,11 +1105,28 @@ def _gcs_damage(mode):
     if per:
         out += f":{per:+d}"
     dtype = mode.get("dtype") or "cr"
-    out += f" {dtype}"
-    div = mode.get("divisor")
-    if div:
-        out += f"({div})"
-    return out
+    suffix = f"({mode['divisor']})" if mode.get("divisor") else ""
+    return f"{out} {dtype}{suffix}"
+
+
+def implant_attack_defaults(profile):
+    """Прямые навыки профиля и разрешённые штатные броски без обучения."""
+    defaults = {}
+    def add(kind, name, modifier):
+        key = (kind, name)
+        defaults[key] = max(modifier, defaults.get(key, modifier))
+
+    for field in ("skill", "skill_alt"):
+        skill, penalty = _skill_default(profile.get(field))
+        if not skill:
+            continue
+        add("Skill", skill, penalty)
+        if skill == "Brawling":
+            # Необученный удар когтями или Striker использует DX (B42, B88).
+            add("DX", None, penalty)
+        for rule in MENTOR_SKILLS[skill].findall("default"):
+            add(rule.findtext("type"), rule.findtext("name"), penalty + int(rule.findtext("modifier")))
+    return defaults
 
 
 def render_melee_weapon(imp):
@@ -1047,10 +1152,10 @@ def render_melee_weapon(imp):
     # не парируют»). Ментор ждёт число или No; фраза целиком остаётся
     # в описании импланта, тут только годное к разбору.
     parry_raw = str(profile.get("parry") or "").lower()
-    parry = "No" if parry_raw.startswith("нет") or not parry_raw else "0"
+    bonus = re.search(r"[+]\d+", parry_raw)
+    parry = "No" if parry_raw.startswith("нет") or not parry_raw else (bonus.group() if bonus else "0")
 
-    skill, skill_mod = _skill_default(profile.get("skill"))
-    alt, alt_mod = _skill_default(profile.get("skill_alt"))
+    defaults = implant_attack_defaults(profile)
 
     out = []
     for mode in modes:
@@ -1060,20 +1165,24 @@ def render_melee_weapon(imp):
             out.append(TAB * 3 + f"<reach>{esc(profile['reach'])}</reach>")
         out.append(TAB * 3 + f"<parry>{parry}</parry>")
         out.append(TAB * 3 + "<block>No</block>")
-        for nm, md in ((skill, skill_mod), (alt, alt_mod)):
-            if not nm:
-                continue
+        for (kind, nm), md in defaults.items():
             out.append(TAB * 3 + "<default>")
-            out.append(TAB * 4 + "<type>Skill</type>")
-            out.append(TAB * 4 + f"<name>{esc(nm)}</name>")
+            out.append(TAB * 4 + f"<type>{esc(kind)}</type>")
+            if nm:
+                out.append(TAB * 4 + f"<name>{esc(nm)}</name>")
             out.append(TAB * 4 + f"<modifier>{md}</modifier>")
             out.append(TAB * 3 + "</default>")
-        out.append(TAB * 3 + f"<usage>{esc(USAGE_RU.get(mode.get('dtype'), 'Удар'))}</usage>")
+        usage = USAGE_RU.get(mode.get("dtype"), "Удар")
+        if mode.get("divisor"):
+            # characters.js вставляет пробел после рассчитанных кубиков;
+            # damageStrToObj перестаёт читать и тип раны, и делитель после него.
+            usage += f" · делитель брони ({mode['divisor']}) вручную"
+        out.append(TAB * 3 + f"<usage>{esc(usage)}</usage>")
         out.append(TAB * 2 + "</melee_weapon>")
     return out
 
 
-def render_implant(imp):
+def render_implant(imp, *, with_art=True):
     """Имплант -> <advantage_container type="meta trait">."""
     name = imp.get("name_ru") or imp.get("name") or imp["id"]
 
@@ -1114,7 +1223,7 @@ def render_implant(imp):
     # Картинка идёт НАСТОЯЩИМ элементом поверх экранированного текста:
     # описание Ментор выводит через .html(), и «&lt;img&gt;» отрисовался
     # бы строкой, а не картинкой.
-    picture = art_tag(imp)
+    picture = art_tag(imp) if with_art else ""
     if description or picture:
         out.append(f"\t<description-loc>{picture}{esc(description)}</description-loc>")
 
@@ -1168,20 +1277,21 @@ def build():
     return "\n".join(out) + "\n"
 
 
-text = build()
+if __name__ == "__main__":
+    text = build()
 
-if a.stdout:
-    sys.stdout.write(text)
-else:
-    target = Path(a.out) if a.out else ROOT / "каталог" / "gmentor" / "hrom-2.0.adq"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
-    count = len([i for i in IMPLANTS
-                 if (not a.part or i.get("part") == a.part)
-                 and i.get("kind") != "rubric"])
-    try:
-        shown = target.relative_to(ROOT)
-    except ValueError:
-        shown = target  # --out мог увести файл за пределы проекта
-    with_art = len([i for i in IMPLANTS if ART_MAP.get(i.get("id"))])
-    print(f"{shown}: {count} имплантов, очки книжные, картинок {0 if a.no_art else with_art}")
+    if a.stdout:
+        sys.stdout.write(text)
+    else:
+        target = Path(a.out) if a.out else ROOT / "каталог" / "gmentor" / "hrom-2.0.adq"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        count = len([i for i in IMPLANTS
+                     if (not a.part or i.get("part") == a.part)
+                     and i.get("kind") != "rubric"])
+        try:
+            shown = target.relative_to(ROOT)
+        except ValueError:
+            shown = target  # --out мог увести файл за пределы проекта
+        with_art = len([i for i in IMPLANTS if ART_MAP.get(i.get("id"))])
+        print(f"{shown}: {count} имплантов, очки книжные, картинок {0 if a.no_art else with_art}")

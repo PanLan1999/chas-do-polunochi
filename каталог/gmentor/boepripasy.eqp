@@ -2,7 +2,7 @@
 <name>Час до Полуночи: боеприпасы</name>
 <notes>Патрон × тип из данные/ammunition.yaml. 230 позиций по 20 выстрелов.</notes>
 <equipment_list>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>10 мм (гаусс)</description>
 	<notes>11 типов</notes>
 <equipment version="3" state="not carried">
@@ -168,7 +168,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>10mmCLP</description>
 	<notes>13 типов</notes>
 <equipment version="3" state="not carried">
@@ -363,7 +363,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>10mmCLR</description>
 	<notes>13 типов</notes>
 <equipment version="3" state="not carried">
@@ -558,7 +558,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>11mmCLP</description>
 	<notes>13 типов</notes>
 <equipment version="3" state="not carried">
@@ -753,7 +753,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>12.7mmCLP</description>
 	<notes>13 типов</notes>
 <equipment version="3" state="not carried">
@@ -948,7 +948,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>12 мм (гаусс)</description>
 	<notes>11 типов</notes>
 <equipment version="3" state="not carried">
@@ -1114,7 +1114,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>12mmCL</description>
 	<notes>13 типов</notes>
 <equipment version="3" state="not carried">
@@ -1309,7 +1309,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>15 мм (гирган)</description>
 	<notes>17 типов</notes>
 <equipment version="3" state="not carried">
@@ -1564,7 +1564,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>15mmCL</description>
 	<notes>15 типов</notes>
 <equipment version="3" state="not carried">
@@ -1789,7 +1789,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>18.5mmPC</description>
 	<notes>16 типов</notes>
 <equipment version="3" state="not carried">
@@ -2029,7 +2029,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>20 мм (гаусс)</description>
 	<notes>13 типов</notes>
 <equipment version="3" state="not carried">
@@ -2225,7 +2225,7 @@
 	<description-loc>Заряженный конденсатор в оболочке, сгорающей в полёте. Половина обычного пробития с делителем (0.25), затем связанный электрический разряд — летальный электроурон по B432.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>25mmCL</description>
 	<notes>18 типов</notes>
 <equipment version="3" state="not carried">
@@ -2494,7 +2494,7 @@
 	<description-loc>Объёмный взрыв: облако горючего распыляется и поджигается. Заменяет обычное пробитие. В разрежённой атмосфере урон вдвое меньше, в вакууме и следовой атмосфере — вчетверо. Именно из-за таких боеприпасов носят герметичный боевой костюм.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>2 мм (гаусс)</description>
 	<notes>6 типов</notes>
 <equipment version="3" state="not carried">
@@ -2585,7 +2585,7 @@
 	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>3 мм (гаусс)</description>
 	<notes>6 типов</notes>
 <equipment version="3" state="not carried">
@@ -2676,7 +2676,7 @@
 	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>4 мм (гаусс)</description>
 	<notes>6 типов</notes>
 <equipment version="3" state="not carried">
@@ -2767,7 +2767,7 @@
 	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>5mmCL</description>
 	<notes>8 типов</notes>
 <equipment version="3" state="not carried">
@@ -2887,7 +2887,7 @@
 	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>7 мм (гаусс)</description>
 	<notes>6 типов</notes>
 <equipment version="3" state="not carried">
@@ -2978,7 +2978,7 @@
 	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>7mmCLP</description>
 	<notes>8 типов</notes>
 <equipment version="3" state="not carried">
@@ -3098,7 +3098,7 @@
 	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>8mmCL</description>
 	<notes>8 типов</notes>
 <equipment version="3" state="not carried">
@@ -3218,7 +3218,7 @@
 	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>8mmCLP</description>
 	<notes>8 типов</notes>
 <equipment version="3" state="not carried">
@@ -3338,7 +3338,7 @@
 	<description-loc>При попадании в шею, лицо, череп, конечность или в цель размером SM -2 и меньше наносит режущий урон с делителем брони (10).</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>9mmCLP</description>
 	<notes>8 типов</notes>
 <equipment version="3" state="not carried">

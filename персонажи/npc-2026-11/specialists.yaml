@@ -1,0 +1,233 @@
+# ЧЕРНОВИК: сгенерировано, требует ручной правки голоса.
+# Механика: GURPS 4e, ТУ10; разные бюджеты НПС разрешены ГМ 21.11.2026.
+# Очки имплантов не входят в points_total по действующим правилам кампании.
+characters:
+  - id: mako-technician
+    name: "Мако — Пайка"
+    role: "Техник и околонетраннер, 150 очков"
+    points_total: 150
+    tech_level: 10
+    attributes: {st: 10, dx: 11, iq: 13, ht: 11}
+    secondary: {hp: 10, fp: 11, will: 13, per: 14, basic_speed: 5.5, basic_move: 5}
+    advantages:
+      - {name: Luck, name_ru: Удача, points: 15, reference: B66, notes: "Обычная Удача, раз в час реального времени."}
+      - {name: Gizmo, name_ru: Штуковина, points: 5, reference: B57, notes: "Один небольшой полезный предмет за игровую сессию; ограничения B57 сохраняются."}
+    disadvantages:
+      - {name: Duty, name_ru: "Служба Мако (12 или меньше)", points: -10, reference: B133, notes: "Банда регулярно требует ремонта, наблюдения и выездов. Обычная опасная служба, без Extremely Hazardous."}
+      - {name: Sense of Duty, name_ru: "Чувство долга (своя бригада)", points: -5, reference: B153, notes: "Малая группа: знакомые напарники, а не вся банда."}
+      - {name: "Social Stigma (Criminal Record)", name_ru: Судимость, points: -5, reference: B155, notes: "Зарегистрированная судимость за кражу оборудования."}
+      - {name: Curious, name_ru: "Любопытство (12)", points: -5, reference: B129, notes: "Самоконтроль 12: чужую закрытую панель хочется открыть."}
+      - {name: Greed, name_ru: "Жадность (12)", points: -15, reference: B137, notes: "Самоконтроль 12; отдельная плата за срочный выезд."}
+    quirks:
+      - "Пишет имена на разъёмах, чтобы никто не перепутал кабели."
+      - "Перед работой стучит по корпусу костяшкой."
+      - "Собирает снятые таблички с кораблей."
+      - "Называет исправный аппарат живым."
+      - "Любит хвастаться взломами, которые на деле были подбором чужого пароля."
+    skills:
+      - {name: Electronics Repair, specialization: Computer, name_ru: "Ремонт электроники (компьютеры)", attr: iq, difficulty: A, points: 4, reference: B190}
+      - {name: Electronics Repair, specialization: Security, name_ru: "Ремонт электроники (безопасность)", attr: iq, difficulty: A, points: 4, reference: B190}
+      - {name: Electronics Repair, specialization: Communications, name_ru: "Ремонт электроники (связь)", attr: iq, difficulty: A, points: 2, reference: B190}
+      - {name: Electronics Operation, specialization: Security, name_ru: "Использование электроники (безопасность)", attr: iq, difficulty: A, points: 4, reference: B189}
+      - {name: Electronics Operation, specialization: Communications, name_ru: "Использование электроники (связь)", attr: iq, difficulty: A, points: 2, reference: B189}
+      - {name: Electronics Operation, specialization: Surveillance, name_ru: "Использование электроники (наблюдение)", attr: iq, difficulty: A, points: 2, reference: B189}
+      - {name: Electrician, specialization: "", name_ru: Электрик, attr: iq, difficulty: A, points: 4, reference: B189}
+      - {name: Computer Operation, specialization: "", name_ru: Использование компьютера, attr: iq, difficulty: E, points: 4, reference: B184}
+      - {name: Computer Programming, specialization: "", name_ru: Программирование, attr: iq, difficulty: H, points: 4, reference: B184}
+      - {name: Computer Hacking, specialization: "", name_ru: Компьютерный взлом, attr: iq, difficulty: VH, points: 12, reference: B184}
+      - {name: Expert Skill, specialization: Computer Security, name_ru: "Эксперт (компьютерная безопасность)", attr: iq, difficulty: H, points: 4, reference: B193}
+      - {name: Cryptography, specialization: "", name_ru: Криптография, attr: iq, difficulty: H, points: 2, reference: B186}
+      - {name: Mechanic, specialization: Heavy Wheeled, name_ru: "Механик (тяжёлые автомобили)", attr: iq, difficulty: A, points: 2, reference: B207}
+      - {name: Armoury, specialization: Small Arms, name_ru: "Оружейник (стрелковое оружие)", attr: iq, difficulty: A, points: 2, reference: B178}
+      - {name: Machinist, specialization: "", name_ru: Станочник, attr: iq, difficulty: A, points: 2, reference: B206}
+      - {name: Lockpicking, specialization: "", name_ru: Взлом замков, attr: iq, difficulty: A, points: 2, reference: B206}
+      - {name: Traps, specialization: "", name_ru: Ловушки, attr: iq, difficulty: A, points: 2, reference: B226}
+      - {name: Streetwise, specialization: "", name_ru: Знание улиц, attr: iq, difficulty: A, points: 2, reference: B223}
+      - {name: Merchant, specialization: "", name_ru: Торговое дело, attr: iq, difficulty: A, points: 2, reference: B209}
+      - {name: Scrounging, specialization: "", name_ru: Барахольщик, attr: per, difficulty: E, points: 2, reference: B218}
+      - {name: Guns, specialization: Pistol, name_ru: "Стрельба (пистолет)", attr: dx, difficulty: E, points: 2, reference: B198}
+      - {name: Brawling, specialization: "", name_ru: Драка, attr: dx, difficulty: E, points: 2, reference: B182}
+      - {name: Wrestling, specialization: "", name_ru: Борьба, attr: dx, difficulty: A, points: 2, reference: B228}
+      - {name: Stealth, specialization: "", name_ru: Скрытность, attr: dx, difficulty: A, points: 2, reference: B222}
+      - {name: Driving, specialization: Heavy Wheeled, name_ru: "Вождение (тяжёлые автомобили)", attr: dx, difficulty: A, points: 2, reference: B188}
+      - {name: Swimming, specialization: "", name_ru: Плавание, attr: ht, difficulty: E, points: 1, reference: B224}
+      - {name: Area Knowledge, specialization: New Venice, name_ru: "Знание местности (Нью-Венис)", attr: iq, difficulty: E, points: 1, reference: B176}
+      - {name: First Aid, specialization: "", name_ru: Первая помощь, attr: iq, difficulty: E, points: 1, reference: B195}
+      - {name: Observation, specialization: "", name_ru: Наблюдение, attr: per, difficulty: A, points: 2, reference: B211}
+      - {name: Boating, specialization: Motorboat, name_ru: "Малые суда (моторная лодка)", attr: dx, difficulty: A, points: 1, reference: B180}
+    implants:
+      - {id: neyrodzhek, class: стандартный, switchable: false}
+      - {id: implant-radio, class: стандартный, switchable: false}
+      - {id: arm-controller, class: стандартный, switchable: false}
+    equipment:
+      - {source: weapons, id: volia-mayak-9mm, quantity: 1, state: equipped}
+      - {source: armor, id: nanoweave-jacket-tl10, quantity: 1, state: equipped}
+      - {source: armor, id: armored-shades-tl10, quantity: 1, state: equipped}
+      - {source: computers, id: deck-standard-c5, tl: 10, quantity: 1, state: equipped}
+      - {source: software, id: analyze, quantity: 1, state: equipped}
+      - {source: software, id: breach, quantity: 1, state: equipped}
+      - {source: software, id: control, quantity: 1, state: equipped}
+      - {source: software, id: ice, quantity: 1, state: equipped}
+      - {source: software, id: listen, quantity: 1, state: equipped}
+      - {source: software, id: search, quantity: 1, state: equipped}
+      - {source: software, id: spoof, quantity: 1, state: equipped}
+      - {source: software, id: stealth, quantity: 1, state: equipped}
+      - {source: software, id: alter, quantity: 1, state: equipped}
+      - {source: medicine, id: first-aid-kit, quantity: 1, state: carried}
+      - {source: medicine, id: neirokovordiz, quantity: 1, state: carried}
+    equipment_custom:
+      - id: toolkit-electronics-computer
+        name: "Набор ремонта электроники (компьютеры)"
+        name_en: "Portable Tool Kit (Electronics Repair/Computer)"
+        tl: 10
+        cost: 1200
+        weight: 10
+        lc: 4
+        quantity: 1
+        state: carried
+        reference: UT82
+        notes: "Базовое снаряжение для Electronics Repair (Computer); −2 к качеству для других специализаций Electronics Repair. 10A/10 ч."
+      - id: mini-toolkit-electrician
+        name: "Мини-набор электрика"
+        name_en: "Mini-Toolkit (Electrician)"
+        tl: 10
+        cost: 200
+        weight: 4
+        lc: 4
+        quantity: 1
+        state: carried
+        reference: UT82
+        notes: "−2 к Electrician за качество; 5B/10 ч."
+      - id: toolkit-mechanic-heavy-wheeled
+        name: "Гаражный набор для тяжёлых автомобилей"
+        name_en: "Portable Tool Kit (Mechanic/Heavy Wheeled)"
+        tl: 10
+        cost: 600
+        weight: 20
+        lc: 4
+        quantity: 1
+        state: not carried
+        reference: UT82
+        notes: "Базовое снаряжение своего профиля. Лежит в мастерской; 10B/10 ч."
+    source_templates:
+      - "Pyramid #3/53: Action, с. 5–7, Ultimate Action Hero: Electronics и Hacking — два 10-очковых пакета на с. 6. Использованы как ядра навыков, с увеличением очков в главных специальностях."
+      - "Action 1: Heroes, с. 16, Wire Rat; с. 10–11, Hacker; с. 4, Criminal. Адаптация на 150 очков, не дословный 250-очковый шаблон."
+      - "Action 4: Specialists, с. 5: диапазон Origin Story 150–200 очков. Сам BAT целиком не применялся."
+    notes:
+      - "Техник портовой бригады Мако в Нью-Венис. Чинит большие машины и взламывает двери через кабель. Предпочитает физический доступ дистанционному бою с корпоративной защитой."
+      - "Снять чужое радио с охраны, починить терминал, подменить запись или запереть шлюз — его работа. Серьёзный нетраннер превосходит его по умениям."
+      - "Рабочие навыки без ситуационных бонусов: Computer Operation 15; Computer Hacking 14; Expert Skill (Computer Security) 13; Electronics Repair (Computer/Security) 14; Guns (Pistol) 12."
+      - "Дека собрана из deck-standard-c5 именно на ТУ10: Сложность 7, полная ВР, $1 400, 5,5 фунта. ВР встроена и не занимает программный слот; переносной терминал включён в цену и массу. Нейроджек даёт кабельный интерфейс."
+      - "Базовые программы без улучшений: Разбор 11; Пролом 12; Захват 12; ЛЁД 13; Слух 13; Поиск 13; Личина 11; Тень 11; Подмена 11. Это уровни до штрафов интерфейса, параллельных действий и защиты цели."
+      - "Полная ВР отстаёт от тотальной на ступень: −2 против такого интерфейса (Pyramid: Cyberpunk, с. 6). Нейроджек не создаёт беспроводной канал и не позволяет взломать любой имплант по желанию."
+      - "Программы помечены equipped как доступные; непрерывно работают только ЛЁД и Слух. Остальные запускаются по необходимости. Носит один уже заряженный пистолет; запасные магазины отдельно не заявлены."
+      - "Нейроковордиз — месячная упаковка, четыре еженедельные дозы по каталогу."
+      - "Обычные атрибуты и вторичные стоят95, преимущества20, недостатки−40, причуды−5, навыки80: итого150."
+
+  - id: mako-ripperdoc
+    name: "Мако — Шов"
+    role: "Риппердок, 175 очков"
+    points_total: 175
+    tech_level: 10
+    attributes: {st: 10, dx: 11, iq: 14, ht: 11}
+    secondary: {hp: 10, fp: 11, will: 14, per: 14, basic_speed: 5.5, basic_move: 5}
+    advantages:
+      - {name: Luck, name_ru: Удача, points: 15, reference: B66, notes: "Обычная Удача, раз в час реального времени."}
+      - {name: Unfazeable, name_ru: Невозмутимость, points: 15, reference: B95, notes: "Не делает обычных проверок страха."}
+    disadvantages:
+      - {name: Duty, name_ru: "Служба Мако (12 или меньше)", points: -10, reference: B133, notes: "Вызовы банды, ремонт и экстренная хирургия; без Extremely Hazardous."}
+      - {name: Greed, name_ru: "Жадность (12)", points: -15, reference: B137, notes: "Самоконтроль12. Счёт за лечение предъявляет и друзьям."}
+      - {name: Callous, name_ru: Бесчувственность, points: -5, reference: B125, notes: "Пациент для него прежде всего техническая задача; учитывай книжные социальные эффекты."}
+      - {name: "Social Stigma (License Revoked)", name_ru: "Лишён медицинской лицензии", points: -5, reference: "Action1:13", notes: "Недостаток прямо предложен в шаблоне Medic. Не получает законных полномочий врача."}
+      - {name: Workaholic, name_ru: Трудоголик, points: -5, reference: B162, notes: "Постоянно берёт ещё одну операцию, даже когда пора закрываться."}
+    quirks:
+      - "Подписывает швы и серийные номера одинаково аккуратно."
+      - "Просит пациента самому пересчитать снятые детали."
+      - "Отказывается работать под громкую музыку."
+      - "Кормит портовых чаек дорогими пищевыми отходами."
+      - "На вопросы о дипломе отвечает названием инструмента."
+    skills:
+      - {name: Surgery, specialization: "", name_ru: Хирургия, attr: iq, difficulty: VH, points: 16, reference: B223}
+      - {name: Physician, specialization: "", name_ru: Врачебное дело, attr: iq, difficulty: H, points: 12, reference: B213}
+      - {name: Diagnosis, specialization: "", name_ru: Диагностика, attr: iq, difficulty: H, points: 8, reference: B187}
+      - {name: Pharmacy, specialization: Synthetic, name_ru: "Фармакология (синтетическая)", attr: iq, difficulty: H, points: 4, reference: B213}
+      - {name: First Aid, specialization: "", name_ru: Первая помощь, attr: iq, difficulty: E, points: 4, reference: B195}
+      - {name: Psychology, specialization: "", name_ru: Психология, attr: iq, difficulty: H, points: 2, reference: B216}
+      - {name: Electronics Operation, specialization: Medical, name_ru: "Использование электроники (медицина)", attr: iq, difficulty: A, points: 4, reference: B189}
+      - {name: Electronics Repair, specialization: Medical, name_ru: "Ремонт электроники (медицина)", attr: iq, difficulty: A, points: 2, reference: B190}
+      - {name: Mechanic, specialization: Robotics, name_ru: "Механик (робототехника)", attr: iq, difficulty: A, points: 4, reference: "B207; UT208"}
+      - {name: Computer Operation, specialization: "", name_ru: Использование компьютера, attr: iq, difficulty: E, points: 1, reference: B184}
+      - {name: Research, specialization: "", name_ru: Исследования, attr: iq, difficulty: A, points: 2, reference: B217}
+      - {name: Streetwise, specialization: "", name_ru: Знание улиц, attr: iq, difficulty: A, points: 2, reference: B223}
+      - {name: Merchant, specialization: "", name_ru: Торговое дело, attr: iq, difficulty: A, points: 2, reference: B209}
+      - {name: Hazardous Materials, specialization: Biological, name_ru: "Опасные материалы (биологические)", attr: iq, difficulty: A, points: 2, reference: B199}
+      - {name: Fast-Draw, specialization: Medical Gear, name_ru: "Быстрое выхватывание (медицинское снаряжение)", attr: dx, difficulty: E, points: 1, reference: "Action1:13; B194"}
+      - {name: Guns, specialization: Pistol, name_ru: "Стрельба (пистолет)", attr: dx, difficulty: E, points: 1, reference: B198}
+      - {name: Knife, specialization: "", name_ru: Нож, attr: dx, difficulty: E, points: 1, reference: B208}
+      - {name: Wrestling, specialization: "", name_ru: Борьба, attr: dx, difficulty: A, points: 2, reference: B228}
+      - {name: Driving, specialization: Automobile, name_ru: "Вождение (автомобиль)", attr: dx, difficulty: A, points: 1, reference: B188}
+      - {name: Scrounging, specialization: "", name_ru: Барахольщик, attr: per, difficulty: E, points: 2, reference: B218}
+      - {name: Smuggling, specialization: "", name_ru: Контрабанда, attr: iq, difficulty: A, points: 1, reference: B221}
+      - {name: Administration, specialization: "", name_ru: Администрирование, attr: iq, difficulty: A, points: 2, reference: B174}
+      - {name: Area Knowledge, specialization: New Venice, name_ru: "Знание местности (Нью-Венис)", attr: iq, difficulty: E, points: 1, reference: B176}
+      - {name: Swimming, specialization: "", name_ru: Плавание, attr: ht, difficulty: E, points: 1, reference: B224}
+      - {name: Observation, specialization: "", name_ru: Наблюдение, attr: per, difficulty: A, points: 2, reference: B211}
+    implants:
+      - {id: bionic-hand, class: стандартный, switchable: false, side: right, notes: "Правая кисть."}
+      - {id: multimicroimotoric-hands, class: стандартный, switchable: false, levels: 1, side: right, notes: "Установлено в бионическую кисть. High Manual Dexterity1: только DX-based тонкие манипуляции, включая Surgery; обычную IQ-based Surgery не повышает (B59)."}
+      - {id: hypersense-hands, class: стандартный, switchable: false, notes: "Sensitive Touch. Не превращать в безусловный бонус ко всем медицинским навыкам."}
+      - {id: implant-radio, class: стандартный, switchable: false}
+      - {id: filter-implant, class: стандартный, switchable: false}
+    equipment:
+      - {source: weapons, id: volia-mayak-9mm, quantity: 1, state: equipped}
+      - {source: armor, id: nanoweave-vest-tl10, quantity: 1, state: equipped}
+      - {source: medicine, id: crash-kit, quantity: 1, state: carried}
+      - {source: medicine, id: surgical-instruments, tl: 10, quantity: 1, state: carried}
+      - {source: medicine, id: medical-supplies, quantity: 1, state: carried}
+      - {source: medicine, id: diagnostic-sensors, quantity: 1, state: equipped}
+      - {source: medicine, id: plasti-skin, quantity: 4, state: carried}
+      - {source: medicine, id: hypercoagulin, quantity: 4, state: carried}
+      - {source: medicine, id: morphazine, quantity: 4, state: carried}
+      - {source: medicine, id: genericillin, quantity: 4, state: carried}
+      - {source: medicine, id: neirokovordiz, quantity: 1, state: carried}
+      - {source: medicine, id: operating-theater, tl: 10, quantity: 1, state: not carried}
+      - {source: medicine, id: diagnostic-bed, quantity: 1, state: not carried}
+    equipment_custom:
+      - id: toolkit-mechanic-robotics
+        name: "Набор ремонта кибернетики"
+        name_en: "Portable Tool Kit (Mechanic/Robotics)"
+        tl: 10
+        cost: 600
+        weight: 20
+        lc: 4
+        quantity: 1
+        state: not carried
+        reference: "UT82; UT208"
+        notes: "Базовое снаряжение Mechanic (Robotics), 10B/10 ч. Лежит в клинике."
+      - id: toolkit-electronics-medical
+        name: "Набор ремонта медицинской электроники"
+        name_en: "Portable Tool Kit (Electronics Repair/Medical)"
+        tl: 10
+        cost: 1200
+        weight: 10
+        lc: 4
+        quantity: 1
+        state: not carried
+        reference: UT82
+        notes: "Базовое снаряжение своего профиля, −2 для других специализаций Electronics Repair. 10A/10 ч. Лежит в клинике."
+    source_templates:
+      - "Pyramid #3/53: Action, с. 6: Medical — 10-очковый пакет Ultimate Action Hero. Четыре его ключевых навыка сохранены и усилены; не копия всего шаблона."
+      - "Action 1: Heroes, с. 13: Medic, включая вариант Criminal/back-alley doc, отозванную лицензию, Surgery и медицинское Fast-Draw. Адаптация на 175 очков."
+      - "Action 4: Specialists, с. 5: диапазон Origin Story 150–200. Сам BAT целиком не применялся."
+      - "Ultra-Tech, с. 207–209: установка, снятие и ремонт кибернетики; ремонт выполняется через Mechanic (Robotics), не через Surgery."
+    notes:
+      - "Риппердок Мако в Нью-Венис. По вызову приезжает с сумкой; полноценную установку хрома делает в своей операционной. Клиника и её тяжёлое оборудование принадлежат банде, это не переносной набор."
+      - "С пациентами разговаривает сухо, с железом — ласково. Предупредит, что дешёвая деталь опасна, но за деньги всё равно поставит."
+      - "До имплантов и инструментов: Surgery16, Physician16, Diagnosis15, First Aid17, Pharmacy14, Mechanic (Robotics)15, Electronics Operation (Medical)15."
+      - "Микромоторная кисть даёт High Manual Dexterity1 только DX-based тонким манипуляциям (B59). Обычная IQ-based Surgery остаётся16; если ГМ назначит DX-based Surgery, она13+1=14 до оборудования. Physician и Diagnosis не повышаются. Sensitive Touch работает по собственному тексту B83."
+      - "Для диагностики датчики дают +2 (UT197). Реанимационный набор даёт +2 к First Aid, но для Surgery он лишь импровизированный: −5. Отдельный хирургический набор обеспечивает базовое снаряжение; на ТУ10 бонус ТУ +4 по B424/BT138. Не складывать бонусы двух альтернативных наборов как два бонуса качества."
+      - "Без ассистентов, спешки и хирургических осложнений: First Aid19 с crash-kit; Diagnosis17 с датчиками; обычная IQ-based Surgery20 с базовым инструментом ТУ10. В клинике операционная добавляет свой +2 качества к Surgery, всего22, но клиническое оборудование не действует в уличной сцене."
+      - "Пневмоинъектор уже входит в crash-kit (UT199); второй не куплен. Четыре позиции plasti-skin — четыре пакета, всего16 повязок. Наркоз, стерильность, диагностика и ассистенты всё равно требуются по обстоятельствам. Это игровые характеристики вымышленной медицины."
+      - "Протез, микромоторика и осязание имеют ограничения каталога: обслуживание и уязвимость электроники не удалены. Отключённая или повреждённая кисть лишает её бонусов."
+      - "Снятие с трупа — UT208: 1/3 времени установки, при оплате1/10 цены процедуры; допускается Mechanic (Robotics). Физический ремонт импланта из головы или торса обычно требует сначала его удалить."
+      - "Носит один заряженный пистолет, запасные магазины отдельно не заявлены. Очки: атрибуты110 + преимущества30 − недостатки40 − причуды5 + навыки80 =175."

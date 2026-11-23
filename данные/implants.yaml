@@ -289,9 +289,11 @@ implants:
     stats_raw: "(Феноменальная гибкость (Временные недостатки, Электрический -20% Только Имплант, -20% Требует обслуживания 1ч\\нед -5%) [8] Растягивание (Временные недостатки, Электрический -20% Только Имплант, -20% Требует обслуживания 1ч\\нед -5%) [3] 11 очков. Цена 5.000$ КЛ 4 Доступность: Одна серьезная операция. Примечание: Этот имплант дает бонус в +10 на Эротическое Искусство, но снижает вашу собственную чувствительность +0,5 от ЗД на проверки умения."
     traits:
     - trait: double_jointed
+      round_down: true
       mods: [temp_disadv_electrical, access_only_implant, maintenance_1p_weekly]
       points: 8
     - trait: stretching
+      round_down: true
       levels: 1
       mods: [temp_disadv_electrical, access_only_implant, maintenance_1p_weekly]
       points: 3
@@ -691,6 +693,7 @@ implants:
       - dr_arms
       points: 8
     - trait: double_jointed
+      round_down: true
       mods:
       - temp_disadv_electrical
       - maintenance_1p_weekly
@@ -1175,6 +1178,7 @@ implants:
     stats_raw: "Klutz (Mitigator, -70%) [-2]; Perfect Balance (Temporary Disadvantage, Electrical, -20%) [12]. 10 points. Availability: Minor procedure. $7,000. LC4"
     traits:
     - trait: klutz
+      round_down: true
       mods: [mitigator_70]
       points: -2
     - trait: perfect_balance
@@ -1313,6 +1317,7 @@ implants:
       points: 45
     # Draining, редкое вещество: -15 (B132). Mitigator -70% -> -15 x 0,30 = -4,5.
     - trait: draining
+      round_down: true
       mods: [mitigator_70]
       points: -5
     fixed_ru: >
@@ -1400,6 +1405,7 @@ implants:
     stats_raw: "Alternate Form (Cosmetic, -50%, Temporary Disadvantage, Electrical, -20%) [5]. 5 points. Availability: Radical procedure (major at TL10-12). $20,000. LC3. If the subject already has bioplastic skin (p. 212), this is a minor procedure."
     traits:
     - trait: alternate_form
+      round_down: true
       mods: [temp_disadv_electrical, cosmetic_alt_form]
       points: 5
     # Решение 0056: ТУ кампании 10, и книжная оговорка «major at TL10-12» действует.
@@ -1774,6 +1780,7 @@ implants:
       mods: [dr_legs]
       points: 8
     - trait: double_jointed
+      round_down: true
       mods: [temp_disadv_electrical, maintenance_1p_weekly, only_legs]
       points: 8
     - trait: legless
@@ -1959,6 +1966,7 @@ implants:
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 8
     - trait: super_climbing
+      round_down: true
       levels: 1
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 2
@@ -2952,6 +2960,7 @@ implants:
     stats_raw: "(Обостренное чувство 4 (Обоняние) (Временные недостатки: Электрический -20%, Требует обслуживания 1ч 1\\год -1%) [6]) 6 очков. КЛ4. Доступность 1 небольшая операция."
     traits:
     - trait: acute_taste_smell
+      round_down: true
       levels: 4
       mods: [temp_disadv_electrical, maintenance_1p_monthly]
       points: 6
@@ -3108,6 +3117,7 @@ implants:
     stats_raw: "(Чувство вибрации Действует в любой среде +50% (Временные недостатки Электрический -20%, Требует обслуживания 1ч 1\\год -1%) [12] 12 очков. Цена 8.000$ КЛ 4 Доступность 1 Серьезная операция"
     traits:
     - trait: vibration_sense
+      round_down: true
       # В прозе стоит «1ч 1\год»; годового интервала в B143 нет, поэтому
       # приводим к ближайшей книжной ступени — ежемесячной, как у
       # advansed-smell-sensors, dog-nose и hypersense-hands.
@@ -3166,6 +3176,7 @@ implants:
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 7
     - trait: striking_st
+      round_down: true
       levels: 3
       mods: [temp_disadv_electrical, maintenance_1p_weekly]
       points: 11
@@ -3864,12 +3875,14 @@ implants:
     # (5 сек -10%, 15 сек -20%, час -30%), поэтому берём ближайшую -30%.
     # Отсюда пол-очка расхождения: 23.5 против авторских 23 и 14.5 против 14.
     - trait: affliction
+      round_down: true
       levels: 1
       mods: [area_effect_1, affliction_coughing, drifting, link_10,
              extended_duration_10, respiratory_agent, takes_recharge_1h,
              temp_disadv_electrical, maintenance_1p_weekly]
       points: 23
     - trait: obscure
+      round_down: true
       levels: 5
       mods: [drifting, extended_obscure_1, link_10, obscure_ranged,
              takes_recharge_1h, temp_disadv_electrical, maintenance_1p_weekly]
@@ -4363,6 +4376,7 @@ implants:
       начинает масштабироваться от силы владельца (sw, не фикс. кубики).
 
   - id: nanodart-launcher
+    ranged: {trait: innate_pi_small, damage: "1d(0.2) pi-", accuracy: 4, range: "50/100", specialization: Projectile}
     name: "Nanodart launcher"
     name_ru: 'Метатель нанодротиков'
     desc_ru: 'Метатель нанодротиков. Брони не пробьёт, но донесёт кристаллический транквилизатор:
@@ -4545,6 +4559,7 @@ implants:
       mods: [temp_disadv_electrical, maintenance_1p_weekly, only_arms]
       points: 7
     - trait: double_jointed
+      round_down: true
       mods: [temp_disadv_electrical, maintenance_1p_weekly, only_arms]
       points: 8
     - trait: no_fine_manipulators
@@ -4600,6 +4615,7 @@ implants:
       points: 12
 
   - id: sonic-shuriken-launch-system
+    ranged: {trait: innate_cutting, damage: "1d(5) cut", accuracy: 6, range: "10/100", shots: 1, specialization: Projectile}
     name: "Sonic Shuriken launch system"
     name_ru: 'Метатель звуковых сюрикенов'
     desc_ru: 'Метатель звуковых сюрикенов. Один заряд, зато режет броню как бумагу и работает

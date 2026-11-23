@@ -44,6 +44,8 @@
 
 Катушка моноструны с грузиком на конце. Режет сталь, но кидается навыком DX−6: половина владельцев в первый год режет себя.
 
+В окне броска сложите дополнительный кубик с уроном замаха по ST и введите полученные кубики с делителем брони.
+
 Навык: Monowire Whip; дефолты — DX -6, Kusari -3, Whip -3.</description-loc>
 </equipment>
 <equipment version="3" state="not carried">
@@ -57,6 +59,7 @@
 		<reach>C-5</reach>
 		<parry>0</parry>
 		<strength>5</strength>
+		<usage>Ток включён — клинок</usage>
 			<default>
 				<type>Skill</type>
 				<name>Force Sword</name>
@@ -72,6 +75,7 @@
 		<reach>1-7*</reach>
 		<parry>-2U</parry>
 		<strength>5</strength>
+		<usage>Ток выключен — гибкий хлыст</usage>
 			<default>
 				<type>Skill</type>
 				<name>Monowire Whip</name>
@@ -79,7 +83,17 @@
 			</default>
 			<default>
 				<type>DX</type>
-				<modifier>-5</modifier>
+				<modifier>-6</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Kusari</name>
+				<modifier>-3</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Whip</name>
+				<modifier>-3</modifier>
 			</default>
 	</melee_weapon>
 	<tech_level>10</tech_level>
@@ -94,6 +108,8 @@
 Моноструна с памятью на силовой рукояти. Под током стоит колом, как меч; ток снял — и это хлыст. Длина от нуля до пяти ярдов, переключение — действие Готовности.
 
 «+R» книга печатает в таблице и нигде не расшифровывает — ни в Ultra-Tech, ни в «Weapon Tables». [НЕ НАЙДЕНО] Перенесено дословно; за столом читать как прибавку по выставленной длине клинка (Ultra-Tech стр. 163-164 описывает регулировку от 0 дюймов до 15 футов), но это чтение, а не книжное правило.
+
+В окне броска сложите дополнительный кубик с уроном замаха по ST и введите полученные кубики с делителем брони.
 
 Навык: Force Sword; дефолты — DX -5, любой мечевой -3.
 
@@ -110,6 +126,7 @@
 		<reach>C</reach>
 		<parry>No</parry>
 		<strength>2</strength>
+		<usage>Оглушение</usage>
 			<default>
 				<type>Skill</type>
 				<name>Brawling</name>
@@ -135,6 +152,7 @@
 		<reach>C</reach>
 		<parry>No</parry>
 		<strength>2</strength>
+		<usage>Режим «на поражение»</usage>
 			<default>
 				<type>Skill</type>
 				<name>Brawling</name>
@@ -181,6 +199,7 @@
 		<reach>1</reach>
 		<parry>0</parry>
 		<strength>5</strength>
+		<usage>Замахом</usage>
 			<default>
 				<type>Skill</type>
 				<name>Shortsword</name>
@@ -231,6 +250,7 @@
 		<reach>1</reach>
 		<parry>0</parry>
 		<strength>5</strength>
+		<usage>Тычком</usage>
 			<default>
 				<type>Skill</type>
 				<name>Shortsword</name>
@@ -346,6 +366,7 @@
 		<reach>1</reach>
 		<parry>0</parry>
 		<strength>6</strength>
+		<usage>Замахом</usage>
 			<default>
 				<type>Skill</type>
 				<name>Shortsword</name>
@@ -396,6 +417,7 @@
 		<reach>1</reach>
 		<parry>0</parry>
 		<strength>6</strength>
+		<usage>Тычком</usage>
 			<default>
 				<type>Skill</type>
 				<name>Shortsword</name>
@@ -602,7 +624,7 @@
 
 Навык: Force Sword; дефолты — DX -5, любой мечевой -3.</description-loc>
 </equipment>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Метательное</description>
 	<notes>1 шт.</notes>
 <equipment version="3" state="not carried">
@@ -621,7 +643,8 @@
 		<bulk>0</bulk>
 			<default>
 				<type>Skill</type>
-				<name>Thrown Weapon (Shuriken)</name>
+				<name>Thrown Weapon</name>
+				<specialization>Shuriken</specialization>
 				<modifier>0</modifier>
 			</default>
 			<default>

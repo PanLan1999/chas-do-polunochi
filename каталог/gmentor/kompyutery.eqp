@@ -2,7 +2,7 @@
 <name>Час до Полуночи: компьютеры</name>
 <notes>Компьютеры и компьютеры-импланты из данные/computers.yaml. 21 сборок. Цена, Сложность, вес и КЛ считаются из модели и опций по Ultra-Tech стр. 22-23, а не вписаны руками (решение 0091).</notes>
 <equipment_list>
-<equipment_container open="no" color="1">
+<equipment_container version="3" open="no" color="1">
 	<description>Компьютеры-импланты</description>
 	<notes>7 шт.</notes>
 <equipment version="3" state="not carried">
@@ -184,7 +184,7 @@
 	<reference>Ultra-Tech стр. 216</reference>
 	<description-loc>Tiny Computer + Compact, Genius · Computer Implant Template
 
-Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI software (p. 25) or a mind emulation program». Гениальная опция взята не для красоты: невольевой ИИ требует Сложности (IQ/2)+2, то есть для IQ 10 — Сложности 7, и крохотный корпус дотягивается туда только через genius на ТУ10. Цена самой программы ИИ считается по Таблице стоимости софта и здесь не учтена.
+Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI software (p. 25) or a mind emulation program». Гениальная опция взята не для красоты: неволевой ИИ требует Сложности (IQ/2)+2, то есть для IQ 10 — Сложности 7, и крохотный корпус дотягивается туда только через genius на ТУ10. Цена самой программы ИИ считается по Таблице стоимости софта и здесь не учтена.
 
 Счёт: железо $50 000 + имплант с цифровым разумом $4 000 = $54 000.
 
@@ -197,7 +197,7 @@ Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI
 Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Ultra-Tech стр. 216.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="1">
+<equipment_container version="3" open="no" color="1">
 	<description>Кибердеки-импланты</description>
 	<notes>4 шт.</notes>
 <equipment version="3" state="not carried">
@@ -313,7 +313,7 @@ Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer (p. 22) and AI
 Хранилище 1000 ТБ. Источник: Ultra-Tech стр. 22, Pyramid: Cyberpunk стр. 6.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Кибердеки носимые</description>
 	<notes>10 шт.</notes>
 <equipment version="3" state="not carried">

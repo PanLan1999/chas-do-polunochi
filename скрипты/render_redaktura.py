@@ -10,7 +10,7 @@
 при каждом запуске, править его бессмысленно.
 
 Запуск:  python скрипты/render_redaktura.py
-Выход:   Редактура-книги.docx в корне проекта
+Выход:   издания/Редактура-книги.docx
 """
 
 import sys
@@ -25,7 +25,7 @@ from pyramid_layout import GREY, doc, finish, para  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "аудит" / "otchet-redaktura-knigi.md"
-OUT = ROOT / "Редактура-книги.docx"
+OUT = ROOT / "издания" / "Редактура-книги.docx"
 
 R.KICKER = "РЕДАКТУРА  ·  ЧАС ДО ПОЛУНОЧИ  ·  РЕДАКЦИЯ PDF ОТ 17 СЕНТЯБРЯ"
 R.BACK_TO_COLS = True

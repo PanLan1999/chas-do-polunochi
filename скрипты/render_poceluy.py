@@ -10,7 +10,7 @@
 при каждом запуске, править его бессмысленно.
 
 Запуск:  python скрипты/render_poceluy.py
-Выход:   Поцелуй-варианты.docx в корне проекта
+Выход:   издания/Поцелуй-варианты.docx
 """
 
 import re
@@ -26,7 +26,7 @@ from pyramid_layout import GREY, doc, finish, keep_with_next, para  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "каталог" / "хром" / "_draft-poceluy.md"
-OUT = ROOT / "Поцелуй-варианты.docx"
+OUT = ROOT / "издания" / "Поцелуй-варианты.docx"
 
 # только заголовок в начале строки: та же фраза стоит в шапке-комментарии
 STOP = re.compile(r"^# Для технического автора\s*$", re.M)

@@ -36,7 +36,9 @@
 он единственный источник истины. Если в данных дырка, предмет попадёт
 в библиотеку с пустым полем, а не с придуманным значением.
 """
-import sys, argparse, html, yaml
+import sys, argparse, yaml
+from functools import lru_cache
+from gmentor_equipment import esc, tag, categories, equipment, container, header, footer, damage_text
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,7 +72,7 @@ if _PROSE_FILE.exists():
 # "limbs" разворачивается в две зоны, поэтому значение — список.
 LOCATIONS = {
     "all": ["full body"],
-    "body": ["torso"],
+    "body": ["torso", "groin"],
     "torso": ["torso"],
     "head": ["skull"],
     "skull": ["skull"],
@@ -86,76 +88,11 @@ LOCATIONS = {
 }
 
 
-def esc(text):
-    """Ментор разбирает библиотеку как HTML, поэтому экранируем по-HTML."""
-    return html.escape(str(text), quote=False)
-
-
 def money(value):
     try:
         return "{:,}".format(int(value)).replace(",", " ")
     except (TypeError, ValueError):
         return str(value)
-
-
-def tag(name, value, indent="\t"):
-    if value is None or value == "":
-        return []
-    return [f"{indent}<{name}>{esc(value)}</{name}>"]
-
-
-def categories(items, indent="\t"):
-    good = [c for c in items if c]
-    if not good:
-        return []
-    out = [f"{indent}<categories>"]
-    for c in good:
-        out.append(f"{indent}\t<category>{esc(c)}</category>")
-    out.append(f"{indent}</categories>")
-    return out
-
-
-def equipment(description, value=None, weight=None, tl=None, lc=None,
-              notes=None, cats=(), reference=None, description_loc=None,
-              blocks=()):
-    """Общая обёртка предмета. Порядок полей — как в библиотеках Ментора."""
-    out = ['<equipment version="3" state="not carried">']
-    out += tag("description", description)
-    out += tag("value", value)
-    out += tag("weight", weight)
-    out.append("\t<quantity>1</quantity>")
-    out += tag("notes", notes)
-    for block in blocks:
-        out.append(block)
-    out += tag("tech_level", tl)
-    out += tag("legality_class", lc)
-    out += categories(cats)
-    out += tag("reference", reference)
-    out += tag("description-loc", description_loc)
-    out.append("</equipment>")
-    return "\n".join(out)
-
-
-def container(name, note, children, color=None):
-    """Группа предметов. `color` — метка Ментора, необязательная."""
-    out = ['<equipment_container open="no"'
-           + (f' color="{color}"' if color is not None else "") + ">"]
-    out += tag("description", name)
-    out += tag("notes", note)
-    out += children
-    out.append("</equipment_container>")
-    return out
-
-
-def header(title, note):
-    return ['<!--?xml version="1.0" encoding="UTF-8" ?-->',
-            f"<name>{esc(title)}</name>",
-            f"<notes>{esc(note)}</notes>",
-            "<equipment_list>"]
-
-
-def footer():
-    return ["</equipment_list>"]
 
 
 # --------------------------------------------------------------------- оружие
@@ -308,6 +245,12 @@ def _default(kind, name=None, spec=None, modifier=0, indent=2):
 
 def gun_defaults(w):
     """Полная таблица дефолтов ствола — как в боевой библиотеке ГМ."""
+    if "M" in str(w.get("st", "")):
+        spec = "Cannon" if group_of(w) == "autocannon" else "Machine Gun"
+        rows = _default("Skill", "Gunner", spec)
+        rows += _default("Skill", "Gunner", modifier=-4)
+        rows += _default("DX", modifier=-4)
+        return NLI.join(rows)
     own = spec_of(w)
     rows = _default("DX", modifier=-4)
     rows += _default("Skill", "Guns", own, 0)
@@ -318,7 +261,7 @@ def gun_defaults(w):
                          -4 if spec in GUNS_FAR or own in GUNS_FAR else -2)
     # Подстановочный «Gun!» заменяет специализацию целиком (B175),
     # поэтому дефолт к нему нулевой, а не -2.
-    rows += _default("Skill", "Gun!", own, 0)
+    rows += _default("Skill", "Gun!")
     return NLI.join(rows)
 
 
@@ -356,7 +299,7 @@ def render_weapon(w):
         # Решение 0085: урон идёт ПЛАИНОМ. Обёртка <v> — та же ошибка,
         # что решение 0058 нашло на рукопашке: лист её не читает,
         # и строка урона у ствола оставалась пустой.
-        ranged.append(f"\t\t<damage>{esc(w['dmg'])}</damage>")
+        ranged.append(f"\t\t<damage>{esc(damage_text(w['dmg']))}</damage>")
     ranged += tag("strength", w.get("st"), "\t\t")
     ranged += tag("accuracy", w.get("acc"), "\t\t")
     ranged += tag("range", rng, "\t\t")
@@ -423,24 +366,66 @@ def build_armor():
     return "\n".join(out) + "\n"
 
 
-def render_armor(a):
-    dr = a.get("dr")
-    blocks = []
-    if dr is not None:
-        for loc in (a.get("location") or []):
-            for mapped in LOCATIONS.get(loc, [loc]):
-                blocks.append("\t<dr_bonus>\n"
-                              f"\t\t<location>{esc(mapped)}</location>\n"
-                              f"\t\t<amount><v>{esc(dr)}</v></amount>\n"
-                              "\t</dr_bonus>")
+def armor_effects(a):
+    """Пассивные прибавки DR и условия, которые Ментор не различает сам."""
+    high, low = a.get('dr'), a.get('dr_reduced')
+    table = a['table']
+    split = load_armor_split().get(table, {})
+    rows = []
+    if high is None:
+        return rows, ''
+    for group in a['location']:
+        if group == 'all' and table == 'ballistic':
+            locations = ['full body except eyes']
+        elif group == 'all' and table in ('sealed_combat', 'battlesuit') and 'walker' not in a['id']:
+            # Шлем в этой таблице — отдельная позиция.
+            locations = ['neck','torso','groin','arms','hands','legs','feet']
+        elif group == 'head':
+            locations = ['skull','face','eyes']
+        else:
+            locations = LOCATIONS.get(group, [group])
+        for loc in locations:
+            if low is None or low == high:
+                rows.append((loc, high, ()))
+            elif table in ('ballistic','tactical_vest','tacsuit','bioplas','vacc'):
+                if a['id'].startswith('space-biosuit'):
+                    rows.append((loc, high, ()))
+                    rows.append((loc, low-high, ('cor','cr','tox')))
+                else:
+                    types = ('burn','pi') if table == 'bioplas' else ('cut','pi')
+                    rows.extend([(loc, low, ()), (loc, high-low, types)])
+            elif table in ('sealed_combat','battlesuit','helmets'):
+                rows.append((loc, high if loc in ('torso','skull') else low, ()))
+                if loc == 'full body':
+                    for zone in ('torso','skull') if table == 'battlesuit' else ('torso',):
+                        rows.append((zone,high-low,()))
+            else:
+                # Для направления удара и типа источника в листе нет автоматического условия.
+                rows.append((loc, low, ()))
+    note = ''
+    if low is not None and low != high:
+        note = f"DR {high} — {split['full_dr_against']}, DR {low} — {split['reduced_dr_against']}"
+        if a['id'].startswith('space-biosuit'):
+            note = f"DR {low} против cor, cr и tox, DR {high} против остальных типов"
+    return rows, note
 
-    notes = []
-    if a.get("flexible"):
-        notes.append("гибкая")
-    if a.get("dr_reduced") is not None:
-        # Раздельный DR: против дробящего броня держит хуже — Ментор
-        # такую пару не хранит, поэтому вторая цифра идёт в заметку.
-        notes.append(f"DR против дробящего {a['dr_reduced']}")
+
+@lru_cache(maxsize=1)
+def load_armor_split():
+    return load('armor')['split_dr']
+
+
+def render_armor(a):
+    rows, special = armor_effects(a)
+    blocks = []
+    for location, amount, types in rows:
+        fields = tag('location', location, '\t\t') + tag('amount', amount, '\t\t')
+        for kind in types:
+            fields += tag('damage-type', kind, '\t\t')
+        blocks.append('\n'.join(['\t<dr_bonus>', *fields, '\t</dr_bonus>']))
+    notes = ['гибкая'] if a.get('flexible') else []
+    if special:
+        notes.append(special)
     if a.get("power"):
         notes.append(f"питание {a['power']}")
     if a.get("addon"):
@@ -465,7 +450,7 @@ def render_armor(a):
 # -------------------------------------------------------------------- гранаты
 
 # Потолок ТУ для каталога: мир идёт на ТУ10, на ступень выше держим
-# экспериментальное (CLAUDE.md), а на две — уже не товар, а сюжет.
+# экспериментальное (правила кампании), а на две — уже не товар, а сюжет.
 GRENADE_TL_CAP = 11
 
 # «+1 за кубик на ТУ10-12» — прибавка книги, разобранная и покрытая
@@ -534,11 +519,13 @@ def render_grenade(body, wh, wh_id=""):
         cost = cost * wh["cost_multiplier"]
 
     ranged = ["\t<ranged_weapon>"]
-    ranged.append(f"\t\t<damage>{esc(value)}</damage>")
+    ranged.append(f"\t\t<damage>{esc(damage_text(value))}</damage>")
     ranged += tag("strength", body.get("st"), "\t\t")
     ranged += tag("accuracy", body.get("acc"), "\t\t")
     ranged += tag("range", body.get("range"), "\t\t")
     ranged += tag("bulk", body.get("bulk"), "\t\t")
+    ranged.extend(_default("Skill", "Throwing"))
+    ranged.extend(_default("DX", modifier=-3))
     ranged.append("\t</ranged_weapon>")
 
     notes = [f"{caliber} мм"] if caliber else []
@@ -567,17 +554,7 @@ ATT_NL = chr(10)
 
 
 def attachment_effect(item):
-    """То, что обвес РЕАЛЬНО делает с листом. Решение 0085.
-
-    До этого решения обвес был картинкой с ценником: прибавку к навыку
-    и к точности игрок дописывал руками. В эталонной библиотеке
-    «Модификации оружия» (gmentor.ru) у каждого модуля стоит
-    <equipment_modifier> либо <skill_bonus>, и Ментор применяет их сам.
-
-    Типы полей взяты оттуда же: accuracy add, bulk add, strength add.
-    Прибавка к НАВЫКУ — отдельный тег <skill_bonus> на самом предмете,
-    с <name compare="is">, а не внутри модификатора.
-    """
+    """Модификаторы строк оружия, в которое вложен модуль (characters.js)."""
     rows = []
     if item.get("acc_bonus"):
         rows.append(f'		<accuracy type="add">{item["acc_bonus"]:+d}</accuracy>')
@@ -585,16 +562,11 @@ def attachment_effect(item):
         rows.append(f'		<bulk type="add">{item["bulk_penalty"]:+g}</bulk>')
     if item.get("st_bonus"):
         rows.append(f'		<strength type="add">{item["st_bonus"]:+d}</strength>')
-    out = []
-    if rows:
-        out.append(ATT_T1 + "<equipment_modifier>" + ATT_NL + ATT_NL.join(rows)
-                   + ATT_NL + ATT_T1 + "</equipment_modifier>")
     if item.get("skill_bonus"):
-        out.append(ATT_T1 + "<skill_bonus>" + ATT_NL
-                   + ATT_T2 + '<name compare="is">Guns</name>' + ATT_NL
-                   + ATT_T2 + f'<amount>{item["skill_bonus"]:+d}</amount>' + ATT_NL
-                   + ATT_T1 + "</skill_bonus>")
-    return ATT_NL.join(out) if out else None
+        rows.append(f'{ATT_T2}<skill_level type="add">{item["skill_bonus"]:+d}</skill_level>')
+    if rows:
+        return ATT_NL.join([ATT_T1 + "<equipment_modifier>", *rows,
+                            ATT_T1 + "</equipment_modifier>"])
 
 
 def build_attachments():
@@ -707,26 +679,24 @@ NL = chr(10)
 
 
 def ammo_modifier(t):
-    """<equipment_modifier> типа боеприпаса — то, что Ментор применит сам.
-
-    Имена и типы полей сверены с эталонной библиотекой «Модификации
-    оружия» (gmentor.ru): value multiply, weight multiply, range multiply,
-    damage «damage dr». Всё это Ментор понимает и считает; выдуманный тип
-    он молча проигнорировал бы, и множитель просто не сработал.
-    """
+    """Цена патрона задаётся в прайсе. Только вариант самого оружия меняет его цену."""
+    if t.get("is_standard"):
+        return None  # Статблоки пороховых стволов уже рассчитаны для ETC.
     rows = []
 
     def row(tag, kind, value):
         rows.append(f'{TAB*2}<{tag} type="{kind}">{value:g}</{tag}>')
 
-    if t.get("cost_multiplier") and t["cost_multiplier"] != 1:
+    if t.get("is_weapon_variant") and t.get("cost_multiplier", 1) != 1:
         row("value", "multiply", t["cost_multiplier"])
-    if t.get("weight_multiplier") and t["weight_multiplier"] != 1:
-        row("weight", "multiply", t["weight_multiplier"])
+    if t.get("to_hit"):
+        row("skill_level", "add", t["to_hit"])
     if t.get("armor_divisor"):
         row("damage", "damage dr", t["armor_divisor"])
-    if t.get("range_multiplier"):
-        row("range", "multiply", t["range_multiplier"])
+    if t.get("damage_multiplier") and t["damage_multiplier"] != 1:
+        row("damage", "damage multiplier", t["damage_multiplier"])
+    # Обычный multiply превращает «100/1000» в текст «100/1000*1.5».
+    # Множитель дальности для обеих границ выводится в заметке.
     if not rows:
         return None
     return (TAB + "<equipment_modifier>" + NL + NL.join(rows)
@@ -735,9 +705,12 @@ def ammo_modifier(t):
 
 def ammo_notes(t):
     """Короткая шпаргалка покроем эталона: только то, что меняет тип."""
+    if t.get("is_standard"):
+        return "Характеристики ETC уже учтены в пороховом оружии каталога."
     bits = []
     if t.get("cost_multiplier") and t["cost_multiplier"] != 1:
-        bits.append(f"×{t['cost_multiplier']:g} к цене")
+        subject = "оружия" if t.get("is_weapon_variant") else "выстрела"
+        bits.append(f"×{t['cost_multiplier']:g} к цене {subject}")
     if t.get("weight_multiplier") and t["weight_multiplier"] != 1:
         bits.append(f"×{t['weight_multiplier']:g} к весу")
     if t.get("armor_divisor"):
@@ -747,11 +720,16 @@ def ammo_notes(t):
     if t.get("damage_multiplier"):
         bits.append(f"урон ×{t['damage_multiplier']:g}")
     if t.get("range_multiplier"):
-        bits.append(f"дальность ×{t['range_multiplier']:g}")
+        bits.append(f"обе дальности вручную ×{t['range_multiplier']:g}")
     if t.get("damage_type_shift"):
-        bits.append("тип раны ступенью ниже")
+        direction = "выше" if t["damage_type_shift"] > 0 else "ниже"
+        bits.append(f"тип раны на ступень {direction}")
+    if t.get("to_hit"):
+        bits.append(f"{t['to_hit']:+d} к броску оружия")
     if t.get("min_caliber_mm"):
         bits.append(f"от {t['min_caliber_mm']:g} мм")
+    if t.get("max_caliber_mm"):
+        bits.append(f"до {t['max_caliber_mm']:g} мм")
     if t.get("damage_by_caliber"):
         bits.append("урон и доза по калибру")
     if t.get("modes"):
@@ -771,12 +749,18 @@ def ammo_description(key, t):
     if t.get("damage_type_shift") and t.get("type_shift_below_mm"):
         chunks.append(f"Тип раны опускается на ступень у стволов тоньше "
                       f"{t['type_shift_below_mm']:g} мм.")
+    if t.get("armor_divisor"):
+        chunks.append("Если в исходном уроне есть множитель кубиков (например, 6dx2), "
+                      f"в окне броска поставьте делитель ({t['armor_divisor']:g}) после множителя.")
+    if t.get("damage_by_caliber"):
+        chunks.append("Эффект по калибру\n" + "\n".join(
+            f"{caliber} мм — {effect}" for caliber, effect in t["damage_by_caliber"].items()
+        ))
     bad = [AMMO_FAMILY_RU.get(x, x) for x in (t.get("unavailable") or [])]
     if bad:
         chunks.append("Не бывает: " + ", ".join(bad) + ".")
-    chunks.append("Цена и вес — множителем к штатному выстрелу того ствола, "
-                  "в который заряжен. Прайс по калибрам — "
-                  "данные/ammunition.yaml.")
+    if not t.get("is_weapon_variant"):
+        chunks.append("Цена и вес относятся к штатному выстрелу выбранного калибра.")
     return (NL * 2).join(c for c in chunks if c)
 
 
@@ -818,12 +802,11 @@ MEL_NL = chr(10)
 
 
 def _mel_default(kind, name=None, modifier=0):
-    out = [MEL_T3 + "<default>", MEL_T3 + MEL_T1 + f"<type>{kind}</type>"]
-    if name:
-        out.append(MEL_T3 + MEL_T1 + f"<name>{esc(name)}</name>")
-    out.append(MEL_T3 + MEL_T1 + f"<modifier>{modifier}</modifier>")
-    out.append(MEL_T3 + "</default>")
-    return out
+    if name and " (" in name and name.endswith(")"):
+        name, spec = name[:-1].split(" (", 1)
+    else:
+        spec = None
+    return _default(kind, name, spec, modifier, indent=3)
 
 
 def melee_defaults(item):
@@ -855,6 +838,7 @@ def render_melee_weapon(item):
     """Одна покупная железка ближнего боя."""
     blocks = _mel_block("melee_weapon", item["damage"], item.get("reach"),
                         item.get("parry"), item.get("st"))
+    blocks += tag("usage", item.get("usage"), MEL_T2)
     blocks += melee_defaults(item)
     blocks.append(MEL_T1 + "</melee_weapon>")
 
@@ -864,8 +848,9 @@ def render_melee_weapon(item):
     if alt:
         rows = _mel_block("melee_weapon", alt["damage"], alt.get("reach"),
                           alt.get("parry"), item.get("st"))
+        rows += tag("usage", alt.get("name_ru"), MEL_T2)
         rows += melee_defaults({"skill": alt.get("skill") or item.get("skill"),
-                                "skill_defaults": item.get("skill_defaults")})
+                                "skill_defaults": alt.get("skill_defaults", item.get("skill_defaults"))})
         rows.append(MEL_T1 + "</melee_weapon>")
         blocks += rows
 
@@ -880,6 +865,9 @@ def render_melee_weapon(item):
     about = [item.get("name"), (item.get("desc_ru") or "").strip()]
     if item.get("damage_note"):
         about.append((item["damage_note"] or "").strip())
+    if any("sw+1d" in mode for mode in (item["damage"], (alt or {}).get("damage", ""))):
+        about.append("В окне броска сложите дополнительный кубик с уроном замаха по ST "
+                     "и введите полученные кубики с делителем брони.")
     if item.get("skill_defaults"):
         phrase = ", ".join(f"{n} {m:+d}" for n, m in item["skill_defaults"])
         about.append(f"Навык: {item.get('skill')}; дефолты — {phrase}.")
@@ -963,38 +951,43 @@ def build_melee_weapons():
 
 # ----------------------------------------------------------------------- сбор
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--only", default="",
-                choices=["", "oruzhie", "bronya", "granaty", "obvesy", "blizhniy-boy",
-                         "boepripasy"],
-                help="собрать только одну библиотеку")
-ap.add_argument("--stdout", action="store_true", help="напечатать, не записывая")
-a = ap.parse_args()
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default="",
+                    choices=["", "oruzhie", "bronya", "granaty", "obvesy", "blizhniy-boy",
+                             "boepripasy"],
+                    help="собрать только одну библиотеку")
+    ap.add_argument("--stdout", action="store_true", help="напечатать, не записывая")
+    a = ap.parse_args()
 
-grenades_text, grenades_made, grenades_skipped = build_grenades()
-BUILDS = {
-    "oruzhie": ("oruzhie.eqp", build_weapons, "оружие"),
-    "bronya": ("bronya.eqp", build_armor, "броня"),
-    "granaty": ("granaty.eqp", lambda: grenades_text, "гранаты"),
-    "obvesy": ("obvesy.eqp", build_attachments, "обвесы"),
-    "boepripasy": ("boepripasy.eqp", build_ammunition, "боеприпасы"),
-    # Решение 0086: покупное ближнебойное оружие Ultra-Tech.
-    "blizhniy-boy": ("blizhniy-boy.eqp", build_melee_fragment, "ближний бой"),
-}
+    grenades_text, grenades_made, grenades_skipped = build_grenades()
+    BUILDS = {
+        "oruzhie": ("oruzhie.eqp", build_weapons, "оружие"),
+        "bronya": ("bronya.eqp", build_armor, "броня"),
+        "granaty": ("granaty.eqp", lambda: grenades_text, "гранаты"),
+        "obvesy": ("obvesy.eqp", build_attachments, "обвесы"),
+        "boepripasy": ("boepripasy.eqp", build_ammunition, "боеприпасы"),
+        # Решение 0086: покупное ближнебойное оружие Ultra-Tech.
+        "blizhniy-boy": ("blizhniy-boy.eqp", build_melee_fragment, "ближний бой"),
+    }
 
-targets = [a.only] if a.only else list(BUILDS)
+    targets = [a.only] if a.only else list(BUILDS)
 
-for key in targets:
-    filename, builder, label = BUILDS[key]
-    text = builder()
-    if a.stdout:
-        sys.stdout.write(text)
-        continue
-    OUTDIR.mkdir(parents=True, exist_ok=True)
-    path = OUTDIR / filename
-    path.write_text(text, encoding="utf-8")
-    count = text.count("<equipment version=")
-    extra = ""
-    if key == "granaty":
-        extra = f", пропущено сочетаний без урона: {grenades_skipped}"
-    print(f"{path.relative_to(ROOT)}: {count} предметов ({label}){extra}")
+    for key in targets:
+        filename, builder, label = BUILDS[key]
+        text = builder()
+        if a.stdout:
+            sys.stdout.write(text)
+            continue
+        OUTDIR.mkdir(parents=True, exist_ok=True)
+        path = OUTDIR / filename
+        path.write_text(text, encoding="utf-8")
+        count = text.count("<equipment version=")
+        extra = ""
+        if key == "granaty":
+            extra = f", пропущено сочетаний без урона: {grenades_skipped}"
+        print(f"{path.relative_to(ROOT)}: {count} предметов ({label}){extra}")
+
+
+if __name__ == "__main__":
+    main()

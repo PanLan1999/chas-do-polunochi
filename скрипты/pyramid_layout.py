@@ -548,5 +548,6 @@ def finish(path, footer_text=None):
     build_footer(doc.sections[0])
     for section in doc.sections[1:]:
         section.footer.is_linked_to_previous = True
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     doc.save(path)
     return path
