@@ -13,21 +13,21 @@
 строки — короткая, с заглавной, без точки — и она путала заголовок
 со строкой обычного текста, потому что после извлечения они неотличимы.
 
-Каждый кусок несёт книгу и печатную страницу — чтобы ответ можно было
+Каждый кусок несёт книгу, печатные страницы и физические страницы PDF — чтобы ответ можно было
 проверить в PDF, а не принимать на веру.
 """
 import re, json, sys
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 IDX = ROOT / "аудит" / "books_index"
 OUT = ROOT / "аудит" / "chunks.jsonl"
 
-PAGE = re.compile(r"^=== стр\. (-?\d+) ===", re.M)
+PAGE = re.compile(r"^=== стр\. (-?\d+) ===(?:  \(номер восстановлен\))?[ \t]*\r?$", re.M)
 TBL_MARK = "--- строки таблиц ---"
 
 MAX_CHARS = 1400        # верхний предел куска
-MIN_CHARS = 120         # ниже этого кусок бесполезен для поиска
 OVERLAP_TAIL = 220      # хвост предыдущего куска для связности
 
 
@@ -98,6 +98,9 @@ def blocks_of(body):
             # метку ставит индексатор по кеглю; форму всё же проверяем,
             # чтобы строка сложности навыка не стала заголовком
             res.append(("head" if is_heading(h) else "text", h))
+        elif s.isupper() and len(re.findall(r"[A-Z]", s)) >= 5 and is_heading(s):
+            # Some table spreads use plain text for the title, e.g. B560.
+            res.append(("head", s))
         else:
             res.append(("text", s))
     for line in table.split("\n"):
@@ -107,91 +110,82 @@ def blocks_of(body):
     return res
 
 
-def main():
-    if not IDX.is_dir():
-        sys.exit(f"нет индекса {IDX} — собери: python скрипты/index_books.py")
+def book_chunks(book, pages):
+    """Keep the physical location of every source line, including overlaps."""
+    lines = []
+    size = 0
+    heading = ""
+    serial = 0
 
+    def record(source, title):
+        nonlocal serial
+        serial += 1
+        return {
+            "id": f"{book}:{serial}", "book": book, "heading": title,
+            "page": source[0][0], "page_end": source[-1][0],
+            "pdf_page": source[0][1], "pdf_end": source[-1][1],
+            "text": "\n".join(line for _, _, line in source),
+        }
+
+    for physical, (page, body) in enumerate(pages, 1):
+        table, table_size = [], 0
+        for kind, line in blocks_of(body):
+            if kind == "table":
+                if table_size + len(line) > MAX_CHARS and table:
+                    yield record(table, "таблица")
+                    table, table_size = [], 0
+                table.append((page, physical, line))
+                table_size += len(line)
+                continue
+            if kind == "head":
+                if lines:
+                    yield record(lines, heading)
+                lines, size, heading = [], 0, line
+                continue
+            # Some columns are extracted as a single long paragraph.
+            while line:
+                cut = len(line)
+                if cut > MAX_CHARS:
+                    cut = line.rfind(" ", 0, MAX_CHARS)
+                    if cut < 1:
+                        cut = MAX_CHARS
+                part, line = line[:cut], line[cut:].lstrip()
+                if lines and size + len(part) > MAX_CHARS:
+                    yield record(lines, heading)
+                    previous = lines[-1]
+                    tail = previous[2][-OVERLAP_TAIL:].split(" ", 1)[-1]
+                    lines = [(previous[0], previous[1], tail)] if len(part) + len(tail) < MAX_CHARS else []
+                    size = sum(len(item[2]) for item in lines)
+                lines.append((page, physical, part))
+                size += len(part) + 1
+        if table:
+            yield record(table, "таблица")
+    if lines:
+        yield record(lines, heading)
+
+
+def main():
     files = sorted(IDX.glob("*.txt"))
     if not files:
-        sys.exit("индекс пуст")
-
-    n_chunks = 0
-    with OUT.open("w", encoding="utf-8") as fh:
-        for f in files:
-            book = f.stem
-            text = f.read_text(encoding="utf-8")
-            pages = split_pages(text)
-
-            cur = {"head": "", "buf": [], "page": None, "len": 0}
-            tables = []
-
-            def flush():
-                nonlocal n_chunks, cur
-                body = "\n".join(cur["buf"]).strip()
-                if len(body) >= MIN_CHARS and cur["page"] is not None:
-                    rec = {
-                        "id": f"{book}:{cur['page']}:{n_chunks}",
-                        "book": book,
-                        "page": cur["page"],
-                        "heading": cur["head"],
-                        "text": body,
-                    }
-                    fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                    n_chunks += 1
-                cur = {"head": cur["head"], "buf": [], "page": None, "len": 0}
-
-            for page, body in pages:
-                for kind, s in blocks_of(body):
-                    if kind == "table":
-                        tables.append((page, s))
-                        continue
-                    if kind == "head":
-                        flush()
-                        cur["head"] = s
-                        cur["page"] = page
-                        cur["buf"] = [s]
-                        cur["len"] = len(s)
-                        continue
-                    if cur["page"] is None:
-                        cur["page"] = page
-                    if cur["len"] + len(s) > MAX_CHARS and cur["len"] > MIN_CHARS:
-                        tail = "\n".join(cur["buf"])[-OVERLAP_TAIL:]
-                        flush()
-                        cur["page"] = page
-                        cur["buf"] = ([cur["head"]] if cur["head"] else []) + [tail]
-                        cur["len"] = len(tail)
-                    cur["buf"].append(s)
-                    cur["len"] += len(s)
-            flush()
-
-            # строки таблиц идут отдельными кусками: у них своя ценность —
-            # это статблоки, и рвать их прозаическими правилами нельзя
-            group, gpage = [], None
-            for page, s in tables:
-                if gpage is None:
-                    gpage = page
-                if page != gpage or sum(len(x) for x in group) > MAX_CHARS:
-                    if group:
-                        fh.write(json.dumps({
-                            "id": f"{book}:{gpage}:t{n_chunks}",
-                            "book": book, "page": gpage,
-                            "heading": "таблица",
-                            "text": "\n".join(group),
-                        }, ensure_ascii=False) + "\n")
-                        n_chunks += 1
-                    group, gpage = [], page
-                group.append(s)
-            if group:
-                fh.write(json.dumps({
-                    "id": f"{book}:{gpage}:t{n_chunks}",
-                    "book": book, "page": gpage,
-                    "heading": "таблица",
-                    "text": "\n".join(group),
-                }, ensure_ascii=False) + "\n")
-                n_chunks += 1
-
-    size = OUT.stat().st_size / 1024 / 1024
-    print(f"кусков: {n_chunks}   → {OUT}  ({size:.1f} МБ)")
+        sys.exit("Нет текстового индекса. Выполните python скрипты/index_books.py")
+    count = 0
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUT.parent,
+                            delete=False) as stream:
+        temp = Path(stream.name)
+        try:
+            for path in files:
+                pages = split_pages(path.read_text(encoding="utf-8"))
+                if not pages:
+                    raise ValueError(f"Нет страниц в {path.name}")
+                for row in book_chunks(path.stem, pages):
+                    stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    count += 1
+            stream.close()
+            temp.replace(OUT)
+        finally:
+            stream.close()
+            temp.unlink(missing_ok=True)
+    print(f"{len(files)} книг, {count} фрагментов.")
 
 
 if __name__ == "__main__":

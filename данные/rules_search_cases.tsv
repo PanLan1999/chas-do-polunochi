@@ -1,0 +1,81 @@
+split	book	pages	scope	anchor	question
+train	basic-set	17	*	Encumbrance	На сколько замедлится персонаж, если навалить ему в рюкзак много груза?
+train	basic-set	25	*	Learning Languages	Можно ли в ходе кампании выучить язык местных жителей?
+train	basic-set	173	*	Double Defaults	Если герой пользуется одним умением по умолчанию от другого, можно ли протянуть такую цепочку ещё дальше?
+train	basic-set	259	*	Combining Character Templates	Как при создании героя совместить два шаблона персонажа?
+train	basic-set	345	*	TASK DIFFICULTY	Мастер хочет назначить модификатор за сложность обычной задачи. Где шкала от лёгкой до невозможной?
+train	basic-set	352	*	Jumping Distance	Герой разбегается перед пропастью. Как узнать, сколько ярдов он перепрыгнет?
+train	basic-set	353	*	Pulling and Dragging	Телегу приходится тащить вручную. Какой груз персонаж способен сдвинуть?
+train	basic-set	358	*	Hearing Distance Table	На каком расстоянии персонаж услышит разговор за пределами видимости?
+train	basic-set	360	*	The Rule of 14	На проверке испуга у героя очень высокая воля. Есть ли верхний предел успеха?
+train	basic-set	473	*	CONCEPT	Изобретатель придумал новый прибор. Как от замысла перейти к прототипу?
+train	basic-set	517	*	Finding a Hireling	Как определить, сумела ли группа подыскать наёмного проводника?
+train	basic-set	472	*	Data Storage	Сколько информации поместится в компьютер при заданной сложности и техническом уровне?
+train	basic-set	170	*	IMPROVING YOUR SKILLS	Я вложил очки после приключения. Как посчитать следующий уровень уже изученного навыка?
+train	basic-set	348	*	Quick Contests	Два персонажа соревнуются в быстрой проверке. Как определить победителя по разнице бросков?
+train	magic	6	*	Sensing Mana	Заметит ли маг, что вошёл в зону с другим уровнем маны?
+train	magic	17	magic	Quick and Dirty Enchantment	Чародеи решили зачаровать вещь за один сеанс. Как работает быстрый способ?
+train	magic	89	*	Lend Energy	Каким заклинанием один волшебник может передать другому запас усталости?
+train	magic	101	magic	Detect Magic	Как маг определяет, есть ли колдовство на найденном предмете?
+train	magic	104	*	Wizard Eye	Хочу послать в соседнюю комнату невидимый волшебный глаз и видеть через него.
+train	magic	72	magic	Extinguish Fire	Какое заклинание погасит обычное пламя сразу по площади?
+train	high-tech	9	high-tech	Maintaining Gadgets	Сколько ухода требуют гаджеты и как проверять их поломку в игре?
+train	high-tech	24	*	Portable Tool Kit	Чем отличается переносной набор механика от полноценной мастерской по правилам снаряжения?
+train	high-tech	53	*	Global Positioning System Receiver	Какие характеристики у портативного приёмника GPS восьмого техуровня?
+train	high-tech	56	*	Suction Cups	Какое снаряжение позволит персонажу на ТУ7 забраться на гладкое стекло с присосками?
+train	high-tech	33	high-tech	Canned Food	Сколько стоят и весят консервы для похода в игре?
+train	social-engineering	30	*	INFLUENCE WITHOUT WORDS	Можно ли в социальной сцене повлиять на собеседника, когда персонажи не могут говорить?
+train	social-engineering	50	social-engineering	PROMOTION	Какие проверки нужны персонажу для повышения на работе?
+train	social-engineering	60	*	Hecklers	Как ведущему отыграть публику, которая перебивает выступающего?
+train	ultra-tech	208	*	Second-Hand Cybernetics	Герою предлагают подержанный имплант. Как покупка отражается на цене и исправности по книге?
+train	ultra-tech	24	ultra-tech	Software Cost	Как узнать цену программы будущего по её сложности?
+train	ultra-tech	198	*	Hibernation Chamber	Ищу камеру гибернации для дальнего полёта и её игровые характеристики.
+train	powers	160	powers	EXTRA EFFORT	Можно ли выжать из сверхспособности больше обычного за счёт усталости?
+train	psionic-powers	9	*	Gestalts	Как нескольким псионикам объединить разум в один гештальт?
+train	action-2-exploits	32	action-2-exploits	CHASE SEQUENCE	В каком порядке разыгрывается ход погони между машинами?
+train	action-1-heroes	14,15	*	WHEEL MAN	Хочу собрать водителя команды в стиле боевика. Где его шаблон на 250 очков?
+train	fantasy	99	fantasy	Scholarly Libraries	Где в фэнтезийном городе герои могут поискать сведения в учёной библиотеке или у сказителей?
+train	horror	141,142	horror	Stress	Какие правила ужастика отслеживают накопление стресса и расстройства у сыщика?
+train	power-ups-5-impulse-buys	8,9	*	TRADING POINTS FOR MONEY	Можно ли купить игровую наличность за очки персонажа прямо во время приключения?
+train	thaumatology	23	thaumatology	Can't Maintain Spells	Как оценить ограничение магичности, при котором волшебник вообще не умеет поддерживать заклинания?
+dev	basic-set	346	*	Time Spent	Если потратить на работу в несколько раз больше времени, насколько вырастет шанс успеха?
+dev	basic-set	354	*	Paced Running	Как посчитать скорость героя, который бежит на длинную дистанцию и бережёт силы?
+dev	basic-set	443	*	Contagion	Как мастер определяет, подхватил ли персонаж болезнь от другого героя?
+dev	basic-set	419	*	SHOCK	Персонаж потерял несколько HP. Какой штраф от шока он получит на следующий ход?
+dev	basic-set	514	*	Moving Money Between Worlds	Как перенести состояние героя из одного игрового мира в другой с иной экономикой?
+dev	magic	8	magic	Burning HP	У волшебника кончилась энергия. Может ли он оплатить заклинание хитами?
+dev	magic	100	*	Tell Time	Есть ли чары, которые сообщают персонажу точное время без часов?
+dev	high-tech	40	high-tech	Underwater Communicator	Чем в книге снаряжения аквалангисты могут общаться под водой?
+dev	high-tech	58	*	Personal Rescue Beacon	Какой личный маяк может носить потерявшийся путешественник на ТУ7?
+dev	social-engineering	56	social-engineering	THE MOOD OF THE CROWD	Как оценить настроение собравшейся толпы до выступления?
+dev	social-engineering	32	*	VIRTUAL PRESENCE	Какие модификаторы общения действуют, если герои разговаривают удалённо через экран?
+dev	ultra-tech	207	*	Surgical Procedures Table	Где проверить, сколько в игре занимает установка кибернетики разных типов?
+dev	powers	159	powers	REPEATED ATTEMPTS	Способность не сработала с первого раза. Какие штрафы даёт повторная попытка?
+dev	fantasy	101	fantasy	Sanctity	От чего зависит сила божественной магии в святых местах?
+dev	horror	140	horror	Multiple Fright Checks	Как в одной сцене ужаса обрабатываются несколько последовательных проверок на испуг?
+dev	power-ups-5-impulse-buys	10	*	FLESH WOUNDS	Можно ли потратить очко персонажа, чтобы ведущий объявил полученную рану всего лишь царапиной?
+test	basic-set	344	*	When the GM Rolls	В каких ситуациях мастеру лучше бросать кубики за игрока тайно?
+test	basic-set	356,357	*	EXTRA EFFORT	Можно ли потратить FP, чтобы на один раз превысить предел обычной физической нагрузки?
+test	basic-set	426	*	Dehydration	Группа в пути осталась без питьевой воды. Как учитывать потерю усталости за день?
+test	basic-set	264	*	Starting Wealth	Сколько стартовых денег получит персонаж для покупки вещей в зависимости от техуровня?
+test	power-ups-6-quirks	5	*	Empty Quirk Slots	Можно ли оставить место под причуду пустым и определить её уже после начала игры?
+test	basic-set	359	*	Influencing the PCs	Что происходит, когда НПС успешно применил навык влияния к персонажу игрока?
+test	basic-set	149	*	Phobias	Как сыграть фобию персонажа, когда он столкнулся с предметом своего страха?
+test	magic	18	magic	Interruptions	Маг прервал долгое медленное зачарование вещи. Что случится с уже вложенной работой?
+test	magic	13,14	*	Magic Staffs	Как посох чародея меняет расстояние, с которого он может наложить заклинание?
+test	magic	105	magic	Seeker	Как магу разыскать знакомого человека или предмет с помощью поискового заклинания?
+test	high-tech	10	high-tech	COMBINATION GADGETS	Как рассчитать вес и цену, когда я объединяю два гаджета в один корпус?
+test	high-tech	39	*	Satellite Phones	Есть ли в каталоге ТУ8 телефон для связи через спутник за пределами сотовой сети?
+test	high-tech	68	high-tech	Footwear Table	Нужна таблица массы, цены и защиты для ботинок персонажа.
+test	social-engineering	31	*	COMPLEMENTARY SKILLS	Может ли товарищ помочь персонажу в переговорах проверкой другого, вспомогательного умения?
+test	social-engineering	28	social-engineering	Goods of Unknown Value	Как вести торг, когда обе стороны плохо представляют реальную цену товара?
+test	ultra-tech	199	*	Diagnostic Smart Bandage	Хочу выдать персонажу умную повязку из будущего, которая следит за состоянием раны. Где её карточка?
+test	ultra-tech	27	ultra-tech	MACHINE INTELLIGENCE LENSES	Какой шаблон интеллекта выбрать, когда создаю машину как игрового персонажа?
+test	action-2-exploits	35	action-2-exploits	WIPEOUTS	Как в кинематографической погоне разрешается потеря управления и вылет машины с дороги?
+test	action-1-heroes	27	action-1-heroes	Budgets	Как определяется бюджет команды боевика на выдаваемое ей снаряжение?
+test	psionic-powers	11,12	*	NOTICING PSI USE	По каким признакам свидетели могут заметить незримое применение пси-силы?
+test	powers	168	powers	Power Block	Как персонажу блокировать воздействие своей сверхспособностью?
+test	fantasy	103	fantasy	Magic as Infrastructure	Как в фэнтезийном городе волшебство может заменять инфраструктуру?
+test	thaumatology	25	thaumatology	One- Spell Magery	Как оценить Магичность, дающую возможность применять единственное заклинание?
+test	power-ups-5-impulse-buys	11	*	RESURRECTING ALLIES	Можно ли потратить очки игрока на возвращение погибшего союзника в игру?
+test	template-toolkit-1-characters	7	template-toolkit-1-characters	Enforcing Niche Protection	Как с помощью шаблонов не дать одному члену группы затмить чужую специализацию?

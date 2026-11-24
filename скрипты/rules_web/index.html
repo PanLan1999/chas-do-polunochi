@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#222825">
+  <title>Справочник GURPS · Час до Полуночи</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <div>
+      <div class="imprint"><span class="moon" aria-hidden="true">◐</span> Час до Полуночи</div>
+      <h1>Справочник <span lang="en">GURPS</span></h1>
+    </div>
+    <div class="collection"><span>Книжный фонд</span><strong id="coverage">Загрузка…</strong></div>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="Разделы справочника">
+    <a id="rules-tab" href="/" aria-current="page">Поиск правил</a>
+    <a id="terms-tab" href="/?tab=terms">Словарь Ментора</a>
+  </nav>
+  <section aria-labelledby="prompt">
+    <form id="search">
+      <label id="prompt" for="question">Что происходит в игре?</label>
+      <div class="search-box">
+        <input id="question" name="q" type="search" maxlength="500" autocomplete="off" enterkeyhint="search" placeholder="Опишите ситуацию или введите ссылку, например B431">
+        <button type="submit">Найти <span aria-hidden="true">↗</span></button>
+      </div>
+      <div id="filters" class="filters">
+        <label>Книга <select id="book"><option value="">Все книги</option></select></label>
+        <label>Режим <select id="mode">
+          <option value="hybrid">По смыслу и словам</option><option value="lex">По словам</option>
+        </select></label>
+      </div>
+    </form>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+  <section id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Попробуйте найти</h2>
+    <div class="examples-list">
+      <button data-query="Как долго персонаж может задерживать дыхание под водой?"><small>Ситуация</small><span>Как долго персонаж может задерживать дыхание под водой?</span><b aria-hidden="true">↗</b></button>
+      <button data-query="Чувство направления"><small>Черта Ментора</small><span>Чувство направления</span><b aria-hidden="true">↗</b></button>
+      <button data-query="B431"><small>Книжная ссылка</small><span>B431 <em>· Basic Set, стр. 431</em></span><b aria-hidden="true">↗</b></button>
+    </div>
+  </section>
+  <section id="output" aria-label="Результаты"></section>
+  <noscript>Для поиска в браузере включите JavaScript. В терминале доступна команда python скрипты/ask.py "вопрос".</noscript>
+</main>
+<footer class="wrap">GURPS · Четвёртая редакция</footer>
+</body>
+</html>
