@@ -6,13 +6,13 @@
 </profile>
 
 	<spend_points>0</spend_points>
-	<created_date>01.09.2026 04:10</created_date>
-	<modified_date>01.09.2026 04:10</modified_date>
+	<created_date>23.11.2026 15:39</created_date>
+	<modified_date>23.11.2026 15:39</modified_date>
 	<advantage_list></advantage_list>
 	<skill_list></skill_list>
 	<spell_list></spell_list>
 	<equipment_list>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Баллистическая</description>
 	<notes>18 шт.</notes>
 <equipment version="3" state="not carried">
@@ -20,14 +20,26 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $450 · 3 фн · КЛ3 · DR 24/8</notes>
+	<notes>ТУ11 · $450 · 3 фн · КЛ3 · DR 24/8 · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -43,18 +55,46 @@
 	<value>900</value>
 	<weight>6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $900 · 6 фн · КЛ3 · DR 24/8</notes>
+	<notes>ТУ11 · $900 · 6 фн · КЛ3 · DR 24/8 · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -70,10 +110,16 @@
 	<value>30</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $30 · 0 фн · КЛ4 · DR 12/4</notes>
+	<notes>ТУ11 · $30 · 0 фн · КЛ4 · DR 12/4 · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -89,14 +135,26 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $280 · 2.8 фн · КЛ3 · DR 24/8</notes>
+	<notes>ТУ11 · $280 · 2.8 фн · КЛ3 · DR 24/8 · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -112,10 +170,16 @@
 	<value>300</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $300 · 2 фн · КЛ3 · DR 24/8</notes>
+	<notes>ТУ11 · $300 · 2 фн · КЛ3 · DR 24/8 · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -131,10 +195,16 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $1 200 · 8 фн · КЛ4 · DR 24/8</notes>
+	<notes>ТУ11 · $1 200 · 8 фн · КЛ4 · DR 24/8 · DR 24 — колющий и режущий, DR 8 — всё остальное</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>24</v></amount>
+		<location>full body except eyes</location>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body except eyes</location>
+		<amount>16</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -150,14 +220,26 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $450 · 3 фн · КЛ3 · DR 18/6</notes>
+	<notes>ТУ10 · $450 · 3 фн · КЛ3 · DR 18/6 · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -173,18 +255,46 @@
 	<value>900</value>
 	<weight>6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 6 фн · КЛ3 · DR 18/6</notes>
+	<notes>ТУ10 · $900 · 6 фн · КЛ3 · DR 18/6 · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -200,10 +310,16 @@
 	<value>30</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $30 · 0 фн · КЛ4 · DR 9/3</notes>
+	<notes>ТУ10 · $30 · 0 фн · КЛ4 · DR 9/3 · DR 9 — колющий и режущий, DR 3 — всё остальное</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>9</v></amount>
+		<amount>3</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>6</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -219,14 +335,26 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $280 · 2.8 фн · КЛ3 · DR 18/6</notes>
+	<notes>ТУ10 · $280 · 2.8 фн · КЛ3 · DR 18/6 · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -242,10 +370,16 @@
 	<value>300</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $300 · 2 фн · КЛ3 · DR 18/6</notes>
+	<notes>ТУ10 · $300 · 2 фн · КЛ3 · DR 18/6 · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>18</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -261,10 +395,16 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 200 · 8 фн · КЛ3 · DR 18/6</notes>
+	<notes>ТУ10 · $1 200 · 8 фн · КЛ3 · DR 18/6 · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>18</v></amount>
+		<location>full body except eyes</location>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body except eyes</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -280,14 +420,26 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $450 · 3 фн · КЛ3 · DR 12/4</notes>
+	<notes>ТУ9 · $450 · 3 фн · КЛ3 · DR 12/4 · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -303,18 +455,46 @@
 	<value>900</value>
 	<weight>6</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $900 · 6 фн · КЛ3 · DR 12/4</notes>
+	<notes>ТУ9 · $900 · 6 фн · КЛ3 · DR 12/4 · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -330,10 +510,16 @@
 	<value>30</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $30 · 0 фн · КЛ4 · DR 6/2</notes>
+	<notes>ТУ9 · $30 · 0 фн · КЛ4 · DR 6/2 · DR 6 — колющий и режущий, DR 2 — всё остальное</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>6</v></amount>
+		<amount>2</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>4</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -349,14 +535,26 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $280 · 2.8 фн · КЛ3 · DR 12/4</notes>
+	<notes>ТУ9 · $280 · 2.8 фн · КЛ3 · DR 12/4 · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -372,10 +570,16 @@
 	<value>300</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $300 · 2 фн · КЛ3 · DR 12/4</notes>
+	<notes>ТУ9 · $300 · 2 фн · КЛ3 · DR 12/4 · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>12</v></amount>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -391,10 +595,16 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $1 200 · 8 фн · КЛ3 · DR 12/4</notes>
+	<notes>ТУ9 · $1 200 · 8 фн · КЛ3 · DR 12/4 · DR 12 — колющий и режущий, DR 4 — всё остальное</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>12</v></amount>
+		<location>full body except eyes</location>
+		<amount>4</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body except eyes</location>
+		<amount>8</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -406,7 +616,7 @@
 	<description-loc>Reflex Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Тактические жилеты</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -417,7 +627,7 @@
 	<notes>ТУ9 · $600 · 9 фн · КЛ2 · DR 34</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>34</v></amount>
+		<amount>34</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -436,7 +646,7 @@
 	<notes>ТУ10 · $600 · 9 фн · КЛ2 · DR 46</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>46</v></amount>
+		<amount>46</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -455,7 +665,7 @@
 	<notes>ТУ11 · $600 · 9 фн · КЛ2 · DR 69</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>69</v></amount>
+		<amount>69</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -471,14 +681,26 @@
 	<value>900</value>
 	<weight>9</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $900 · 9 фн · КЛ2 · DR 36/15</notes>
+	<notes>ТУ11 · $900 · 9 фн · КЛ2 · DR 36/15 · DR 36 — колющий и режущий, DR 15 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>36</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>21</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>36</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>21</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -494,14 +716,26 @@
 	<value>900</value>
 	<weight>9</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $900 · 9 фн · КЛ2 · DR 24/10</notes>
+	<notes>ТУ10 · $900 · 9 фн · КЛ2 · DR 24/10 · DR 24 — колющий и режущий, DR 10 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>14</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>24</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>14</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -517,14 +751,26 @@
 	<value>900</value>
 	<weight>9</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $900 · 9 фн · КЛ2 · DR 18/7</notes>
+	<notes>ТУ9 · $900 · 9 фн · КЛ2 · DR 18/7 · DR 18 — колющий и режущий, DR 7 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>18</v></amount>
+		<amount>7</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>11</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>18</v></amount>
+		<amount>7</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>11</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -536,7 +782,7 @@
 	<description-loc>Reflex Tactical Vest</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Обувь</description>
 	<notes>4 шт.</notes>
 <equipment version="3" state="not carried">
@@ -544,10 +790,10 @@
 	<value>150</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $150 · 3 фн · КЛ4 · DR 12/6</notes>
+	<notes>ТУ9 · $150 · 3 фн · КЛ4 · DR 12/6 · DR 12 — удар в подошву (кол, мина нажимного действия), DR 6 — любой другой угол — половина DR</notes>
 	<dr_bonus>
 		<location>feet</location>
-		<amount><v>12</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -563,10 +809,10 @@
 	<value>150</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $150 · 3 фн · КЛ4 · DR 18/9</notes>
+	<notes>ТУ10 · $150 · 3 фн · КЛ4 · DR 18/9 · DR 18 — удар в подошву (кол, мина нажимного действия), DR 9 — любой другой угол — половина DR</notes>
 	<dr_bonus>
 		<location>feet</location>
-		<amount><v>18</v></amount>
+		<amount>9</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -582,10 +828,10 @@
 	<value>150</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $150 · 3 фн · КЛ4 · DR 30/15</notes>
+	<notes>ТУ11 · $150 · 3 фн · КЛ4 · DR 30/15 · DR 30 — удар в подошву (кол, мина нажимного действия), DR 15 — любой другой угол — половина DR</notes>
 	<dr_bonus>
 		<location>feet</location>
-		<amount><v>30</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -604,7 +850,7 @@
 	<notes>ТУ12 · $150 · 3 фн · КЛ4 · DR 50</notes>
 	<dr_bonus>
 		<location>feet</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -616,7 +862,7 @@
 	<description-loc>Assault Boots</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Противолазерная</description>
 	<notes>12 шт.</notes>
 <equipment version="3" state="not carried">
@@ -624,14 +870,14 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $450 · 3 фн · КЛ3 · DR 24/4</notes>
+	<notes>ТУ9 · $450 · 3 фн · КЛ3 · DR 24/4 · DR 24 — жгучий и ударный урон лазера любого типа, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -647,14 +893,14 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $280 · 2.8 фн · КЛ3 · DR 24/4</notes>
+	<notes>ТУ9 · $280 · 2.8 фн · КЛ3 · DR 24/4 · DR 24 — жгучий и ударный урон лазера любого типа, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -670,10 +916,10 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $1 200 · 8 фн · КЛ3 · DR 24/4</notes>
+	<notes>ТУ9 · $1 200 · 8 фн · КЛ3 · DR 24/4 · DR 24 — жгучий и ударный урон лазера любого типа, DR 4 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>24</v></amount>
+		<amount>4</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -689,10 +935,10 @@
 	<value>1200</value>
 	<weight>8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 200 · 8 фн · КЛ3 · DR 36/6</notes>
+	<notes>ТУ10 · $1 200 · 8 фн · КЛ3 · DR 36/6 · DR 36 — жгучий и ударный урон лазера любого типа, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -708,14 +954,14 @@
 	<value>450</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $450 · 3 фн · КЛ3 · DR 36/6</notes>
+	<notes>ТУ10 · $450 · 3 фн · КЛ3 · DR 36/6 · DR 36 — жгучий и ударный урон лазера любого типа, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -731,14 +977,14 @@
 	<value>1500</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $1 500 · 1 фн · КЛ4 · DR 40</notes>
+	<notes>ТУ11 · $1 500 · 1 фн · КЛ4 · DR 40/0 · DR 40 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>40</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>40</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -754,10 +1000,10 @@
 	<value>3000</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $3 000 · 2 фн · КЛ4 · DR 40</notes>
+	<notes>ТУ11 · $3 000 · 2 фн · КЛ4 · DR 40/0 · DR 40 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>40</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -773,10 +1019,18 @@
 	<value>250</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $250 · 0.5 фн · КЛ4 · DR 40</notes>
+	<notes>ТУ11 · $250 · 0.5 фн · КЛ4 · DR 40/0 · DR 40 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>40</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -792,10 +1046,10 @@
 	<value>300</value>
 	<weight>2</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $300 · 2 фн · КЛ4 · DR 20</notes>
+	<notes>ТУ9 · $300 · 2 фн · КЛ4 · DR 20/0 · DR 20 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -811,14 +1065,14 @@
 	<value>150</value>
 	<weight>1</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $150 · 1 фн · КЛ4 · DR 20</notes>
+	<notes>ТУ9 · $150 · 1 фн · КЛ4 · DR 20/0 · DR 20 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -834,10 +1088,18 @@
 	<value>25</value>
 	<weight>0.5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $25 · 0.5 фн · КЛ4 · DR 20</notes>
+	<notes>ТУ9 · $25 · 0.5 фн · КЛ4 · DR 20/0 · DR 20 — жгучий и ударный урон лазера любого типа, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -853,14 +1115,14 @@
 	<value>280</value>
 	<weight>2.8</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $280 · 2.8 фн · КЛ3 · DR 36/6</notes>
+	<notes>ТУ10 · $280 · 2.8 фн · КЛ3 · DR 36/6 · DR 36 — жгучий и ударный урон лазера любого типа, DR 6 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>36</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -872,7 +1134,7 @@
 	<description-loc>Ablative Nanoplas Trousers</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Биопласт</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
@@ -880,18 +1142,46 @@
 	<value>1800</value>
 	<weight>3</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $1 800 · 3 фн · КЛ3 · DR 15/5</notes>
+	<notes>ТУ10 · $1 800 · 3 фн · КЛ3 · DR 15/5 · DR 15 — жгучий и колющий, DR 5 — треть DR против прочих типов</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -907,10 +1197,16 @@
 	<value>60</value>
 	<weight>0</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $60 · 0 фн · КЛ4 · DR 15/5</notes>
+	<notes>ТУ10 · $60 · 0 фн · КЛ4 · DR 15/5 · DR 15 — жгучий и колющий, DR 5 — треть DR против прочих типов</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -926,10 +1222,16 @@
 	<value>2400</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 400 · 4 фн · КЛ3 · DR 15/5</notes>
+	<notes>ТУ10 · $2 400 · 4 фн · КЛ3 · DR 15/5 · DR 15 — жгучий и колющий, DR 5 — треть DR против прочих типов</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>15</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>10</amount>
+		<damage-type>burn</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -941,7 +1243,7 @@
 	<description-loc>Bioplas Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Энерготкань</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -952,11 +1254,11 @@
 	<notes>ТУ12 · $1 500 · 3 фн · КЛ3 · DR 30</notes>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -975,15 +1277,19 @@
 	<notes>ТУ12 · $2 000 · 6 фн · КЛ3 · DR 30</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1002,7 +1308,7 @@
 	<notes>ТУ12 · $50 · 0 фн · КЛ4 · DR 15</notes>
 	<dr_bonus>
 		<location>hands</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1021,11 +1327,11 @@
 	<notes>ТУ12 · $1 400 · 2.8 фн · КЛ3 · DR 30</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1044,7 +1350,7 @@
 	<notes>ТУ12 · $1 000 · 2 фн · КЛ3 · DR 30</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1063,7 +1369,7 @@
 	<notes>ТУ12 · $4 000 · 8 фн · КЛ4 · DR 30</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1075,7 +1381,7 @@
 	<description-loc>Energy Cloth Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Жёсткая</description>
 	<notes>12 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1086,7 +1392,7 @@
 	<notes>ТУ9 · $100 · 0.1 фн · КЛ4 · DR 10</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -1105,7 +1411,7 @@
 	<notes>ТУ10 · $100 · 0.1 фн · КЛ4 · DR 15</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -1124,7 +1430,7 @@
 	<notes>ТУ11 · $100 · 0.1 фн · КЛ4 · DR 20</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -1143,7 +1449,7 @@
 	<notes>ТУ12 · $100 · 0.1 фн · КЛ4 · DR 30</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1162,11 +1468,11 @@
 	<notes>ТУ9 · $100 · 3 фн · КЛ3 · DR 15</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -1185,11 +1491,11 @@
 	<notes>ТУ10 · $100 · 3 фн · КЛ3 · DR 20</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -1208,11 +1514,11 @@
 	<notes>ТУ11 · $100 · 3 фн · КЛ3 · DR 30</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -1231,11 +1537,11 @@
 	<notes>ТУ12 · $100 · 3 фн · КЛ3 · DR 40</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>40</v></amount>
+		<amount>40</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>40</v></amount>
+		<amount>40</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1254,7 +1560,7 @@
 	<notes>ТУ9 · $250 · 3 фн · КЛ3 · DR 18</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>18</v></amount>
+		<amount>18</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -1273,7 +1579,7 @@
 	<notes>ТУ10 · $250 · 3 фн · КЛ3 · DR 24</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>24</v></amount>
+		<amount>24</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -1292,7 +1598,7 @@
 	<notes>ТУ11 · $250 · 3 фн · КЛ3 · DR 36</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>36</v></amount>
+		<amount>36</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -1311,7 +1617,7 @@
 	<notes>ТУ12 · $250 · 3 фн · КЛ3 · DR 48</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>48</v></amount>
+		<amount>48</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1323,7 +1629,7 @@
 	<description-loc>Light Infantry Helmet</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Кирасы</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1334,7 +1640,7 @@
 	<notes>ТУ9 · $600 · 12 фн · КЛ2 · DR 30</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1353,7 +1659,7 @@
 	<notes>ТУ10 · $600 · 12 фн · КЛ2 · DR 45</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>45</v></amount>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1372,7 +1678,7 @@
 	<notes>ТУ11 · $600 · 12 фн · КЛ2 · DR 60</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>60</v></amount>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1391,7 +1697,7 @@
 	<notes>ТУ9 · $900 · 18 фн · КЛ2 · DR 45</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>45</v></amount>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1410,7 +1716,7 @@
 	<notes>ТУ10 · $900 · 18 фн · КЛ2 · DR 60</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>60</v></amount>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1429,7 +1735,7 @@
 	<notes>ТУ11 · $900 · 18 фн · КЛ2 · DR 90</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>90</v></amount>
+		<amount>90</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1441,7 +1747,7 @@
 	<description-loc>Heavy Clamshell</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Тактические костюмы</description>
 	<notes>4 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1449,10 +1755,16 @@
 	<value>3000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $3 000 · 15 фн · КЛ2 · DR 40/20</notes>
+	<notes>ТУ11 · $3 000 · 15 фн · КЛ2 · DR 40/20 · DR 40 — колющий и режущий, DR 20 — половина DR против прочего</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>40</v></amount>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>20</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1468,10 +1780,16 @@
 	<value>3000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 000 · 15 фн · КЛ2 · DR 30/15</notes>
+	<notes>ТУ10 · $3 000 · 15 фн · КЛ2 · DR 30/15 · DR 30 — колющий и режущий, DR 15 — половина DR против прочего</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>30</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>15</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1487,10 +1805,16 @@
 	<value>3000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $3 000 · 15 фн · КЛ2 · DR 20/10</notes>
+	<notes>ТУ9 · $3 000 · 15 фн · КЛ2 · DR 20/10 · DR 20 — колющий и режущий, DR 10 — половина DR против прочего</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>20</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>10</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1509,7 +1833,7 @@
 	<notes>ТУ12 · $6 000 · 15 фн · КЛ2 · DR 50</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -1521,7 +1845,7 @@
 	<description-loc>Energy Tacsuit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Герметичная боевая</description>
 	<notes>8 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1529,10 +1853,34 @@
 	<value>10000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $10 000 · 30 фн · КЛ2 · DR 50/30</notes>
+	<notes>ТУ9 · $10 000 · 30 фн · КЛ2 · DR 50/30 · DR 50 — попадания в торс, DR 30 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>50</v></amount>
+		<location>neck</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1548,10 +1896,34 @@
 	<value>10000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $10 000 · 30 фн · КЛ2 · DR 75/45</notes>
+	<notes>ТУ10 · $10 000 · 30 фн · КЛ2 · DR 75/45 · DR 75 — попадания в торс, DR 45 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>75</v></amount>
+		<location>neck</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1567,10 +1939,34 @@
 	<value>10000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $10 000 · 30 фн · КЛ2 · DR 100/60</notes>
+	<notes>ТУ11 · $10 000 · 30 фн · КЛ2 · DR 100/60 · DR 100 — попадания в торс, DR 60 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>100</v></amount>
+		<location>neck</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1586,10 +1982,34 @@
 	<value>10000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>ТУ12 · $10 000 · 30 фн · КЛ2 · DR 150/90</notes>
+	<notes>ТУ12 · $10 000 · 30 фн · КЛ2 · DR 150/90 · DR 150 — попадания в торс, DR 90 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>150</v></amount>
+		<location>neck</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>90</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -1605,10 +2025,34 @@
 	<value>20000</value>
 	<weight>45</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $20 000 · 45 фн · КЛ2 · DR 50/30</notes>
+	<notes>ТУ9 · $20 000 · 45 фн · КЛ2 · DR 50/30 · DR 50 — попадания в торс, DR 30 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>50</v></amount>
+		<location>neck</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1624,10 +2068,34 @@
 	<value>20000</value>
 	<weight>45</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $20 000 · 45 фн · КЛ2 · DR 75/45</notes>
+	<notes>ТУ10 · $20 000 · 45 фн · КЛ2 · DR 75/45 · DR 75 — попадания в торс, DR 45 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>75</v></amount>
+		<location>neck</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1643,10 +2111,34 @@
 	<value>20000</value>
 	<weight>45</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $20 000 · 45 фн · КЛ2 · DR 100/60</notes>
+	<notes>ТУ11 · $20 000 · 45 фн · КЛ2 · DR 100/60 · DR 100 — попадания в торс, DR 60 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>100</v></amount>
+		<location>neck</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1662,10 +2154,34 @@
 	<value>20000</value>
 	<weight>45</weight>
 	<quantity>1</quantity>
-	<notes>ТУ12 · $20 000 · 45 фн · КЛ2 · DR 150/90</notes>
+	<notes>ТУ12 · $20 000 · 45 фн · КЛ2 · DR 150/90 · DR 150 — попадания в торс, DR 90 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>150</v></amount>
+		<location>neck</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>90</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>90</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -1677,7 +2193,7 @@
 	<description-loc>Space Armor</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Шлемы</description>
 	<notes>19 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1688,7 +2204,15 @@
 	<notes>ТУ10 · $500 · 0.5 фн · КЛ4 · DR 5</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>5</v></amount>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>5</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>5</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -1707,7 +2231,15 @@
 	<notes>ТУ11 · $500 · 0.5 фн · КЛ4 · DR 8</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>8</v></amount>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>8</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>8</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -1726,7 +2258,15 @@
 	<notes>ТУ12 · $500 · 0.5 фн · КЛ4 · DR 10</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1742,10 +2282,18 @@
 	<value>3000</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $3 000 · 7 фн · КЛ2 · DR 40/30</notes>
+	<notes>ТУ9 · $3 000 · 7 фн · КЛ2 · DR 40/30 · DR 40 — попадания в череп, DR 30 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>40</v></amount>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1761,10 +2309,18 @@
 	<value>3000</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $3 000 · 7 фн · КЛ2 · DR 60/45</notes>
+	<notes>ТУ10 · $3 000 · 7 фн · КЛ2 · DR 60/45 · DR 60 — попадания в череп, DR 45 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>60</v></amount>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1780,10 +2336,18 @@
 	<value>3000</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $3 000 · 7 фн · КЛ2 · DR 80/60</notes>
+	<notes>ТУ11 · $3 000 · 7 фн · КЛ2 · DR 80/60 · DR 80 — попадания в череп, DR 60 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>80</v></amount>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -1799,10 +2363,18 @@
 	<value>3000</value>
 	<weight>7</weight>
 	<quantity>1</quantity>
-	<notes>ТУ12 · $3 000 · 7 фн · КЛ2 · DR 100/60</notes>
+	<notes>ТУ12 · $3 000 · 7 фн · КЛ2 · DR 100/60 · DR 100 — попадания в череп, DR 60 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>100</v></amount>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>60</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -1818,10 +2390,18 @@
 	<value>2000</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $2 000 · 4 фн · КЛ3 · DR 20/15</notes>
+	<notes>ТУ9 · $2 000 · 4 фн · КЛ3 · DR 20/15 · DR 20 — попадания в череп, DR 15 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>15</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -1837,10 +2417,18 @@
 	<value>2000</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 000 · 4 фн · КЛ3 · DR 30/22</notes>
+	<notes>ТУ10 · $2 000 · 4 фн · КЛ3 · DR 30/22 · DR 30 — попадания в череп, DR 22 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>22</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>22</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -1856,10 +2444,18 @@
 	<value>2000</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $2 000 · 4 фн · КЛ3 · DR 40/30</notes>
+	<notes>ТУ11 · $2 000 · 4 фн · КЛ3 · DR 40/30 · DR 40 — попадания в череп, DR 30 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>40</v></amount>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -1875,10 +2471,18 @@
 	<value>2000</value>
 	<weight>4</weight>
 	<quantity>1</quantity>
-	<notes>ТУ12 · $2 000 · 4 фн · КЛ3 · DR 60/45</notes>
+	<notes>ТУ12 · $2 000 · 4 фн · КЛ3 · DR 60/45 · DR 60 — попадания в череп, DR 45 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>60</v></amount>
+		<amount>60</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>45</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>45</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -1897,7 +2501,15 @@
 	<notes>ТУ9 · $2 000 · 5 фн · КЛ4 · DR 6</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>6</v></amount>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -1916,7 +2528,15 @@
 	<notes>ТУ10 · $2 000 · 5 фн · КЛ4 · DR 9</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>9</v></amount>
+		<amount>9</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>9</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>9</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -1935,7 +2555,15 @@
 	<notes>ТУ11 · $3 000 · 5 фн · КЛ4 · DR 20</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>20</v></amount>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>20</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -1954,7 +2582,15 @@
 	<notes>ТУ12 · $3 000 · 5 фн · КЛ4 · DR 30</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>30</v></amount>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>30</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>30</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>4</legality_class>
@@ -1970,10 +2606,18 @@
 	<value>2000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $2 000 · 5 фн · КЛ2 · DR 18/12</notes>
+	<notes>ТУ9 · $2 000 · 5 фн · КЛ2 · DR 18/12 · DR 18 — попадания в череп, DR 12 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>18</v></amount>
+		<amount>18</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>12</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>12</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1989,10 +2633,18 @@
 	<value>2000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $2 000 · 5 фн · КЛ2 · DR 27/18</notes>
+	<notes>ТУ10 · $2 000 · 5 фн · КЛ2 · DR 27/18 · DR 27 — попадания в череп, DR 18 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>27</v></amount>
+		<amount>27</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>18</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>18</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -2008,10 +2660,18 @@
 	<value>2000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $2 000 · 5 фн · КЛ2 · DR 36/24</notes>
+	<notes>ТУ11 · $2 000 · 5 фн · КЛ2 · DR 36/24 · DR 36 — попадания в череп, DR 24 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>36</v></amount>
+		<amount>36</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>24</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>24</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -2027,10 +2687,18 @@
 	<value>2000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ12 · $2 000 · 5 фн · КЛ2 · DR 54/36</notes>
+	<notes>ТУ12 · $2 000 · 5 фн · КЛ2 · DR 54/36 · DR 54 — попадания в череп, DR 36 — лицо и глаза</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>54</v></amount>
+		<amount>54</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>36</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>36</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -2042,7 +2710,7 @@
 	<description-loc>Combat Infantry Helmet</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Экзоскелеты</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2050,18 +2718,22 @@
 	<value>25000</value>
 	<weight>50</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $25 000 · 50 фн · КЛ3 · DR 10</notes>
+	<notes>ТУ9 · $25 000 · 50 фн · КЛ3 · DR 10/0 · DR 10 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>10</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>10</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>10</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -2080,15 +2752,19 @@
 	<notes>ТУ12 · $100 000 · 1 фн · КЛ3 · DR 50</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>50</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>3</legality_class>
@@ -2104,18 +2780,22 @@
 	<value>10000</value>
 	<weight>10</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $10 000 · 10 фн · КЛ4 · DR 12</notes>
+	<notes>ТУ10 · $10 000 · 10 фн · КЛ4 · DR 12/0 · DR 12 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>12</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>12</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>12</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2131,10 +2811,10 @@
 	<value>50000</value>
 	<weight>200</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $50 000 · 200 фн · КЛ3 · DR 20</notes>
+	<notes>ТУ9 · $50 000 · 200 фн · КЛ3 · DR 20/0 · DR 20 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -2150,14 +2830,14 @@
 	<value>12000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $12 000 · 30 фн · КЛ4 · DR 8</notes>
+	<notes>ТУ9 · $12 000 · 30 фн · КЛ4 · DR 8/0 · DR 8 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>groin</location>
-		<amount><v>8</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>8</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2173,18 +2853,22 @@
 	<value>50000</value>
 	<weight>50</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $50 000 · 50 фн · КЛ3 · DR 20</notes>
+	<notes>ТУ10 · $50 000 · 50 фн · КЛ3 · DR 20/0 · DR 20 — замах в рукопашной, падения, столкновения, DR 0 — всё остальное</notes>
 	<dr_bonus>
 		<location>torso</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>arms</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>legs</location>
-		<amount><v>20</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -2196,7 +2880,7 @@
 	<description-loc>Ranger Exoskeleton</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Боевые доспехи</description>
 	<notes>17 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2204,10 +2888,34 @@
 	<value>200000</value>
 	<weight>500</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $200 000 · 500 фн · КЛ1 · DR 200/150</notes>
+	<notes>ТУ11 · $200 000 · 500 фн · КЛ1 · DR 200/150 · DR 200 — торс (и череп у доспехов, кроющих всё), DR 150 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>200</v></amount>
+		<location>neck</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>200</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>150</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>1</legality_class>
@@ -2223,10 +2931,18 @@
 	<value>300000</value>
 	<weight>800</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $300 000 · 800 фн · КЛ1 · DR 200/120</notes>
+	<notes>ТУ9 · $300 000 · 800 фн · КЛ1 · DR 200/120 · DR 200 — торс (и череп у доспехов, кроющих всё), DR 120 — прочие места</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>200</v></amount>
+		<amount>120</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>skull</location>
+		<amount>80</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2244,8 +2960,32 @@
 	<quantity>1</quantity>
 	<notes>ТУ12 · $500 000 · 500 фн · КЛ1 · DR 300</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>300</v></amount>
+		<location>neck</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>300</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>300</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>1</legality_class>
@@ -2263,8 +3003,32 @@
 	<quantity>1</quantity>
 	<notes>ТУ11 · $50 000 · 50 фн · КЛ2 · DR 80</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>80</v></amount>
+		<location>neck</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>80</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -2282,8 +3046,32 @@
 	<quantity>1</quantity>
 	<notes>ТУ11 · $35 000 · 30 фн · КЛ3 · DR 40</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>40</v></amount>
+		<location>neck</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>40</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>3</legality_class>
@@ -2299,10 +3087,18 @@
 	<value>330000</value>
 	<weight>950</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $330 000 · 950 фн · КЛ1 · DR 200/120</notes>
+	<notes>ТУ9 · $330 000 · 950 фн · КЛ1 · DR 200/120 · DR 200 — торс (и череп у доспехов, кроющих всё), DR 120 — прочие места</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>200</v></amount>
+		<amount>120</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>skull</location>
+		<amount>80</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2320,8 +3116,32 @@
 	<quantity>1</quantity>
 	<notes>ТУ10 · $200 000 · 2000 фн · КЛ3 · DR 140</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>140</v></amount>
+		<location>neck</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>140</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>140</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -2337,10 +3157,18 @@
 	<value>320000</value>
 	<weight>900</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $320 000 · 900 фн · КЛ1 · DR 200/120</notes>
+	<notes>ТУ9 · $320 000 · 900 фн · КЛ1 · DR 200/120 · DR 200 — торс (и череп у доспехов, кроющих всё), DR 120 — прочие места</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>200</v></amount>
+		<amount>120</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>80</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>skull</location>
+		<amount>80</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2358,8 +3186,32 @@
 	<quantity>1</quantity>
 	<notes>ТУ12 · $70 000 · 20 фн · КЛ2 · DR 100</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>100</v></amount>
+		<location>neck</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>100</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -2377,8 +3229,32 @@
 	<quantity>1</quantity>
 	<notes>ТУ9 · $60 000 · 150 фн · КЛ3 · DR 40</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>40</v></amount>
+		<location>neck</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>40</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>40</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -2394,10 +3270,34 @@
 	<value>80000</value>
 	<weight>150</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $80 000 · 150 фн · КЛ1 · DR 70/50</notes>
+	<notes>ТУ9 · $80 000 · 150 фн · КЛ1 · DR 70/50 · DR 70 — торс (и череп у доспехов, кроющих всё), DR 50 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>70</v></amount>
+		<location>neck</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>70</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2413,10 +3313,34 @@
 	<value>200000</value>
 	<weight>480</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $200 000 · 480 фн · КЛ1 · DR 150/100</notes>
+	<notes>ТУ10 · $200 000 · 480 фн · КЛ1 · DR 150/100 · DR 150 — торс (и череп у доспехов, кроющих всё), DR 100 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>150</v></amount>
+		<location>neck</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>100</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -2432,10 +3356,18 @@
 	<value>10000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $10 000 · 15 фн · КЛ1 · DR 70/50</notes>
+	<notes>ТУ9 · $10 000 · 15 фн · КЛ1 · DR 70/50 · DR 70 — торс (и череп у доспехов, кроющих всё), DR 50 — прочие места</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>70</v></amount>
+		<amount>70</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>50</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>1</legality_class>
@@ -2451,10 +3383,18 @@
 	<value>10000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $10 000 · 15 фн · КЛ1 · DR 105/75</notes>
+	<notes>ТУ10 · $10 000 · 15 фн · КЛ1 · DR 105/75 · DR 105 — торс (и череп у доспехов, кроющих всё), DR 75 — прочие места</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>105</v></amount>
+		<amount>105</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>75</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -2470,10 +3410,18 @@
 	<value>10000</value>
 	<weight>20</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $10 000 · 20 фн · КЛ1 · DR 150/100</notes>
+	<notes>ТУ10 · $10 000 · 20 фн · КЛ1 · DR 150/100 · DR 150 — торс (и череп у доспехов, кроющих всё), DR 100 — прочие места</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>150</v></amount>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>100</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>100</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -2489,10 +3437,18 @@
 	<value>10000</value>
 	<weight>15</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $10 000 · 15 фн · КЛ1 · DR 200/150</notes>
+	<notes>ТУ11 · $10 000 · 15 фн · КЛ1 · DR 200/150 · DR 200 — торс (и череп у доспехов, кроющих всё), DR 150 — прочие места</notes>
 	<dr_bonus>
 		<location>skull</location>
-		<amount><v>200</v></amount>
+		<amount>200</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>face</location>
+		<amount>150</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>eyes</location>
+		<amount>150</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>1</legality_class>
@@ -2508,10 +3464,34 @@
 	<value>80000</value>
 	<weight>150</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $80 000 · 150 фн · КЛ1 · DR 105/75</notes>
+	<notes>ТУ10 · $80 000 · 150 фн · КЛ1 · DR 105/75 · DR 105 — торс (и череп у доспехов, кроющих всё), DR 75 — прочие места</notes>
 	<dr_bonus>
-		<location>full body</location>
-		<amount><v>105</v></amount>
+		<location>neck</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>105</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>groin</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>arms</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>hands</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>legs</location>
+		<amount>75</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>75</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -2523,7 +3503,7 @@
 	<description-loc>Commando Battlesuit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Вакуумные костюмы</description>
 	<notes>8 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2534,7 +3514,7 @@
 	<notes>ТУ9 · $10 000 · 25 фн · КЛ4 · DR 6</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>6</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2550,10 +3530,17 @@
 	<value>10000</value>
 	<weight>5</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $10 000 · 5 фн · КЛ3 · DR 15/3</notes>
+	<notes>ТУ10 · $10 000 · 5 фн · КЛ3 · DR 15/3 · DR 3 против cor, cr и tox, DR 15 против остальных типов</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>15</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>-12</amount>
+		<damage-type>cor</damage-type>
+		<damage-type>cr</damage-type>
+		<damage-type>tox</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>3</legality_class>
@@ -2569,10 +3556,16 @@
 	<value>12000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>ТУ11 · $12 000 · 30 фн · КЛ2 · DR 40/20</notes>
+	<notes>ТУ11 · $12 000 · 30 фн · КЛ2 · DR 40/20 · DR 40 — колющий и режущий, DR 20 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>40</v></amount>
+		<amount>20</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>20</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>2</legality_class>
@@ -2588,10 +3581,16 @@
 	<value>12000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>ТУ10 · $12 000 · 30 фн · КЛ2 · DR 30/15</notes>
+	<notes>ТУ10 · $12 000 · 30 фн · КЛ2 · DR 30/15 · DR 30 — колющий и режущий, DR 15 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>30</v></amount>
+		<amount>15</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>15</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -2607,10 +3606,16 @@
 	<value>12000</value>
 	<weight>30</weight>
 	<quantity>1</quantity>
-	<notes>ТУ9 · $12 000 · 30 фн · КЛ2 · DR 20/10</notes>
+	<notes>ТУ9 · $12 000 · 30 фн · КЛ2 · DR 20/10 · DR 20 — колющий и режущий, DR 10 — всё остальное</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>20</v></amount>
+		<amount>10</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>full body</location>
+		<amount>10</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -2629,7 +3634,7 @@
 	<notes>ТУ9 · $1 500 · 4 фн · КЛ3 · DR 2</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -2648,7 +3653,7 @@
 	<notes>ТУ10 · $5 000 · 15 фн · КЛ4 · DR 6</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>6</v></amount>
+		<amount>6</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2667,7 +3672,7 @@
 	<notes>ТУ12 · $20 000 · 30 фн · КЛ2 · DR 50</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>50</v></amount>
+		<amount>50</amount>
 	</dr_bonus>
 	<tech_level>12</tech_level>
 	<legality_class>2</legality_class>
@@ -2679,7 +3684,7 @@
 	<description-loc>Energy Vacc Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Спасательная</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2690,7 +3695,7 @@
 	<notes>ТУ9 · $200 · 5 фн · КЛ4 · DR 2</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2709,7 +3714,7 @@
 	<notes>ТУ10 · $2 000 · 10 фн · КЛ4 · DR 5</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>5</v></amount>
+		<amount>5</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2728,7 +3733,7 @@
 	<notes>ТУ9 · $50 · 3 фн · КЛ4 · DR 2</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2747,7 +3752,7 @@
 	<notes>ТУ9 · $1 000 · 10 фн · КЛ4 · DR 2</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2766,7 +3771,7 @@
 	<notes>ТУ9 · $500 · 10 фн · КЛ4 · DR 2</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>2</v></amount>
+		<amount>2</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2785,7 +3790,7 @@
 	<notes>ТУ10 · $1 500 · 6 фн · КЛ4 · DR 5</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>5</v></amount>
+		<amount>5</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2797,7 +3802,7 @@
 	<description-loc>Expedition Suit</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Защита от среды</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -2808,11 +3813,11 @@
 	<notes>ТУ9 · $100 · 1 фн · КЛ4 · DR 10</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2831,11 +3836,11 @@
 	<notes>ТУ9 · $2 000 · 25 фн · КЛ4 · DR 10</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2854,11 +3859,11 @@
 	<notes>ТУ10 · $500 · 5 фн · КЛ4 · DR 10</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>10</tech_level>
 	<legality_class>4</legality_class>
@@ -2877,11 +3882,11 @@
 	<notes>ТУ9 · $300 · 3 фн · КЛ4 · DR 10</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -2900,7 +3905,7 @@
 	<notes>ТУ11 · $20 · 1 фн · КЛ4 · DR 0</notes>
 	<dr_bonus>
 		<location>full body</location>
-		<amount><v>0</v></amount>
+		<amount>0</amount>
 	</dr_bonus>
 	<tech_level>11</tech_level>
 	<legality_class>4</legality_class>
@@ -2919,11 +3924,11 @@
 	<notes>ТУ9 · $100 · 3 фн · КЛ4 · DR 10</notes>
 	<dr_bonus>
 		<location>eyes</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<dr_bonus>
 		<location>face</location>
-		<amount><v>10</v></amount>
+		<amount>10</amount>
 	</dr_bonus>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>

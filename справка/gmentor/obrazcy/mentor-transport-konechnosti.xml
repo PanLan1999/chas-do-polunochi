@@ -1,0 +1,43 @@
+<examples>
+  <transport source="Brennan Apollo">
+    <default>
+      <type>Skill</type>
+      <name>Driving</name>
+      <specialization>Motorcycle</specialization>
+      <modifier>0</modifier>
+    </default>
+    <default>
+      <type>DX</type>
+      <modifier>-5</modifier>
+    </default>
+    <default>
+      <type>IQ</type>
+      <modifier>-5</modifier>
+    </default>
+    <default>
+      <type>Skill</type>
+      <name>Driving</name>
+      <modifier>-5</modifier>
+    </default>
+  </transport>
+  <implant ids="one-bionic-arm bionic-arm" source="Рука (одна) бионическая">
+    <dr_bonus>
+      <location>hand @Какая рука?@</location>
+      <amount level_mod="yes">1</amount>
+    </dr_bonus>
+    <dr_bonus>
+      <location>arm @Какая рука?@</location>
+      <amount level_mod="yes">1</amount>
+    </dr_bonus>
+  </implant>
+  <implant ids="two-bionic-arms" source="Руки бионические">
+    <dr_bonus>
+      <location>arms</location>
+      <amount level_mod="yes">1</amount>
+    </dr_bonus>
+    <dr_bonus>
+      <location>hands</location>
+      <amount level_mod="yes">1</amount>
+    </dr_bonus>
+  </implant>
+</examples>

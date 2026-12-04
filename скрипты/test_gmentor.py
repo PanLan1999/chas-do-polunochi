@@ -57,6 +57,8 @@ EXPECTED = {
     "programmy.eqp": ("equipment", "software"),
     # Компьютеры: сборки считаются из моделей и опций (решение 0091).
     "kompyutery.eqp": ("equipment", "computers"),
+    # Медицина: снаряжение и препараты медика ТУ10 (решение 0103).
+    "medicina.eqp": ("equipment", "items"),
     # Сводная библиотека: то же самое одним файлом, для одного листа-склада.
     "chas-do-polunochi.xml": ("advantage_container", "implants"),
 }
@@ -110,6 +112,7 @@ pairs = [
     ("hrom-2.0.adq", "advantage_container", "implants.yaml", "implants"),
     ("oruzhie.eqp", "equipment", "weapons.yaml", "weapons"),
     ("bronya.eqp", "equipment", "armor.yaml", "armor"),
+    ("medicina.eqp", "equipment", "medicine.yaml", "items"),
     ("chas-do-polunochi.xml", "advantage_container", "implants.yaml", "implants"),
 ]
 
@@ -150,10 +153,24 @@ else:
     want = 0
     for src in ("oruzhie.eqp", "bronya.eqp", "granaty.eqp",
                 "boepripasy.eqp", "obvesy.eqp", "blizhniy-boy.eqp",
-                "programmy.eqp", "kompyutery.eqp"):
+                "programmy.eqp", "kompyutery.eqp", "medicina.eqp"):
         p = LIBDIR / src
         if p.exists():
             want += len(list(parse(p)[0].iter("equipment")))
+    # Иммики в сводную не идут: в ней импланты, а решение 0079 убрало оттуда
+    # Хром 2.0 (решение 0104). Их разделы вычитаются из medicina.eqp по
+    # списку meta.ne_v_svodnuyu, а не молча.
+    med = yaml.safe_load((DATA / "medicine.yaml").read_text(encoding="utf-8"))
+    skip = {med["categories"][k] for k in med["meta"].get("ne_v_svodnuyu") or []}
+    p = LIBDIR / "medicina.eqp"
+    if skip and p.exists():
+        for box in parse(p)[0].iter("equipment_container"):
+            if box.findtext("description") in skip:
+                want -= len(list(box.iter("equipment")))
+        names = {c.findtext("description") for c in root.iter("equipment_container")}
+        for title in skip & names:
+            fail(f"chas-do-polunochi.xml: раздел «{title}» попал в сводную, "
+                 f"а meta.ne_v_svodnuyu его оттуда исключает (решение 0104)")
     if got != want:
         fail(f"chas-do-polunochi.xml: предметов снаряжения {got}, "
              f"а в отдельных библиотеках {want} — склейка потеряла раздел")
@@ -166,7 +183,7 @@ else:
     # Оружие с решения 0041 идёт не одним разделом, а по семейству метания:
     # «Гаусс Пушки», «Пули и Порох», «Гирганы» — сразу на верхнем уровне.
     for title in ("Гаусс Пушки", "Пули и Порох", "Броня", "Гранаты",
-                  "Боеприпасы", "Обвесы", "Ближнебойное оружие"):
+                  "Боеприпасы", "Обвесы", "Ближнебойное оружие", "Медицина"):
         if title not in tops:
             fail(f"chas-do-polunochi.xml: нет раздела «{title}» на верхнем уровне")
 
@@ -184,6 +201,8 @@ LIBRARIES = {
     # с боеприпасом и модулями отдельно, броня и носимое отдельно.
     "biblioteka-oruzhie.xml": ("equipment_list", None, None),
     "biblioteka-snaryazhenie.xml": ("equipment_list", None, None),
+    # Решение 0103: медицина отдельной библиотекой — её открывает медик.
+    "biblioteka-medicina.xml": ("equipment_list", "medicine.yaml", "items"),
 }
 
 for name, (need, yamlname, key) in LIBRARIES.items():
@@ -438,9 +457,6 @@ if not path.exists():
 else:
     raw = path.read_text(encoding="utf-8")
 
-    if 'custom-char="extend-mentor"' not in raw:
-        fail("шаблон: нет custom-char=\"extend-mentor\" — Custom JS не будет выполняться")
-
     for tag, want in (("total_points", "250"),
                       ("disadvantages_threshold", "-50"),
                       ("quirks_threshold", "-5")):
@@ -448,37 +464,10 @@ else:
         if not found:
             fail(f"шаблон: нет <{tag}> — лимит кампании не выставлен")
         elif found.group(1) != want:
-            fail(f"шаблон: <{tag}> = {found.group(1)}, а по CLAUDE.md должно быть {want}")
+            fail(f"шаблон: <{tag}> = {found.group(1)}, а по лимитам кампании должно быть {want}")
 
-    blocks = re.findall(r"<gc-script>(.*?)</gc-script>", raw, re.DOTALL)
-    if len(blocks) != 1:
-        fail(f"шаблон: блоков gc-script {len(blocks)}, должен быть ровно один")
-    else:
-        try:
-            code = base64.b64decode(blocks[0]).decode("utf-8")
-        except Exception as e:
-            fail(f"шаблон: gc-script не декодируется — {e}")
-            code = ""
-        if code:
-            # Подключение библиотек из шаблона убрано намеренно: сводная
-            # библиотека заливается отдельным листом-складом и цепляется
-            # строкой setCustomLib на боевом листе. Адрес гиста и код склада
-            # живут дольше шаблона, и вшитыми в base64 они неправимы.
-            # Шаблон отвечает ровно за одно — чтобы лист считал Хром 2.0.
-            if "gist.githubusercontent.com" in code or "libLoaded" in code:
-                fail("шаблон: в gc-script вернулось подключение библиотек — "
-                     "оно должно жить отдельно, см. render_gmentor_template.py")
-            if "will_result" not in code:
-                fail("шаблон: в gc-script нет счётчика Хрома 2.0")
-            # Обе шкалы решения 0037: без них счётчик старый.
-            for mark, what in (("CLASS_LOAD", "множителей класса хрома"),
-                               ("MIND_WEIGHT", "весов категорий"),
-                               ("IMMIK_BONUS", "бонуса иммика к порогу")):
-                if mark not in code:
-                    fail(f"шаблон: в счётчике нет {what} ({mark}) — "
-                         f"вшита версия до решения 0037")
-            if "Нагрузка" not in code:
-                fail("шаблон: кириллица в gc-script побилась при кодировании")
+    if re.search(r'<gc-script\b|custom-char=|hrom-2\.0|хром\s*2[.,]0',raw,re.I):
+        fail("шаблон: в стандартный лист попало расширение")
 
     # Модификатор −100% — то, чем импланты перестают тратить очки персонажа.
     if "-100" not in raw:
@@ -590,16 +579,9 @@ for family, ladder in common.items():
 
 # --------------------------- где badge Ментора разойдётся с книгой (0079)
 
-# Ментор считает стоимость черты сам и округляет по-своему; переопределить
-# итог в формате GCS нечем. Basic Set стр. 9 велит округлять ВВЕРХ, и при
-# этом округлении почти вся библиотека показывает ровно книжное число.
-# Остаток — записи, где Ultra-Tech в своём статблоке округлил ВНИЗ.
-#
-# Это не провал сборки: играем по цифре в заметке, она книжная. Но список
-# должен быть на виду — если он вдруг вырастет, значит поехали данные черт.
-
+# У компонентов с книжным округлением вниз используется штатный round_down.
 def _own_cost(adv):
-    """Стоимость черты по обычной формуле GURPS, округление вверх (B9)."""
+    """Стоимость компонента с его способом округления в GMentor."""
     def num(tag):
         node = adv.find(tag)
         try:
@@ -628,7 +610,8 @@ def _own_cost(adv):
             multiplier *= value
     # round(..., 9) сбивает мусор двоичной дроби: 1 + (-80/100) даёт
     # 0.19999999999999996, и math.ceil от 10 x этого вернул бы 2 вместо 2.
-    return math.ceil(round((total + points) * (1 + percent / 100) * multiplier, 9))
+    round_cost = math.floor if adv.get("round_down") == "yes" else math.ceil
+    return round_cost(round((total + points) * (1 + percent / 100) * multiplier, 9))
 
 
 path = LIBDIR / "hrom-2.0.adq"
@@ -646,16 +629,8 @@ if path.exists():
         got = sum(_own_cost(a) for a in card.findall("advantage"))
         if got != want:
             drift.append((label, want, got))
-    # Список закрыт решением 0079. Вырос — значит поехали данные черт.
-    if len(drift) > 12:
-        fail(f"hrom-2.0.adq: записей, где Ментор разойдётся с книгой, "
-             f"стало {len(drift)}, а решение 0079 закрыло список на 12")
-    if drift:
-        print(f"[инфо] Ментор при округлении вверх (B9) разойдётся с книжной "
-              f"скобкой у {len(drift)} записей из {len(points_by_name)} — "
-              f"Ultra-Tech там округлил вниз, см. решение 0079:")
-        for label, want, got in sorted(drift):
-            print(f"    {label}: книга {want}, покажет {got} ({got - want:+d})")
+    for label, want, got in drift:
+        fail(f"{label}: каталог {want}, расчёт Ментора {got}")
 
 
 # ------------------------------------------------------------------ итог

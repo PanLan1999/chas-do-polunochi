@@ -5,11 +5,16 @@
     python скрипты/render_gmentor_library.py
     python скрипты/render_gmentor_library.py --no-art     # без картинок
     python скрипты/render_gmentor_library.py --width 520  # крупнее картинки
+    python скрипты/render_gmentor_library.py --only medicina   # одну
 
-Результат — два файла в `каталог/gmentor/`:
+Результат — файлы в `каталог/gmentor/`:
 
     biblioteka-implanty.xml     142 импланта, обложка и шапка от ГМ
     biblioteka-snaryazhenie.xml 342 предмета: оружие, броня, гранаты, обвесы
+    biblioteka-medicina.xml     медицина медика ТУ10 и препараты (решения 0103, 0104)
+
+Ключ `--only` пересобирает одну библиотеку и не трогает остальные:
+у каждой в шапке дата сборки, и полный прогон переписывает их все.
 
 ## Чем это отличается от render_gmentor_all.py
 
@@ -103,15 +108,24 @@ try:
     import render_gmentor_lib as LIB
     import render_gmentor_software as SOFT
     import render_gmentor_computers as COMPU
+    import render_gmentor_medicine as MED
 finally:
     sys.argv = _argv
 import gmentor_art as ART
+
+LIBS = ["implanty", "oruzhie", "snaryazhenie", "programmy", "kompyutery", "medicina"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--no-art", action="store_true", help="не вкладывать картинки")
 ap.add_argument("--width", type=int, default=ART.WIDTH, help="ширина картинки, px")
 ap.add_argument("--quality", type=int, default=ART.QUALITY, help="качество JPEG")
+ap.add_argument("--only", default="", choices=[""] + LIBS,
+                help="собрать одну библиотеку, остальные не трогать")
 args = ap.parse_args()
+
+
+def want(key):
+    return not args.only or args.only == key
 
 TEMPLATE_FROM_GM = ROOT / "каталог" / "gmentor" / "_shablon-gm.xml"
 
@@ -154,9 +168,11 @@ def money(value):
 
 
 def weight_str(value):
-    """Вес в заметку. У оружия он парой «ствол, снаряжённый» — берём первый."""
+    """Вес в заметку. У оружия он парой «снаряжённый, магазин» — пишем
+    через косую черту, как Basic Set стр. 270: «10/2 фн»."""
     if isinstance(value, (list, tuple)):
-        value = value[0] if value else None
+        value = GEAR.weight_book(value)
+        return f"{value} фн" if value else None
     if not isinstance(value, (int, float)):
         return None
     return f"{value:g} фн"
@@ -386,9 +402,10 @@ def build_gear_library():
             extra = []
             if dr is not None:
                 extra.append(f"DR {dr}" + (f"/{a['dr_reduced']}"
-                                           if a.get("dr_reduced") else ""))
-            if a.get("full_dr_against"):
-                extra.append(f"полный DR: {a['full_dr_against']}")
+                                           if a.get("dr_reduced") is not None else ""))
+            condition = GEAR.armor_effects(a)[1]
+            if condition:
+                extra.append(condition)
             xml = set_notes(xml, notes_line(a.get("tl"), a.get("cost"),
                                             a.get("weight"), a.get("lc"), extra))
             if seen.get(a.get("name"), 0) > 1 and a.get("tl"):
@@ -495,86 +512,115 @@ def cover_file(stem):
 OUTDIR.mkdir(parents=True, exist_ok=True)
 
 # --- библиотека 1: импланты
-adv, n_imp = build_implants()
-# Обложку берём у ГМ, если его шаблон лежит рядом; имя и подпись — свои.
-portrait = cover_file("implanty") or gm_profile()[2]
-target = OUTDIR / "biblioteka-implanty.xml"
-target.write_text(
-    library("Импланты «Час до Полуночи»",
-            profile_notes(f"Хром кампании ТУ9-11, {n_imp} записей. "
-                          f"Очки книжные, Хром 2.0 считает лист."),
-            portrait, advantages="\n" + adv + "\n"),
-    encoding="utf-8")
-print(f"{target.relative_to(ROOT)}: {n_imp} имплантов, "
-      f"{target.stat().st_size/1048576:.1f} МБ")
+if want("implanty"):
+    adv, n_imp = build_implants()
+    # Обложку берём у ГМ, если его шаблон лежит рядом; имя и подпись — свои.
+    portrait = cover_file("implanty") or gm_profile()[2]
+    target = OUTDIR / "biblioteka-implanty.xml"
+    target.write_text(
+        library("Импланты «Час до Полуночи»",
+                profile_notes(f"Хром кампании ТУ9-11, {n_imp} записей. "
+                              f"Очки книжные, Хром 2.0 считает лист."),
+                portrait, advantages="\n" + adv + "\n"),
+        encoding="utf-8")
+    print(f"{target.relative_to(ROOT)}: {n_imp} имплантов, "
+          f"{target.stat().st_size/1048576:.1f} МБ")
 
 # --- библиотека 2: оружие, боеприпасы и модули
-art_map = (load_yaml("art_map") or {}).get("weapons") or {}
-cover = None if args.no_art else ART.cover_png(
-    [art_map.get("armaham-exxtreme-15mm"), art_map.get("armaham-ultrasaw-8mm"),
-     art_map.get("aesir-brazilla-12mm"), art_map.get("ak-2047-flatline-8mm")])
-blocks, counts = build_weapons_library()
-note = ", ".join(f"{k} {v}" for k, v in counts.items())
-target = OUTDIR / "biblioteka-oruzhie.xml"
-target.write_text(
-    library("Оружие «Час до Полуночи»",
-            profile_notes(f"Стволы, ближний бой, гранаты, боеприпасы "
-                          f"и модули кампании ТУ9-11: {note}. "
-                          f"Боеприпас выложен типами Ultra-Tech, "
-                          f"а не по калибрам."),
-            cover_file("oruzhie") or cover, equipment="\n" + "\n".join(blocks) + "\n"),
-    encoding="utf-8")
-print(f"{target.relative_to(ROOT)}: {note}, "
-      f"{target.stat().st_size/1048576:.1f} МБ")
+if want("oruzhie"):
+    art_map = (load_yaml("art_map") or {}).get("weapons") or {}
+    cover = None if args.no_art else ART.cover_png(
+        [art_map.get("armaham-exxtreme-15mm"), art_map.get("armaham-ultrasaw-8mm"),
+         art_map.get("aesir-brazilla-12mm"), art_map.get("ak-2047-flatline-8mm")])
+    blocks, counts = build_weapons_library()
+    note = ", ".join(f"{k} {v}" for k, v in counts.items())
+    target = OUTDIR / "biblioteka-oruzhie.xml"
+    target.write_text(
+        library("Оружие «Час до Полуночи»",
+                profile_notes(f"Стволы, ближний бой, гранаты, боеприпасы "
+                              f"и модули кампании ТУ9-11: {note}. "
+                              f"Боеприпас выложен типами Ultra-Tech, "
+                              f"а не по калибрам."),
+                cover_file("oruzhie") or cover, equipment="\n" + "\n".join(blocks) + "\n"),
+        encoding="utf-8")
+    print(f"{target.relative_to(ROOT)}: {note}, "
+          f"{target.stat().st_size/1048576:.1f} МБ")
 
 # --- библиотека 3: броня и снаряжение
-blocks, counts = build_gear_library()
-note = ", ".join(f"{k} {v}" for k, v in counts.items())
-target = OUTDIR / "biblioteka-snaryazhenie.xml"
-target.write_text(
-    library("Снаряжение и броня «Час до Полуночи»",
-            profile_notes(f"Броня и носимое снаряжение кампании ТУ9-11: "
-                          f"{note}."),
-            cover_file("snaryazhenie"), equipment="\n" + "\n".join(blocks) + "\n"),
-    encoding="utf-8")
-print(f"{target.relative_to(ROOT)}: {note}, "
-      f"{target.stat().st_size/1048576:.1f} МБ")
+if want("snaryazhenie"):
+    blocks, counts = build_gear_library()
+    note = ", ".join(f"{k} {v}" for k, v in counts.items())
+    target = OUTDIR / "biblioteka-snaryazhenie.xml"
+    target.write_text(
+        library("Снаряжение и броня «Час до Полуночи»",
+                profile_notes(f"Броня и носимое снаряжение кампании ТУ9-11: "
+                              f"{note}."),
+                cover_file("snaryazhenie"), equipment="\n" + "\n".join(blocks) + "\n"),
+        encoding="utf-8")
+    print(f"{target.relative_to(ROOT)}: {note}, "
+          f"{target.stat().st_size/1048576:.1f} МБ")
 
 
 # --- библиотека 4: программы
 # Софт — предмет, а не черта (решение 0090). Отдельным файлом, потому что
 # кнопкой «Перезаписать» заливается ровно один документ на лист-склад,
 # а держать программы внутри оружия или брони не по смыслу.
-prog_body, n_prog = SOFT.build()
-target = OUTDIR / "biblioteka-programmy.xml"
-target.write_text(
-    library("Программы «Час до Полуночи»",
-            profile_notes(f"Софт кампании, {n_prog} позиций: взлом и защита, "
-                          f"связь, тактика, дополненная реальность, "
-                          f"виртуальность, обучение, чипы. Цены по ТУ10. "
-                          f"Третья редакция отменена решением 0090."),
-            cover_file("programmy"),
-            equipment="\n" + section(prog_body, "equipment_list") + "\n"),
-    encoding="utf-8")
-print(f"{target.relative_to(ROOT)}: {n_prog} позиций, "
-      f"{target.stat().st_size/1024:.0f} КБ")
+if want("programmy"):
+    prog_body, n_prog = SOFT.build()
+    target = OUTDIR / "biblioteka-programmy.xml"
+    target.write_text(
+        library("Программы «Час до Полуночи»",
+                profile_notes(f"Софт кампании, {n_prog} позиций: взлом и защита, "
+                              f"связь, тактика, дополненная реальность, "
+                              f"виртуальность, обучение, чипы. Цены по ТУ10. "
+                              f"Третья редакция отменена решением 0090."),
+                cover_file("programmy"),
+                equipment="\n" + section(prog_body, "equipment_list") + "\n"),
+        encoding="utf-8")
+    print(f"{target.relative_to(ROOT)}: {n_prog} позиций, "
+          f"{target.stat().st_size/1024:.0f} КБ")
 
 
 # --- библиотека 5: компьютеры
 # Железо, на котором крутятся программы (решение 0091). Отдельным файлом
 # по той же причине, что и программы: одна кнопка «Перезаписать» —
 # один документ на лист-склад.
-comp_body, n_comp = COMPU.build()
-target = OUTDIR / "biblioteka-kompyutery.xml"
-target.write_text(
-    library("Компьютеры «Час до Полуночи»",
-            profile_notes(f"Компьютеры и компьютеры-импланты кампании, "
-                          f"{n_comp} сборок: черепные машины, кибердеки-"
-                          f"импланты и носимые деки. Цена и Сложность "
-                          f"считаются из модели и опций Ultra-Tech стр. 22-23, "
-                          f"а не вписаны руками."),
-            cover_file("kompyutery"),
-            equipment="\n" + section(comp_body, "equipment_list") + "\n"),
-    encoding="utf-8")
-print(f"{target.relative_to(ROOT)}: {n_comp} сборок, "
-      f"{target.stat().st_size/1024:.0f} КБ")
+if want("kompyutery"):
+    comp_body, n_comp = COMPU.build()
+    target = OUTDIR / "biblioteka-kompyutery.xml"
+    target.write_text(
+        library("Компьютеры «Час до Полуночи»",
+                profile_notes(f"Компьютеры и компьютеры-импланты кампании, "
+                              f"{n_comp} сборок: черепные машины, кибердеки-"
+                              f"импланты и носимые деки. Цена и Сложность "
+                              f"считаются из модели и опций Ultra-Tech стр. 22-23, "
+                              f"а не вписаны руками."),
+                cover_file("kompyutery"),
+                equipment="\n" + section(comp_body, "equipment_list") + "\n"),
+        encoding="utf-8")
+    print(f"{target.relative_to(ROOT)}: {n_comp} сборок, "
+          f"{target.stat().st_size/1024:.0f} КБ")
+
+
+# --- библиотека 6: медицина
+# Снаряжение и препараты медика ТУ10, всё из книг со страницей (решение
+# 0103). Отдельным файлом: её открывает медик, а не стрелок, — тот же
+# довод, по которому оружие отделено от брони решением 0085.
+if want("medicina"):
+    med_body, n_med = MED.build()
+    target = OUTDIR / "biblioteka-medicina.xml"
+    target.write_text(
+        library("Медицина «Час до Полуночи»",
+                profile_notes(f"Медицина и препараты, {n_med} позиций: "
+                              f"аптечки, перевязка, диагностика, автомедики, "
+                              f"жизнеобеспечение, клиника, обезболивание, "
+                              f"антидоты, наносимбионты; боевые препараты, "
+                              f"допинг, уличные наркотики, долголетие. Всё по "
+                              f"книгам со страницей; ТУ11 и сверхнаука — "
+                              f"отдельными разделами. Иммики сеттинга — "
+                              f"хоумрул, с описанием под ШИЗУ и под Хром 2.0."),
+                cover_file("medicina"),
+                equipment="\n" + section(med_body, "equipment_list") + "\n"),
+        encoding="utf-8")
+    print(f"{target.relative_to(ROOT)}: {n_med} позиций, "
+          f"{target.stat().st_size/1024:.0f} КБ")

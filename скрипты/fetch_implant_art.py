@@ -236,8 +236,7 @@ def main():
     # разбираться — «mapping values are not allowed here».
     def scalar(value):
         return yaml.safe_dump(value, allow_unicode=True,
-                              default_flow_style=True).strip().rstrip("
-...").strip()
+                              default_flow_style=True).rstrip().removesuffix("\n...")
 
     for rel in sorted(manifest):
         v = manifest[rel]

@@ -403,7 +403,7 @@ builds:
   book_example: true
   note: 'Ultra-Tech стр. 216: «$4,000 plus the cost of a tiny computer
     (p. 22) and AI software (p. 25) or a mind emulation program».
-    Гениальная опция взята не для красоты: невольевой ИИ требует
+    Гениальная опция взята не для красоты: неволевой ИИ требует
     Сложности (IQ/2)+2, то есть для IQ 10 — Сложности 7, и крохотный
     корпус дотягивается туда только через genius на ТУ10. Цена самой
     программы ИИ считается по Таблице стоимости софта и здесь не учтена.'
@@ -489,6 +489,17 @@ builds:
   book_cost: 28050
   book_tl: 9
 
+- id: deck-ultralight-c4
+  name: Сверхлёгкая дека — базовая ВР
+  shell: cyberdeck_carried
+  model: small
+  options: []
+  vr: basic
+  terminal: datapad
+  book_example: true
+  book_cost: 435
+  book_tl: 9
+
 - id: deck-ultralight-c5
   name: Сверхлёгкая дека — полная ВР
   shell: cyberdeck_carried
@@ -499,6 +510,30 @@ builds:
   book_example: true
   book_cost: 3510
   book_tl: 9
+
+- id: deck-ultralight-c6
+  name: Сверхлёгкая дека — тотальная ВР
+  shell: cyberdeck_carried
+  model: small
+  options: [genius]
+  vr: total
+  terminal: datapad
+  book_example: true
+  book_cost: 65510
+  book_tl: 9
+
+- id: deck-cherried-c4
+  name: Дека ковбоя — базовая ВР
+  shell: cyberdeck_carried
+  model: personal
+  options: [slow, hardened, high_capacity]
+  vr: basic
+  terminal: portable
+  book_example: true
+  book_cost: 540
+  book_tl: 9
+  book_cost_note: 'книга округлила $537,50 до $540 — та же лесенка
+    округления, что у стандартной деки с базовой ВР'
 
 - id: deck-cherried-c5
   name: Дека ковбоя — полная ВР

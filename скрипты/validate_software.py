@@ -12,11 +12,16 @@
    `аудит/books_index/`. Без ссылки запись не считается.
 2. **Третья редакция.** Программы GURPS Cyberpunk 3e отменены решением
    0090. Если их имена снова всплывут в данных — это ошибка, а не
-   добавление: 3e источником не является (см. CLAUDE.md).
+   добавление: 3e источником не является.
 3. **Таблица стоимости.** Лесенка цен из Ultra-Tech стр. 25 проверяется
    на себя: каждая клетка ровно втрое или вдесятеро от соседней, а
    колонка следующего ТУ — десятая доля предыдущей. Опечатка в таблице
    тихо перекосила бы цены всей библиотеки.
+
+Четвёртая проверка сверяет с данными **таблицы статьи**
+`нетран/konsolnye-kovboi.md`: двенадцать программ нетрана, «Прочий софт»
+и арифметику запаса. Статья набрана руками и разошлась бы молча
+(решение 0094). Что сторож жив, показывает `скрипты/test_statya.py`.
 """
 import re, sys
 from pathlib import Path
@@ -166,6 +171,146 @@ for a, b in zip(tls, tls[1:]):
                 f"Сложность {c}: ${TABLE[a][c]:g} против ${TABLE[b][c]:g} — "
                 "а с каждым ТУ софт дешевеет ровно вдесятеро "
                 "(Ultra-Tech стр. 25)")
+
+
+# ------------------------------------------- статья и данные не разошлись
+
+# Статья `нетран/konsolnye-kovboi.md` — читаемый текст правил, и таблица
+# двенадцати программ в ней написана руками (решение 0093). Значит она
+# может разойтись с YAML на первой же правке Сложности или цены.
+# Эта проверка не даёт разойтись молча: имя, базовая Сложность и цена
+# на ТУ кампании сверяются построчно.
+STATYA = ROOT / "нетран" / "konsolnye-kovboi.md"
+# Тест проверки (`test_statya.py`) подсовывает порченую копию статьи:
+# зелёный валидатор ничего не доказывает, пока не показано, что он
+# краснеет от подложенной ошибки.
+if "--statya" in sys.argv:
+    STATYA = Path(sys.argv[sys.argv.index("--statya") + 1])
+if STATYA.exists():
+    text = STATYA.read_text(encoding="utf-8")
+    tl = CAMPAIGN_TL
+    row = re.compile(
+        r"^\|\s*\*\*(?P<ru>[^*]+)\*\*\s*\((?P<en>[^)]+)\)\s*\|"
+        r"[^|]*\|[^|]*\|\s*(?P<c>\d+)\s*\|\s*\$(?P<cost>[\d  ]+)\s*\|",
+        re.M)
+    v_yaml = {p["name_en"]: p for p in PROGRAMS if p.get("razdel") == "netrun"}
+    found = set()
+    for m in row.finditer(text):
+        en = m.group("en").strip()
+        prog = v_yaml.get(en)
+        if not prog:
+            continue
+        found.add(en)
+        c = int(m.group("c"))
+        if c != prog["base_complexity"]:
+            bad("S0", f"статья/{en}", f"базовая Сложность {c}, "
+                                      f"в данных {prog['base_complexity']}")
+        cost = int(m.group("cost").replace(" ", "").replace(" ", ""))
+        row_tbl = TABLE.get(max(tl, prog.get("tl", tl))) or {}
+        want = row_tbl.get(prog["base_complexity"])
+        if want is not None and cost != want:
+            bad("S0", f"статья/{en}", f"цена ${cost}, по таблице ${want:g} "
+                                      f"на ТУ{tl}")
+        if prog["name"] != m.group("ru").strip():
+            bad("S1", f"статья/{en}", f"имя «{m.group('ru').strip()}», "
+                                      f"в данных «{prog['name']}»")
+    missing = sorted(set(v_yaml) - found)
+    if missing:
+        bad("S0", "статья", "в таблице статьи нет программ: "
+                            + ", ".join(missing))
+
+    # --- «Прочий софт»: книжные программы Ultra-Tech, которые деккер
+    # покупает наравне с боевым набором. Строка статьи собирает по
+    # нескольку записей данных сразу («ломаный / с акцентом / родной»),
+    # поэтому сопоставление задано списком, а не выводится из текста.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from render_gmentor_software import cost_of
+
+    PROCHIY = {
+        "Дешифратор": ["decryption"],
+        "Свой-чужой": ["iff_comm"],
+        "Переводчик (ломаный / с акцентом / родной)":
+            ["translator_broken", "translator_accented", "translator_native"],
+        "Верификатор": ["verifier"],
+        "Усиление зрения": ["visual_enhancement"],
+        "Подмена лица": ["video_masking"],
+        "Базовая / полная / тотальная нейро-ВР":
+            ["basic_neural_vr", "full_neural_vr", "total_vr"],
+        "Проигрыватель сэнси": ["sensie_player"],
+        "Силуэт": ["silhouette"],
+        "Наведение": ["targeting_3", "targeting_4"],
+        "Тактическая сеть": ["tacnet_5", "tacnet_6"],
+        "Рабочий пакет (хороший / отличный)":
+            ["software_tool_good", "software_tool_fine"],
+    }
+    BY_ID = {p.get("id"): p for p in PROGRAMS}
+
+    def _money(s):
+        s = s.replace(" ", " ").replace(" ", "").replace("$", "").strip()
+        try:
+            return float(s)
+        except ValueError:
+            return None
+
+    seen = set()
+    for line in text.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [c.strip().strip("*").strip()
+                 for c in line.strip().strip("|").split("|")]
+        if len(cells) != 6 or cells[0] not in PROCHIY:
+            continue
+        label = cells[0]
+        seen.add(label)
+        ids = PROCHIY[label]
+        comps = [c.strip() for c in cells[1].split("/")]
+        costs = [c.strip() for c in cells[2].split("/")]
+        if len(comps) != len(ids) or len(costs) != len(ids):
+            bad("S0", f"статья/{label}", f"в строке {len(comps)} Сложностей "
+                                         f"и {len(costs)} цен на {len(ids)} "
+                                         "записей данных")
+            continue
+        for pid, sc, sm in zip(ids, comps, costs):
+            prog = BY_ID.get(pid)
+            if prog is None:
+                bad("S0", f"статья/{label}", f"записи '{pid}' нет в данных")
+                continue
+            try:
+                got_c = int(sc)
+            except ValueError:
+                got_c = None
+            if got_c != prog["base_complexity"]:
+                bad("S0", f"статья/{pid}", f"Сложность «{sc}», в данных "
+                                           f"{prog['base_complexity']}")
+            want = cost_of(prog, TABLE, CAMPAIGN_TL)
+            got = _money(sm)
+            if want is not None and (got is None or abs(got - want) > 0.005):
+                bad("S0", f"статья/{pid}", f"цена «{sm}», по данным ${want:g} "
+                                           f"на ТУ{CAMPAIGN_TL}")
+    for label in PROCHIY:
+        if label not in seen:
+            bad("S1", "статья", f"строки «{label}» нет в таблице «Прочий софт»")
+
+    # --- арифметика запаса: сколько занимают все двенадцать программ
+    # нетрана на базовой Сложности, переведённое в «единицы Сложности 3».
+    # Число посчитано в прозе руками, и пересчитывать его при каждой
+    # правке Сложности никто не станет — поэтому считает валидатор.
+    flat = re.sub(r"\s+", " ", text)
+    m = re.search(r"занимают ([\d  ]+) единиц из ([\d  ]+)", flat)
+    if not m:
+        bad("S1", "статья", "фразы про запас в единицах Сложности 3 нет — "
+                            "проверять стало нечего")
+    else:
+        units = sum(10 ** (p["base_complexity"] - 3)
+                    for p in PROGRAMS if p.get("razdel") == "netrun")
+        want = round(units)
+        got = _money(m.group(1))
+        if got != want:
+            bad("S0", "статья", f"двенадцать программ занимают «{m.group(1)}» "
+                                f"единиц, пересчёт даёт {want}")
+else:
+    bad("S1", "статья", "нетран/konsolnye-kovboi.md не найдена — "
+                        "статья правил пропала")
 
 
 # ------------------------------------------- собранная библиотека

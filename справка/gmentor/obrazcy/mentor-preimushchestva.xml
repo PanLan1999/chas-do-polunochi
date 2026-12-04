@@ -1,4 +1,5 @@
-<!--?xml version="1.0" encoding="UTF-8" ?-->
+
+ <!--?xml version="1.0" encoding="UTF-8" ?-->
 <name>Mentor: Advantages &amp; Dsiadvantages</name>
 <notes>Basic Set 4ed - Преимущества, Недостатки и Причуды<br><br><a href="editor.phtml?v=10000000000000000000000000000000" target="_blank">Редактирование библиотеки</a> разрешено, но с премодерацией</notes><editor-message>Редакторы!<br>
 Эта библиотека только для преимуществ и недостатков и книги Basic Set. <br>
@@ -1644,6 +1645,28 @@
 	<name-loc>Сковывание</name-loc>
 	<points_per_level>2</points_per_level>
 	<levels>1</levels>
+	<ranged_weapon>
+		<damage level_mod="yes">1 binding</damage>
+		<accuracy>3</accuracy>
+		<range>100</range>
+		<rate_of_fire>1</rate_of_fire>
+		<recoil>1</recoil>
+		<default>
+			<type>Skill</type>
+			<name>Innate Attack</name>
+			<specialization>@Attack Type@</specialization>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Innate Attack</name>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-4</modifier>
+		</default>
+	</ranged_weapon>
 	<modifier version="1" enabled="no">
 		<name>Опутывание (Engulfing)</name>
 		<cost type="percentage">60</cost>
@@ -1691,6 +1714,114 @@
 		<cost type="percentage">400</cost>
 		<affects>total</affects>
 		<reference>Sup25</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Ближний бой</name>
+		<notes>Дистанция С</notes>
+		<cost type="percentage">-30</cost>
+		<affects>total</affects>
+		<reference>B102</reference>
+		<equipment_modifier>
+			<reach type="create">C</reach>
+			<accuracy type="override"></accuracy>
+			<range type="override"></range>
+			<rate_of_fire type="override"></rate_of_fire>
+			<recoil type="override"></recoil>
+		</equipment_modifier>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Ближний бой</name>
+		<notes>Дистанция 1</notes>
+		<cost type="percentage">-25</cost>
+		<affects>total</affects>
+		<reference>B102</reference>
+		<equipment_modifier>
+			<reach type="create">1</reach>
+			<accuracy type="override"></accuracy>
+			<range type="override"></range>
+			<rate_of_fire type="override"></rate_of_fire>
+			<recoil type="override"></recoil>
+		</equipment_modifier>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Ближний бой</name>
+		<notes>Дистанция 2</notes>
+		<cost type="percentage">-25</cost>
+		<affects>total</affects>
+		<reference>B102</reference>
+		<equipment_modifier>
+			<reach type="create">2</reach>
+			<accuracy type="override"></accuracy>
+			<range type="override"></range>
+			<rate_of_fire type="override"></rate_of_fire>
+			<recoil type="override"></recoil>
+		</equipment_modifier>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Ближний бой</name>
+		<notes>Дистанция C,1</notes>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B102</reference>
+		<equipment_modifier>
+			<reach type="create">C,1</reach>
+			<accuracy type="override"></accuracy>
+			<range type="override"></range>
+			<rate_of_fire type="override"></rate_of_fire>
+			<recoil type="override"></recoil>
+		</equipment_modifier>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Ближний бой</name>
+		<notes>Дистанция 1,2</notes>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B102</reference>
+		<equipment_modifier>
+			<reach type="create">1,2</reach>
+			<accuracy type="override"></accuracy>
+			<range type="override"></range>
+			<rate_of_fire type="override"></rate_of_fire>
+			<recoil type="override"></recoil>
+		</equipment_modifier>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Ближний бой</name>
+		<notes>Дистанция 2,3</notes>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B102</reference>
+		<equipment_modifier>
+			<reach type="create">2,3</reach>
+			<accuracy type="override"></accuracy>
+			<range type="override"></range>
+			<rate_of_fire type="override"></rate_of_fire>
+			<recoil type="override"></recoil>
+		</equipment_modifier>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Ближний бой</name>
+		<notes>Дистанция 1-4</notes>
+		<cost type="percentage">-15</cost>
+		<affects>total</affects>
+		<reference>B102</reference>
+		<equipment_modifier>
+			<reach type="create">1-4</reach>
+			<accuracy type="override"></accuracy>
+			<range type="override"></range>
+			<rate_of_fire type="override"></rate_of_fire>
+			<recoil type="override"></recoil>
+		</equipment_modifier>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Ближний бой</name>
+		<notes>Не может парировать</notes>
+		<cost type="percentage">-5</cost>
+		<affects>total</affects>
+		<reference>B102</reference>
+		<equipment_modifier>
+			<parry type="create">No</parry>
+		</equipment_modifier>
 	</modifier>
 	<categories>
 		<category>Advantage</category>
@@ -8041,17 +8172,17 @@ Gregarious
 Ситуация, связанная с фобией, по определению является стрессовой. Если у вас есть ментальные недостатки, зависящие от психического состояния, они, вероятно, проявят себя, если вы поддадитесь Фобии.</description-loc>
 </advantage>
 	<advantage version="2">
-		<name>Hidebound</name>
-		<name-loc>Косный
+	<name>Hidebound</name>
+	<name-loc>Косный
 </name-loc>
-		<description-loc>Вам трудно породить оригинальную мысль. Вы получаете пенальти -2 ко всем заданиям, которые требуют творческого или изобретательного подхода, а к ним относится большинство проверок умения Рисование, проверки Инженерии для создания новых изобретений и все проверки умений, необходимые для использования преимущества Изобретатель.</description-loc>
-		<type>Physical</type>
-		<base_points>-5</base_points>
-		<reference>B138</reference>
-		<categories>
-			<category>Disadvantage</category>
-		</categories>
-	</advantage>
+	<base_points>-5</base_points>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Mental</type>
+	<reference>B138</reference>
+	<description-loc>Вам трудно породить оригинальную мысль. Вы получаете пенальти -2 ко всем заданиям, которые требуют творческого или изобретательного подхода, а к ним относится большинство проверок умения Рисование, проверки Инженерии для создания новых изобретений и все проверки умений, необходимые для использования преимущества Изобретатель.</description-loc>
+</advantage>
 	<advantage version="2">
 		<name>High Manual Dexterity</name>
 		<name-loc>Улучшенная ловкость рук</name-loc>
@@ -11720,7 +11851,7 @@ Gregarious
 	<description-loc>Вас окружает сверхъестественная аура смерти. Там, где вы прошли, погибает и больше не растет трава, более крупные растения немедленно увядают рядом с вами, а насекомые и другие маленькие существа умирают, приблизившись к вам на ярд. Аура не влияет на животных весом больше нескольких унций и на очень большие растения вроде деревьев (но листья поблизости от вас могут засохнуть, а дерево, мимо которого вы будете ежедневно ходить несколько лет в конце концов пострадает), на обычные формы жизни под управлением сверхъестественных сих (например, вызванный магией рой насекомых), или на сверхъестественные объекты любого рода.
 Аура смерти дает -2 к реакции от любого, кто замечает ее действие. Если аура является следствием демонических способностей, вампиризма и т.п., наблюдатель получает +2 ко всем проверкам, позволяющим разгадать эту тайну! Данная черта также мешает использовать невидимость (и связанные с ней способности) на открытом воздухе: +2 к броскам на обнаружение в большинстве открытых мест. У нее, однако, есть и положительные стороны. Например, вам никогда не придется покупать средство от насекомых!</description-loc>
 </advantage>
-	<advantage version="2" changed="true">
+	<advantage version="2">
 	<name>Lifting ST</name>
 	<name-loc>Подъемная сила</name-loc>
 	<points_per_level>3</points_per_level>
@@ -23532,7 +23663,7 @@ NPC-эгоисты реагируют на пренебрежительное о
 	<categories>
 		<category>Disadvantage</category>
 	</categories>
-	<type>Physical</type>
+	<type>Mental</type>
 	<reference>B161</reference>
 	<description-loc>Вы поклялись что-то исполнить или наоборот, чего-то не делать. Какой бы ни была клятва, вы относитесь к ней серьезно, иначе это не было бы недостатком. Эта черта особенно подходит рыцарям, священнослужителям и фанатикам.
 Стоимость Клятвы зависит от причиняемых ею неудобств. Последнее слово за мастером. Вот несколько примеров:
@@ -24058,16 +24189,30 @@ NPC-эгоисты реагируют на пренебрежительное о
 </description-loc>
 </advantage>
 	<advantage version="2">
-		<name>Weak Bite</name>
-		<name-loc>Слабый укус</name-loc>
-		<description-loc>Строение челюсти не позволяет вам вложить в укус всю силу. Вычислите повреждения от укуса как обычно, а затем вычтите пенальти -2 на каждый кубик повреждений. Этот недостаток часто встречается у больших травоядных (например, лошади), иногда у малых травоядных или всеядных и очень редко у плотоядных.</description-loc>
-		<type>Physical, Exotic</type>
-		<base_points>-2</base_points>
-		<reference>B161</reference>
-		<categories>
-			<category>Disadvantage</category>
-		</categories>
-	</advantage>
+	<name>Weak Bite</name>
+	<name-loc>Слабый укус</name-loc>
+		<melee_weapon>
+		<damage>thr-1:-2 cr</damage>
+		<usage>Bite</usage>
+		<reach>C</reach>
+		<default>
+			<type>DX</type>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Brawling</name>
+			<modifier>0</modifier>
+		</default>
+	</melee_weapon>
+	<base_points>-2</base_points>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B161</reference>
+	<description-loc>Строение челюсти не позволяет вам вложить в укус всю силу. Вычислите повреждения от укуса как обычно, а затем вычтите пенальти -2 на каждый кубик повреждений. Этот недостаток часто встречается у больших травоядных (например, лошади), иногда у малых травоядных или всеядных и очень редко у плотоядных.</description-loc>
+</advantage>
 	<advantage version="2">
 	<name>Weakness</name>
 	<name-loc>Слабость</name-loc>

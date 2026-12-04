@@ -1,0 +1,2920 @@
+<!--?xml version="1.0" encoding="UTF-8" ?-->
+<character version="2">
+  <created_date>22.11.2026</created_date>
+  <modified_date>23.11.2026</modified_date>
+  <profile>
+    <name>Мако — киберпсих «Молот-прилив»</name>
+    <player_name>НПС</player_name>
+    <campaign>Час до Полуночи — 2121</campaign>
+    <tech_level>10</tech_level>
+    <title>Тяжёлый противник одной сцены, сорвавшийся ветеран банды</title>
+    <race>Человек</race>
+    <sm>0</sm>
+    <notes>От Big Guy сохранены ST15 DX13 IQ10 HT14 и скорость7. Trained by a Master и кинонавыки не куплены; их роль выполняют импланты. Это адаптация, не дословный шаблон.</notes>
+  </profile>
+  <st>15</st>
+  <dx>13</dx>
+  <iq>10</iq>
+  <ht>14</ht>
+  <hp>3</hp>
+  <fp>0</fp>
+  <will>2</will>
+  <perception>2</perception>
+  <speed>0.25</speed>
+  <move>0</move>
+  <total_points>250</total_points>
+  <earn_points>0</earn_points>
+  <disadvantages_threshold>-50</disadvantages_threshold>
+  <quirks_threshold>-5</quirks_threshold>
+  <hp_lost></hp_lost>
+  <fp_lost></fp_lost>
+  <condition_list></condition_list>
+  <spell_list></spell_list>
+  <advantage_list>
+    <advantage_container open="yes">
+      <name>Импланты</name>
+      <modifier version="1" enabled="yes">
+        <name>Не тратит очки персонажа — правила кампании</name>
+        <cost type="percentage">-100</cost>
+        <affects>total</affects>
+      </modifier>
+      <advantage_container open="no" color="3" type="meta trait" data-id="implant-radio">
+	<name>Коммуникатор встроенный</name>
+	<notes>Класс: стандартный. Категория: нейро. Изделие с установкой: $200. </notes>
+	<reference>UT211</reference>
+	<categories>
+		<category>Связь</category>
+	</categories>
+	<description-loc>Implant Radio
+
+Вживлённая рация с шифрованием. Ближняя связь без гарнитуры и без единого внешнего признака.
+
+Доступность: простая операция, счёт клиники $100, итого $200.</description-loc>
+	<advantage version="2">
+	<name>Telecommunication (Radio)</name>
+	<name-loc>Телекоммуникация</name-loc>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Инфракрасное (Infrared)</name>
+		<cost type="points">10</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Лазерное (Laser)</name>
+		<cost type="points">15</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="yes" radiogroup="1">
+		<name>Радио (Radio)</name>
+		<cost type="points">10</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Телесвязь (Telesend)</name>
+		<cost type="points">30</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Neutrino</name>
+		<cost type="points">25</cost>
+		<affects>total</affects>
+		<reference>P81</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Sonar</name>
+		<cost type="points">10</cost>
+		<affects>total</affects>
+		<reference>P81</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Широковещание (Broadcast)</name>
+		<cost type="percentage">50</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Короткие волны (Short Wave)</name>
+		<cost type="percentage">50</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Универсальная (Universal)</name>
+		<cost type="percentage">50</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Видео (Video)</name>
+		<cost type="percentage">40</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Расовое (Racial)</name>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Только прием (Receive Only)</name>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Только передача (Send Only)</name>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Неопределенное (Vague)</name>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B91</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Directional Sound</name>
+		<cost type="points">5</cost>
+		<affects>total</affects>
+		<reference>P81</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Gravity Ripple</name>
+		<cost type="points">20</cost>
+		<affects>total</affects>
+		<reference>P81</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Burst</name>
+		<cost type="percentage">30</cost>
+		<affects>total</affects>
+		<levels>1</levels>
+		<reference>P81</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>FTL</name>
+		<cost type="percentage">120</cost>
+		<affects>total</affects>
+		<reference>P82</reference>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Secure</name>
+		<cost type="percentage">20</cost>
+		<affects>total</affects>
+		<reference>P82</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Sensie</name>
+		<cost type="percentage">80</cost>
+		<affects>total</affects>
+		<reference>P82</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Exotic</type>
+	<reference>B91</reference>
+	<description-loc>Вы можете общаться на дальних расстояниях, не перекрикиваясь. Вы можете отправлять слова со скоростью обычного разговора, и изображения – со скоростью, с которой вы можете их рисовать. Установка контакта требует одной секунды концентрации и броска IQ. После этого дальнейшей концентрации не требуется. Вы можете поддерживать множество контактов, но каждое уже установленное соединение налагает кумулятивный штраф -1 на бросок IQ для нового контакта.
+Телекоммуникация работает при любом шуме, хотя помехи и глушение может прервать сигнал. Имеющие подходящее снаряжение могут попытаться засечь, перехватить или заглушить ваш сигнал: Работа с электроникой (связь) для электромагнитного сигнала, Работа с электроникой (психотроника) для пси-сигнала и так далее.
+
+Каждый вариант телекоммуникации – отдельное преимущество со своими выгодами и неудобствами. Некоторые форму имеют ограниченное расстояние, которое вы можете изменять соответствующими модификаторами.
+
+Инфракрасное (Infrared): Вы общаетесь, используя модулируемый инфракрасный луч. Базовое расстояние – 500 ярдов в пределах прямой видимости. Короткое расстояние и необходимость прямой связи делает глушение и замечание почти невозможным при обычных условиях. Вы можете общаться только с теми, кто имеет это же преимущество или инфра-коммуникатор. 10 очков.
+
+Лазерное (Laser): Вы общаетесь, используя модулируемый лазерный луч. Базовое расстояние – 50 миль в пределах прямой видимости. Узкий луч и необходимость прямой видимости сильно затрудняет перехват сигнала. Общение возможно только с имеющими такое же преимущество или лазерный коммуникатор. 15 очков.
+
+Радио (Radio): Вы используете радио-волны. Базовое расстояние – 10 миль. Ваш сигнал – широковещательный (omnidirectional), но поскольку вы можете менять частоту, подслушивающие должны бросать навык использования электроники (связь) для прослушки. Побочная выгода – вы можете сами принимать и слушать любые обычные радиосигналы, настраиваясь на них броском IQ (занимает одну секунду). Заметьте, что помехи от молний и неэкранированной электроники могут помешать передаче. Радио совершенно не работает под водой. 10 очков.
+
+Телесвязь (Telesend): Вы можете передавать мысли напрямую с помощью магии, псионики или другим способом (требуется указать). Цель может принимать мысли, даже если не имеет такой способности. Дальность теоретически неограничена, но для установления контакта вы получаете штраф на бросок IQ по таблице модификации дальних дистанций (с. B241). Если вы не можете видеть или иначе чувствовать цель, вы получаете дополнительный штраф: -1 за близких друзей, семью и любимых; -3 за обычных друзей; -5 за тех, кого видели лишь короткое время. 30 очков.
+
+===Особые улучшения.===
+
+Направленный звук (Directional Sound): Вы общаетесь, используя сфокусированный звуковой луч.
+Базовая дистанция – 100 ярдов в пределах прямой видимости. Перехват и глушение требуют особого оборудования, но даже тогда близкая дистанция и необходимость прямой видимости налагает штраф -5. Электронный шум и завесы (дым, газ, туман) не мешают. Вы можете общаться только с имеющими такое же преимущество или аналогичное оборудование. 5 очков.
+
+Грави-волны (Gravity-Ripple Comm): В общении вы используете гравитационное излучение. Базовая дистанция – 1000 миль. Ваш сигнал – широковещание, подслушивание требует использования умения Использования электроники (связь). Глушение вообще невозможно, хотя сильные источники гравитационного излучения
+(нейтронные звезды, пульсары, черные дыры и пр.) могут помешать. Волны проникают под воду и сквозь любые предметы без любых штрафов. Доступно общение только с имеющими такое же преимущество или аналогичное оборудование. 20 очков.
+
+Нейтринный коммуникатор
+(Neutrino Comm): Вы используете модулированный луч нейтрино (или подобных частиц). 
+Базовая дальность – 1000 миль по прямой.
+Луч невозможно перехватить и заглушить, он работает в любых средах и сквозь любые препятствия, не блокируется даже линией горизонта. Вы можете общаться только с имеющими такое же преимущество или аналогичное оборудование. 25 очков.
+
+Сонарный коммуникатор (Sonar Comm): использование модулированного сонара. Базовая дистанция – три мили под водой (на воздухе – 50 ярдов × воздушное давление, выраженное в АТМ).
+Сигнал широковещателен - услышать вас можно, имея такое же преимущество или аналогичное оборудование. Заглушить сигнал можно только особым, мощным оборудованием, хотя взрывы могут навести временные помехи. Не работает в вакууме. 10 очков.
+
+Широковещание (Broadcast): Доступно только для Телесвязи. Это позволяет вам отправлять мысли всем в определенном радиусе. Такая отправка требует броска IQ-4, дополнительно модифицированного модификаторами дальних дистанций для требуемого радиуса. +50%.
+
+Короткие волны (Short Wave): Доступно только для Радиосвязи. Ваш сигнал отражается от ионосферы планеты (если у планеты есть такая). Это позволяет вам принимать и передавать сигнал из любых точек планеты. Солнечные вспышки, погода и подобные неприятности могут помешать связи. +50%.
+
+Универсальная (Universal): Ваши сообщения автоматически переводятся на язык субъекта. Мастер может ограничить это расширение индивидами высоких технологических уровней, или запретить его для Телесвязи. +50%.
+
+Видео (Video): Вы не ограничены простыми картинками, а можете передавать видео-сигнал в реальном времени, все что вы видите. +40%.
+
+===Новые особые улучшения===
+Ускоренная передача (Burst): Недоступно для Сонарного и Направленного звука. Ваша передача проходит очень быстро, намного быстрее, чем вы можете говорить.
++30% за 10-кратное увеличение скорости, +60% за 100-кратное, +90% за
+1,000-кратное и так далее. Каждая ступень увеличения также дает -1 на попытки перехвата сообщений.
+
+Быстрее света (FTL): сигнал идет быстрее скорости света, позволяя вам общаться с меньшей задержкой. Типы телекоммуникации, к которым применим этот модификатор, устанавливает Мастер, и он же объясняет механизм передачи. Это может быть луч БЧС-энергии для Радио или Грави-волн, поток БЧС-частиц для нейтринного коммуникатора, и т.д. «Гиперпространственный туннель», по которому проходит обычный сигнал, может подходить для любого вида. Рекомендуемая скорость сигнала – 0,1 парсеков в день до максимальной дальности 1/5000 обычной дальности в милях, выраженной в парсеках. Прием сигнала доступен только для имеющих такое же преимущество или равнозначную технологию.
++120%.
+
+Шифрование (Secure): Сигнал проходит обработку, которая затрудняет его расшифровку. Шпионы должны победить в быстром состязании по ИН (если используется Телекоммуникация) или Использование Электроники (при технологическом перехвате) против вашего ИН, чтобы понять содержания. В противном случае они получают бессмысленный мусор. +20%.
+Чувства (Sensie): вы можете транслировать сенсорные впечатления в реальном времени.
+Доступно для всех форм телекоммуникации, но реципиент, использующий любые методы кроме Телесвязи, должен использовать особый приемник для полного представления. +80%.
+
+===Особые ограничения.===
+
+Расовое (Racial): Ваша способность работает только для существ вашей расы или очень похожей (как Чтение разума). -20%.
+
+Только прием (Receive Only): Вы можете только принимать сигнал, но не передавать его. Недоступно для Телесвязи. -50%.
+
+Только передача (Send Only): Вы можете только передавать сигнал, но не принимать другие сигналы. Это ограничение не применимо к Телесвязи.  -50%.
+Неопределенное (Vague): Вы не можете отправлять речь или изображения. Вы ограничены простым кодом (например, морзянкой) или общим содержанием и эмоциями в случае Телесвязи. -50%.</description-loc>
+<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Уменьшеное расстояние x1/10</name>
+			<cost type="percentage">-30</cost>
+			<affects>total</affects>
+			<reference>B91</reference>
+		</modifier>
+		<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+	</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="7" type="meta trait" data-id="boosted-reflexes">
+	<name>«Ускоряемые» рефлексы</name>
+	<notes>Класс: стандартный. Категория: боевой. Изделие с установкой: $10 000. </notes>
+	<reference>UT210</reference>
+	<categories>
+		<category>Эндокринная система</category>
+	</categories>
+	<description-loc>Boosted Reflexes
+
+Железы-ускорители, подстёгивающие нервную проводимость. Базовая Скорость вверх, но каждый разгон стоит усталости.
+
+Доступность: малая операция, счёт клиники $1 000, итого $10 000.</description-loc>
+	<advantage version="2" stopped="yes">
+		<name>Increased Basic Speed</name>
+		<name-loc>Повышенная скорость 4</name-loc>
+		<description-loc>Используется для создания рас и шаблонов.
+В другом случае просто изменяйте характеристику на листе персонажа.</description-loc>
+		<type>Physical</type>
+		<levels>4</levels>
+		<points_per_level>5</points_per_level>
+		<reference>B17</reference>
+		<categories>
+			<category>Advantage</category>
+			<category>Attribute</category>
+		</categories>
+		<attribute_bonus>
+			<attribute>speed</attribute>
+			<amount per_level="yes">0.25</amount>
+		</attribute_bonus>
+	<notes>уровней 4</notes><modifier version="1" enabled="yes" radiogroup="1">
+			<name>Стоит усталости, 2 ЕУ</name>
+			<cost type="percentage">-10</cost>
+			<affects>total</affects>
+			<reference>B111</reference>
+		</modifier>
+	</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="1" type="meta trait" data-id="sandy">
+	<name>Сэнди</name>
+	<notes>Класс: стандартный. Категория: боевой. Изделие с установкой: $110 000. </notes>
+	<categories>
+		<category>Центральная нервная система</category>
+	</categories>
+	<description-loc>Sandy
+
+«Сандевистан»: боевой ускоритель, разгоняющий носителя относительно окружающего мира. Даёт лишнее действие в ход, но жжёт усталость и включается считанные разы в сутки.
+
+Доступность: серьёзная операция, счёт клиники $10 000, итого $110 000.</description-loc>
+	<advantage version="2" stopped="yes">
+		<name>Altered Time Rate</name>
+		<name-loc>Ускоренное течение времени</name-loc>
+		<description-loc>Ваше восприятие времени быстрее, чем у нормальных людей. При наличии первого уровня этого преимущества, за то время, как в реальности проходит только одна секунда, вы проживаете две! Каждый последующий уровень увеличивает это значение еще на один – так, вы действуете в три раза быстрее на уровне 2, в четыре – на уровне 3, и так далее.
+Каждый уровень позволит вам дополнительный любой боевой маневр в ваш ход, не требующий реакции окружающих – включая более быстрое колдовство, бег и лишние атаки. Тем не менее, ваш ход не наступает быстрее – преимущество не увеличивает вашу реакцию.
+Вне боя, это преимущество позволит вам роскошь планирования, даже в критической ситуации, поскольку все вокруг движется медленнее. Вы всегда можете бросить восприятие, или ментальный навык, чтобы составить план или вспомнить что-то, без штрафов за дополнительное действие.
+Чтобы сделать что-то, что зависит от реакции других, вам придется замедлится до их скорости. Это равно верно и для Финтов и бросков влияния. Например, если вы пытаетесь провести финт, вы больше ничего не сможете сделать в этот ход – вы не получаете дополнительных действий за скорость движений. С другой стороны, вы можете просто провести маневр Атаки, а затем, когда противник потратит на него свою защиту – Тотальную атаку (all-out attack)!
+
+===Новые особые улучшения (P42)===
+Супер-скорость (Super-Speed): Вне боя вы еще быстрее! Когда вы выполняете обычную, не боевую, монотонную задачу – создание объектов (включая разработку новых), чтение, ремонт и т.д. – разделите требуемое время на значение, находящееся в таблице Скоростей и Расстояний (с.В550) в графе Линейные размеры, на строчке, определяющей ваш уровень преимущества. Например, УХВ 6 даст делитель времени 20 – это значит, что задача, обычно занявшая бы целый час, у вас отнимет лишь три минуты. Вы можете уменьшить время еще больше, получив штраф к умению (с. В346). Невозможно ускорить обучение, применение спецспособностей (создание волшебных предметов, концентрация на Контроле разума и т.д.). Броски новых концепций при изобретении, общение с другими людьми также не подвержено влиянию этого модификатора. Мастер может ограничить доступность этого улучшения – только для супер-героев. +20%
+
+===Новые особые ограничения (P42)===
+Небоевая скорость (Non-combat Speed): Ваша супер-скорость действует только в обычной жизни. Вы не получаете дополнительных маневров во время боя. Вы можете приобрести несколько уровней УХВ с 1 этим ограничением, и несколько – с улучшением Супер-скорость. -60%.
+<br></br></description-loc>
+		<type>Physical, Exotic</type>
+		<levels>1</levels>
+		<points_per_level>100</points_per_level>
+		<modifier version="1" enabled="no">
+			<name>Super-Speed</name>
+			<cost type="percentage">20</cost>
+			<affects>total</affects>
+			<reference>P42</reference>
+		</modifier>
+		<modifier version="1" enabled="no">
+			<name>Non-Combat Speed</name>
+			<cost type="percentage">-60</cost>
+			<affects>total</affects>
+			<reference>P42</reference>
+		</modifier>
+		<reference>B38</reference>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+	<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Ограниченное использование, 3-4 раза в день</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B112</reference>
+		</modifier>
+		<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="2">
+			<name>Требует обслуживания, 1 чел, еженедельно</name>
+			<cost type="percentage">-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="3">
+			<name>Вызывает усталость 1, посекундно</name>
+			<cost type="percentage">-10</cost>
+			<affects>total</affects>
+			<reference>B111</reference>
+		</modifier>
+		</advantage>
+	<advantage version="2" stopped="yes">
+	<name>Draining (Sandy)</name>
+	<name-loc>Истощение (ускоритель)</name-loc>
+	<base_points>0</base_points>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Распространенное (Common)</name>
+		<cost type="points">-5</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Редкое (Occasional) </name>
+		<cost type="points">-10</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="yes" radiogroup="1">
+		<name>Исключительное (Rare)</name>
+		<cost type="points">-15</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Незаконное</name>
+		<cost type="points">-5</cost>
+		<affects>total</affects>
+	</modifier>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B132</reference>
+	<description-loc>Раз в день в определенное время - на восходе, в полдень, на закате, в полночь и т.д. - вы получаете 2 HP повреждений. Вы ничего не можете сделать, чтобы это предотвратить, и не сможете вылечить рану естественным образом (даже если у вас есть Регенерация!), технологическим или сверхъестественным способом. Единственный способ восстановить потерянные HP - это принять дневную дозу определенного вещества. Цена зависит от редкости данного вещества:
+
+
+Исключительное (например, специальный эликсир): -15 очков.
+Редкое (например, кровь девственницы): -10 очков.
+Распространенное (например, человеческая кровь): -5 очков.
+
+
+Увеличьте цену на -5 очков, если данное средство незаконно в вашем игровом мире.
+Это не то же самое, что Зависимость (B130). У вас может быть и то, и другое одновременно!</description-loc>
+<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Смягчение</name>
+			<cost type="percentage">-70</cost>
+			<affects>total</affects>
+			<reference>B112</reference>
+		</modifier>
+		</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="1" type="meta trait" data-id="combine-battlefield-controller">
+	<name>Боевой полевой контроллер Combine</name>
+	<notes>Класс: стандартный. Категория: боевой. Изделие с установкой: $44 000. </notes>
+	<categories>
+		<category>Центральная нервная система</category>
+	</categories>
+	<description-loc>Combine Battlefield Controller
+
+Боевой тактический процессор. Разгоняет восприятие времени: инициатива и реакция как у человека, живущего чуть быстрее остальных.
+
+Доступность: серьёзная операция, счёт клиники $10 000, итого $44 000.</description-loc>
+	<advantage version="2">
+		<name>Enhanced Time Sense</name>
+		<name-loc>Улучшенное восприятие времени</name-loc>
+		<description-loc>Вы получаете и обрабатываете информацию намного быстрее, чем обычный человек. Это увеличивает скорость вашей мысли – и особенно реакции – но не физическую скорость.
+Во-первых, это преимущество включает все выгоды от Боевых рефлексов (с. B43). В бою вы всегда реагируете раньше тех, кто не имеет этого преимущества, независимо от базовой скорости. Между имеющими УВВ идет распределение по их базовой скорости – но все они будут действовать раньше не имеющих этого преимущества.
+Вы также можете воспринимать слишком быстрое для обычного восприятия движение. Например, вас невозможно обмануть голограммой – вы видите смену кадров. Вы можете обнаружить высокоскоростную секретную передачу, если наблюдаете за передачей (хотя не обязательно ее расшифруете). На усмотрение мастера, вы можете броском восприятия увидеть даже пули в полете. УВВ особенно ценно, если вы обладаете силами, действующими со скоростью мысли.
+Ваши быстрые мысли позволяют вам быстро решить проблемы и принять решение – так что вы никогда не получите штрафов за нехватку времени на ментальную задачу (но УВВ не позволяет ускорить физической работы). Мастер не может от вас требовать принятия немедленного решения (но не злоупотребляйте привилегией часа раздумий на каждый раунд боя!).
+Исключением может являться вещи, которые даже для вас происходят слишком быстро. Если уж Мастер от вас требует немедленного решения, другие не получат права на него вообще.
+УВВ не замедляет мир относительно вас. Вы можете получать удовольствие от фильма, игнорируя кадры, как человек может не обращать внимания на буквы в словах. Также оно не позволяет нарушать законы физики – некоторые вещи (лучи лазера) движутся слишком быстро, чтобы их заметить.</description-loc>
+		<type>Mental, Exotic</type>
+		<base_points>45</base_points>
+		<reference>B52</reference>
+		<notes>Действуете раньше тех у кого нет этого преимущества. Никогда не "замираете" в неожиданной ситуации, +6 на все броски IQ прийти в себя после внезапной атаки или ментального «оглушения»; +1 инициативе (+2 если лидер)</notes>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+		<skill_bonus>
+			<name compare="contains">fast-draw</name>
+			<specialization compare="is anything"></specialization>
+			<amount>1</amount>
+		</skill_bonus>
+		<attribute_bonus>
+			<attribute>dodge</attribute>
+			<amount>1</amount>
+		</attribute_bonus>
+		<attribute_bonus>
+			<attribute>parry</attribute>
+			<amount>1</amount>
+		</attribute_bonus>
+		<attribute_bonus>
+			<attribute>block</attribute>
+			<amount>1</amount>
+		</attribute_bonus>
+		<attribute_bonus>
+			<attribute>fright check</attribute>
+			<amount>2</amount>
+		</attribute_bonus>
+		<prereq_list all="yes">
+			<advantage_prereq has="no">
+				<name compare="is">Combat Reflexes</name>
+				<notes compare="is anything"></notes>
+			</advantage_prereq>
+		</prereq_list>
+	<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Требует обслуживания, 1 чел, еженедельно</name>
+			<cost type="percentage">-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="11" type="meta trait" data-id="advanced-mantis-blades">
+	<name>Клинки богомола, улучшенные</name>
+	<notes>Класс: стандартный. Категория: боевой. Изделие с установкой: $40 900. </notes>
+	<categories>
+		<category>Встроенное оружие</category>
+		<category>Хоумрул</category>
+	</categories>
+	<description-loc>Advanced Mantis Blades
+
+Те же складные рычаги, но с монокромкой и силовым приводом в плече: тот же замах бьёт вчетверо злее против брони и вдвое тяжелее сам по себе.
+
+Ближний бой — тип урона cut, досягаемость C,1, навык: Короткий меч, парирование: да.
+
+Доступность: серьёзная операция, счёт клиники $10 000, итого $40 900.</description-loc>
+	<advantage version="2" stopped="yes">
+	<name>Striker, Cutting (Forearm)</name>
+	<name-loc>Естественное оружие, режущее (предплечье)</name-loc>
+	<base_points>7</base_points>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B88</reference>
+	<description-loc>У вас есть орган, который может наносить прицельные удары, но не манипулировать объектами или служить ногой. Это преимущество может представлять рога, клыки, тяжелый хвост, жало или иное оружие.
+Ваше естественное оружие может атаковать на расстоянии С (только бой вплотную), нанося Колющий вред +1 за кубик (например, 2d-1 станет 2d+1). За 5 очков наносимый вред Тупой или пробивающий, Крупный пробивающий за 6 очков, Режущий – за 7, и проникающий за 8.
+
+Попадание – бросок по DX или навыку Драки. Вы также можете пытаться парировать им: используете высшее значение из (DX/2)+3, или навык парирования Драки.
+
+===Особые улучшения.===
+
+Длинный (Long): Ваше естественное оружие длиннее, чем положено. Это увеличивает досягаемость (reach) на +1 SM за уровень. +100% за уровень, если вы можете атаковать на любом расстоянии вплоть до максимума, или +75% за уровень, если вы можете бить только на максимальную дистанцию.
+
+===Особые ограничения.===
+
+Невозможность парировать (Cannot Parry): Вы не можете парировать этим ударником. -40%.
+
+Неуклюжий (Clumsy): Вы не можете точно нацелить оружие. Это обычно для хвостов и подобных частей тела, зона поражения которых обычно находится вне вашего поля зрения. -20% за -1 к броску на попадание.
+
+Ограниченная зона поражения (Limited Arc): Ваше естественное оружие может атаковать только в одном направлении (прямо впереди, прямо сзади и пр.). Направление указывается при покупке. -40%
+Слабый (Weak): Ваш ударник слишком тупой или легкий, или вы просто не можете использовать его в полную силу. Он наност только базовый колющий вред, без добавления +1 за кубик. -50%.</description-loc>
+<modifier version="1" enabled="yes">
+			<name>Long (длинный)</name>
+			<notes>за каждый +1 SM</notes>
+			<cost type="percentage">100</cost>
+			<affects>total</affects>
+			<levels>1</levels>
+			<reference>B88</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Делитель брони 10</name>
+			<cost type="percentage">200</cost>
+			<affects>total</affects>
+			<reference>B102</reference>
+		</modifier>
+		<modifier version="1" enabled="yes">
+			<name>Переключение</name>
+			<cost type="percentage">10</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="2">
+			<name>Требует обслуживания, 1 чел, еженедельно</name>
+			<cost type="percentage">-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		<melee_weapon>
+			<damage>thr:+2 cut(10)</damage>
+			<reach>C,1</reach>
+			<parry>0</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Shortsword</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>Skill</type>
+				<name>Knife</name>
+				<modifier>0</modifier>
+			</default>
+			<usage>Рубящий</usage>
+		<self_strength>19</self_strength><notes>ST тела +4 только для клинков; +1/кубик Striker и +1/кубик от Brawling (правила/06, решение0030).</notes></melee_weapon>
+		</advantage>
+	<advantage version="2" stopped="yes">
+	<name>Striking ST</name>
+	<name-loc>Ударная сила 4</name-loc>
+	<points_per_level>5</points_per_level>
+	<levels>4</levels>
+	<modifier version="1" enabled="no">
+		<name>Используете правило KYOS</name>
+		<cost type="points">-4</cost>
+		<affects>total</affects>
+	</modifier>	
+	<modifier version="1" enabled="no">
+		<name>Нет хороших манипуляторов (No fine manipulators)</name>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Размер (Size)</name>
+		<cost type="percentage">-10</cost>
+		<affects>total</affects>
+		<levels>1</levels>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Super Effort</name>
+		<cost type="percentage">400</cost>
+		<affects>total</affects>
+		<reference>Sup24</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>One Attack Only</name>
+		<notes>@Атака@</notes>
+		<cost type="percentage">-60</cost>
+		<affects>total</affects>
+		<reference>P79</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B88</reference>
+	<description-loc>Ваши удары более мощны, чем это видно из вашей силы. Уровень Ударной силы добавляется к базовой ST в целях расчета рубящего и колющего повреждения (см. Таблица Повреждений, с. B16). Ударная сила не влияет на НР и Грузоподъемность. Если вы приобретаете ST с модификаторами Нет точных манипуляторов или Размер, эти же модификаторы применяются и к Ударной силе.
+
+===Новое особое ограничение===
+Только одна атака (One Attack Only): ваша Ударная СЛ влияет только на одну определенную природную атаку: укус, одно Естественное оружие и т.д. Это ограничение рекомендуется для относительно слабых существ, способных на необычно сильную атаку; например, гигантская крыса, способная разгрызать броню и кости. -60%.
+</description-loc>
+<notes>уровней 4</notes><modifier version="1" enabled="yes" radiogroup="1">
+			<name>Только Имплант</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B110</reference>
+		</modifier>
+		<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="2">
+			<name>Требует обслуживания, 1 чел, еженедельно</name>
+			<cost type="percentage">-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="2" type="meta trait" data-id="podkozhnaya-bronya">
+	<name>Подкожная броня</name>
+	<notes>Класс: стандартный. Категория: телесный. Изделие с установкой: $12 000. </notes>
+	<reference>UT211</reference>
+	<categories>
+		<category>Броня и кожа</category>
+	</categories>
+	<description-loc>Подкожная броня: слой композита под дермой. Дёшево держит нож и пулю, снаружи почти не заметна.
+
+Доступность: серьёзная операция, счёт клиники $10 000, итого $12 000.</description-loc>
+	<advantage version="2">
+	<name>Damage Resistance</name>
+	<name-loc>Сопротивление вреду 8</name-loc>
+	<points_per_level>5</points_per_level>
+	<levels>8</levels>
+	<modifier version="1" enabled="no">
+		<name>Силовое поле (Force Field)</name>
+		<cost type="percentage">20</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Укрепленный (Hardened)</name>
+		<cost type="percentage">20</cost>
+		<affects>total</affects>
+		<levels>1</levels>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Поглощение (Absorption)</name>
+		<notes>Улучшает @черта@</notes>
+		<cost type="percentage">80</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Поглощение (Absorption)</name>
+		<notes>Только лечение</notes>
+		<cost type="percentage">80</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Поглощение (Absorption)</name>
+		<notes>Улучшить любую черту</notes>
+		<cost type="percentage">100</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Отражение (Reflection)</name>
+		<cost type="percentage">100</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Bane</name>
+		<notes>@Rare@</notes>
+		<cost type="points">-1</cost>
+		<affects>total</affects>
+		<reference>H14</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Bane</name>
+		<notes>@Occasional@</notes>
+		<cost type="percentage">-5</cost>
+		<affects>total</affects>
+		<reference>H14</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Bane</name>
+		<notes>@Common@</notes>
+		<cost type="percentage">-10</cost>
+		<affects>total</affects>
+		<reference>H14</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Bane</name>
+		<notes>@Very Common@</notes>
+		<cost type="percentage">-15</cost>
+		<affects>total</affects>
+		<reference>H14</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Направленое (Directional)</name>
+		<notes>Спереди</notes>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Направленое (Directional)</name>
+		<notes>@Направление: сзади, справа, слева, сверху или снизу@</notes>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Гибкая (Flexible)</name>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Полуразрушающаяся (SemiAblative)</name>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Невозможность одевать броню (Can’t Wear Armor)</name>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Прочная кожа (Tough Skin)</name>
+		<notes>Эффекты требующие контакта с кожей или царапины игнорируют этот DR</notes>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Разрушающаяся (Ablative)</name>
+		<cost type="percentage">-80</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="yes" checkgroup="11">
+		<name>Ограниченная (Limited)</name>
+		<notes>@Повсеместный частый тип атаки@</notes>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="11">
+		<name>Ограниченная (Limited)</name>
+		<notes>@Распространенный тип атаки@</notes>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="11">
+		<name>Ограниченная (Limited)</name>
+		<notes>@Частый тип атаки@</notes>
+		<cost type="percentage">-60</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="11">
+		<name>Ограниченная (Limited)</name>
+		<notes>@Редкий тип атаки@</notes>
+		<cost type="percentage">-80</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B47</reference>
+	<description-loc>Ваше тело защищено от атак, имея свой собственный DR. Это значение вычитается из любого физического или энергетического вреда после вычета DR искусственной брони (если вы не возьмете особое ограничение, то вы можете одевать броню поверх своей природной), но до применения модификаторов вреда за тип повреждения. DR не защищает ваши глаза (или стекла, если вы машина), и не помогает от чисто ментальных атак.
+
+Обычные люди вообще не могут приобретать DR. Создания с природной броней обычно могут покупать до 5 уровней (тонкая шкура дает DR 1, свиная – 2, носорог – 3, слон или аллигатор  - 4, гигантская черепаха – 5). Роботы, супер-герои, сверхъестественные существа могут брать любое количество уровней DR. 
+
+===Особые улучшения.===
+
+Поглощение (Absorption): Вы можете поглощать вред и использовать его для увеличения ваших способностей. Каждое остановленное очко дает вам 1 временное очко персонажа. Вы можете накопить столько очков, сколько у вас всего уровней поглощающего DR, после чего поглощающая броня будет работать как обычная. Поглощенные очки теряются по 1 в секунду (сначала неиспользованные); усиленные способности теряются сразу, как испарятся поглощенные очки. Исключение: вы можете исцелять себя (2 очко за НР, 3 за FP), и это не потеряется (потеряются только НР и FP, поднятые выше максимума). +80%, если поглощенные очки могут использоваться только для одной черты или только лечения; +100%, если вы можете улучшаять любые черты.
+
+Силовое поле (Force Field): Ваша защита – силовое поле вблизи тела. Она защищает все ваше тело, включая глаза и всю вашу ношу. DR силового поля применяется до учета носимой брони. Эффекты, основанные на касании воздействуют на вас только если нанесли достаточно вреда, чтобы пробить броню. +20%.
+
+Уплотненная (Hardened): Каждый уровень уплотнения уменьшает делитель брони атаки на один уровень (Игнорирование DR, 100, 10, 5, 3, 2, 1 (нет делителя). +20% за уровень.
+
+Отражение (Reflection): ваша броня отбрасывает остановленный ею вред назад. Первая отраженная атака не позволяет атакующему активной защиты. Влияет только на прямые удары! Не отражает взрывы, осколки, ядовитый газ и прочее – помогает только как обычный DR. Взаимоисключающий модификатор с Поглощением. +100%.
+
+===Особые ограничения.===
+
+Разрушающаяся (Ablative): Ваша защита останавливает удары только один раз, и затем разрушается. Каждое очко DR останавливает 1 очко вреда, и уничтожается. Потерянные очки DR восстанавливаются как и хиты (Регенерация (с. B80) помогает). Так можно представить сверхвыносливого супер-героя, которому не хватает массы тела, чтобы приобрести достаточное количество дополнительных НР. -80%.
+
+Невозможность одевать броню (Can’t Wear Armor): Ваше тело имеет такую форму, что вы не можете одевать одежду или броню. -40%.
+
+Определенное направление (Directional): DR защищает только от вреда с одного направления: -20% за фронт, -40% за все остальные направления (тыл, верх, них, слева, справа). Гуманоидам позволено выбирать только фронт и тыл. 
+
+Гибкая (Flexible): Ваша броня не жесткая, и это делает вас уязвимым к тупым травмам (с. B379). -20%.
+
+Ограниченная (Limited): Ваша броня защищает только от одной формы атак (см. выделенный блок на с. B46).
+
+Частичная (Partial): Броня защищает только определенную часть тела. Цена -10% за каждый -1 штрафа к попаданию по этой части тела. «Торс» равен -10%, и защищает жизненные органы. Защита только одной руки удваивает ограничение цены (рука имеет -2 на попадание, одна рука -40%): В случае с варьирующимся штрафом на попадание, для расчета модификатора используется менее серьезный.
+
+Полуразрушающаяся (Semi-ablative): Когда атака попадает по такой броне, каждые 10 очков базового вреда разрушают одно очко DR, независимо от того, пробила атака броню или нет. Потерянные очки DR восстанавливаются так же, как и хиты (регенерация помогает). -20%.
+Прочная кожа (Tough Skin): Обычно DR означает жесткую броню (хитин, доспех). Это ограничение – просто толстая кожа. Любой эффект, требующий царапины (яды) или касания (электрический разряд или Смертельные удары) воздействует на вас, даже если вашей природной брони достигло значение 0 вреда. Ваша природная защита не помогает от такого вреда, будучи живой тканью вашего организма! Этот эффект включает эффект ограничения Гибкая (см.выше), и вы не можете взять их одновременно. Несовместимо с силовым полем. -40%.
+Послойная защита.
+Вы можете иметь несколько слоев брони, каждый со своей комбинацией модификаторов. Во время создания вы должны указать порядок расположения слоев брони, и не сможете изменить их в дальнейшем!</description-loc>
+<notes>уровней 8</notes><dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+			<damage-type>cut</damage-type>
+			<damage-type>pi</damage-type>
+		</dr_bonus>
+		</advantage>
+	<advantage version="2">
+	<name>Damage Resistance</name>
+	<name-loc>Сопротивление вреду 4</name-loc>
+	<points_per_level>5</points_per_level>
+	<levels>4</levels>
+	<modifier version="1" enabled="no">
+		<name>Силовое поле (Force Field)</name>
+		<cost type="percentage">20</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Укрепленный (Hardened)</name>
+		<cost type="percentage">20</cost>
+		<affects>total</affects>
+		<levels>1</levels>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Поглощение (Absorption)</name>
+		<notes>Улучшает @черта@</notes>
+		<cost type="percentage">80</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Поглощение (Absorption)</name>
+		<notes>Только лечение</notes>
+		<cost type="percentage">80</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Поглощение (Absorption)</name>
+		<notes>Улучшить любую черту</notes>
+		<cost type="percentage">100</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Отражение (Reflection)</name>
+		<cost type="percentage">100</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Bane</name>
+		<notes>@Rare@</notes>
+		<cost type="points">-1</cost>
+		<affects>total</affects>
+		<reference>H14</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Bane</name>
+		<notes>@Occasional@</notes>
+		<cost type="percentage">-5</cost>
+		<affects>total</affects>
+		<reference>H14</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Bane</name>
+		<notes>@Common@</notes>
+		<cost type="percentage">-10</cost>
+		<affects>total</affects>
+		<reference>H14</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Bane</name>
+		<notes>@Very Common@</notes>
+		<cost type="percentage">-15</cost>
+		<affects>total</affects>
+		<reference>H14</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Направленое (Directional)</name>
+		<notes>Спереди</notes>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Направленое (Directional)</name>
+		<notes>@Направление: сзади, справа, слева, сверху или снизу@</notes>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Гибкая (Flexible)</name>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Полуразрушающаяся (SemiAblative)</name>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Невозможность одевать броню (Can’t Wear Armor)</name>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="yes">
+		<name>Прочная кожа (Tough Skin)</name>
+		<notes>Эффекты требующие контакта с кожей или царапины игнорируют этот DR</notes>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Разрушающаяся (Ablative)</name>
+		<cost type="percentage">-80</cost>
+		<affects>total</affects>
+		<reference>B47</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="11">
+		<name>Ограниченная (Limited)</name>
+		<notes>@Повсеместный частый тип атаки@</notes>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="11">
+		<name>Ограниченная (Limited)</name>
+		<notes>@Распространенный тип атаки@</notes>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="11">
+		<name>Ограниченная (Limited)</name>
+		<notes>@Частый тип атаки@</notes>
+		<cost type="percentage">-60</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="11">
+		<name>Ограниченная (Limited)</name>
+		<notes>@Редкий тип атаки@</notes>
+		<cost type="percentage">-80</cost>
+		<affects>total</affects>
+		<reference>B46</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B47</reference>
+	<description-loc>Ваше тело защищено от атак, имея свой собственный DR. Это значение вычитается из любого физического или энергетического вреда после вычета DR искусственной брони (если вы не возьмете особое ограничение, то вы можете одевать броню поверх своей природной), но до применения модификаторов вреда за тип повреждения. DR не защищает ваши глаза (или стекла, если вы машина), и не помогает от чисто ментальных атак.
+
+Обычные люди вообще не могут приобретать DR. Создания с природной броней обычно могут покупать до 5 уровней (тонкая шкура дает DR 1, свиная – 2, носорог – 3, слон или аллигатор  - 4, гигантская черепаха – 5). Роботы, супер-герои, сверхъестественные существа могут брать любое количество уровней DR. 
+
+===Особые улучшения.===
+
+Поглощение (Absorption): Вы можете поглощать вред и использовать его для увеличения ваших способностей. Каждое остановленное очко дает вам 1 временное очко персонажа. Вы можете накопить столько очков, сколько у вас всего уровней поглощающего DR, после чего поглощающая броня будет работать как обычная. Поглощенные очки теряются по 1 в секунду (сначала неиспользованные); усиленные способности теряются сразу, как испарятся поглощенные очки. Исключение: вы можете исцелять себя (2 очко за НР, 3 за FP), и это не потеряется (потеряются только НР и FP, поднятые выше максимума). +80%, если поглощенные очки могут использоваться только для одной черты или только лечения; +100%, если вы можете улучшаять любые черты.
+
+Силовое поле (Force Field): Ваша защита – силовое поле вблизи тела. Она защищает все ваше тело, включая глаза и всю вашу ношу. DR силового поля применяется до учета носимой брони. Эффекты, основанные на касании воздействуют на вас только если нанесли достаточно вреда, чтобы пробить броню. +20%.
+
+Уплотненная (Hardened): Каждый уровень уплотнения уменьшает делитель брони атаки на один уровень (Игнорирование DR, 100, 10, 5, 3, 2, 1 (нет делителя). +20% за уровень.
+
+Отражение (Reflection): ваша броня отбрасывает остановленный ею вред назад. Первая отраженная атака не позволяет атакующему активной защиты. Влияет только на прямые удары! Не отражает взрывы, осколки, ядовитый газ и прочее – помогает только как обычный DR. Взаимоисключающий модификатор с Поглощением. +100%.
+
+===Особые ограничения.===
+
+Разрушающаяся (Ablative): Ваша защита останавливает удары только один раз, и затем разрушается. Каждое очко DR останавливает 1 очко вреда, и уничтожается. Потерянные очки DR восстанавливаются как и хиты (Регенерация (с. B80) помогает). Так можно представить сверхвыносливого супер-героя, которому не хватает массы тела, чтобы приобрести достаточное количество дополнительных НР. -80%.
+
+Невозможность одевать броню (Can’t Wear Armor): Ваше тело имеет такую форму, что вы не можете одевать одежду или броню. -40%.
+
+Определенное направление (Directional): DR защищает только от вреда с одного направления: -20% за фронт, -40% за все остальные направления (тыл, верх, них, слева, справа). Гуманоидам позволено выбирать только фронт и тыл. 
+
+Гибкая (Flexible): Ваша броня не жесткая, и это делает вас уязвимым к тупым травмам (с. B379). -20%.
+
+Ограниченная (Limited): Ваша броня защищает только от одной формы атак (см. выделенный блок на с. B46).
+
+Частичная (Partial): Броня защищает только определенную часть тела. Цена -10% за каждый -1 штрафа к попаданию по этой части тела. «Торс» равен -10%, и защищает жизненные органы. Защита только одной руки удваивает ограничение цены (рука имеет -2 на попадание, одна рука -40%): В случае с варьирующимся штрафом на попадание, для расчета модификатора используется менее серьезный.
+
+Полуразрушающаяся (Semi-ablative): Когда атака попадает по такой броне, каждые 10 очков базового вреда разрушают одно очко DR, независимо от того, пробила атака броню или нет. Потерянные очки DR восстанавливаются так же, как и хиты (регенерация помогает). -20%.
+Прочная кожа (Tough Skin): Обычно DR означает жесткую броню (хитин, доспех). Это ограничение – просто толстая кожа. Любой эффект, требующий царапины (яды) или касания (электрический разряд или Смертельные удары) воздействует на вас, даже если вашей природной брони достигло значение 0 вреда. Ваша природная защита не помогает от такого вреда, будучи живой тканью вашего организма! Этот эффект включает эффект ограничения Гибкая (см.выше), и вы не можете взять их одновременно. Несовместимо с силовым полем. -40%.
+Послойная защита.
+Вы можете иметь несколько слоев брони, каждый со своей комбинацией модификаторов. Во время создания вы должны указать порядок расположения слоев брони, и не сможете изменить их в дальнейшем!</description-loc>
+<notes>уровней 4</notes><dr_bonus>
+			<location>full body except eyes</location>
+			<amount level_mod="yes">1</amount>
+		</dr_bonus>
+		</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="1" type="meta trait" data-id="painwall">
+	<name>Болевой барьер</name>
+	<notes>Класс: стандартный. Категория: телесный. Изделие с установкой: $6 000. </notes>
+	<categories>
+		<category>Центральная нервная система</category>
+	</categories>
+	<description-loc>Painwall
+
+Блокатор болевых трактов. Боль ты чувствуешь, но она перестаёт сбивать — высокий болевой порог за деньги.
+
+Доступность: малая операция, счёт клиники $1 000, итого $6 000.</description-loc>
+	<advantage version="2">
+	<name>High Pain Threshold</name>
+	<name-loc>Высокий болевой порог</name-loc>
+	<notes>Не получает штрафов за шок от ран; +3 на HT броски чтобы избежать потери сознания или оглушения; +3 сопротивления пыткам</notes>
+	<base_points>10</base_points>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B59</reference>
+	<description-loc>Вы подвержены ранениям как и все, но не так остро ощущаете боль. Вы никогда не получаете штраф за шок когда ранены. А также, получаете +3 к броску HT чтобы избежать нокаута или оглушения — и даже если вас физически пытают , вы сопротивляетесь с +3. Мастер может позволить вам проверять Волю (Will) с +3 для игнорирования боли в других ситуациях
+
+Высокий болевой порог включен в Сверхъестественную выносливость (с. B89). если у вас есть последнее, вы не можете взять Высокий болевой порог.</description-loc>
+<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Требует обслуживания, 1 чел, еженедельно</name>
+			<cost type="percentage">-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="12" type="meta trait" data-id="gill-implant">
+	<name>Жаберный имплант</name>
+	<notes>Класс: стандартный. Категория: телесный. Изделие с установкой: $18 000. </notes>
+	<reference>UT213</reference>
+	<categories>
+		<category>Внутренние органы</category>
+	</categories>
+	<description-loc>Gill Implant
+
+Жабры. Пока есть вода, дышать воздухом не нужно вовсе.
+
+Доступность: серьёзная операция, счёт клиники $10 000, итого $18 000.</description-loc>
+	<advantage version="2">
+	<name>Doesn't Breathe</name>
+	<name-loc>Не Нуждается в Дыхании</name-loc>
+	<base_points>20</base_points>
+	<modifier version="1" enabled="yes" checkgroup="11">
+		<name>Жабры (Gills)</name>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="11">
+		<name>Жабры (Gills)</name>
+		<notes>Задыхается на воздухе</notes>
+		<cost type="points">-20</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Поглощение кислорода (Oxygen Absorption)</name>
+		<cost type="percentage">-25</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Сжигание кислорода (Oxygen Combustion):</name>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Запас воздуха (Oxygen Storage)</name>
+		<notes>Может задерживать дыхание на время в 25 раз дольше обычного</notes>
+		<cost type="percentage">-50</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Запас воздуха (Oxygen Storage)</name>
+		<notes>Может задерживать дыхание на время в 50 раз дольше обычного</notes>
+		<cost type="percentage">-40</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Запас воздуха (Oxygen Storage)</name>
+		<notes>Может задерживать дыхание на время в 100 раз дольше обычного</notes>
+		<cost type="percentage">-30</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Запас воздуха (Oxygen Storage)</name>
+		<notes>Может задерживать дыхание на время в 200 раз дольше обычного</notes>
+		<cost type="percentage">-20</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<modifier version="1" enabled="no" checkgroup="12">
+		<name>Запас воздуха (Oxygen Storage)</name>
+		<notes>Может задерживать дыхание на время в 300 раз дольше обычного</notes>
+		<cost type="percentage">-10</cost>
+		<affects>total</affects>
+		<reference>B49</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B49</reference>
+	<description-loc>Вы не дышите и не требуете кислорода. Удушение не может вам повредить или лишить вас голоса, и вы неуязвимы для дыхательных токсинов. Вы по-прежнему уязвимы для контактных ядов, давления и вакуума; для сопротивления им приобретайте Герметичность (с. B82), Устойчивость к давлению (с. B77) и Устойчивость к вакууму (с. B96).
+===Особые ограничения.===
+
+Жабры (Gills): Вы можете выделять кислород из воды, что позволяет вам находится под водой неограниченное время. Если вода не содержит растворенного кислорода, вы начинаете задыхаться. Вы иммунны к удавлению и кессонной болезни. Если вы можете жить только под водой, а на воздухе начинаете задыхаться (как обычный человек под водой), Жабры стоят 0 очков, иначе -50%.
+
+Поглощение кислорода (Oxygen Absorption): Подобно Жабрам, но вы способны поглощать кислород всей поверхностью тела, пока он присутствует в окружающей среде. Тело не поглощает ядовитых газов, но вы начнете задыхаться, если кислорода вокруг нет. Вы можете использовать дыхательное снаряжение в космосе (ваши легкие также работают). Вы не можете иметь преимущество Герметичность. -25%.
+
+Окисление (oxygen combustion): Подобно Поглощению кислорода, но вы не можете дышать под водой и в любых других условиях, где не может гореть обычное пламя. -50%.
+Запас кислорода (Oxygen Storage): Вы должны дышать, но можете задерживать дыхание на продолжительный период времени, возможно что вы храните кислород в особой емкости или из-за избыточного насыщения крови кислородом. Это отличается от обычной задержки дыхания, поскольку вы невосприимчивы к кессонной болезни. Если вы способны задерживать дыхание на время в 25 раз больше обычного, это -50%-е ограничение; х50 - -40%, х100 -30%; х200 -20%; х300 -10%.</description-loc>
+<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Требует обслуживания, 1 чел, ежедневно</name>
+			<cost type="percentage">-10</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="12" type="meta trait" data-id="kidney-blood-cleaner">
+	<name>Почечный очиститель крови</name>
+	<notes>Класс: стандартный. Категория: телесный. Изделие с установкой: $4 000. </notes>
+	<categories>
+		<category>Внутренние органы</category>
+	</categories>
+	<description-loc>Kidney Blood Cleaner
+
+Старейший из уличных имплантов: почка-фильтр, вычищающая кровь. Ставилась по медицинским показаниям, прижилась у любителей погулять.
+
+Доступность: малая операция, счёт клиники $1 000, итого $4 000.</description-loc>
+	<advantage version="2">
+	<name>Resistant to Ingested Poison (+8)</name>
+	<name-loc>Устойчивость к проглоченным ядам</name-loc>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>@Повсеместные : метаболические опасности@</name>
+		<cost type="points">30</cost>
+		<affects>total</affects>
+		<reference>B80</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>@Распространенные : Яды / болезни.@</name>
+		<cost type="points">15</cost>
+		<affects>total</affects>
+		<reference>B81</reference>
+	</modifier>
+	<modifier version="1" enabled="yes" radiogroup="1">
+		<name>@Частые: Инфекции или Внутренние яды, и т.п.@</name>
+		<cost type="points">10</cost>
+		<affects>total</affects>
+		<reference>B81</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>@Редкие : Ускорение, Морская болезнь, декомпрессия, наномеханизмы и т.п.@</name>
+		<cost type="points">5</cost>
+		<affects>total</affects>
+		<reference>B81</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="2">
+		<name>Иммунитет (Immunity)</name>
+		<cost type="multiplier">1</cost>
+		<reference>B81</reference>
+	</modifier>
+	<modifier version="1" enabled="yes" radiogroup="2">
+		<name>+8 ко всем броскам сопростивления HT</name>
+		<cost type="multiplier">0.5</cost>
+		<reference>B81</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="2">
+		<name>+3 ко всем броскам сопростивления HT</name>
+		<cost type="multiplier">0.33</cost>
+		<reference>B81</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B81</reference>
+	<description-loc>Вы устойчивы или даже иммунны к вредным субстанциям, которые не являются прямыми физическими атаками. Это дает вам премию к броскам НТ для сопротивления определенной категории воздействий – обычно это болезни, яды, синдромы (космическая болезнь, кессонная болезнь и прочие). Также применяется к атакам, использующим подобные эффекты – обычно Воздействия с модификацией Воздействие через Кровь, Воздействие при контакте, Воздействие при вдыхании, Нужен носитель, и врожденным атакам с такими же модификаторами, наносящими токсическое или изнуряющее повреждение.
+Сопротивление не защищает от эффектов, от которых защищает (или дает иммунитет) Сопротивление вреду или Защищенное чувство (включает большинство Природных атак и Воздействий без вышеуказанных модификаторов).
+
+Базовая цена зависит от редкости.
+
+Повсеместные (Very Common): широкая категория (метаболические опасности – все угрозы, которые воздействуют только на живых существ, включая яды, болезни, всевозможные синдромы вроде укачивания, кессонной болезни и т.д.). 30 очков.
+
+Распространенные (Common): группа связанных опасностей, встречающиеся как в природе, так и в виде атак, или подходящая часть Очень обычных. Яды (все токсины, но не кислоты) или Болезни. 15 очков.
+
+Частые (Occasional): группа близких опасностей, чаще встречающихся в природе, чем в атаках. Инфекции (все вирусные, грибковые, бактериальные) или Внутренние яды. 10 очков.
+Редкие (Rare): один предмет или синдром, или подгруппа Частых. Ускорение, Морская болезнь, декомпрессия, наномеханизмы. 5 очков.
+Эта цена модифицируется уровнем сопротивления:
+* Полный иммунитет, бросков сопротивления не требуется. *1,0.
+* Премия +8 к броскам НТ: *0,5.
+* Премия +3 к броскам НТ: *0,3.
+Все дроби отбрасываются.
+Обычный человек может реалистично иметь сопротивление любого уровня обычному Редкому воздействию – такому, как Морская болезнь. Он также может иметь сопротивление к Инфекции (+3) 3, (+8) 5, или Ядам (+3) 5. Все более серьезное – удел нелюдей. Големы, нежить, роботы, и все остальные объекты, не являющиеся живыми по-настоящему, должны вместо этого брать иммунитет к метаболическим угрозам 30, он уже включен в мета-черту Механизм (с. B263).
+Ментальное сопротивление. Действует точно также, но только против чисто ментальных видов воздействия - опасностей, которые требуют броска IQ или Воли(Will) вместо НТ. В данном случае позволяется категория «Псионика», которая является Повсеместной.</description-loc>
+<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Требует обслуживания, 1 чел, еженедельно</name>
+			<cost type="percentage">-5</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		</advantage>
+	<advantage version="2">
+		<name>Alcohol Tolerance</name>
+		<name-loc>Устойчивость к алкоголю</name-loc>
+		<description-loc>Ваше тело быстрее перерабатывает алкоголь. Вы получаете +2 на броски НТ, связанные с выпивкой. Вы можете пить намного дольше, чем другие, не испытывая особых неудобств.
+</description-loc>
+		<type>Physical</type>
+		<base_points>1</base_points>
+		<reference>B100</reference>
+		<categories>
+			<category>Perk</category>
+		</categories>
+	</advantage>
+	<advantage version="2">
+		<name>No Hangover</name>
+		<name-loc>Нет похмелья</name-loc>
+		<description-loc>Независимо от того, насколько много вы выпили, вы никогда не страдаете от похмелья. Этот перк не смягчает эффекты интоксикации – лишь снимает неприятные последствия. 
+&lt; B101, Perks, 14&gt;</description-loc>
+		<type>Physical</type>
+		<base_points>1</base_points>
+		<reference>B101</reference>
+		<categories>
+			<category>Perk</category>
+		</categories>
+	</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="4" type="meta trait" data-id="hyperspectral-eyes">
+	<name>Глаза многодиапазонные</name>
+	<notes>Класс: стандартный. Категория: сенсорный. Изделие с установкой: $32 000. </notes>
+	<reference>UT215</reference>
+	<categories>
+		<category>Органы чувств</category>
+	</categories>
+	<description-loc>Hyperspectral Eyes
+
+Гиперспектральные глаза ТУ11. Видят весь диапазон разом, от инфракрасного до ультрафиолета, включая метки и покрытия, невидимые обычной оптике.
+
+Доступность: серьёзная операция ×2, счёт клиники $20 000, итого $32 000.</description-loc>
+	<advantage version="2">
+		<name>Accessory (HUD)</name>
+		<name-loc>Аксессуар (дисплей)</name-loc>
+		<description-loc>В ваше тело встроено полезное устройство, предоставляющее вам небольшую небоевую выгоду, не включенную в какое-то определенное преимущество. 
+</description-loc>
+		<type>Physical, Exotic</type>
+		<base_points>1</base_points>
+		<reference>B100</reference>
+		<categories>
+			<category>Perk</category>
+		</categories>
+	</advantage>
+	<advantage version="2">
+		<name>Hyperspectral Vision</name>
+		<name-loc>Гиперспектральное зрение</name-loc>
+		<description-loc>Вы можете видеть во всех частях спектра – инфракрасном, видимом и ультрафиолетовом. Такое совмещенное зрение часто окрывает вещи, невидимые для обладателей только одного или двух видов.
+Гиперспектральное зрение дает почти совершенное ночное зрение: вы не получаете штрафа за плохую освещенность до тех пор, пока вокруг есть вообще хоть немного света. В абсолютной темноте вы действуете с помощью Инфразрения. Эта черта дает вам также +3 на все броски зрения, и попытки увидеть что-либо с помощью Поиска, Наблюдения и Следопытства, а также Экспертизы.
+
+Преимущество уже включает эффекты Инфразрения и Ультразрения, так что вы не можете купить их отдельно. Мастер может разрешить суперам брать особые расширения, которые недоступны в обычном мире.
+
+===Особые улучшения.===
+
+Расширенный нижний порог (Extended Low-band): вы воспринимаете излучение частотой ниже инфракрасного – микроволны и радиоволны. Это не дает способности понимать радиосигналы. +30%.
+Расширенный верхний порог (Extended High-band): вы можете воспринимать излучение свыше ультрафиолетового, и видите такое излучение, как рентгеновское и гамма-излучение. +30%.</description-loc>
+		<type>Physical, Exotic</type>
+		<base_points>25</base_points>
+		<modifier version="1" enabled="no">
+			<name>Расширенный нижний диапазон (Extended Low-Band)</name>
+			<cost type="percentage">30</cost>
+			<affects>total</affects>
+			<reference>B60</reference>
+		</modifier>
+		<modifier version="1" enabled="no">
+			<name>Расширенный верхний диапазон (Extended High-Band)</name>
+			<cost type="percentage">30</cost>
+			<affects>total</affects>
+			<reference>B60</reference>
+		</modifier>
+		<modifier version="1" enabled="no">
+			<name>Extended</name>
+			<cost type="percentage">30</cost>
+			<affects>total</affects>
+			<reference>P52</reference>
+			<notes>@Special@</notes>
+		</modifier>
+		<reference>B60</reference>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+		<prereq_list all="yes">
+			<advantage_prereq has="no">
+				<name compare="is">infravision</name>
+				<notes compare="is anything"></notes>
+			</advantage_prereq>
+			<advantage_prereq has="no">
+				<name compare="is">ultravision</name>
+				<notes compare="is anything"></notes>
+			</advantage_prereq>
+		</prereq_list>
+	<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Nictitating Membrane</name>
+		<name-loc>Глазная мембрана 3</name-loc>
+		<description-loc>Ваши глаза прикрыты прозрачными веками. Это позволяет нормально видеть под водой и защищает глаза от песка, дыма и так далее. В любом случае, глаза имеют DR 1 за уровень преимущества. Также вы получаете +1 за уровень к любым броскам НТ, связанных с повреждением глаз. Прозрачные веки могут быть открыты и закрыты как и обычные.</description-loc>
+		<type>Physical, Exotic</type>
+		<levels>3</levels>
+		<dr_bonus>
+			<location>eyes</location>
+			<amount level_mod="yes">1</amount>
+		</dr_bonus>
+		<points_per_level>1</points_per_level>
+		<reference>B71</reference>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+	<notes>уровней 3</notes></advantage>
+	<advantage version="2">
+	<name>Telescopic Vision</name>
+	<name-loc>Телескопическое зрение</name-loc>
+	<points_per_level>5</points_per_level>
+	<levels>1</levels>
+	<modifier version="1" enabled="no">
+		<name>Нет прицеливания (No Targeting)</name>
+		<cost type="percentage">-60</cost>
+		<affects>total</affects>
+		<reference>B92</reference>
+	</modifier>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical, Exotic</type>
+	<reference>B92</reference>
+	<description-loc>Вы можете увеличивать дальность зрения как при использовании бинокля. Каждый уровень позволяет игнорировать -1 штрафа за расстояние на любой бросок зрения, или до -2, если вы прицеливаетесь в одну цель. Также эта способность может использоваться как оптический прицел – давая вам бонус +1 Асс за уровень, когда вы целитесь в течение нескольких секунд, равных бонусу (см. Аксессуары для оружия, прицелы – с. B411).
+
+Выгоды этой черты не складываются с таковыми от технологических устройств – типа биноклей или прицелов. Если у вас есть и то и другое, вы должны использовать что-то одно из них.
+===Особые ограничения.===
+Нет прицеливания (No Targeting): Ваше поле зрения широко, и не уменьшается для дальних атак. В бою вы не получаете бонуса за прицеливание. -60%.</description-loc>
+<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Blindness</name>
+		<name-loc>Слепота</name-loc>
+		<description-loc>Вы совсем не можете видеть. В незнакомой местности вам приходится перемещаться медленно и осторожно либо пользоваться помощью спутника или животного-поводыря. Многие действия для вас невозможны; мастеру следует использовать здравый смысл.
+Вы получаете -6 ко всем боевым умениям. Вы можете использовать холодное оружие, но не можете целиться в определенную часть тела. Используя оружие дальнего боя, вы можете стрелять наугад или подпускать противников настолько близко, чтобы было можно их слышать. Все это относится к случаям, когда вы привычны к слепоте. Если вы внезапно потеряли зрение, то сражаетесь с -10, так, как если бы были в абсолютной темноте. В любом случае, вы не получаете дополнительных пенальти за действия в темноте.
+Если вы слепы, то не можете приобретать сверхчеловеческие зрительные способности. Если вы воспринимаете невидимую область спектра, то у вас просто версия Инфравидения (B60) или Ультравидения (B94) за 0 очков - а не Слепота вместе с 10-очковой версией одного из указанных преимуществ. Обратите внимание, что Природный сканнер (B81) и Чувство вибраций (B96) - это не зрение; вы можете взять любое из этих преимуществ вместе со Слепотой за обычную цену.</description-loc>
+		<type>Physical</type>
+		<base_points>-50</base_points>
+		<reference>B124</reference>
+		<notes>-6 ко всем боевым умениям; нельзя задавать локацию при атаке</notes>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+	<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Смягчение</name>
+			<cost type="percentage">-70</cost>
+			<affects>total</affects>
+			<reference>B112</reference>
+		</modifier>
+	</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="4" type="meta trait" data-id="advanced-bionic-ears">
+	<name>Уши улучшенные бионические</name>
+	<notes>Класс: стандартный. Категория: сенсорный. Изделие с установкой: $7 000. </notes>
+	<reference>UT209</reference>
+	<categories>
+		<category>Органы чувств</category>
+	</categories>
+	<description-loc>Advanced Bionic Ears
+
+Продвинутые бионические уши. Разбирают звук по составу и глушат себя при взрыве.
+
+Доступность: малая операция ×2, счёт клиники $2 000, итого $7 000.</description-loc>
+	<advantage version="2">
+		<name>Discriminatory Hearing</name>
+		<name-loc>Необычайный слух</name-loc>
+		<description-loc>Это сверхчеловеческая способность различать звуки. Вы всегда можете различить людей по голосу, способны распознать механизмы по звуку. Вы можете запомнить звук, слушая его в течение минуты, а затем сделав успешный бросок IQ. При провале вы не можете повторить эту попытку в течение дня.
+Вы получаете +4 (дополнительно ко всем остальным премиям за слух) на любую задачу, использующую слух, и +4 на выслеживание шумной цели.
+Для симуляции пассивного сонара, используемого подводными лодками, используется Доступность: только под водой, -30%.</description-loc>
+		<type>Physical, Exotic</type>
+		<base_points>15</base_points>
+		<modifier version="1" enabled="no">
+			<name>Только под водой</name>
+			<cost type="percentage">-30</cost>
+			<affects>total</affects>
+			<reference>B49</reference>
+		</modifier>
+		<modifier version="1" enabled="no">
+			<name>Профилирование (Profiling)</name>
+			<cost type="percentage">50</cost>
+			<affects>total</affects>
+			<reference>P47</reference>
+		</modifier>
+		<reference>B49</reference>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+	<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+	</advantage>
+	<advantage version="2">
+		<name>Protected Sense (Hearing)</name>
+		<name-loc>Защищенное чувство</name-loc>
+		<description-loc>Одно из ваших дальних чувств защищено от перегрузки. Оно мгновенно адаптируется под измененное состояние, позволяя вам нормально работать максимум через две секунды неудобств. Вы не получаете постоянных повреждений чувствам за чрезмерную нагрузку, и получаете +5 на броски сопротивления временным повреждениям и атакам на чувства. 
+Защита чувств стоит по 5 очков за каждое из них. Защищенное зрение защищает глаза от лазеров, позволяет адаптироваться к быстрому изменению освещения. Защищенный слух защищает от громких звуков. Защищенное обоняние защищает от сильных запахов и вкусов, но не от токсинов. Другие виды чувств (Обнаружение, Сканирование и т.д.) также позволены.</description-loc>
+		<type>Physical, Exotic</type>
+		<base_points>5</base_points>
+		<reference>B78</reference>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+	</advantage>
+	<advantage version="2">
+		<name>Deafness</name>
+		<name-loc>Глухота</name-loc>
+		<description-loc>Вы совсем не способны слышать. Вам придется получать информацию в письменной форме (если вы грамотны) или с помощью языка символов. Однако все время, потраченное вами на подобное общение, считается полностью потраченным на обучение используемым умениям (Язык жестов, Чтение по губам и т.д.); см. Главу 9.</description-loc>
+		<type>Physical</type>
+		<base_points>-20</base_points>
+		<reference>B129</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+	<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Смягчение</name>
+			<cost type="percentage">-70</cost>
+			<affects>total</affects>
+			<reference>B112</reference>
+		</modifier>
+	</advantage>
+	</advantage_container>
+      <advantage_container open="no" color="4" type="meta trait" data-id="hawon-ultrasenses-module">
+	<name>HAWON ULTRASENSES Module</name>
+	<notes>Класс: стандартный. Категория: сенсорный. Изделие с установкой: $24 000. </notes>
+	<categories>
+		<category>Органы чувств</category>
+	</categories>
+	<description-loc>Модуль HAWON ULTRASENSES. Различающее обоняние, настроенное на человеческую химию: по запаху читаются эмоции собеседника.
+
+Доступность: серьёзная операция, счёт клиники $10 000, итого $24 000.</description-loc>
+	<advantage version="2">
+		<name>Discriminatory Smell</name>
+		<name-loc>Необычайное Обоняние</name-loc>
+		<description-loc>Раса может отличать и расползнавать людей, вещи и места по запаху. Члены расы обладают чувством обоняния далеко за пределами человеческого, и может отчетливо определять запахи для практически всего и всех, что им встречается. Индивидуум может запомнить запах с помощью обнюхивания не меньше одной минуты и успешного броска IQ. Если бросок провален, индивидуум может не пытаться запомнить этот запах как минимум один полный день. Индивидуумы получают +4 к любой задаче, где важно обоняние (разумеется, со всеми бонусами за Обостренное Обоняние) и +4 к умению Следопыт.
+
+Если вы начинаете себя плохо чувствовать, если вдохнете определенную субстанцию, можно приобретси ограничение Временный недостаток (с. B115). Наиболее обычный эффект – Отвращение (с. B151), но Мастер может позволить и другие.
+
+===Особые улучшения.===
+Восприятие эмоций (Emotion Sense): Вы можете обнаруживать эмоциональное состояние субъекта по запаху. Это работает как преимущество Эмпатия (с. B51), но только в радиусе 2 ярдов от субъекта. +50%.</description-loc>
+		<type>Physical, Exotic</type>
+		<base_points>15</base_points>
+		<modifier version="1" enabled="yes">
+			<name>Ощущение эмоций (Emotion Sense)</name>
+			<cost type="percentage">50</cost>
+			<affects>total</affects>
+			<reference>B49</reference>
+		</modifier>
+		<modifier version="1" enabled="no">
+			<name>Профилирование (Profiling)</name>
+			<cost type="percentage">50</cost>
+			<affects>total</affects>
+			<reference>P47</reference>
+		</modifier>
+		<reference>B49</reference>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+		<skill_bonus>
+			<name compare="is">tracking</name>
+			<specialization compare="is anything"></specialization>
+			<amount>4</amount>
+		</skill_bonus>	
+	<modifier version="1" enabled="yes">
+			<name>Временный недостаток (Электрический)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B115</reference>
+		</modifier>
+		<modifier version="1" enabled="yes" radiogroup="1">
+			<name>Требует обслуживания, 1 чел, ежемесячно</name>
+			<cost type="percentage">-2</cost>
+			<affects>total</affects>
+			<reference>B143</reference>
+		</modifier>
+		</advantage>
+	</advantage_container>
+      <advantage_container open="no" type="meta trait" data-id="shark-teeth-graft"><name>Акульи зубы — ксенотрансплантат</name><reference>BT46, BT178; B91</reference><advantage version="2">
+		<name>Teeth, Sharp</name>
+		<name-loc>Зубы, острые</name-loc>
+		<description-loc>Обычные, тупые зубы наносят повреждения кол-1 (тупые). Это типично для большинства травоядных. Вы же обладаете более острыми зубами:
+
+Острые зубы (Sharp teeth): Как у большинства хищников. Наносят Кол-1 режущего вреда. 1 очко.
+
+Острый клюв (Sharp Beak): Как у хищной птицы. Наносит Кол-1 Большого пробивающего (pi+) вреда. 1 очко.
+Клыки (Fangs): Как у саблезубого тигра. Наносят Кол-1 проникающего вреда. 2 очка.</description-loc>
+		<type>Physical, Exotic</type>
+		<base_points>1</base_points>
+		<reference>B91</reference>
+		<categories>
+			<category>Perk</category>
+		</categories>
+	<melee_weapon>
+			<damage>thr-1:+1 cut</damage>
+			<usage>Bite</usage>
+			<reach>C</reach>
+			<parry>No</parry>
+			<block>No</block>
+			<default>
+				<type>Skill</type>
+				<name>Brawling</name>
+				<modifier>0</modifier>
+			</default>
+			<default>
+				<type>DX</type>
+				<modifier>0</modifier>
+			</default>
+		</melee_weapon>
+		</advantage>
+	<notes>Класс: стандартный. Категория: боевой. Изделие с установкой: [НЕ НАЙДЕНО]. Sharp Teeth [1]. Это биомод, а не механическая челюсть. Цена операции $5000; цена зачатков зубов [НЕ НАЙДЕНО]. Укус thr-1 cut, Reach C; DX или Brawling, без парирования.</notes></advantage_container>
+    </advantage_container>
+    <advantage_container open="yes"><name>Преимущества</name><advantage version="2">
+		<name>Luck</name>
+		<name-loc>Удача</name-loc>
+		<description-loc>Вы просто счастливчик. Преимущество имеет несколько уровней, различающихся по силе и приведены в порядке убывания реалистичности.
+
+Удача (Luck): Каждый час реального времени, вы можете перебросить один неудачный бросок дважды и выбрать лучший из результатов! Если вы используете удачу, вы должны это сделать немедленно после броска – если еще кто-нибудь сделает бросок, будет уже поздно. Если бросает мастер (к примеру, чтобы узнать, прибыл ли нужный NPC или заметили ли вы что-нибудь), вы можете сказать ему, что используете свою удачу и тогда он должен будет сделать три броска и выбрать лучший результат. Это преимущество можно использовать после первого броска, чтобы получить еще две попытки. 15 очков.
+
+Удача, Экстраординарная (Extraordinary Luck): Точно также, но работает раз в 30 минут. 30 очков.
+Удача, чудесная (Ridiculous Luck): Точно также, но работает раз в 10 минут! 60 очков.
+Ваша удача влияет только на броски, когда ваш персонаж пытается что-то сделать, ИЛИ на внешние события, которые влияют на вас или на всю команду, ИЛИ когда вас атакуют ( в этом случае вы можете заставить атакующего три раза бросить кубик и выбрать худший результат).
+Удачу нельзя делить. Когда Сильный Сэм громит дверь, Счастливчик Лу не может стоять сзади и передавать тому удачу. Он должен выбивать дверь сам.
+
+После использования Удачи вы должны ждать час (при Экстраординарной удаче - 30 минут, или 10 – при Чудесной) перед тем, как снова использовать ее. Нельзя один раз использовать ее в 11:58, а другой в 12:01. И нельзя играть несколько часов подряд, не пользуясь Удачей, а потом спустить всю ее за раз. 
+
+Сверх-удача (Super-Luck): Вы не просто удачливы – вы можете влиять на будущее. Раз в час игры, вы можете заказать нужный вам результат на кубиках, которые бросаете вы (или мастер бросает за вас) вместо броска. Абсолютно невозможные действия не пройдут (эффективный уровень должен быть по крайней мере 3), но вы можете выбрать результат любой, какой только может выпасть. 
+Вы можете иметь любой уровень простой удачи и супер-удачу, но не можете взять супер-удачу несколько раз.
+
+
+===Особые ограничения.===
+
+Активная (Active): Ваша удача – сознательная сверхъестественная сила. Вы должны объявить ее использование до броска. Перебросить уже выпавший плохой результат не получится. -40%.
+
+Аспект (Aspected): Ваша удача действует только на один класс связанных между собой действий – вроде атлетики, общения или рабочих навыков. «боевая» удача – тоже неплохо, но она действует только на броски навыков, активных защит, и бросков для ближнего боя – не для избежания смерти. -20%.
+Защитная (Defensive): Вы можете использовать удачу только для перебрасываня плохих бросков защиты и сопротивления, бросков НТ для сопротивления эффектам ран, или заставить врага перебросить критическое попадание по вам. -20%.</description-loc>
+		<type>Mental</type>
+		<base_points>15</base_points>
+		<modifier version="1" enabled="no">
+			<name>Активная (Active)</name>
+			<cost type="percentage">-40</cost>
+			<affects>total</affects>
+			<reference>B66</reference>
+		</modifier>
+		<modifier version="1" enabled="no">
+			<name>Специфичная (Aspected)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B66</reference>
+			<notes>@Класс задач@</notes>
+		</modifier>
+		<modifier version="1" enabled="no">
+			<name>Защитная (Defensive)</name>
+			<cost type="percentage">-20</cost>
+			<affects>total</affects>
+			<reference>B66</reference>
+		</modifier>
+		<modifier version="1" enabled="no">
+			<name>Wishing</name>
+			<cost type="percentage">100</cost>
+			<affects>total</affects>
+			<reference>P59</reference>
+		</modifier>
+		<reference>B66</reference>
+		<notes>Не чаще раза в час реального времени</notes>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+		<prereq_list all="yes">
+			<advantage_prereq has="no">
+				<name compare="starts with">Luck</name>
+				<notes compare="is anything"></notes>
+			</advantage_prereq>
+		</prereq_list>
+	</advantage>
+	<advantage version="2">
+	<name>Fit, Very</name>
+	<name-loc>Отличная форма</name-loc>
+	<notes>+2 на броски HT чтобы оставаться в сознании, избежать смерти, сопротивляться болезням и ядам; восстанавливает FP вдвое быстрее; теряет FP вдвое медленнее (в обоих случаях это не касается FP, потраченное на магию или псионику)</notes>
+	<base_points>15</base_points>
+	<categories>
+		<category>Advantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B55</reference>
+	<description-loc>Вы гораздо более выносливы, чем обычные люди. Существует два уровня преимущества:
+
+Крепкий (Fit): Вы получаете +1 на все броски НТ (на сохранение сознания, избегание смерти, сопротивление ядам и болезням, и т.д.). Это преимущество не увеличивает действительный уровень НТ, и не влияет на умения, основанные на НТ. Также вы восстанавливаете усталость в два раза быстрее. 5 очков.
+Очень крепкий (Very Fit): Как описано выше, но бонус к НТ составляет +2. Дополнительно, вы устаете в два раза медленнее. 15 очков.
+
+В любом случае, это преимущество действует только на потерю FP вследствие физической нагрузки, перегрева и так далее. Оно никак не восстанавливает FP, потраченное магию или псионику. </description-loc>
+</advantage>
+	<advantage version="2">
+		<name>Hard to Kill</name>
+		<name-loc>Трудно убить</name-loc>
+		<description-loc>Вас необычайно трудно убить. Каждый уровень этого преимущества добавляет +1 ко всем проверкам HT на выживание. Если вы провалили обычную проверку HT, но выполнили ее с бонусом за преимущество Трудно убить, вы выглядите мертвым (успешная проверка Диагностики выявит признаки жизни), но придете в себя через некоторое время (см. Восстановление сознания, с. B423).
+=====Пример: У Бруно HT 12 и 4 уровня преимущества Трудно убить. Снаряд из гранатомета наносит ему 30 очков повреждений, что снижает его HT до –18. Это требует от него двух проверок HT, чтобы остаться в живых (первая при –12, а вторая при –17). В первый раз он выбрасывает 11 – никаких проблем, остается в живых. При втором броске выпадает 14. Это выше его обычного HT (12), но меньше модифицированного HT (12+4 уровня преимущества Трудно убить). Проверка удачна, и враги бросают его, считая мертвым. Почти через день он придет в сознание, все еще раненный, но живой!=====
+Это «киношное» (cinematic) преимущество, и мастер волен запретить его в реалистичной кампании. С другой стороны, в действительно реалистичной кампании продолжительность жизни приключенца может оказаться удручающе короткой... Для реалистичных игр рекомендуемый максимальный уровень - 2.</description-loc>
+		<type>Physical</type>
+		<levels>3</levels>
+		<points_per_level>2</points_per_level>
+		<reference>B58</reference>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+	</advantage>
+	<advantage version="2">
+		<name>Hard to Subdue</name>
+		<name-loc>Трудно отключить</name-loc>
+		<description-loc>Вас сложнее лишить сознания. Каждый уровень дает +1 на броски НТ, чтобы избежать потери сознания от ран, оружия или химикатов – и даже от сверхъестественных способностей, которые вызывают потерю сознания. В реалистичных кампании Мастер может ограничить максимальный уровень до 1-2.</description-loc>
+		<type>Physical</type>
+		<levels>3</levels>
+		<points_per_level>2</points_per_level>
+		<reference>B59</reference>
+		<categories>
+			<category>Advantage</category>
+		</categories>
+	</advantage>
+	</advantage_container>
+    <advantage_container open="yes"><name>Недостатки</name><advantage version="2">
+		<name>Impulsiveness</name>
+		<name-loc>Импульсивность</name-loc>
+		<description-loc>Вы ненавидите разговоры и обсуждения. Вы предпочитаете действовать! Когда вы один, то сначала действуете, а потом думаете. В составе группы, когда ваши друзья собираются остановиться и что-то обсудить, вам следует внести свои пять центов как можно быстрее - если вообще это делать - а затем сделать что-нибудь. Отыграйте это! Выполните проверку на самоконтроль каждый раз, когда разумнее было бы подождать и подумать. В случае неудачи вы обязаны действовать.</description-loc>
+		<type>Mental</type>
+		<base_points>-10</base_points>
+		<cr>12</cr>
+		<reference>B139</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+	<notes>CR12</notes></advantage>
+	<advantage version="2">
+	<name>Overconfidence</name>
+	<name-loc>Самоуверенность</name-loc>
+	<base_points>-5</base_points>
+	<cr>12</cr>
+	<attribute_bonus>
+		<attribute>reaction</attribute>
+		<amount>-2</amount>
+	</attribute_bonus>
+	<attribute_bonus>
+		<attribute>reaction</attribute>
+		<limitation>Молодые / наивные</limitation>
+		<amount>4</amount>
+	</attribute_bonus>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Mental</type>
+	<reference>B148</reference>
+	<description-loc>Вы считаете себя сильнее, умнее или способнее, чем это есть на самом деле. Вы можете быть самодовольны и хвастливы, или просто непоколебимо уверены в себе, но этот недостаток нужно отыграть.
+Вы должны делать проверку самоконтроля всякий раз, когда, по мнению мастера, вы проявляете чрезмерную осторожность. При неудаче вы должны действовать так, как будто полностью контролируете ситуацию! Осторожность - не ваш путь.
+Вы получаете +2 к реакции от молодых или наивных (которые верят, что вы хороши настолько, насколько хотите казаться) и -2 от опытных NPC.
+Самонадеянность похожа на легкую форму Мании величия (B144). Самоуверенный Робин Гуд вызывал незнакомцев на поединок на шестах, а Гитлер с его манией величия вторгся в Россию! Герои чаще бывают самоуверенными, чем страдающими манией величия.</description-loc>
+<notes>CR12</notes></advantage>
+	<advantage version="2">
+		<name>Greed</name>
+		<name-loc>Жадность</name-loc>
+		<description-loc>Вы страстно желаете богатства. Каждый раз, когда вам предлагаются богатства - в качестве оплаты за честную работу, доходов от приключения, добычи от преступления или просто в качестве приманки, сделайте проверку на самоконтроль. Если она неудачна, то вы сделаете все что необходимо для получения богатств. Мастер может ввести модификаторы к проверке, если предлагаемые деньги малы относительно вашего богатства. Небольшие суммы не так уж сильно вас искушают, если вы богаты, но если вы бедны, то получаете -5 и больше к проверке на самоконтроль, если предлагается богатая награда. Если вы Законопослушны (B138), то получаете +5 к проверке на самоконтроль, если предлагаются подозрительные дела, и +10, если явные преступления. Но почти неизбежно вы в итоге сделаете что-то противозаконное.
+
+
+Gregarious
+Стайный
+См. Общительный, B126</description-loc>
+		<type>Mental</type>
+		<base_points>-15</base_points>
+		<cr>12</cr>
+		<reference>B137</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+	<notes>CR12</notes></advantage>
+	<advantage version="2">
+	<name>Odious Personal Habit</name>
+	<name-loc>Отвратительная привычка</name-loc>
+	<notes>Зловонные окровавленные повязки и грязь; реакция −1.</notes>
+	<modifier version="1" enabled="yes" radiogroup="1">
+		<name>Реакция -1</name>
+		<cost type="points">-5</cost>
+		<affects>total</affects>
+		<reference>B22</reference>
+		<attribute_bonus>
+			<attribute>reaction</attribute>
+			<amount>-1</amount>
+		</attribute_bonus>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Реакция -2</name>
+		<cost type="points">-10</cost>
+		<affects>total</affects>
+		<reference>B22</reference>
+		<attribute_bonus>
+			<attribute>reaction</attribute>
+			<amount>-2</amount>
+		</attribute_bonus>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Реакция -3</name>
+		<cost type="points">-15</cost>
+		<affects>total</affects>
+		<reference>B22</reference>
+		<attribute_bonus>
+			<attribute>reaction</attribute>
+			<amount>-3</amount>
+		</attribute_bonus>
+	</modifier>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Physical</type>
+	<reference>B22</reference>
+	<description-loc>Вы часто или вообще всегда ведете себя неприятно для окружающих. Дурная привычка оценивается в -5 очков за каждые -1 к проверке реакции от людей, замечающих ее. Во время создания персонажа определите, что это за привычка, и согласуйте ее цену с мастером.
+
+Примеры: Неприятный запах, постоянное почесывание или невнятное бормотание дают -1 к реакции и стоят по -5 очков. Постоянные скабрезные шутки или плевки на пол дают -2 к реакции и стоят по -10 очков. Привычки за -15 очков (-3 к реакции) оставлены на усмотрение тех, кто испорчен настолько, чтобы их взять!
+
+Минусы к реакции применяются только к представителям вашей расы. Какова будет реакция других рас, определяет мастер. Привычка постоянно дурачиться многих людей раздражает, марсиане могут этого не заметить - а троллю так и вовсе понравится! Конечно же, целая раса может действовать неприятным остальным образом. Эти "Дурные расовые привычки" оцениваются так же, как и обычные Дурные привычки.</description-loc>
+</advantage>
+	<advantage version="2">
+		<name>Stubbornness</name>
+		<name-loc>Упрямство</name-loc>
+		<description-loc>Вы всегда поступаете по-своему. С вами очень трудно работать в команде - отыграйте это! Чтобы заставить вас согласиться с абсолютно разумным планом, друзьям, вероятно, придется использовать Заговаривание зубов. Другие реагируют на вас с -1.</description-loc>
+		<type>Mental</type>
+		<base_points>-5</base_points>
+		<reference>B157</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+	</advantage>
+	</advantage_container>
+    <advantage_container open="yes"><name>Особенности в этой сцене</name><modifier version="1" enabled="yes"><name>Не тратит очки персонажа — правила кампании</name><cost type="percentage">-100</cost><affects>total</affects></modifier><advantage version="2">
+		<name>Callous</name>
+		<name-loc>Бессердечие</name-loc>
+		<description-loc>Вы безжалостны, если не сказать жестоки. Вы способны понимать чужие эмоции, но делаете это лишь для того, чтобы управлять ими - вам нет дела до чужих чувств или боли. Это дает вам -3 ко всем проверкам на Обучение, к проверкам Психологии с целью помочь кому-то (но не с целью определить чужие слабости или провести научное исследование), а также ко всем проверкам на взаимодействие с теми, кто в прошлом пострадал от вашей бесчувственности (это решает мастер). Кроме того, жертвы вашего отношения и те, кто обладает Эмпатией, реагируют на вас с -1. Но безжалостность имеет и свои положительные черты: вы получаете +1 к проверкам на Допрашивание и Запугивание, когда используете угрозы или пытки.</description-loc>
+		<type>Mental</type>
+		<base_points>-5</base_points>
+		<reference>B125</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+		<skill_bonus>
+			<name compare="is">psychology</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">teaching</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+	</advantage>
+	<advantage version="2">
+		<name>Bad Temper</name>
+		<name-loc>Вспыльчивость</name-loc>
+		<description-loc>Вы не полностью контролируете свои эмоции. Делайте проверку на самоконтроль в любой стрессовой ситуации. Если она провалена, то вы выходите из себя и можете оскорбить, напасть или иным образом начать действовать против источника стресса.</description-loc>
+		<type>Mental</type>
+		<base_points>-10</base_points>
+		<cr>6</cr>
+		<reference>B124</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+	</advantage>
+	<advantage version="2">
+		<name>Bloodlust</name>
+		<name-loc>Кровожадность</name-loc>
+		<description-loc>Вы желаете видеть своих врагов мертвыми. В бою вы обязаны использовать смертельные удары и делать контрольный выстрел, чтобы убедиться, что враг погиб. Необходима проверка на самоконтроль, если вам нужно позволить противнику сдаться, пройти мимо вражеского караула, захватить пленного и т.д. При неудачной проверке вы вместо этого попытаетесь убить врага - даже если это означает нарушить закон, выдать свое расположение, потратить патроны или нарушить приказ. В не боевой ситуации вы тоже никогда не забываете, что враг - это враг.
+Это может показаться подлинно злодейской чертой, но многие литературные герои страдали от нее. Герой не изверг и не садист; его злоба ограничивается "законными врагами", будь то преступники, вражеские солдаты или члены враждебного клана. Обычно у него есть веская причина относить к ним именно так. А в обычной кабацкой драке он будет использовать кулаки, как и все остальные. С другой стороны, Кровожадный гладиатор или дуэлянт был бы весьма непопулярен, а полицейский вскоре бы попал под разбирательство, а солдат рисковал бы угодить под трибунал.</description-loc>
+		<type>Mental</type>
+		<base_points>-10</base_points>
+		<cr>6</cr>
+		<reference>B125</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+	</advantage>
+	<advantage version="2">
+		<name>Low Empathy</name>
+		<name-loc>Низкая эмпатия</name-loc>
+		<description-loc>Вы совсем не понимаете эмоций. Это не мешает испытывать и выказывать свои эмоции (если у вас нет чего-то вроде недостатка Нет чувства юмора) - проблема в том, что вы их в действительности не понимаете. В результате у вас возникают определенные социальные проблемы.
+Вы не можете взять преимущество Эмпатия и получаете пенальти -3 ко всем умениям, частично или полностью связанным с пониманием чьего-то эмоционального состояния, включая Артистизм, Пирушки, Криминологию, Определение лжи, Дипломатию, Увлечение, Заговаривание зубов, Допрашивание, Лидерство, Торговое дело, Политику, Психологию, Хорошие манеры, Сексапильность, Социологию, и Знание улиц. Это не значит, что у вас не должно быть этих умений - вы просто испытываете трудности при их использовании.
+Нечувствительность характерна для андроидов, демонов, големов, нежити и части инопланетных существ. Она также может быть присуща некоторым людям. Эту черту нельзя объединять с похожими недостатками Бесчувственный (B125) и Непонимающий (B146), которые все-таки предполагают некоторое, хоть и искаженное, понимание эмоций.</description-loc>
+		<type>Mental</type>
+		<base_points>-20</base_points>
+		<reference>B142</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+		<skill_bonus>
+			<name compare="is">acting</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">carousing</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">criminology</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">detect lies</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">diplomacy</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">enthrallment</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">fast-talk</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">interrogation</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">leadership</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">merchant</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">politics</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="contains">psychology</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="contains">savoir-faire</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">sex appeal</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">sociology</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">streetwise</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-3</amount>
+		</skill_bonus>
+		<prereq_list all="yes">
+			<advantage_prereq has="no">
+				<name compare="is">oblivious</name>
+				<notes compare="is anything"></notes>
+			</advantage_prereq>
+			<advantage_prereq has="no">
+				<name compare="is">callous</name>
+				<notes compare="is anything"></notes>
+			</advantage_prereq>
+			<advantage_prereq has="no">
+				<name compare="is">empathy</name>
+				<notes compare="is anything"></notes>
+			</advantage_prereq>
+		</prereq_list>
+	</advantage>
+	<advantage version="2">
+	<name>On the Edge</name>
+	<name-loc>На грани</name-loc>
+	<base_points>-15</base_points>
+	<cr>6</cr>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Mental</type>
+	<reference>B146</reference>
+	<description-loc>Вы очень неразумно рискуете перед лицом смертельной опасности. Сделайте проверку самоконтроля, столкнувшись с опасной для жизни ситуацией: когда управляете пылающей машиной, пристально пялитесь на уличную банду, когда из оружия только зубная щетка, и т.д. При неудаче вы не способны отступить - но можете сделать повторный бросок после каждой проверки или броска реакции, связанной с данной ситуацией. В потенциально боевой обстановке можно делать проверку каждую секунду, а в опасном космическом путешествии - только раз в день.
+В бою делайте проверку самоконтроля в начале своего хода. При неудаче вы должны предпринять Тотальную атаку (all-out attack) или другое безумное, практически самоубийственное действие.
+Большинство людей, бывших свидетелем вашего поведения, будут считать вас сумасшедшим (-2 к реакции). Те, кто ставит храбрость выше самосохранения, будут реагировать с +2 (на усмотрение мастера).</description-loc>
+</advantage>
+	<advantage version="2">
+		<name>Berserk</name>
+		<name-loc>Берсерк</name-loc>
+		<description-loc>Вы склонны от ярости терять контроль над собой, когда вам или вашим близким причиняют вред, и вы бешено атакуете кого и что угодно, что считаете источником этого вреда. Если вы обладаете еще и Вспыльчивостью (выше), то любой стресс может вызвать Неистовство.
+Делайте проверку на самоконтроль каждый раз, когда получаете повреждения свыше 1/4 от своих HP в течение секунды, и каждый раз, когда видите, как подобный вред причиняют вашим близким. При провале вы впадаете в неистовство. Это же происходит автоматически, если вы проваливаете проверку на самоконтроль за Вспыльчивость! Вы можете сознательно впасть в неистовство, использовав маневр Концентрация и успешно выполнив проверку Воли(Will). Как только вы впали в неистовство, применяются следующие правила:
+
+
+* Если вы вооружены холодным оружием, то обязаны совершать Тотальную Атаку (all-out attack) каждый ход, когда противник находится в зоне досягаемости. Если противник вне зоны досягаемости, то вы обязаны использовать маневр Передвижение, чтобы подобраться как можно ближе к нему - а если вы способны совершить Движение и Атаку или закончить Атаку толчком, то так и сделаете.
+* Если противник более чем в 20 ярдах от вас, то вы можете атаковать с помощью оружия дальнего боя, если таковое имеется, но вы не можете Прицеливаться. При использовании огнестрельного оружия вы непрерывно палите с максимальной скоростью, пока не закончится боезапас. Вы не можете перезаряжать оружие, если только оно - и ваше умение Быстрое выхватывание - не позволяют зарядить "рефлекторно" (это может занимать не более секунды). Как только ваше оружие опустело, вы должны или выхватить другое, или броситься врукопашную.
+* Вы невосприимчивы к оглушению и шоку, а ваши раны не дают пенальти к Передвижению. Вы делаете все проверки против потери сознания или смерти с +4 к HT. Если вы не провалили ни одной проверки, то остаетесь на ногах и бешено атакуете, пока не достигните -5xHP. И после этого упадете замертво!
+* Когда вы разделались с противником, то можете (при желании) сделать еще одну проверку на самоконтроль с целью выйти из неистовства. Если проверка неудачна (или она не проводилась), то вы остаетесь неистовым и атакуете следующего противника. Любой друг, который пытается вас остановить, считается противником! Вы можете делать проверку каждый раз, когда побеждаете противника, а также получаете дополнительную проверку, когда противников не осталось. Если неистовство продолжается, то вы начинаете атаковать своих друзей...
+
+
+Как только вы возвращаетесь в нормальное состояние, все ваши раны немедленно начинают действовать. Проведите необходимые проверки против нормального HT, чтобы определить, остались ли вы в сознании и сохранили ли жизнь.
+
+
+===Особые улучшения===
+Бешенство в бою. Вы впадаете в неистовство в любой боевой ситуации, независимо от того, были ли ранены. Чтобы избежать этого, необходимо сделать проверку на самоконтроль при первом попадании в сражение (даже если речь идет о потасовке в баре или о матче по боксу). +50%</description-loc>
+		<type>Mental</type>
+		<base_points>-10</base_points>
+		<cr>6</cr>
+		<modifier version="1" enabled="no">
+			<name>Бешенство в бою (Battle Rage)</name>
+			<cost type="percentage">50</cost>
+			<affects>total</affects>
+		</modifier>
+		<reference>B124</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+	<notes>При срыве All-Out Attack и без активных защит.</notes></advantage>
+	<advantage version="2">
+		<name>Oblivious</name>
+		<name-loc>Невнимание к социальным сигналам</name-loc>
+		<description-loc>Вы различаете эмоции, но не понимаете их причин. Это мешает при социальном взаимодействии. Вы классический зануда! Вы получаете -1 при использовании или сопротивлении умениям Влияния (см. Проверки на влияние, B359): Дипломатия, Заговаривание зубов, Запугивание, Хорошие манеры, Сексапильность, Знание улиц.</description-loc>
+		<type>Mental</type>
+		<base_points>-5</base_points>
+		<reference>B146</reference>
+		<categories>
+			<category>Disadvantage</category>
+		</categories>
+		<skill_bonus>
+			<name compare="is">diplomacy</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-1</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">fast-talk</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-1</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">intimidation</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-1</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="starts with">savoir-faire</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-1</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">sex appeal</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-1</amount>
+		</skill_bonus>
+		<skill_bonus>
+			<name compare="is">streetwise</name>
+			<specialization compare="is anything"></specialization>
+			<amount>-1</amount>
+		</skill_bonus>
+	</advantage>
+	<advantage version="2">
+	<name>Phantom Voices</name>
+	<name-loc>Голоса</name-loc>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Раздражающие (Annoying)</name>
+		<cost type="points">-5</cost>
+		<affects>total</affects>
+		<reference>B148</reference>
+	</modifier>
+	<modifier version="1" enabled="yes" radiogroup="1">
+		<name>Тревожащие (Disturbing)</name>
+		<cost type="points">-10</cost>
+		<affects>total</affects>
+		<reference>B148</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Дьявольские (Diabolical)</name>
+		<cost type="points">-15</cost>
+		<affects>total</affects>
+		<reference>B148</reference>
+	</modifier>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type>Mental</type>
+	<reference>B148</reference>
+	<description-loc>Вам досаждает шепот голосов, которые слышите только вы. Они могут быть невнятными или постоянно повторять одно и то же, но в любом случае вы постепенно сходите с ума.
+Бросьте 3d в любой ситуации, которую мастер считает стрессовой. При 6 или меньше вы слышите голоса. Мастер должен делать бросок каждый раз, когда вы проваливаете проверку на испуг (или выбрасываете ровно столько, сколько нужно), или на самоконтроль для другого, связанного со стрессом, недостатка. Голоса дополняют любой другой результат!
+Стоимость зависит от их природы:
+
+
+Раздражающие: Вы слышите голоса, но точно уверены в их иллюзорности и напрямую они не мешают. Однако большинство людей, заметив, что вы реагируете на отсутствующие звуки, будет реагировать с - 2. -5 очков.
+Тревожащие: Голоса похожи на описанные выше, но способны заглушить окружающие звуки и даже испугать (может потребоваться проверка на испуг). -10 очков.
+Дьявольские: Голоса приказывают вам убить (себя или других) или совершить иные, не менее ужасные вещи. Находясь в стрессовом состоянии или под воздействием наркотиков, вам, возможно, придется сделать проверку Воли(Will), чтобы не выполнять "приказ" (на усмотрение мастера). -15 очков.
+
+
+Призрачные голоса обычно являются признаком психических расстройств, но также могут быть следствием некой сверхъестественной одержимости. В этом случае психотерапия не в силах даже определить причину заболевания, не говоря уже о лечении. Оно возможно только после проведения экзорцизма; тогда вам придется выкупить недостаток.</description-loc>
+<notes>Тревожащие голоса (Disturbing).</notes></advantage>
+	<advantage version="2">
+	<name>Addiction (Combat)</name>
+	<name-loc>Зависимость от боя</name-loc>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Дешёвый</name>
+		<cost type="points">-5</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Дорогой</name>
+		<cost type="points">-10</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="1">
+		<name>Очень дорогой</name>
+		<cost type="points">-20</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Галюцинагенный </name>
+		<cost type="points">-10</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no">
+		<name>Выводящий из строя</name>
+		<cost type="points">-10</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="2">
+		<name>Обычное привыкание</name>
+		<cost type="points">0</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="2">
+		<name>Cильное привыкание (-5 при бросоке отказа)</name>
+		<cost type="points">-5</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="2">
+		<name>Абсолютное привыкание (-10 при бросоке отказа)</name>
+		<cost type="points">-10</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="3">
+		<name>Нелегальный</name>
+		<cost type="points">0</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<modifier version="1" enabled="no" radiogroup="3">
+		<name>Легальный</name>
+		<cost type="points">5</cost>
+		<affects>total</affects>
+		<reference>B122</reference>
+	</modifier>
+	<categories>
+		<category>Disadvantage</category>
+	</categories>
+	<type></type>
+	<reference>B122</reference>
+	<description-loc>Вы пристрастились к наркотику, который необходимо принимать ежедневно, иначе отказ от него повлечет отрицательные эффекты. Цена данного недостатка зависит от цены, эффектов и легальности наркотика:
+
+
+Цена (дневная доза)
+Дешевый (до 0.1% среднего начального богатства): -5 очков.
+Дорогой (до 0.5% среднего начального богатства): -10 очков.
+Очень дорогой (более 0.5% среднего начального богатства): -20 очков.
+
+
+Эффекты
+Выводящий из строя или галлюциногенный: -10 очков.
+Вызывает сильное привыкание (-5 при проверке на отказ): -5 очков.
+Вызывает абсолютное привыкание (-10 при проверке на отказ): -10 очков.
+
+
+Легальность
+Нелегальный: +0 очков.
+Легальный: +5 очков.
+
+
+=====Пример: Табак стоит дешево, вызывает сильное привыкание и легален; заядлый курильщик получает Пристрастие на -5 очков. Героин очень дорог, выводит из строя, вызывает полное привыкание и нелегален; героиновый наркоман получает Пристрастие на -40 очков.=====
+
+
+Нехимические пристрастия: Вы можете иметь Пристрастие к какой-либо деятельности, а не к наркотику - например, к телепатическим контактам или пребыванию в виртуальной реальности. Если это стоит денег, то оцените Пристрастие по ежедневным расходам на него. Если это бесплатно (например, как телепатический контакт), то считайте его "Дешевым", если можете делать это практически везде (телепатический контакт с кем угодно), и "Дорогим", если требуются специальные условия (телепатический контакт с определенным человеком). Подобные Пристрастия почти всегда вызывают психологическую зависимость (см. ниже раздел Отказ).
+
+
+Эффекты наркотиков
+Стимуляторы вызывают прилив сил... пока не проходит их действие. После этого вы становитесь подавленным и раздражительным. Выводящие из строя наркотики лишают вас сознания (или просто вызывают блаженную апатию, лишая способности действовать) примерно на два часа. Галлюциногены делают невозможными работу или участие в бою, хотя вы можете оставаться активным и разговорчивым. Некоторые наркотики (например, табак), не вызывают ни одного из указанных эффектов, а некоторые имеют свои уникальные эффекты. Возможны и побочные эффекты. Детальные правила см. в разделе Наркотики, вызывающие привыкание (B440)
+
+
+Отказ
+Иногда, добровольно или нет, вы вынуждены воздерживаться от своего Пристрастия. Пристрастие к наркотику, который вызывает психологическую зависимость - это ментальный недостаток; отказ от такого наркотика требует серии проверок Воли(Will) и может вызвать ментальные проблемы. Пристрастие к наркотику, который вызывает физиологическую зависимость - это физический недостаток; отказ от наркотика зависит от вашего HT и может причинять физический вред. Подробнее см. раздел Отказ от наркотика (B440). Если вы успешно откажетесь от Пристрастия, то обязаны немедленно выкупить данный недостаток.
+
+
+Незначительные пристрастия
+Если Пристрастие стоит лишь -5 очков, мастер может определить, что стоимость наркотика, негативное отношение окружающих и долгосрочные пагубные эффекты и составляют данный недостаток, и можно не применять обычные правила по отказу от наркотика. Это подходит для таких наркотиков, как табак или кофеин. Если вам приходится обходиться без них, то нужно как обычно делать проверки Воли(Will) или HT, но единственным эффектом при провале будут общее чувство тревоги, раздражительность или беспокойство. Это выражается во временном пенальти -1 к проверкам на DX, IQ, самоконтроль или к проверкам реакции (по выбору мастера) - но не в схождении с ума или физическом ущербе. Последовательные неудачи при проверке продляют данные эффекты; они не увеличивают пенальти. Если вы сумеете выполнить 14 удачных проверок подряд, то обязаны выкупить данное Пристрастие.
+Согласно данным правилам, можно создать Пристрастие ценой 0 очков. Подобные Пристрастия - это всегда незначительные Пристрастия, и вы можете взять их в качестве причуд за -1 очко (см. Причуды, B162).</description-loc>
+<modifier version="1" enabled="yes"><name>Зависимость от боя</name><cost type="points">-10</cost><affects>total</affects></modifier><notes>Зависимость от боя — авторская особенность этого НПС.</notes></advantage>
+	</advantage_container>
+    <advantage_container open="yes"><name>Причуды</name><advantage version="2">
+        <name>[quirk]</name>
+        <name-loc>Считает каждый металлический шов личным достижением.</name-loc>
+        <description-loc></description-loc>
+                <base_points>-1</base_points>
+
+        <reference></reference>
+        <categories>
+            <category>Quirk</category>
+            <category>To be Comleted</category>
+        </categories>
+    </advantage>
+    <advantage version="2">
+        <name>[quirk]</name>
+        <name-loc>Просит называть его новым именем после каждой операции.</name-loc>
+        <description-loc></description-loc>
+                <base_points>-1</base_points>
+
+        <reference></reference>
+        <categories>
+            <category>Quirk</category>
+            <category>To be Comleted</category>
+        </categories>
+    </advantage>
+    <advantage version="2">
+        <name>[quirk]</name>
+        <name-loc>Спит при звуке работающего насоса.</name-loc>
+        <description-loc></description-loc>
+                <base_points>-1</base_points>
+
+        <reference></reference>
+        <categories>
+            <category>Quirk</category>
+            <category>To be Comleted</category>
+        </categories>
+    </advantage>
+    <advantage version="2">
+        <name>[quirk]</name>
+        <name-loc>Красит ногти цветом аварийных огней.</name-loc>
+        <description-loc></description-loc>
+                <base_points>-1</base_points>
+
+        <reference></reference>
+        <categories>
+            <category>Quirk</category>
+            <category>To be Comleted</category>
+        </categories>
+    </advantage>
+    <advantage version="2">
+        <name>[quirk]</name>
+        <name-loc>Носит старый спасательный свисток как талисман.</name-loc>
+        <description-loc></description-loc>
+                <base_points>-1</base_points>
+
+        <reference></reference>
+        <categories>
+            <category>Quirk</category>
+            <category>To be Comleted</category>
+        </categories>
+    </advantage>
+    </advantage_container>
+  </advantage_list>
+  <skill_list><skill version="2">
+		<name>Brawling</name>
+		<name-loc>Драка</name-loc>
+		<description-loc>Это непрофессиональное умение драться кулаками и ногами (а если у вас есть природное оружие – то и им тоже). Чтобы попасть в цель кулаком, делайте бросок Драки, ногой – Драки-2. Также навык может заменить любой бросок DX для атаки зубами, рогами и иным природным оружием. Если вы имеете навык Драки на уровне DX+2, вы увеличиваете базовый вред от ударов телом на +1 за кубик.
+Драка включает навык сражения с использованием коротких дубинок (+1 к вреду).
+Когда вы защищаетесь голыми руками, вы можете сделать две попытки парирования – по одной каждой рукой. Навык парирования составляет (Навык/2)+3. Парирование неколющего оружия делается с -3.</description-loc>
+		<difficulty>DX/E</difficulty>
+		<points>20</points>
+		<reference>B182</reference>
+		<parry>0</parry>
+		<categories>
+			<category>Combat/Weapon</category>
+			<category>Melee Combat</category>
+		</categories>
+		<weapon_bonus>
+			<name compare="is">Brawling</name>
+			<specialization compare="is anything"></specialization>
+			<level compare="at least">2</level>
+			<amount per_level="yes">1</amount>
+		</weapon_bonus>
+	</skill>
+	<skill version="2">
+		<name>Shortsword</name>
+		<name-loc>Меч короткий</name-loc>
+		<description-loc>Любой клинок с длиной лезвия 1-2 фута, и дубинки подходящего размера (например, полицейская дубинка). По умолчанию: Силовой меч-4, Средний меч-2, Нож-4, Дзитте/Сай -3, Сабля-4, Малый меч-4, Тонфа-3.</description-loc>
+		<difficulty>DX/A</difficulty>
+		<points>16</points>
+		<reference>B209</reference>
+        <parry>0</parry>
+		<categories>
+			<category>Combat/Weapon</category>
+			<category>Melee Combat</category>
+		</categories>
+		<default>
+			<type>Skill</type>
+			<name>Broadsword</name>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Force Sword</name>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Jitte/Sai</name>
+			<modifier>-3</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Knife</name>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Saber</name>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Smallsword</name>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Tonfa</name>
+			<modifier>-3</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-5</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Wrestling</name>
+		<name-loc>Борьба</name-loc>
+		<description-loc>В борьбе учат как повалить соперника, придавить его к земле и применять различные удержания и захваты. Пусть это умение не так эффективно как Дзюдо, но оно дает преимущество при ведении Боя вплотную.
+Если вы имеете навык на уровне DX+1, ваша сила увеличивается на +1 в целях захватов, прижатий и прочих силовых приемов, а на уровне DX+2 вы получаете премию +2.
+При защите голыми руками борьба позволяет вам парировать один раз в ход, используя обе руки. Навык парирования – (Навык/2) +3, округленное вниз. Оружие парируется с -3.</description-loc>
+		<difficulty>DX/A</difficulty>
+		<points>8</points>
+		<reference>B228</reference>
+        <parry>0</parry>
+		<categories>
+			<category>Combat/Weapon</category>
+			<category>Melee Combat</category>
+		</categories>
+	</skill>
+	<skill version="2">
+		<name>Guns</name>
+		<name-loc>Огнестрельное оружие/ТУ (Ружья)</name-loc>
+		<description-loc>Это способность использовать пороховые (и подобные) виды оружия с химическими или осколочными снарядами. Для попадания в цель требуется успешный бросок навыка, для быстрого устранения неполадки – бросок навыка, основанного на IQ.
+
+Специализация на типе оружия необходима. Доступные виды оружия различаются на разных ТУ, но включают большую часть из следующих:
+
+Гранатомет (Grenade Launcher): крупнокалиберное оружие, стреляющее разрывными снарядами. Включает в себя подствольные гранатометы, ракетницы и ультратехнологичные аналоги.
+
+Гиро (Gyroc): любой тип небольшого оружия, стреляющего маленькими ракетами.
+
+Легкое бронебойное оружие (LAW): все виды ракетных пусковых установок и безоткатных винтовок. 
+
+Легкие пулеметы (Light Machine Gun): Любые пулеметы, стрельба из которых ведется от бедра или с сошки.
+
+Мушкет (Musket): длинноствольное ненарезное оружие, стреляющее пулями (обычно, но не всегда – на дымном порохе)
+
+Пистолет (Pistol): все виды небольших огнестрельных видов оружия (пистолеты, револьверы) – включая автоматические, но не стреляющие очередями.
+
+Винтовки (Rifle): нарезное длинноствольное оружие – охотничьи, снайперские, штурмовые винтовки, стреляющие пулями.
+
+Ружья (Shotgun): гладкоствольное длинноствольное оружие, стреляющее дробью и подобными боеприпасами.
+Пистолеты-пулеметы (SMG): полностью автоматические виды оружия небольшого размера, использующие боеприпасы малого калибра.
+Большинство из этих видов специализации относятся друг к другу по умолчанию с -2, но гранатометы, Гиро и LAW – с -4. Виды оружия, попадающие под каждую категорию, различаются на разных ТУ, также как и боеприпасы к ним (дымный и бездымный порох и энергоячейки с болванками).
+Знакомство с оружием критически важно. Вы получаете по -2 за каждое различие (тип хвата, калибр, тип (снайперская и штурмовая винтовка), принцип действия), до возможного -6.
+Модификаторы: все подходящие модификаторы за дальний бой, -4 за плохое состояние оружия.</description-loc>
+		<specialization>Shotgun</specialization>
+		<tech_level>10</tech_level>
+		<difficulty>DX/E</difficulty>
+		<points>4</points>
+		<reference>B198</reference>
+		<categories>
+			<category>Combat/Weapon</category>
+			<category>Ranged Combat</category>
+		</categories>
+		<default>
+			<type>DX</type>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Grenade Launcher</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Gyroc</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Light Anti-Armor Weapon</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Light Machine Gun</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Musket</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Pistol</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Rifle</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Submachine Gun</specialization>
+			<modifier>-2</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+	<name>Intimidation</name>
+	<name-loc>Запугивание</name-loc>
+	<difficulty>Will/A</difficulty>
+	<points>4</points>
+	<default>
+		<type>will</type>
+		<modifier>-5</modifier>
+	</default>
+	<default>
+		<type>Skill</type>
+		<name>Acting</name>
+		<modifier>-3</modifier>
+	</default>
+	<categories>
+		<category>Criminal/Street</category>
+		<category>Police</category>
+		<category>Social</category>
+	</categories>
+	<reference>B202</reference>
+	<description-loc>Это умение убедить в чем-то кого-либо путем запугивания. Смысл его состоит в том, чтобы заставить жертву поверить, что вы можете и хотите, а возможно, даже стремитесь сделать с ней что-то очень нехорошее.
+Умение запугивать может заменить бросок реакции в любой ситуации, хотя оно дает -3 при просьбе о помощи. Успешная проверка на запугивание дает Хорошую (но обычно не Дружественную) реакцию, проваленная - Плохую. При критическом успехе жертва должна сделать проверку Страха с -10!
+Точный результат успешной проверки зависит от объекта воздействия. Честный гражданин, вероятно, будет сотрудничать, злясь или напустив на себя фальшивую радость. Бомж может вылизывать ваши ботинки (и даже стать искренне лояльным). А какой-нибудь крепкий качок может не испугаться, а заявить "Ты парень что надо!". Это решает и отыгрывает Мастер.
+Если Запугивание используется против игрового персонажа (или, если захочет Мастер, против NPC), то также можно провести Состязание Запугивание против Воли(Will).
+Особое запугивание: Если игрок выполнит проверки и Запугивания, и Заговаривания зубов, и хорошо все это отыграет, то он способен запугать кого-то, даже если ему нечем подкрепить свои слова. Это единственный способ запугать некоторых людей (Мастеров боевых искусств, правителей мира, агрессивных пьяниц). Успех при обеих проверках дает Очень Хорошую реакцию. Успех в одной и провал в другой дает Слабую реакцию. Провал обоих - Очень Плохую.
+Запугивание группы. Вы можете пытаться запугать до 25 людей сразу, со штрафом -1 за каждые 5 людей (и долю). Множество «пугателей» может запугивать пропорционально больше людей. Штраф за количество людей делится на количество запугивающих. Состязание проводится по высшим навыкам Запугивания против высшего значения Воли(Will).
+Учтите, что навык Допроса может по умолчанию равняться Запугиванию-3. Вы не сможете точно отличить правду ото лжи, но сможете заставить пленника говорить.
+Модификаторы: +1..+4 за демонстрацию силы и кровожадности, при этом еще +1 за Безжалостность. +3 за Уродливую, +4 за Монструозную или Ужасающую внешность. -1..-4 за Застенчивость. Бросок бесстрашия соответственно модифицирует ваш бросок навыка.
+Мастер может назначить бонус +1 за умный или пугающий диалог, но может дать и минусы, если подход нескладный или несоответствующий. Мастер может назначить любой минус, если игроки пытаются запугать кого-то, кого, по его мнению, просто нельзя напугать. Это, например, любой обладающий преимуществом Невозмутимый.</description-loc>
+</skill>
+	<skill version="2">
+		<name>Streetwise</name>
+		<name-loc>Знание улиц</name-loc>
+		<description-loc>Это способность уживаться в грубой компании. Успешная проверка Знания улиц помимо прочего позволит вам выяснить, где происходят нелегальные дела того или иного рода; какого местного копа или чиновника и за сколько можно подкупить; как связаться с преступным миром и т.д. Обратите внимание, что если вы принадлежите к организации с хорошими связями (Гильдия убийц, Братство, полиция, Иллюминати и т.д.), то можете получить информацию, опросив своих знакомых. «Знание улиц» показывает вашу способность заводить в случае необходимости собственные контакты.
+Каждый раз, когда требуется бросок на реакцию со стороны преступного мира или «неприятных соседей», вы можете заменить его проверкой на Знание улиц; к этой проверке применяются все обычные модификаторы к реакции. Успешная проверка приведет к «Хорошей» реакции. Проваленная проверка вызовет «Плохую» реакцию. 
+Модификаторы, применяемы только к этой проверке на Влияние: +3, если у вас крепкая репутация (как «хорошая», так и «плохая») в этом районе; -3, если видно, что вы здесь чужак.</description-loc>
+		<difficulty>IQ/A</difficulty>
+		<points>4</points>
+		<reference>B223</reference>
+		<categories>
+			<category>Criminal/Street</category>
+			<category>Police</category>
+			<category>Social</category>
+		</categories>
+		<default>
+			<type>IQ</type>
+			<modifier>-5</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Running</name>
+		<name-loc>Бег</name-loc>
+		<description-loc>Отражает тренировку в спринте и беге на длинные дистанции. В процессе бега броски на усталость и повреждения делаются по высшему из значений Бега и НТ. При соревновании двух персон, имеющих одинаковую скорость, бросается состязание по навыку Бега.
+Вы должны иметь ноги и быть способным к передвижению по суше.</description-loc>
+		<difficulty>HT/A</difficulty>
+		<points>2</points>
+		<reference>B218</reference>
+		<categories>
+			<category>Athletic</category>
+		</categories>
+		<default>
+			<type>HT</type>
+			<modifier>-5</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Swimming</name>
+		<name-loc>Плавание</name-loc>
+		<description-loc>Это умение используется и для плаванья (по собственной воле или при падении в воду) и для спасения утопающих. Во время плавания для бросков на усталость и избежание водных опасностей бросается высшее из значений НТ и Плавания. Во время состязания с кем-либо, имеющим такую же скорость, используется быстрое состязание по навыку Плавания для определения победителя (см. Плавание, с. B354).
+Не включает навык прыжков с вышки (для этого используется соответствующая специализация навыка Спорт).</description-loc>
+		<encumbrance_penalty_multiplier>2</encumbrance_penalty_multiplier>
+		<difficulty>HT/E</difficulty>
+		<points>2</points>
+		<reference>B224</reference>
+		<categories>
+			<category>Athletic</category>
+			<category>Outdoor/Exploration</category>
+		</categories>
+		<default>
+			<type>HT</type>
+			<modifier>-4</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Boating</name>
+		<name-loc>Малые корабли/ТУ (Моторные лодки)</name-loc>
+		<description-loc>Способность управлять определенным типом небольших судов. Большие суда с многочисленным экипажем используют навыки Член экипажа (моряк) (c.B185) и Кораблевождение (c.B220)
+
+Бросок необходим для спуска на воду и при каждой опасности. При использовании по умолчанию вы также кидаете при первой посадке в лодку – чтобы не упасть. Необходима специализация.
+
+Крупные моторные лодки (Large Powerboat): Лодки с закрытой кабиной и двигателем. По умолчанию: Моторные лодки-2, Парусные лодки-2, Гребля-4. Кораблевождение-4. 
+Моторные лодки (Motorboat): любые моторные лодки, особенно катера и любые небольшие судна с двигателем на борту. По умолчанию: Парусные лодки-3, Крупные моторные лодки-2, Гребля-3.
+
+Парусные лодки (Sailboat): все небольшие судна с парусом. По умолчанию: Крупные моторные лодки-4, Моторные лодки-3, Гребля-3.
+Гребля (Unpowered): любые судна, приводимые в движение мускульной силой. По умолчанию: Крупные моторные лодки-4, Парусные или моторные лодки -3.
+Модификаторы: -2, если лодка незнакомого типа; неспокойная погода и неблагоприятные навигационные условия дают пенальти -3 или больше.</description-loc>
+		<specialization>Motorboat</specialization>
+		<tech_level>10</tech_level>
+		<difficulty>DX/A</difficulty>
+		<points>1</points>
+		<reference>B180</reference>
+		<categories>
+			<category>Vehicle</category>
+		</categories>
+		<default>
+			<type>DX</type>
+			<modifier>-5</modifier>
+		</default>
+		<default>
+			<type>IQ</type>
+			<modifier>-5</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Boating</name>
+			<specialization>Large Powerboat</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Boating</name>
+			<specialization>Sailboat</specialization>
+			<modifier>-3</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Boating</name>
+			<specialization>Unpowered</specialization>
+			<modifier>-3</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Climbing</name>
+		<name-loc>Лазание</name-loc>
+		<description-loc>Это умение лазать по горам, каменным стенам, деревьям, зданиям и т.д. 
+Модификаторы: +3/+5, если у вас есть преимущество Гибкость; вычтите из умения уровень нагрузки. +2 за Цепкость (c.B41), +1 за Совершенное равновесие (c.B74).</description-loc>
+		<encumbrance_penalty_multiplier>1</encumbrance_penalty_multiplier>
+		<difficulty>DX/A</difficulty>
+		<points>1</points>
+		<reference>B183</reference>
+		<categories>
+			<category>Athletic</category>
+			<category>Criminal/Street</category>
+			<category>Outdoor/Exploration</category>
+		</categories>
+		<default>
+			<type>DX</type>
+			<modifier>-5</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Jumping</name>
+		<name-loc>Прыжки</name-loc>
+		<description-loc>Отражает тренировку в прыжках. Попытка сложного прыжка – бросок против высшего значения из Прыжков или DX. Кроме того, вы можете использовать половину значения навыка Прыжков вместо Базового движения для расчета дальности прыжка. См. Прыжки, с. B352).</description-loc>
+		<difficulty>DX/E</difficulty>
+		<points>2</points>
+		<reference>B203</reference>
+		<categories>
+			<category>Athletic</category>
+		</categories>
+	</skill>
+	<skill version="2">
+		<name>Throwing</name>
+		<name-loc>Метание</name-loc>
+		<description-loc>Это способность бросать небольшие, относительно ровные предметы (бейсбольные мячи, гранаты, камни и пр.). Бумеранги, копья, ножи и прочее оружие требует собственной специализации. Она влияет и на точность (делайте проверку умения Метания, чтобы бросить что-либо, что вы можете поднять), и на дистанцию броска (добавьте +1 к своей ST при вычислении дистанции броска (но не повреждений), если вы знаете навык Метание на уровне DX+1, и +2, если на уровне DX+2 и выше). Если вы не владеете этим умением, то делайте проверку DX-3 , когда пытаетесь попасть по цели, или DX, когда хотите просто запустить предмет в некоторую зону. Если вы кидаете что-то, для чего существует специальное умение, то используйте это умение.</description-loc>
+		<difficulty>DX/A</difficulty>
+		<points>1</points>
+		<reference>B226</reference>
+		<categories>
+			<category>Athletic</category>
+			<category>Combat/Weapon</category>
+			<category>Ranged Combat</category>
+		</categories>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Dropping</name>
+			<modifier>-4</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Observation</name>
+		<name-loc>Наблюдение</name-loc>
+		<description-loc>Это талант замечать опасные или интересные ситуации незаметно для других. Этот навык используется для обозрения места, группы людей или вашего непосредственного окружения на предмет скрытых или тактически важных деталей. Это не то же самое, что и сбор вещей или обыск – наблюдение ведется только с расстояния.
+Успешный бросок даст вам информацию, которая не была скрыта специально. Например, вы можете осмотреть банк на предмет камер, расписания охранников, оценить размер толпы или мощь отряда на территории. Мастер может потребовать от вас броска навыка Анализ разведданных, чтобы интерпретировать результаты.
+Для обнаружения специально скрытых вещей – например, пытающегося подкрасться к вам, вооруженного человека в толпе или замаскированное пулеметное гнездо – вы должны выиграть быстрое состязание по навыку Наблюдения против Скрытности, Слежки или Маскировки оппонента. Состязание бросает Мастер тайно от вас.
+В случае провала вы не получаете лишней информации о заметном предмете или не замечаете скрытый. При критическом провале кто-то замечает, как вы всматриваетесь, и очень плохо реагирует.
+Модификаторы: за размер, темноту и укрытие, +1..+10 за подходящее разведывательное устройство, -1..-10 за использование маскировочного устройства врагом. Премии за наличие обостренных чувств.</description-loc>
+		<difficulty>Per/A</difficulty>
+		<points>2</points>
+		<reference>B211</reference>
+		<categories>
+			<category>Criminal/Street</category>
+			<category>Military</category>
+			<category>Police</category>
+			<category>Spy</category>
+		</categories>
+		<default>
+			<type>Per</type>
+			<modifier>-5</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Shadowing</name>
+			<modifier>-5</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Area Knowledge</name>
+		<name-loc>Знание Нью-Венис</name-loc>
+		<description-loc>Это умение отражает знакомство с населением, политикой и географией определенной местности. Обычно персонаж обладает Знанием местности только для места, которое он считает своим домом, будь то единственная ферма или Солнечная Система. Если доступна информация и о других регионах, то Мастер может позволить персонажу изучить Знание местности для других мест. Например, шпионы перед отправкой на задание попытаются детально изучить Знание местности для данного региона.
+Мастер не должен требовать проверки на Знание местности в обычной ситуации: когда нужно найти кузницу, таверну или собственный дом. Но проверка нужна, чтобы обнаружить кузнеца, который готов подковать вашу лошадь в 3 часа ночи, или найти наилучшее место для засады на дороге. «Тайная» или очень непонятная информация даст пенальти, или же ее вовсе нельзя будет выяснить с помощью Знания местности. Например, Знание местности Вашингтона поможет вам найти российское посольство, но не резидентуру КГБ.
+Вещи, которые можно выяснить с помощью Знания местности, частично совпадают с умениями Знание улиц, Навигация, Натуралист, Политика и т.д. Разница в том, что Знание местности работает только в определенном районе; вы знаете о привычках этого бандита или главаря шайки, но это не дает вам знаний обо всех подобных людях.
+Знание местности можно приобрести для местности любого размера. Чем больше данная территория, тем меньше «конкретных» и больше общих сведений вы получаете. Почти все персонажи будут обладать Знанием местности одного вида. Вот некоторые примеры (в своей кампании Мастер может добавить и другие):
+* Несколько сотен акров: Знание местных фермеров или соплеменников, тропинок, ручьев, убежищ, удобных для засады мест, флоры и фауны.
+* Деревня, село или небольшой городок: Все важные жители и дела и почти все маловажные; все общественные здания и большинство домов.
+* Город: Все важные вещи, улицы, горожане, лидеры и т.д.
+* Баронство, графство, княжество или небольшое государство: Общие сведенья о его городах и поселениях, феодальной структуре, лидерах и большинстве жителей со Статусом 5 и выше.
+* Большое государство: Расположение крупнейших городов и важных мест; знакомство с общими обычаями, народами и языками (но не обязательно хорошее их знание); имена людей со Статусом 6+ и общее понимание экономической и политической ситуации.
+* Планета: То же, что и для большого государства, но информация более общая; знание людей лишь со Статусом 7+.
+* Межпланетное государство: Расположение важнейших планет; знание крупнейших народов (но не обязательно хорошее их знание); знание людей со Статусом 7+; общее понимание экономической и политической ситуации.
+Когда дело касается места, удаленного от знакомой вам территории, то Мастер должен назначить пенальти к умению. Например, если вам знаком небольшой городок, то сведения о соседних фермах можно получить с пенальти -1. О ближайшем городе (в миле от вашего) с -2; о крупном городе в 50 милях от вашего с пенальти -5. О столице ближайшего штата или  государства с -7, а о далекой стране с -10.
+*Проверка по умолчанию разрешена, только если вы живете или когда-то жили в этой местности. Однако, широта местности различается на разных ТУ, в зависимости от наличия информации. Охотник ТУ 0 будет знаком лишь со своим поселком, а студент ТУ 8 может обладать общими знаниями на планетарном уровне.
+В некоторых игровых мирах доступны более специфические виды Знания области (Киберпространство, Мир снов, и пр.).</description-loc>
+		<specialization>New Venice</specialization>
+		<difficulty>IQ/E</difficulty>
+		<points>2</points>
+		<reference>B176</reference>
+		<categories>
+			<category>Everyman</category>
+			<category>Knowledge</category>
+		</categories>
+		<default>
+			<type>IQ</type>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Geography</name>
+			<specialization>New Venice</specialization>
+			<modifier>-3</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Scrounging</name>
+		<name-loc>Собирание</name-loc>
+		<description-loc>Это способность находить, собирать или импровизированно создавать нужные вещи, которые другие заметить не могут. Каждая попытка занимает час. Такой человек не обязательно крадет всяческое добро; он просто как-либо находит его, а потом пытается заполучить необходимым образом. Обратите внимание, что если собирающий находит что-то, что плохо лежит, то он должен решить, каким образом это заполучить, а затем провести проверку другого необходимого умения. 
+Модификаторы: Назначает Мастер за редкость предмета, который ищется.</description-loc>
+		<difficulty>Per/E</difficulty>
+		<points>1</points>
+		<reference>B218</reference>
+		<categories>
+			<category>Criminal/Street</category>
+		</categories>
+		<default>
+			<type>Per</type>
+			<modifier>-4</modifier>
+		</default>
+	</skill>
+	<skill version="2">
+		<name>Urban Survival</name>
+		<name-loc>Выживание Город</name-loc>
+		<description-loc>Это умение выживать в городской среде, независимо от того, переполнена она или пуста. Социальные проблемы в городе относятся к умению Знание улиц. Специалист по Выживанию в городе, к примеру, сможет найти чистую дождевую воду; обнаружить люк сверху или снизу; быстро найти вход в здание, выход, лестницу и т.д.; обнаружить и избежать физически опасных мест, к примеру, рушащихся зданий; сам сделать и прочитать городские карты, будет уметь выбраться из неизвестных районов города; найти теплое место для ночлега, когда на улице холодно; и найти нужные ему здания, не спрашивая никого, просто с помощью городского чутья.</description-loc>
+		<difficulty>Per/A</difficulty>
+		<points>1</points>
+		<reference>B228</reference>
+		<categories>
+			<category>Criminal/Street</category>
+			<category>Police</category>
+		</categories>
+		<default>
+			<type>Per</type>
+			<modifier>-5</modifier>
+		</default>
+	</skill>
+	
+<skill version="2">
+		<name>Driving</name>
+		<name-loc>Вождение/ТУ (Автомобили)</name-loc>
+		<description-loc>Способность водить определенный вид наземного транспорта. Бросок от IQ помогает чтению простых карт, диагностике простых сбоев и припоминанию правил движения. Необходима специализация:
+Автомобили (Automobile). Любая техника с тремя и более колесами, весом менее 5 тонн и не рельсовая. По умолчанию: Тяжелые автомобили -2, другое вождение -4.
+Строительная техника (Construction Equipment). Любые бульдозеры, краны, плуги и прочее. По умолчанию: Другой вид вождения -5.
+Полугусеничные (Halftrack). Любое транспортное средство, использующее для движения одновременно и гусеницы и колеса либо лыжи. По умолчанию: Гусеничная техника -2 или другой вид вождения -4.
+Тяжелые автомобили (Heavy Wheeled). Любое средство с тремя и более колесами, весом 5 и более тонн, не использующее рельсы. По умолчанию: Автомобили -2, другой вид вождения -4.
+Воздушная подушка (Hovercraft). Любой тип транспорта на воздушной подушке. По умолчанию: Другой вид Вождения -5.
+Локомотив (Locomotive). Любое транспортное средство, движущееся по рельсам – обычным, магнитным и любым другим. По умолчанию: Другой вид вождения -5.
+Меха (Mecha). Транспорт, использующий ноги, либо катящийся, скользящий или даже прыгающий. По умолчанию: Боевой скафандр -3, Другой вид вождения-5.
+Мотоциклы (Motorcycle). Любое одно- или двухколесное транспортное средство с двигателем, включая имеющие коляски. Крупные мотоциклы часто имеют требования к ST, как оружие. По умолчанию: Велосипед -4.
+Гусеничная техника (Tracked). Любой транспорт, передвигающийся с помощью гусениц. По умолчанию: Полугусеничные-2, другой вид Вождения-4.
+Управление упряжкой животных относится к навыку Кучер (с. B225). 
+Модификаторы: -2 за незнакомый транспорт известного вида (например, машина с ручной коробкой передач, когда вы привыкли к автоматической); -2 или больше за транспортное средство в плохом состоянии; -2 или больше при плохих условиях вождения; -4 или больше за транспорт незнакомого вида (например, Форд модели T, в то время как вы привыкли к транспортным средствам TL7, или гоночный автомобиль, в то время как вы привыкли к грузовикам).</description-loc>
+		<specialization>Automobile</specialization>
+		<tech_level>10</tech_level>
+		<difficulty>DX/A</difficulty>
+		<points>1</points>
+		<reference>B188</reference>
+		<categories>
+			<category>Vehicle</category>
+		</categories>
+		<default>
+			<type>DX</type>
+			<modifier>-5</modifier>
+		</default>
+		<default>
+			<type>IQ</type>
+			<modifier>-5</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Driving</name>
+			<specialization>Heavy Wheeled</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Driving</name>
+			<modifier>-4</modifier>
+		</default>
+	</skill>
+	</skill_list>
+  <equipment_list>
+    <equipment version="3" state="equipped" data-source="weapons" data-id="armaham-m7-super-12mm">
+	<description>Armaham M7 Super 12mm</description>
+	<value>2000</value>
+	<weight>8.2/0.8</weight>
+	<quantity>1</quantity>
+	<notes>18.5 мм · 18.5mmPC</notes>
+	<ranged_weapon>
+		<damage>8d-1 pi++</damage>
+		<strength>10†</strength>
+		<accuracy>3</accuracy>
+		<range>150/750</range>
+		<rate_of_fire>3</rate_of_fire>
+		<shots>7+1</shots>
+		<bulk>-5</bulk>
+		<recoil>4</recoil>
+		<ammo>18.5mmPC</ammo>
+		<default>
+			<type>DX</type>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Shotgun</specialization>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Pistol</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Rifle</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Light Machine Gun</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Submachine Gun</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Musket</specialization>
+			<modifier>-2</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Grenade Launcher</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Gyroc</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Guns</name>
+			<specialization>Light Anti-Armor Weapon</specialization>
+			<modifier>-4</modifier>
+		</default>
+		<default>
+			<type>Skill</type>
+			<name>Gun!</name>
+			<specialization>Shotgun</specialization>
+			<modifier>0</modifier>
+		</default>
+	</ranged_weapon>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Оружие</category>
+		<category>Стрелковое</category>
+		<category>Пули и Порох</category>
+		<category>Ружья и дробовики</category>
+	</categories>
+	<description-loc>Десять патронов в подствольном магазине, ТУ9, четыре килограмма, четыре тысячи. Старая честная схема: чем длиннее магазин, тем длиннее разговор. Дозарядка по одному — надейся, что у тебя будет время.
+
+базовый выстрел — пулевой; дробовой режим (shotshell, Ultra-Tech стр. 155) даёт 1d+1 pi, RoF x9, Rcl 1, дальность 50/250</description-loc>
+</equipment>
+    <equipment version="3" state="carried" data-source="ammunition" data-id="18-5mmpc-solid">
+	<description>Обычный — 18.5mmPC, 20 шт.</description>
+	<value>36.0</value>
+	<weight>1.84</weight>
+	<quantity>2</quantity>
+	<notes>1.8 $/выстрел · 0.092 фн/выстрел</notes>
+	<tech_level>9</tech_level>
+	<categories>
+		<category>Боеприпасы</category>
+		<category>18.5mmPC</category>
+		<category>Обычный</category>
+	</categories>
+	<description-loc>Штатный боеприпас: инертный металлический снаряд. Урон и дальность — как в статблоке ствола, класс легальности тоже.</description-loc>
+</equipment>
+    <equipment version="3" state="equipped" data-source="armor" data-id="nanoweave-vest-tl10">
+	<description>Нановолоконный жилет</description>
+	<value>300</value>
+	<weight>2</weight>
+	<quantity>1</quantity>
+	<notes>гибкая · DR 18 — колющий и режущий, DR 6 — всё остальное</notes>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>6</amount>
+	</dr_bonus>
+	<dr_bonus>
+		<location>torso</location>
+		<amount>12</amount>
+		<damage-type>cut</damage-type>
+		<damage-type>pi</damage-type>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>3</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>ballistic</category>
+	</categories>
+	<reference>UT172</reference>
+	<description-loc>Nanoweave Vest</description-loc>
+</equipment>
+    <equipment version="3" state="equipped" data-source="armor" data-id="assault-boots-tl10">
+	<description>Штурмовые боты</description>
+	<value>150</value>
+	<weight>3</weight>
+	<quantity>1</quantity>
+	<notes>DR 18 — удар в подошву (кол, мина нажимного действия), DR 9 — любой другой угол — половина DR</notes>
+	<dr_bonus>
+		<location>feet</location>
+		<amount>9</amount>
+	</dr_bonus>
+	<tech_level>10</tech_level>
+	<legality_class>4</legality_class>
+	<categories>
+		<category>Броня</category>
+		<category>boots</category>
+	</categories>
+	<reference>UT173</reference>
+	<description-loc>Assault Boots</description-loc>
+</equipment>
+    <equipment version="3" state="carried" data-source="medicine" data-id="neurosyncrozin">
+	<description>Нейросинкрозин</description>
+	<value>1250</value>
+	<quantity>1</quantity>
+	<notes>Запас препарата.</notes>
+	<legality_class>2</legality_class>
+	<categories>
+		<category>Медицина</category>
+		<category>Иммики сеттинга — хоумрул</category>
+	</categories>
+	<reference>Час до Полуночи, с. 91</reference>
+	<description-loc>Препарат для персонажей с имплантами.</description-loc></equipment>
+  </equipment_list>
+  <notes>Атрибуты и вторичные 181 + преимущества 42 − недостатки 40 − причуды 5 + навыки 72 = 250. Импланты куплены за деньги.
+
+От Big Guy сохранены ST15 DX13 IQ10 HT14 и скорость7. Trained by a Master и кинонавыки не куплены; их роль выполняют импланты. Это адаптация, не дословный шаблон.
+
+13 модификаций с зубами. Combat Reflexes включены в Enhanced Time Sense контроллера; отдельно за них CP не заплачены. HPT даёт Painwall, а не врождённое преимущество.
+
+В начале встречи Sandy и Boosted Reflexes выключены, клинки убраны.
+
+Boosted Reflexes даёт Basic Speed+1 по traits каталога; Sandy — одно дополнительное действие, 1FP/сек и ограниченное число включений. Эти эффекты не входят в базовые secondary.
+
+Может уйти в воду благодаря жабрам. Подкожная броня12/4, торс с жилетом30/10; лицо без внешней брони. Это бой с уязвимыми местами, а не неуязвимая мишень.
+
+GURPS Action 3: Furious Fists, pp.5–6, Big Guy [250]; переработка в кибернетического противника.
+
+Pyramid #3/23: Action Adventures, p.11, Slugger: линия тяжёлого уличного противника.</notes>
+</character>

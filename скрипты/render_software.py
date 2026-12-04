@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Собирает `нетран/07-programmy.md` из данные/software.yaml.
+"""Собирает `каталог/программы.md` из данные/software.yaml.
 
     python скрипты/render_software.py
     python скрипты/render_software.py --stdout
 
-Файл, который был здесь раньше, — перевод программ GURPS Cyberpunk
-Третьей редакции. Он отменён целиком решением 0090: 3e в этом проекте
-источником не является (CLAUDE.md, «КНИГА ВАЖНЕЕ ВЫДУМОК»). На его
+Машинная сводка по программам: таблица рядом с `каталог/компьютеры.md`.
+Читаемый текст правил живёт в статье `нетран/konsolnye-kovboi.md`
+(решение 0093). Прежний `нетран/07-programmy.md` отменён решением 0090: 3e в этом проекте
+источником не является. На его
 месте — то же, что в остальном каталоге: таблица, собранная из YAML.
 """
 import sys, argparse, yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTFILE = ROOT / "нетран" / "07-programmy.md"
+OUTFILE = ROOT / "каталог" / "программы.md"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from render_gmentor_software import cost_of, default_line, money, MODE_RU

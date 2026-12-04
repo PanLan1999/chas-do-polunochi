@@ -15,15 +15,16 @@
 Результат: аудит/embeddings.npy и аудит/embeddings.meta.json.
 В git не коммитится, как и сам индекс книг.
 """
-import json, sys, time
+import argparse, hashlib, json, sys, time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 CHUNKS = ROOT / "аудит" / "chunks.jsonl"
 OUT_VEC = ROOT / "аудит" / "embeddings.npy"
 OUT_META = ROOT / "аудит" / "embeddings.meta.json"
 
-MODEL = "intfloat/multilingual-e5-base"
+from rules_search import MODEL, RERANKER, TRANSLATOR
 BATCH = 64
 
 try:
@@ -41,10 +42,17 @@ except ImportError:
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Собрать смысловой индекс GURPS")
+    parser.add_argument("--prepare-models", action="store_true",
+                        help="также загрузить русский переводчик и модель ранжирования для офлайн-поиска")
+    args = parser.parse_args()
     if not CHUNKS.exists():
         sys.exit(f"нет {CHUNKS} — собери: python скрипты/build_chunks.py")
 
-    rows = [json.loads(l) for l in CHUNKS.read_text(encoding="utf-8").splitlines()]
+    data = CHUNKS.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    rows = [json.loads(line) for line in data.splitlines()]
+    del data
     print(f"кусков: {len(rows)}")
 
     import torch
@@ -67,19 +75,34 @@ def main():
                         normalize_embeddings=True, show_progress_bar=True)
     dt = time.time() - t0
 
-    np.save(OUT_VEC, vecs.astype("float32"))
-    OUT_META.write_text(json.dumps({
-        "model": MODEL,
-        "count": len(rows),
-        "dim": int(vecs.shape[1]),
-        "ids": [r["id"] for r in rows],
-    }, ensure_ascii=False), encoding="utf-8")
+    with TemporaryDirectory(dir=OUT_VEC.parent) as staging:
+        matrix = Path(staging) / OUT_VEC.name
+        manifest = Path(staging) / OUT_META.name
+        np.save(matrix, vecs.astype("float32", copy=False))
+        with matrix.open("rb") as stream:
+            matrix_sha = hashlib.file_digest(stream, "sha256").hexdigest()
+        manifest.write_text(json.dumps({
+            "model": MODEL, "count": len(rows), "dim": int(vecs.shape[1]),
+            "chunks_sha256": digest, "vectors_sha256": matrix_sha,
+            "ids": [r["id"] for r in rows],
+        }, ensure_ascii=False), encoding="utf-8")
+        matrix.replace(OUT_VEC)
+        manifest.replace(OUT_META)
 
     mb = OUT_VEC.stat().st_size / 1024 / 1024
     print(f"\nготово за {dt:.0f} с: {vecs.shape[0]} векторов по {vecs.shape[1]} "
           f"измерений ({mb:.0f} МБ)")
     print(f"→ {OUT_VEC}")
+    if args.prepare_models:
+        from sentence_transformers import CrossEncoder
+        from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+        # Download only formats used by the runtime. Keep the GPU free.
+        AutoTokenizer.from_pretrained(TRANSLATOR)
+        AutoModelForSeq2SeqLM.from_pretrained(TRANSLATOR)
+        CrossEncoder(RERANKER, device="cpu")
+        print("Переводчик и модель ранжирования готовы для работы без сети.")
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     main()

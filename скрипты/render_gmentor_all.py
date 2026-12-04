@@ -118,7 +118,7 @@ def run(script, extra):
     if res.returncode != 0:
         err = res.stderr.decode("utf-8", "replace").strip()
         sys.exit(f"{script} упал (код {res.returncode}):\n{err}")
-    return res.stdout.decode("utf-8")
+    return res.stdout.decode("utf-8").replace("\r\n", "\n")
 
 
 def section(text, tag, who):
@@ -213,6 +213,22 @@ gear_blocks.append(
     f'</equipment_container>'
 )
 
+# ── медицина: свой генератор, свой контейнер ──────────────────────────
+# Снаряжение и препараты медика ТУ10 из книг со страницей (решение 0103).
+# Без иммиков: здесь лежат импланты, а решение 0079 убрало отсюда Хром 2.0;
+# иммики с описанием под Хром 2.0 — только в biblioteka-medicina.xml (0104).
+med_raw = run("render_gmentor_medicine.py", ["--svodnaya"])
+med_body = section(med_raw, "equipment_list", "render_gmentor_medicine.py")
+n_med = count_equipment(med_body)
+gear_counts.append(("Медицина", n_med))
+gear_blocks.append(
+    f'<equipment_container open="no"{color_razdela("Медицина")}>\n'
+    f'\t<description>Медицина</description>\n'
+    f'\t<notes>{n_med} шт.</notes>\n'
+    f'{med_body}\n'
+    f'</equipment_container>'
+)
+
 gear_note = ", ".join(f"{t.lower()} {n}" for t, n in gear_counts)
 notes = (f"Библиотека кампании «Час до Полуночи». Собрано из данные/*.yaml. "
          f"Импланты: {n_implants} шт., очки книжные. "
@@ -237,7 +253,7 @@ if args.stdout:
 else:
     target = Path(args.out) if args.out else OUT_DEFAULT
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    target.write_text(text, encoding="utf-8", newline="\n")
     try:
         shown = target.relative_to(ROOT)
     except ValueError:

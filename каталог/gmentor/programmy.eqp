@@ -2,10 +2,10 @@
 <name>Час до Полуночи: программы</name>
 <notes>Программы GURPS 4e из данные/software.yaml. 80 позиций, цены по ТУ10. Ultra-Tech и Pyramid: Cyberpunk; Третья редакция отменена решением 0090.</notes>
 <equipment_list>
-<equipment_container open="no" color="1">
+<equipment_container version="3" open="no" color="1">
 	<description>Взлом и защита</description>
 	<notes>36 шт.</notes>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Глушилка (Jam)</description>
 	<notes>непрерывно, базовая Сложность 2</notes>
 <equipment version="3" state="not carried">
@@ -69,7 +69,7 @@
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Захват (Control)</description>
 	<notes>разово, базовая Сложность 4</notes>
 <equipment version="3" state="not carried">
@@ -133,7 +133,7 @@
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>ЛЁД (ICE)</description>
 	<notes>непрерывно, базовая Сложность 3</notes>
 <equipment version="3" state="not carried">
@@ -197,7 +197,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Личина (Spoof)</description>
 	<notes>разово или непрерывно, базовая Сложность 4</notes>
 <equipment version="3" state="not carried">
@@ -261,7 +261,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Ожог (Damage)</description>
 	<notes>разово, базовая Сложность 5</notes>
 <equipment version="3" state="not carried">
@@ -325,7 +325,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Подмена (Alter)</description>
 	<notes>разово, базовая Сложность 4</notes>
 <equipment version="3" state="not carried">
@@ -389,7 +389,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 7.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Поиск (Search)</description>
 	<notes>разово или непрерывно, базовая Сложность 3</notes>
 <equipment version="3" state="not carried">
@@ -453,7 +453,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Пролом (Breach)</description>
 	<notes>разово, базовая Сложность 3</notes>
 <equipment version="3" state="not carried">
@@ -517,7 +517,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 8.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Разбор (Analyze)</description>
 	<notes>разово или непрерывно, базовая Сложность 3</notes>
 <equipment version="3" state="not carried">
@@ -581,7 +581,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 7.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Слух (Listen)</description>
 	<notes>непрерывно, базовая Сложность 2</notes>
 <equipment version="3" state="not carried">
@@ -645,7 +645,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Спуск (Trigger)</description>
 	<notes>непрерывно, базовая Сложность 3</notes>
 <equipment version="3" state="not carried">
@@ -709,7 +709,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Взлом и защита. Источник: Pyramid: Cyberpunk стр. 9.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no">
+<equipment_container version="3" open="no">
 	<description>Тень (Stealth)</description>
 	<notes>непрерывно, базовая Сложность 4</notes>
 <equipment version="3" state="not carried">
@@ -774,7 +774,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 </equipment>
 </equipment_container>
 </equipment_container>
-<equipment_container open="no" color="3">
+<equipment_container version="3" open="no" color="3">
 	<description>Связь и шифр</description>
 	<notes>5 шт.</notes>
 <equipment version="3" state="not carried">
@@ -874,7 +874,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Связь и шифр. Источник: Ultra-Tech стр. 188.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="11">
+<equipment_container version="3" open="no" color="11">
 	<description>Тактика и стрельба</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1001,7 +1001,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Тактика и стрельба. Источник: Ultra-Tech стр. 149.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="4">
+<equipment_container version="3" open="no" color="4">
 	<description>Дополненная реальность</description>
 	<notes>6 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1119,7 +1119,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Дополненная реальность. Источник: Ultra-Tech стр. 56.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="2">
+<equipment_container version="3" open="no" color="2">
 	<description>Виртуальность и сэнси</description>
 	<notes>10 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1310,7 +1310,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Виртуальность и сэнси. Источник: Ultra-Tech стр. 54.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="5">
+<equipment_container version="3" open="no" color="5">
 	<description>Обучение во сне</description>
 	<notes>7 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1447,7 +1447,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Обучение во сне. Источник: Ultra-Tech стр. 59.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="14">
+<equipment_container version="3" open="no" color="14">
 	<description>Работа и быт</description>
 	<notes>7 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1578,7 +1578,7 @@ Intrusion Countermeasure Electronics — заслон, который не пу�
 Раздел: Работа и быт. Источник: Ultra-Tech стр. 25.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="8">
+<equipment_container version="3" open="no" color="8">
 	<description>Чипы в слот</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">

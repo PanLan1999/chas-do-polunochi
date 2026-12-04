@@ -3,6 +3,10 @@
 """Проверка листов персонажей: персонажи/*.yaml
 
 Лимиты кампании: 250 очков, недостатки до −50, причуды до 5 штук (−5).
+250 — стартовые очки. Очки, выданные ГМ за игру, идут сверх них
+и пишутся в лист полем earned_points (решение 0100, B290 и B498).
+Лист с другим стартовым бюджетом — флешбэк, молодость — пишет его полем
+start_points и называет решение полем start_points_decision (решение 0101).
 Стоимости атрибутов и навыков — по Basic Set, GURPS 4e.
 Скрипт не заглядывает в книги: он проверяет арифметику, а не существование
 трейтов. Существование проверяет отдельная задача через books_index.
@@ -91,9 +95,46 @@ def check(path):
     claimed = c.get("points_total")
     if claimed is not None and claimed != total:
         out.append(("S0", f"заявлено {claimed} очков, посчитано {total}"))
-    if total != LIMIT_POINTS:
-        out.append(("S0", f"сумма {total} ≠ лимит кампании {LIMIT_POINTS} "
-                          f"(разница {total - LIMIT_POINTS:+d})"))
+
+    # Решение 0100: 250 — стартовый лимит. Очки, выданные ГМ за игру
+    # (B290, B498), идут сверх него; earned_points — сколько выдано всего,
+    # как <earn_points> в менторе. Копить выданное можно (B290), поэтому
+    # недотрата заработанного — справка, а не ошибка.
+    earned = c.get("earned_points", 0)
+    if isinstance(earned, bool) or not isinstance(earned, int) or earned < 0:
+        out.append(("S0", f"earned_points = {earned!r}: нужно целое число от 0"))
+        earned = 0
+    # Решение 0101: стартовый бюджет — 250, если ГМ не задал листу другой.
+    # Другой бюджет живёт в start_points и обязан назвать решение в
+    # start_points_decision. Ссылка в никуда не глушит проверку, иначе поле
+    # стало бы кнопкой «замолчать»: без решения лист считается по 250.
+    # Лимиты недостатков и причуд от бюджета не зависят.
+    start = c.get("start_points", LIMIT_POINTS)
+    if isinstance(start, bool) or not isinstance(start, int) or start <= 0:
+        out.append(("S0", f"start_points = {start!r}: нужно целое число больше 0"))
+        start = LIMIT_POINTS
+    elif start != LIMIT_POINTS:
+        ref = c.get("start_points_decision")
+        found = isinstance(ref, str) and ref.strip() and \
+            any((ROOT / "решения").glob(f"{ref.strip()}-*.md"))
+        if not found:
+            out.append(("S0", f"start_points {start} без решения: "
+                              f"start_points_decision = {ref!r} не ведёт в решения/ "
+                              f"(нужна строка вида \"0101\")"))
+            start = LIMIT_POINTS
+        else:
+            out.append(("S3", f"стартовый бюджет {start} по решению {ref.strip()}"))
+    limit = start + earned
+    if total > limit:
+        out.append(("S0", f"сумма {total} больше лимита: {start} стартовых "
+                          f"+ {earned} заработанных = {limit} "
+                          f"(разница {total - limit:+d})"))
+    elif total < start:
+        out.append(("S0", f"сумма {total} ≠ стартовый лимит {start} "
+                          f"(разница {total - start:+d})"))
+    elif total < limit:
+        out.append(("S3", f"не потрачено {limit - total} из {earned} "
+                          f"заработанных очков — копить можно (B290)"))
     if disad < LIMIT_DISAD:
         out.append(("S0", f"недостатки {disad} превышают лимит {LIMIT_DISAD}"))
     if len(quirks) > LIMIT_QUIRKS:
@@ -196,18 +237,25 @@ def check(path):
                                       f"меньше половины доминанты ({top})"))
     return name, total, out
 
-files = sorted((ROOT / "персонажи").glob("*.yaml"))
-if not files:
-    print("нет листов в персонажи/*.yaml — пока нечего проверять")
-    sys.exit(0)
+def main():
+    files = sorted((ROOT / "персонажи").glob("*.yaml"))
+    if not files:
+        print("нет листов в персонажи/*.yaml — пока нечего проверять")
+        sys.exit(0)
 
-fail = 0
-for f in files:
-    name, total, problems = check(f)
-    print(f"\n--- {name} ({f.name}): {total} очков")
-    for sev, msg in problems:
-        print(f"  [{sev}] {msg}")
-        if sev == "S0": fail += 1
-    if not problems:
-        print("  всё сходится")
-sys.exit(1 if fail else 0)
+    fail = 0
+    for f in files:
+        name, total, problems = check(f)
+        print(f"\n--- {name} ({f.name}): {total} очков")
+        for sev, msg in problems:
+            print(f"  [{sev}] {msg}")
+            if sev == "S0": fail += 1
+        if not problems:
+            print("  всё сходится")
+    sys.exit(1 if fail else 0)
+
+
+# Проверка обёрнута в main(), чтобы test_characters.py мог импортировать
+# check() и подсунуть ему порченые копии листа, не запуская обход папки.
+if __name__ == "__main__":
+    main()

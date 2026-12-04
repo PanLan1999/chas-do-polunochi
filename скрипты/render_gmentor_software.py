@@ -45,6 +45,7 @@ Pyramid: Cyberpunk стр. 7: каждая программа взлома им�
 """
 import sys, argparse, html, yaml
 from pathlib import Path
+from gmentor_equipment import esc, tag, categories, container, equipment, header, footer
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTDIR = ROOT / "каталог" / "gmentor"
@@ -56,11 +57,6 @@ def load(name):
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
-def esc(text):
-    """Ментор разбирает библиотеку как HTML, поэтому экранируем по-HTML."""
-    return html.escape(str(text), quote=False)
-
-
 def money(value):
     """$1 000 — узкий пробел между разрядами, как в остальных выгрузках."""
     if value is None:
@@ -68,65 +64,6 @@ def money(value):
     if value == int(value):
         return f"${int(value):,}".replace(",", " ")
     return f"${value:g}"
-
-
-def tag(name, value, indent="\t"):
-    if value is None or value == "":
-        return []
-    return [f"{indent}<{name}>{esc(value)}</{name}>"]
-
-
-def categories(items, indent="\t"):
-    good = [c for c in items if c]
-    if not good:
-        return []
-    out = [f"{indent}<categories>"]
-    for c in good:
-        out.append(f"{indent}\t<category>{esc(c)}</category>")
-    out.append(f"{indent}</categories>")
-    return out
-
-
-def equipment(description, value=None, weight=None, tl=None, lc=None,
-              notes=None, cats=(), reference=None, description_loc=None,
-              blocks=()):
-    """Общая обёртка предмета. Порядок полей — как в библиотеках Ментора."""
-    out = ['<equipment version="3" state="not carried">']
-    out += tag("description", description)
-    out += tag("value", value)
-    out += tag("weight", weight)
-    out.append("\t<quantity>1</quantity>")
-    out += tag("notes", notes)
-    for block in blocks:
-        out.append(block)
-    out += tag("tech_level", tl)
-    out += tag("legality_class", lc)
-    out += categories(cats)
-    out += tag("reference", reference)
-    out += tag("description-loc", description_loc)
-    out.append("</equipment>")
-    return "\n".join(out)
-
-
-def container(name, note, children, color=None):
-    out = ['<equipment_container open="no"'
-           + (f' color="{color}"' if color is not None else "") + ">"]
-    out += tag("description", name)
-    out += tag("notes", note)
-    out += children
-    out.append("</equipment_container>")
-    return out
-
-
-def header(title, note):
-    return ['<!--?xml version="1.0" encoding="UTF-8" ?-->',
-            f"<name>{esc(title)}</name>",
-            f"<notes>{esc(note)}</notes>",
-            "<equipment_list>"]
-
-
-def footer():
-    return ["</equipment_list>"]
 
 
 def skill_bonus_block(bonus):

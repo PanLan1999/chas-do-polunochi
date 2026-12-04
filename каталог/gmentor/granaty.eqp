@@ -2,7 +2,7 @@
 <name>Час до Полуночи: гранаты</name>
 <notes>Корпус × боевая часть из данные/grenades.yaml.</notes>
 <equipment_list>
-<equipment_container open="no" color="7">
+<equipment_container version="3" open="no" color="7">
 	<description>Ручная граната</description>
 	<notes>16 шт.</notes>
 <equipment version="3" state="not carried">
@@ -17,6 +17,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<categories>
@@ -37,6 +46,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<categories>
@@ -57,6 +75,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -78,6 +105,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -94,11 +130,20 @@
 	<quantity>1</quantity>
 	<notes>64 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(8d+8)x2 cr ex</damage>
+		<damage>8d+8x2 cr ex</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -115,11 +160,20 @@
 	<quantity>1</quantity>
 	<notes>64 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(8d+8)x2 cr ex [3d]</damage>
+		<damage>8d+8x2 cr ex [3d]</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -141,6 +195,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -157,11 +220,20 @@
 	<quantity>1</quantity>
 	<notes>64 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(6d+6)x7(10) cr inc + linked 8d cr ex [3d]</damage>
+		<damage>6d+6x7(10) cr inc + linked 8d cr ex [3d]</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -183,6 +255,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -204,6 +285,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -220,11 +310,20 @@
 	<quantity>1</quantity>
 	<notes>64 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(6d+6)x5 cr ex inc</damage>
+		<damage>6d+6x5 cr ex inc</damage>
 		<strength>6</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -246,6 +345,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -267,6 +375,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -288,6 +405,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -309,6 +435,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<categories>
@@ -329,6 +464,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-2</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>11</tech_level>
 	<legality_class>0</legality_class>
@@ -339,7 +483,7 @@
 	<description-loc>Implosion Warhead</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="7">
+<equipment_container version="3" open="no" color="7">
 	<description>Малая ручная граната</description>
 	<notes>16 шт.</notes>
 <equipment version="3" state="not carried">
@@ -354,6 +498,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<categories>
@@ -374,6 +527,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<categories>
@@ -394,6 +556,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -415,6 +586,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -436,6 +616,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -457,6 +646,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -478,6 +676,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -494,11 +701,20 @@
 	<quantity>1</quantity>
 	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(6d+6)x4(10) cr inc + linked 4d cr ex [2d]</damage>
+		<damage>6d+6x4(10) cr inc + linked 4d cr ex [2d]</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -520,6 +736,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -541,6 +766,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -557,11 +791,20 @@
 	<quantity>1</quantity>
 	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(8d+8)x2 cr ex inc</damage>
+		<damage>8d+8x2 cr ex inc</damage>
 		<strength>5</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -583,6 +826,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -604,6 +856,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -625,6 +886,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -646,6 +916,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<categories>
@@ -666,6 +945,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>11</tech_level>
 	<legality_class>0</legality_class>
@@ -676,7 +964,7 @@
 	<description-loc>Implosion Warhead</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="7">
+<equipment_container version="3" open="no" color="7">
 	<description>Граната-блюдце</description>
 	<notes>16 шт.</notes>
 <equipment version="3" state="not carried">
@@ -691,6 +979,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<categories>
@@ -711,6 +1008,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<categories>
@@ -731,6 +1037,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -752,6 +1067,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -773,6 +1097,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -794,6 +1127,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -815,6 +1157,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -831,11 +1182,20 @@
 	<quantity>1</quantity>
 	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(6d+6)x4(10) cr inc + linked 4d cr ex [2d]</damage>
+		<damage>6d+6x4(10) cr inc + linked 4d cr ex [2d]</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -857,6 +1217,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -878,6 +1247,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -894,11 +1272,20 @@
 	<quantity>1</quantity>
 	<notes>40 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(8d+8)x2 cr ex inc</damage>
+		<damage>8d+8x2 cr ex inc</damage>
 		<strength>5</strength>
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -920,6 +1307,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -941,6 +1337,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -962,6 +1367,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -983,6 +1397,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<categories>
@@ -1003,6 +1426,15 @@
 		<accuracy>2</accuracy>
 		<range>x3/x5</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>11</tech_level>
 	<legality_class>0</legality_class>
@@ -1013,7 +1445,7 @@
 	<description-loc>Implosion Warhead</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="7">
+<equipment_container version="3" open="no" color="7">
 	<description>Граната-напёрсток</description>
 	<notes>13 шт.</notes>
 <equipment version="3" state="not carried">
@@ -1028,6 +1460,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<categories>
@@ -1048,6 +1489,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<categories>
@@ -1068,6 +1518,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>2</legality_class>
@@ -1089,6 +1548,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -1110,6 +1578,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1131,6 +1608,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1147,11 +1633,20 @@
 	<quantity>1</quantity>
 	<notes>25 мм · урон уже с прибавкой ТУ10</notes>
 	<ranged_weapon>
-		<damage>(5d+5)x3(10) cr inc + linked 2d cr ex [1d+1]</damage>
+		<damage>5d+5x3(10) cr inc + linked 2d cr ex [1d+1]</damage>
 		<strength>4</strength>
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -1173,6 +1668,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>3</legality_class>
@@ -1194,6 +1698,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>9</tech_level>
 	<legality_class>4</legality_class>
@@ -1215,6 +1728,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -1236,6 +1758,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
@@ -1257,6 +1788,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>
@@ -1278,6 +1818,15 @@
 		<accuracy>0</accuracy>
 		<range>по силе броска</range>
 		<bulk>-1</bulk>
+		<default>
+			<type>Skill</type>
+			<name>Throwing</name>
+			<modifier>0</modifier>
+		</default>
+		<default>
+			<type>DX</type>
+			<modifier>-3</modifier>
+		</default>
 	</ranged_weapon>
 	<tech_level>10</tech_level>
 	<legality_class>1</legality_class>

@@ -35,8 +35,8 @@
 Порча зависит от вёрстки конкретного PDF: на части книг pypdf работает чисто,
 на части разрушает текст. PyMuPDF чист везде и на порядок быстрее.
 
-Девять страниц не имеют текстового слоя вовсе. Все просмотрены глазами:
-обложки, титул тома Campaigns, разворотная иллюстрация и рекламные полосы.
+В проверенном фонде из 48 книг на 19 страницах нет текстового слоя.
+При просмотре обнаружены обложки, иллюстрация и рекламные полосы.
 Правил там нет, OCR не требуется.
 
 ## Про номера страниц
@@ -57,8 +57,7 @@
 в поле, так отсеиваются, а настоящая смена нумерации на границе томов
 отслеживается.
 
-Метод даёт согласие 82-105% против 2-57% у прежнего разбора первой и последней
-строки текста.
+В проверенном фонде по колонтитулам подтверждены 82–99% страниц каждой книги.
 """
 import re, sys, collections, statistics
 from pathlib import Path
@@ -353,14 +352,17 @@ def main():
 
         raws, cands, extras = [], [], []
         for page in doc:
+            # Append exactly once per PDF page, even when a table fails.
+            raw = page.get_text("text") or ""
             try:
-                # сырой текст нужен для словаря: в нём авторские дефисы
-                # внутри строки сохранены как есть
-                raws.append(page.get_text("text") or "")
-                cands.append(folio_candidates(page))
-                extras.append(table_rows(page))
-            except Exception:
-                raws.append(""); cands.append([]); extras.append([])
+                candidates = folio_candidates(page)
+                table = table_rows(page)
+            except Exception as err:
+                print(f"  {pdf.name}, PDF {page.number + 1}: {err}")
+                candidates, table = [], []
+            raws.append(raw)
+            cands.append(candidates)
+            extras.append(table)
 
         # проза в правильном порядке чтения: страница делится на колонки
         # и врезки, каждая область читается целиком.
@@ -454,6 +456,8 @@ def main():
     print(f"→ {OUT}")
     if weak:
         print(f"плохо распознаны колонтитулы: {weak} — сверять глазами")
+    if any(row[1] == "ОШИБКА" for row in report):
+        sys.exit("Один или несколько PDF не удалось прочитать.")
 
 
 if __name__ == "__main__":

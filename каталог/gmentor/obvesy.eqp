@@ -2,7 +2,7 @@
 <name>Час до Полуночи: обвесы</name>
 <notes>Обвесы из данные/attachments.yaml. 32 шт.</notes>
 <equipment_list>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Прицелы</description>
 	<notes>5 шт.</notes>
 <equipment version="3" state="not carried">
@@ -11,10 +11,9 @@
 	<weight>0.25</weight>
 	<quantity>1</quantity>
 	<notes>навык +1 · питание XS/500 ч</notes>
-	<skill_bonus>
-		<name compare="is">Guns</name>
-		<amount>+1</amount>
-	</skill_bonus>
+	<equipment_modifier>
+		<skill_level type="add">+1</skill_level>
+	</equipment_modifier>
 	<tech_level>8</tech_level>
 	<legality_class>4</legality_class>
 	<categories>
@@ -96,7 +95,7 @@
 	<description-loc>Инфразрение и +2 Acc, габарит не меняет.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Глушители</description>
 	<notes>4 шт.</notes>
 <equipment version="3" state="not carried">
@@ -170,7 +169,7 @@
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Приклады</description>
 	<notes>2 шт.</notes>
 <equipment version="3" state="not carried">
@@ -204,7 +203,7 @@
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Сошки и станки</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
@@ -251,7 +250,7 @@
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Рукояти</description>
 	<notes>1 шт.</notes>
 <equipment version="3" state="not carried">
@@ -274,7 +273,7 @@
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Цевьё и планки</description>
 	<notes>1 шт.</notes>
 <equipment version="3" state="not carried">
@@ -293,7 +292,7 @@
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Ремни и подвесы</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
@@ -339,7 +338,7 @@
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Магазины</description>
 	<notes>1 шт.</notes>
 <equipment version="3" state="not carried">
@@ -357,7 +356,7 @@
 	<description-loc>Экономит один манёвр Ready при перезарядке.</description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Защита от чужой руки</description>
 	<notes>3 шт.</notes>
 <equipment version="3" state="not carried">
@@ -406,7 +405,7 @@
 </description-loc>
 </equipment>
 </equipment_container>
-<equipment_container open="no" color="6">
+<equipment_container version="3" open="no" color="6">
 	<description>Смарт-ган системы</description>
 	<notes>9 шт.</notes>
 <equipment version="3" state="not carried">
@@ -476,10 +475,9 @@
 	<weight>0</weight>
 	<quantity>1</quantity>
 	<notes>навык +1</notes>
-	<skill_bonus>
-		<name compare="is">Guns</name>
-		<amount>+1</amount>
-	</skill_bonus>
+	<equipment_modifier>
+		<skill_level type="add">+1</skill_level>
+	</equipment_modifier>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
@@ -496,10 +494,9 @@
 	<weight>0.5</weight>
 	<quantity>1</quantity>
 	<notes>навык +2</notes>
-	<skill_bonus>
-		<name compare="is">Guns</name>
-		<amount>+2</amount>
-	</skill_bonus>
+	<equipment_modifier>
+		<skill_level type="add">+2</skill_level>
+	</equipment_modifier>
 	<tech_level>10</tech_level>
 	<legality_class>2</legality_class>
 	<categories>
